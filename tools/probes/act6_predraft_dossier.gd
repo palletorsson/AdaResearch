@@ -122,9 +122,9 @@ func run() -> void:
 			look_center = Vector3(0.0, fy + 1.4, -6.0)
 		await _snap(floor_dir.path_join("eye_arrival.png"), arrival_eye, look_center)
 
-		# 2. Opposite-corner wide eye-height overview (so both bays & alcoves are visible)
-		var opp_x := -15.5 if sp.x >= 0.0 else 15.5
-		var opp_z := 6.8 if sp.z <= 0.0 else -6.8
+		# 2. Opposite-corner wide eye-height overview (inset inside tower columns for clear sightline)
+		var opp_x := -11.5 if sp.x >= 0.0 else 11.5
+		var opp_z := 5.6 if sp.z <= 0.0 else -5.6
 		await _snap(floor_dir.path_join("eye_overview.png"), Vector3(opp_x, fy + 2.35, opp_z), Vector3(0.0, fy + 1.3, 0.0))
 
 		# 3. Dump every exhibit and prop: words, controls, coordinates, script path
