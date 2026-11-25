@@ -508,13 +508,351 @@ def print_floor(rep: dict[str, Any], target: str) -> None:
     print(json.dumps(match, indent=2))
 
 
+ACT_RANGES = {
+    "act-01": (0, 24),
+    "act-02": (25, 47),
+    "act-03": (48, 64),
+    "act-04": (65, 90),
+    "act-04a": (65, 76),
+    "act-04b": (77, 90),
+    "act-05": (91, 117),
+}
+
+INTENTIONAL_WINGS = {"sequence_descent", "playground_wing", "playground_spec_hall"}
+STRUCTURAL_ARRAYS = {
+    "random_edge_profile",
+    "wave_cove_column",
+    "pillar_barber_roll",
+    "sine_slide",
+    "ten_print_maze_3d",
+    "artifact_scaffolding_stage",
+}
+STUDIO_ARTIFACTS = {"scaffold_workstation_display", "studio_workstation"}
+
+# Strong keyword signals for out-of-sequence Transpose detection: (regex, expected_seq, label)
+TRANSPOSE_RULES: list[tuple[re.Pattern[str], set[str], str]] = [
+    (re.compile(r"colorball|color_grid|color_paint|rainbow_hallway", re.I), {"color", "tiling"}, "color (F031-F039)"),
+    (re.compile(r"textile_comparison|garment|cloth_factory|jacquard|weave", re.I), {"tiling"}, "tiling/patterns (F040-F047)"),
+    (re.compile(r"dna_specimen|morpho|five_finger", re.I), {"formfinding", "softbodies", "qfeplaboratory"}, "formfinding/morphology (F064/F136+)"),
+    (re.compile(r"pick_up_cube|pickup_cube_placer", re.I), {"primitives", "transformation", "logic"}, "primitives/transformation (F001-F025)"),
+    (re.compile(r"laser_turret|sentry_turret|ceiling_laser", re.I), {"forces", "formfinding"}, "forces (F048-F058)"),
+    (re.compile(r"mandelbrot|menger|sierpinski|fractal", re.I), {"fractals"}, "fractals (F118+)"),
+    (re.compile(r"game_of_life|cellular_automata|wolfram", re.I), {"cellularautomata"}, "cellularautomata (F109+)"),
+    (re.compile(r"boids|swarm|flocking", re.I), {"swarmintelligence"}, "swarmintelligence (F167+)"),
+]
+
+TOWER_BINDINGS_PATH = REPO / "commons/data/opera/tower_bindings.json"
+
+
+def _parse_act_range(spec: str, max_floor: int) -> tuple[int, int]:
+    key = spec.strip().lower()
+    if key in ACT_RANGES:
+        return ACT_RANGES[key]
+    m = re.match(r"^f?(\d+)\s*[-:]\s*f?(\d+)$", key)
+    if m:
+        lo, hi = int(m.group(1)), int(m.group(2))
+        return max(0, lo), min(max_floor, hi)
+    raise ValueError(f"Unrecognized --triage-act range '{spec}' (use e.g. act-04 or 65-90)")
+
+
+def triage_act(spec: str) -> dict[str, Any]:
+    spine = load_json(SPINE_PATH)
+    floors_spine = spine if isinstance(spine, list) else spine.get("floors", [])
+    rooms = load_json(ROOMS_PATH)
+    rooms_by_map = {fl.get("map"): fl for fl in rooms.get("floors", [])}
+    terms_dict = load_json(TERMS_PATH).get("terms", {})
+    contracts = (
+        load_json(VOID_BOOK_DIR / "floor-contracts.json")
+        if (VOID_BOOK_DIR / "floor-contracts.json").exists()
+        else {"floors": []}
+    )
+    contract_by_map = {fl.get("map"): fl for fl in contracts.get("floors", [])}
+
+    # Optional opera bound encounter targets by map
+    opera_ids_by_map: dict[str, set[str]] = defaultdict(set)
+    if TOWER_BINDINGS_PATH.exists():
+        tb = load_json(TOWER_BINDINGS_PATH)
+        for b in tb.get("bindings", []) if isinstance(tb, dict) else []:
+            if isinstance(b, dict) and b.get("map"):
+                for fld in ("object_id", "artifact", "prop_id", "target"):
+                    if b.get(fld):
+                        opera_ids_by_map[b["map"]].add(str(b[fld]).lower())
+
+    lo, hi = _parse_act_range(spec, len(floors_spine) - 1)
+    # 8-floor Care charging beat anchored on F058 (and backward/forward modulo 8 -> 2 mod 8: 50, 58, 66, 74, 82, 90...)
+    expected_charge_floors = [f for f in range(lo, hi + 1) if f >= 50 and (f - 50) % 8 == 0]
+
+    fate_totals = defaultdict(int)
+    floor_reports: list[dict[str, Any]] = []
+    missing_chargers: list[dict[str, Any]] = []
+    stale_tutorials: list[dict[str, Any]] = []
+    action_items: list[dict[str, Any]] = []
+
+    for idx in range(lo, hi + 1):
+        sp = floors_spine[idx]
+        m = sp.get("map", "")
+        seq = str(sp.get("sequence", "")).lower()
+        room = rooms_by_map.get(m, {})
+        arts = room.get("artifacts", [])
+        props = room.get("props", [])
+        tut = scan_tutorial(m)
+        tut_path = MAPS_DIR / m / "tutorial.md"
+        tut_text = tut_path.read_text(encoding="utf-8", errors="replace").lower() if tut_path.exists() else ""
+
+        if tut["status"] != "VOID_SYNCED":
+            stale_tutorials.append({"floor": idx, "map": m, "status": tut["status"], "code_blocks": tut["code_blocks"]})
+
+        # Check 8-floor Care beat
+        has_charger = any(p.get("kind") in ("wall_charger", "wall_charger_dead") for p in props)
+        if idx in expected_charge_floors and not has_charger:
+            missing_chargers.append({"floor": idx, "map": m, "beat": f"F{idx - 8:03d} + 8"})
+
+        contract = contract_by_map.get(m, {})
+        contract_heroes = set(contract.get("tutorialRail", {}).get("tutorialHeroes", [])) | set(
+            contract.get("gameTriage", {}).get("keepHeroes", [])
+        )
+        opera_ids = opera_ids_by_map.get(m, set())
+
+        # Count occurrences per artifact kind on this floor
+        kind_counts: dict[str, int] = defaultdict(int)
+        for a in arts:
+            kind_counts[str(a.get("artifact", ""))] += 1
+
+        heroes: list[dict[str, Any]] = []
+        context: list[dict[str, Any]] = []
+        transposes: list[dict[str, Any]] = []
+        salvage: list[dict[str, Any]] = []
+
+        # Track props first (Care chargers always HERO)
+        for p in props:
+            pkind = str(p.get("kind", ""))
+            if pkind in CARE_PROPS:
+                heroes.append({"id": p.get("id"), "kind": pkind, "pos": p.get("position"), "reason": "care-unit-prop"})
+                fate_totals["HERO"] += 1
+
+        for a in arts:
+            aid = str(a.get("id", ""))
+            art = str(a.get("artifact", ""))
+            art_l = art.lower()
+            pos = a.get("position") or [0.0, 0.0]
+            px, pz = float(pos[0]), float(pos[1])
+            dist_a = ((px + 10.0) ** 2 + pz**2) ** 0.5
+            dist_b = ((px - 10.0) ** 2 + pz**2) ** 0.5
+
+            is_wing = art in INTENTIONAL_WINGS
+            is_off_slab = (not is_wing) and (abs(px) > 21.0 or abs(pz) > 9.5)
+            near_shaft_a = dist_a < 2.6
+            near_shaft_b = dist_b < 2.6
+            near_shaft = near_shaft_a or near_shaft_b
+
+            # Determine HERO evidence
+            hero_reasons: list[str] = []
+            if art in contract_heroes or aid in contract_heroes:
+                hero_reasons.append("contract-hero")
+            if art in CARE_ARTIFACTS:
+                hero_reasons.append("care-unit")
+            if art in STUDIO_ARTIFACTS:
+                hero_reasons.append("studio-workstation")
+            if art_l in terms_dict:
+                t_ch = str(terms_dict[art_l].get("chapter", "")).lower()
+                t_seq = CHAPTER_TO_SEQ.get(t_ch, t_ch)
+                if t_seq == seq or t_ch == "care_unit":
+                    hero_reasons.append("grammar-term")
+            if art_l in opera_ids or aid.lower() in opera_ids:
+                hero_reasons.append("opera-bound")
+            # Mentioned directly in tutorial.md (exact token or readable words >= 6 chars)
+            readable = art_l.replace("_", " ")
+            if tut_text and (art_l in tut_text or (len(readable) >= 8 and readable in tut_text)):
+                hero_reasons.append("tutorial-named")
+
+            # Check TRANSPOSE rule (only when NOT explicitly a hero of this floor)
+            transpose_target = None
+            if not hero_reasons and not is_wing:
+                for pat, allowed_seqs, target_lbl in TRANSPOSE_RULES:
+                    if pat.search(art_l) and seq not in allowed_seqs:
+                        transpose_target = target_lbl
+                        break
+
+            # Hygiene flags
+            hygiene: list[str] = []
+            if is_off_slab:
+                hygiene.append(f"OFF_SLAB[{px:g},{pz:g}]")
+            if near_shaft:
+                which = "ShaftA" if near_shaft_a else "ShaftB"
+                center = (dist_a < 0.8) if near_shaft_a else (dist_b < 0.8)
+                hygiene.append(f"VERIFY_SHAFT_DROP({which},{'centered' if center else 'edge'})")
+            if kind_counts[art] >= 3 and art not in STRUCTURAL_ARRAYS and art not in CARE_ARTIFACTS:
+                hygiene.append(f"CLUTTER_DUPS(x{kind_counts[art]})")
+
+            entry = {"id": aid, "artifact": art, "pos": [px, pz], "hygiene": hygiene}
+
+            if hero_reasons:
+                entry["reason"] = "+".join(hero_reasons)
+                heroes.append(entry)
+                fate_totals["HERO"] += 1
+                if hygiene:
+                    action_items.append({"floor": idx, "map": m, "fate": "HERO+HYGIENE", "artifact": art, "detail": ", ".join(hygiene)})
+            elif transpose_target:
+                entry["target"] = transpose_target
+                transposes.append(entry)
+                fate_totals["TRANSPOSE"] += 1
+                action_items.append(
+                    {
+                        "floor": idx,
+                        "map": m,
+                        "fate": "TRANSPOSE",
+                        "artifact": art,
+                        "detail": f"-> {transpose_target}" + (f" ({', '.join(hygiene)})" if hygiene else ""),
+                    }
+                )
+            elif is_off_slab or any(h.startswith("CLUTTER_DUPS") for h in hygiene) or near_shaft:
+                salvage.append(entry)
+                fate_totals["SALVAGE_HYGIENE"] += 1
+                action_items.append({"floor": idx, "map": m, "fate": "SALVAGE/HYGIENE", "artifact": art, "detail": ", ".join(hygiene)})
+            else:
+                context.append(entry)
+                fate_totals["CONTEXT"] += 1
+
+        floor_reports.append(
+            {
+                "floor": idx,
+                "map": m,
+                "sequence": seq,
+                "tutorial_status": tut["status"],
+                "code_blocks": tut["code_blocks"],
+                "total_artifacts": len(arts),
+                "care_beat_expected": idx in expected_charge_floors,
+                "has_charger": has_charger,
+                "heroes": heroes,
+                "context_count": len(context),
+                "transposes": transposes,
+                "salvage": salvage,
+            }
+        )
+
+    return {
+        "spec": spec,
+        "range": [lo, hi],
+        "floors_count": hi - lo + 1,
+        "fate_totals": dict(fate_totals),
+        "missing_chargers": missing_chargers,
+        "stale_tutorials": stale_tutorials,
+        "action_items": action_items,
+        "floors": floor_reports,
+    }
+
+
+def format_triage_md(t: dict[str, Any]) -> str:
+    lo, hi = t["range"]
+    ft = t["fate_totals"]
+    total = sum(ft.values())
+    lines = [
+        f"# 4-Fate Genomic Triage — `{t['spec']}` (`F{lo:03d}–F{hi:03d}`, {t['floors_count']} floors)",
+        "",
+        f"- **Total triaged placements:** `{total}` → "
+        f"**`HERO`={ft.get('HERO', 0)}** (Coding Exons) · "
+        f"**`CONTEXT`={ft.get('CONTEXT', 0)}** (Quiet Scaffold — leave untouched in prose/tutorials!) · "
+        f"**`TRANSPOSE`={ft.get('TRANSPOSE', 0)}** (Grammar-Order Jumps) · "
+        f"**`SALVAGE/HYGIENE`={ft.get('SALVAGE_HYGIENE', 0)}** (Off-Slab / Shaft / Clutter)",
+        f"- **8-Floor Care Unit Charging Beat:** "
+        + (
+            ", ".join(f"`F{c['floor']:03d} {c['map']}` ({c['beat']})" for c in t["missing_chargers"]) + " **MISSING**"
+            if t["missing_chargers"]
+            else "All expected 8-floor charging stands present"
+        ),
+        f"- **Tutorial Sync Check:** "
+        + (
+            ", ".join(f"`F{s['floor']:03d} {s['map']}` [{s['status']}, code={s['code_blocks']}]" for s in t["stale_tutorials"])
+            if t["stale_tutorials"]
+            else "100% VOID_SYNCED across this range!"
+        ),
+        "",
+        "## Floor-by-Floor 4-Fate Table",
+        "",
+        "| Floor | Map | Tut | Arts | `HERO` (Double Helix) | `CONTEXT` (Quiet) | `TRANSPOSE` | `SALVAGE / HYGIENE` |",
+        "|---|---|---|---:|---|---:|---|---|",
+    ]
+
+    for fl in t["floors"]:
+        hero_names = []
+        seen_h = set()
+        for h in fl["heroes"]:
+            nm = h.get("artifact") or h.get("kind")
+            if nm not in seen_h:
+                seen_h.add(nm)
+                tag = " ⚠️" if h.get("hygiene") else ""
+                hero_names.append(f"`{nm}`{tag}")
+        hero_str = ", ".join(hero_names[:5]) + (f" (+{len(hero_names)-5})" if len(hero_names) > 5 else "")
+        if not hero_str:
+            hero_str = "_(pick 1-2 from room)_"
+
+        tr_uniq = []
+        seen_t = set()
+        for tr in fl["transposes"]:
+            k = (tr["artifact"], tr["target"])
+            if k not in seen_t:
+                seen_t.add(k)
+                tr_uniq.append(f"`{tr['artifact']}` → {tr['target']}")
+        tr_str = "; ".join(tr_uniq) if tr_uniq else "—"
+
+        sv_uniq = []
+        seen_s = set()
+        for sv in fl["salvage"]:
+            k = (sv["artifact"], tuple(sv["hygiene"]))
+            if k not in seen_s:
+                seen_s.add(k)
+                sv_uniq.append(f"`{sv['artifact']}` ({', '.join(sv['hygiene'])})")
+        sv_str = "; ".join(sv_uniq[:3]) + (f" (+{len(sv_uniq)-3})" if len(sv_uniq) > 3 else "") if sv_uniq else "—"
+
+        tut_badge = f"SYNC({fl['code_blocks']})" if fl["tutorial_status"] == "VOID_SYNCED" else f"**{fl['tutorial_status']}**"
+        beat = " ⚡" if fl["care_beat_expected"] and not fl["has_charger"] else ""
+        lines.append(
+            f"| `F{fl['floor']:03d}`{beat} | `{fl['map']}` | {tut_badge} | {fl['total_artifacts']} | {hero_str} | {fl['context_count']} | {tr_str} | {sv_str} |"
+        )
+
+    lines.append("")
+    lines.append("## Focused Action Queue (Only Touch What Breaks Hygiene or Grammar)")
+    dedup_actions = []
+    seen_a = set()
+    for a in t["action_items"]:
+        k = (a["floor"], a["fate"], a["artifact"], a["detail"])
+        if k not in seen_a:
+            seen_a.add(k)
+            dedup_actions.append(a)
+    for a in dedup_actions:
+        lines.append(f"- `F{a['floor']:03d} {a['map']}` **[{a['fate']}]** `{a['artifact']}`: {a['detail']}")
+
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Ada Research 5-Strand Helix Analyzer & Proofreader")
     ap.add_argument("--json", action="store_true", help="Output full JSON report")
     ap.add_argument("--seams", action="store_true", help="List all 25 sequence seams")
     ap.add_argument("--next-act", action="store_true", help="Inspect Act IV (F065-F090) readiness")
     ap.add_argument("--floor", type=str, help="Inspect one floor by number or map name")
+    ap.add_argument(
+        "--triage-act",
+        type=str,
+        help="Run 4-Fate Genomic Triage (HERO/CONTEXT/TRANSPOSE/SALVAGE) on an Act (e.g. act-04 or 65-90)",
+    )
+    ap.add_argument("--triage-out", type=str, help="Optional file path to save the triage Markdown report")
     args = ap.parse_args()
+
+    if args.triage_act:
+        t = triage_act(args.triage_act)
+        if args.json:
+            print(json.dumps(t, indent=2))
+        else:
+            md = format_triage_md(t)
+            if args.triage_out:
+                out_p = pathlib.Path(args.triage_out)
+                out_p.parent.mkdir(parents=True, exist_ok=True)
+                out_p.write_text(md, encoding="utf-8")
+                print(f"Wrote triage report to {out_p}")
+            else:
+                print(md)
+        return
 
     rep = analyze()
     if args.json:
