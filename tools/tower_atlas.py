@@ -251,6 +251,9 @@ def main() -> None:
     p_pg.add_argument("--seq", "--sequence", dest="seq", default="")
     p_pg.add_argument("--md", action="store_true")
 
+    p_hx = sub.add_parser("helix", help="Show live 5-Strand Braided Helix base-pair coupling and sequence-seam splice overlap")
+    p_hx.add_argument("--md", action="store_true")
+
     def add_write_flags(parser):
         parser.add_argument("--as", dest="actor", required=True, help="Agent/author name (e.g. Codex, fable-prefab-belt, Antigravity, Palle)")
         parser.add_argument("--rev", type=int, help="Current atlas revision (required on all non-dry-run writes)")
@@ -352,6 +355,9 @@ def main() -> None:
             pg_path = ROOT / "commons/data/playground_layer.json"
             return json.loads(pg_path.read_text(encoding="utf-8")) if pg_path.exists() else {"offline": True, "error": "playground_layer.json not found"}
         _print_result({"view": "playground", "sequence": args.seq, "format": fmt}, _offline_pg)
+        return
+    if args.cmd == "helix":
+        _print_result({"view": "helix", "format": fmt}, lambda: {"offline": True, "note": "Run python tools/strand_helix.py for offline 5-strand helix analysis or start ada_encyclopedia on :3003."})
         return
 
     # --- WRITE ACTIONS (all validated + revision-checked + real diff preview) ---
