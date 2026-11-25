@@ -265,6 +265,7 @@ def main() -> int:
     act2_maps = [fc["map"] for fc in contract_floors if 25 <= fc["floor"] <= 47]
     act3_maps = [fc["map"] for fc in contract_floors if 48 <= fc["floor"] <= 64]
     act4_maps = [fc["map"] for fc in contract_floors if 65 <= fc["floor"] <= 90]
+    act5_maps = [fc["map"] for fc in contract_floors if 91 <= fc["floor"] <= 116]
     all_contract_maps = [fc["map"] for fc in contract_floors]
 
     def _pulse(maps: list[str]) -> dict[str, int]:
@@ -279,6 +280,7 @@ def main() -> int:
     act2_pulse = _pulse(act2_maps)
     act3_pulse = _pulse(act3_maps)
     act4_pulse = _pulse(act4_maps)
+    act5_pulse = _pulse(act5_maps)
 
     prose_rows, prose_failures = check_prose_diagnostics(book, canon)
     hero_warnings, floor_counts = check_contracts_vs_rooms(contracts, rooms, catalog)
@@ -297,6 +299,7 @@ def main() -> int:
                     "act2_pulse": act2_pulse,
                     "act3_pulse": act3_pulse,
                     "act4_pulse": act4_pulse,
+                    "act5_pulse": act5_pulse,
                     "prose": prose_rows,
                     "hero_warnings": hero_warnings,
                     "godot_errors": godot_errors,
@@ -330,6 +333,11 @@ def main() -> int:
         print(
             f"Act IV ({act4_pulse['total']:2d} floors): VOID_SYNCED={act4_pulse['VOID_SYNCED']} "
             f"STALE_MUSEUM={act4_pulse['STALE_MUSEUM']} MISSING={act4_pulse['MISSING']}"
+        )
+    if act5_maps:
+        print(
+            f"Act V  ({act5_pulse['total']:2d} floors): VOID_SYNCED={act5_pulse['VOID_SYNCED']} "
+            f"STALE_MUSEUM={act5_pulse['STALE_MUSEUM']} MISSING={act5_pulse['MISSING']}"
         )
     print("\n--- Prose Diagnostics (Claude Rail) ---")
     for r in prose_rows:

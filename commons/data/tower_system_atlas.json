@@ -1476,7 +1476,7 @@
       "bodyHook": "Portable power cell (f78-power-cell at [-3.5, 5.8], +20%, room for 8.3 on route) live-verified; Astra Author-as-Producer 4-pink/4-black chair exercise compiled (36 vs 53 seatings)."
     },
     "Randomness_10_PRINT_Algorithm": {
-      "note": "Act IV Round 5 live probe (35d8f7431) + Astra Rail 1: Commodore 64 10 PRINT 50/50 screen & scaffold labyrinth verified; ch. 36 drafted (off-slab textile_comparison apron still open).",
+      "note": "Act IV Round 5 live probe (35d8f7431) + Astra Rail 1: Commodore 64 10 PRINT 50/50 screen & scaffold labyrinth verified; ch. 36 drafted (off-slab textile_comparison apron still open).\n[2026-11-25 · Antigravity] Added side-slab-north-textile (void_slab_extension at [-3,-9], 14x8m) supporting textile_comparison; live Godot 4.6 Vulkan probe verified grounded player at [-3,-13.2] (dy=0.000, f81_textile_apron.png, 19/19 PASS), closing Astra Act IV access flag.",
       "evidenceTier": "desktop",
       "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
     },
@@ -1526,10 +1526,56 @@
       "evidenceTier": "desktop",
       "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
       "note": "Act IV Round 5 live probe (35d8f7431): MONTE CARLO board prints 'More samples can still increase error' (PI ~ 3.040000); dartboard FILL did not answer probe press; ch. 39 drafted."
+    },
+    "Noise_Cellular": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f98_live_charger.png)",
+      "bodyHook": "Care Unit Model B wall_charger f98-charging-stand (LIVE, [-16.8, 0.0], open west bay, F090+8 beat)"
+    },
+    "Shader_09_FBM": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f106_dead_charger.png)",
+      "bodyHook": "Care Unit Model B wall_charger_dead f106-dead-charger (NO MAINS, [15.2, 4.8], open SE bay, Cut #3 at 24-floor gap from F082 on Ghost Student Spine stop)"
+    },
+    "CA_SoftRules": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f114_live_charger.png)",
+      "bodyHook": "Care Unit Model B wall_charger f114-charging-stand (LIVE, [6.5, 5.8], mains restored on F106+8 beat)"
     }
   },
-  "revision": 457,
+  "revision": 461,
   "history": [
+    {
+      "at": "2026-11-25T13:12:38.100Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_SoftRules",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f114_live_charger.png)"
+    },
+    {
+      "at": "2026-11-25T13:12:37.924Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Shader_09_FBM",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f106_dead_charger.png)"
+    },
+    {
+      "at": "2026-11-25T13:12:37.721Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_Cellular",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f98_live_charger.png)"
+    },
+    {
+      "at": "2026-11-25T13:12:37.527Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Randomness_10_PRINT_Algorithm",
+      "summary": "Added side-slab-north-textile (void_slab_extension at [-3,-9], 14x8m) supporting textile_comparison; live Godot 4.6 Vulkan probe verified gr"
+    },
     {
       "at": "2026-11-25T12:33:11.251Z",
       "by": "Antigravity",
