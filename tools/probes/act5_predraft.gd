@@ -252,8 +252,153 @@ func _column(id: String) -> void:
 
 
 ## The mechanic a chapter leans on, floor by floor. Added as the chapters were planned.
-func _mechanics(_map: String) -> void:
-	pass
+func _mechanics(map: String) -> void:
+	match map:
+		"Random_Game":
+			await _stone_watch()
+			await _shaft_drop()
+		"Random_Noise_Types", "Noise_One", "CA_AgentsCircuits":
+			await _shaft_drop()
+		"Shader_09_FBM":
+			await _basin_walk()
+		"CA_ExpandingSpace":
+			await _bridge_stay()
+		"Shader_11_QueerRubber":
+			await _tunnel_walk()
+		"CA_ElementaryRules":
+			await _pressed_words("f2_structure_growth_6_6", ["Btn_0", "Btn_1", "Btn_2", "Btn_3", "Btn_4"], 0.8)
+		"CA_BeyondBinary":
+			await _pressed_words("f1_game_of_life_petri_6_4", ["Btn_0", "Btn_1", "Btn_2", "Btn_3", "Btn_4", "Btn_5", "Btn_6", "Btn_7"], 0.8)
+		_:
+			return
+	# These runs move the body off its floor: keep what was found even if a later step of the survey stops.
+	var file := FileAccess.open(folder.path_join("predraft.json"), FileAccess.WRITE)
+	file.store_string(JSON.stringify(result, "  "))
+	file.close()
+
+
+## What is under a standing body: the collider's path and how far below the feet it lies.
+func _under_feet(reach := 1.5) -> Dictionary:
+	var body := game.body as CharacterBody3D
+	var hit := body.get_world_3d().direct_space_state.intersect_ray(
+		PhysicsRayQueryParameters3D.create(body.global_position + Vector3.UP * 0.3, body.global_position + Vector3.DOWN * reach, 1))
+	if hit.is_empty() or hit.collider == null: return {"collider": "", "below_m": -1.0}
+	return {"collider": str((hit.collider as Node).get_path()), "below_m": snappedf(body.global_position.y - float(hit.position.y), 0.01)}
+
+
+## Shaft A at the corner where the floor below keeps its two boards (architecture.gd _build_corner_pad): what a body
+## that steps in there meets. The charge is set to 90 for the test and put back after it.
+func _shaft_drop() -> void:
+	var z := 1.9 if (index + 1) % 2 == 1 else -1.9
+	var charge_was := _charge()
+	game.health.set_charge(90.0, "probe")
+	await _stand_body(Vector3(-7.8, floor_y + 0.5, z), 0.0)
+	var lowest := 0.0
+	var trace: Array = []
+	for i in 24:
+		await _wait(0.25)
+		var y: float = (game.body as Node3D).global_position.y - floor_y
+		lowest = minf(lowest, y)
+		if i % 4 == 3: trace.append([snappedf((i + 1) * 0.25, 0.01), snappedf(y, 0.01), snappedf(_charge(), 0.01), int(game.checkpoint)])
+	result["shaft_drop"] = {"entered_at": [-7.8, z], "charge_set": 90.0, "seconds_y_charge_floor": trace, "lowest_y": snappedf(lowest, 0.01),
+		"ends_on_floor": int(game.checkpoint), "grounded": (game.body as CharacterBody3D).is_on_floor(), "under_feet": _under_feet(0.6),
+		"charge_after": snappedf(_charge(), 0.01), "last_cause": str(game.health.get("last_cause"))}
+	var cross = _with("shaft-a-stone-cross", "score")
+	if cross != null: result["shaft_drop"]["stone_cross_score"] = cross.score()
+	_note("a body stepping into shaft A at the pad corner reaches the floor below", int(game.checkpoint) == index + 1, result["shaft_drop"])
+	game.health.set_charge(charge_was, "probe")
+	await _stand_body(Vector3(0, floor_y + 0.3, 7.0), 0.5)
+
+
+## The stone cross over shaft A: the outer stone of the south arm followed through its four states, with the times.
+func _stone_watch() -> void:
+	var cross = _with("shaft-a-stone-cross", "arm")
+	if cross == null: _note("the stone cross stands", false); return
+	var names := ["STANDS", "LEAVES", "DOWN", "RETURNS"]
+	var south: Array = cross.arm("south")
+	var first: int = int(south[0])
+	var log: Array = []
+	var last_state := -1
+	var ring_was := false
+	var t := 0.0
+	while t < 36.0:
+		await physics_frame
+		t += 1.0 / 60.0
+		var s: int = int(cross._state[first])
+		var ring: bool = (cross._rings[first] as Node3D).visible
+		if s != last_state:
+			log.append([snappedf(t, 0.01), names[s]]); last_state = s
+		if ring != ring_was:
+			log.append([snappedf(t, 0.01), "ring on" if ring else "ring off"]); ring_was = ring
+	var standing := 0
+	for i in 12:
+		if int(cross._state[i]) == 0: standing += 1
+	result["stone_watch"] = {"stone": first, "arm": south, "log": log, "standing_of_12_at_end": standing,
+		"stone_now_at": _at(cross._stones[first]), "score": cross.score(), "board": _words(_mount("shaft-a-stone-cross"), 6)}
+
+
+## The water basin: walk from the south rim to the middle and see what bears the body.
+func _basin_walk() -> void:
+	var basin := _mount("f2_basin_water_12_4")
+	if basin == null: _note("the basin stands", false); return
+	var mid: Vector3 = basin.global_position
+	await _stand_body(Vector3(mid.x, floor_y + 0.3, mid.z + 5.2), 0.8)
+	var rim_y: float = (game.body as Node3D).global_position.y - floor_y
+	var rim := _under_feet()
+	var walk := await _walk_to(Vector3(mid.x, floor_y, mid.z), 8.0)
+	await _wait(0.6)
+	result["basin_walk"] = {"basin_at": _on_floor(mid), "rim_y": snappedf(rim_y, 0.01), "under_feet_at_the_rim": rim, "walk": walk,
+		"y_in_the_middle": snappedf((game.body as Node3D).global_position.y - floor_y, 0.01),
+		"grounded": (game.body as CharacterBody3D).is_on_floor(), "under_feet_in_the_middle": _under_feet()}
+	await _stand_body(Vector3(0, floor_y + 0.3, 7.0), 0.5)
+
+
+## A wardrobe tunnel: walk the body in from the mouth and see whether the skin's floor bears it.
+func _tunnel_walk() -> void:
+	var tunnel := _mount("wardrobe-tunnel-latex")
+	if tunnel == null: _note("the latex tunnel stands", false); return
+	var mouth: Vector3 = tunnel.to_global(Vector3(0, 0.3, 1.2))
+	var deep: Vector3 = tunnel.to_global(Vector3(0, 0.0, -6.2))
+	await _stand_body(mouth, 0.8)
+	var out_y: float = (game.body as Node3D).global_position.y - floor_y
+	var before := _under_feet()
+	var walk := await _walk_to(deep, 8.0)
+	await _wait(0.5)
+	result["tunnel_walk"] = {"mouth": _on_floor(mouth), "deep": _on_floor(deep), "y_outside": snappedf(out_y, 0.01), "under_feet_outside": before,
+		"walk": walk, "y_inside": snappedf((game.body as Node3D).global_position.y - floor_y, 0.01),
+		"grounded": (game.body as CharacterBody3D).is_on_floor(), "under_feet_inside": _under_feet(), "words": _words(tunnel, 6)}
+	await _stand_body(Vector3(0, floor_y + 0.3, 7.0), 0.5)
+
+
+## The wearing bridge with a body standing on one square while the desk lets ticks through: does the square give way,
+## and does it come back when the body has left?
+func _bridge_stay() -> void:
+	var study = _with("f2_decaying_bridge_7_4", "full_reset")
+	if study == null: _note("the wearing bridge stands", false); return
+	var bridge: Node3D = study.get_parent()
+	study.full_reset()
+	var square: Vector3 = bridge.to_global(bridge.cell_position(Vector2i(2, 6)))
+	await _stand_body(square + Vector3.UP * 0.17, 0.6)
+	var y0: float = (game.body as Node3D).global_position.y - floor_y
+	var log: Array = []
+	for i in 40:
+		study.step_once()
+		await _wait(0.12)
+		if i % 4 == 3 or i < 2:
+			log.append({"ticks": i + 1, "health": snappedf(float(study.readback().health), 0.001),
+				"y": snappedf((game.body as Node3D).global_position.y - floor_y, 0.01), "grounded": (game.body as CharacterBody3D).is_on_floor(),
+				"reading": str(study.reading.text).replace("\n", " / ")})
+	var y1: float = (game.body as Node3D).global_position.y - floor_y
+	var under := _under_feet()
+	await _stand_body(bridge.to_global(Vector3(-2.0, 0.3, 7.0)), 0.4)
+	var back: Array = []
+	for i in 40:
+		study.step_once()
+		if i % 8 == 7: back.append({"ticks": i + 1, "health": snappedf(float(study.readback().health), 0.001), "reading": str(study.reading.text).replace("\n", " / ")})
+	result["bridge_stay"] = {"square": "W (2,6)", "y_at_start": snappedf(y0, 0.01), "while_standing": log, "y_at_end": snappedf(y1, 0.01),
+		"under_feet_at_end": under, "after_leaving": back}
+	_note("a square stood on long enough stops bearing", y1 < y0 - 0.3, result["bridge_stay"])
+	await _stand_body(Vector3(0, floor_y + 0.3, 7.0), 0.5)
 
 
 func _walk_to(target: Vector3, seconds := 14.0) -> Dictionary:
