@@ -12,24 +12,21 @@ uniform float dt = 1.0;
 
 
 
-float laplacian(sampler2D tex, vec2 uv, int channel) {
+vec2 laplacian_ab(sampler2D tex, vec2 uv) {
     vec2 pixel_size = 1.0 / texture_size;
-    float sum = 0.0;
-
-    // Center
-    sum -= texture(tex, uv)[channel] * 1.0;
+    vec2 sum = -texture(tex, uv).rg;
 
     // Adjacent
-    sum += texture(tex, uv + vec2(1,0)*pixel_size)[channel] * 0.2;
-    sum += texture(tex, uv + vec2(-1,0)*pixel_size)[channel] * 0.2;
-    sum += texture(tex, uv + vec2(0,1)*pixel_size)[channel] * 0.2;
-    sum += texture(tex, uv + vec2(0,-1)*pixel_size)[channel] * 0.2;
+    sum += texture(tex, uv + vec2(1.0, 0.0) * pixel_size).rg * 0.2;
+    sum += texture(tex, uv + vec2(-1.0, 0.0) * pixel_size).rg * 0.2;
+    sum += texture(tex, uv + vec2(0.0, 1.0) * pixel_size).rg * 0.2;
+    sum += texture(tex, uv + vec2(0.0, -1.0) * pixel_size).rg * 0.2;
 
     // Diagonal
-    sum += texture(tex, uv + vec2(1,1)*pixel_size)[channel] * 0.05;
-    sum += texture(tex, uv + vec2(-1,-1)*pixel_size)[channel] * 0.05;
-    sum += texture(tex, uv + vec2(1,-1)*pixel_size)[channel] * 0.05;
-    sum += texture(tex, uv + vec2(-1,1)*pixel_size)[channel] * 0.05;
+    sum += texture(tex, uv + vec2(1.0, 1.0) * pixel_size).rg * 0.05;
+    sum += texture(tex, uv + vec2(-1.0, -1.0) * pixel_size).rg * 0.05;
+    sum += texture(tex, uv + vec2(1.0, -1.0) * pixel_size).rg * 0.05;
+    sum += texture(tex, uv + vec2(-1.0, 1.0) * pixel_size).rg * 0.05;
 
     return sum;
 }
@@ -40,9 +37,10 @@ void fragment() {
     float A = prev.r;
     float B = prev.g;
 
-    // Calculate laplacians
-    float lap_A = laplacian(prev_texture, uv, 0);
-    float lap_B = laplacian(prev_texture, uv, 1);
+    // Calculate laplacians without dynamic vector indexing
+    vec2 lap = laplacian_ab(prev_texture, uv);
+    float lap_A = lap.x;
+    float lap_B = lap.y;
 
     // Reaction calculations
     float reaction = A * B * B;

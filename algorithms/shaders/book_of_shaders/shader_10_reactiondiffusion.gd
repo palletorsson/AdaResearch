@@ -16,9 +16,19 @@ extends Node3D
 const DISPLAY_SIZE := Vector3(2.5, 2.5, 0.05)
 const DISPLAY_GAP := 3.5
 const PANEL_OFFSET_Z := 1.5
+const RD_SIZE := 64
+const RD_WARMUP_STEPS := 520
 
 var panels: Array[ShaderRackPanel] = []
 var materials: Array[ShaderMaterial] = []
+var _rd_mat: ShaderMaterial = null
+var _rd_img: Image = null
+var _rd_tex: ImageTexture = null
+var _rd_a: PackedFloat32Array = PackedFloat32Array()
+var _rd_b: PackedFloat32Array = PackedFloat32Array()
+var _rd_na: PackedFloat32Array = PackedFloat32Array()
+var _rd_nb: PackedFloat32Array = PackedFloat32Array()
+var _rd_bytes: PackedByteArray = PackedByteArray()
 
 var shader_defs := [
 	{
@@ -43,6 +53,8 @@ func _ready() -> void:
 		rd_display.mesh = box
 		var mat := ShaderMaterial.new()
 		mat.shader = rd_shader
+		_rd_mat = mat
+		_init_rd_simulation()
 		rd_display.material_override = mat
 		rd_display.position = Vector3(-DISPLAY_GAP * 0.5, 1.5, 0.0)
 		add_child(rd_display)
@@ -94,7 +106,93 @@ func _ready() -> void:
 		panels.append(panel)
 
 
+func _init_rd_simulation() -> void:
+	var n := RD_SIZE * RD_SIZE
+	_rd_a.resize(n)
+	_rd_b.resize(n)
+	_rd_na.resize(n)
+	_rd_nb.resize(n)
+	_rd_bytes.resize(n * 3)
+	for i in range(n):
+		_rd_a[i] = 1.0
+		_rd_b[i] = 0.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1082026
+	for _s in range(18):
+		var sx := rng.randi_range(6, RD_SIZE - 7)
+		var sy := rng.randi_range(6, RD_SIZE - 7)
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				var idx := (sy + dy) * RD_SIZE + (sx + dx)
+				_rd_a[idx] = 0.5
+				_rd_b[idx] = 0.25 + rng.randf() * 0.75
+	_step_rd(RD_WARMUP_STEPS)
+	_upload_rd_texture(true)
+
+
+func _step_rd(steps: int) -> void:
+	var s := RD_SIZE
+	const DU := 1.0
+	const DV := 0.5
+	const FEED := 0.037
+	const KILL := 0.060
+	for _k in range(steps):
+		for y in range(s):
+			var ym := (y - 1 + s) % s
+			var yp := (y + 1) % s
+			var row := y * s
+			var row_m := ym * s
+			var row_p := yp * s
+			for x in range(s):
+				var xm := (x - 1 + s) % s
+				var xp := (x + 1) % s
+				var idx := row + x
+				var a := _rd_a[idx]
+				var b := _rd_b[idx]
+				var lap_a := (
+					-a
+					+ 0.2 * (_rd_a[row + xm] + _rd_a[row + xp] + _rd_a[row_m + x] + _rd_a[row_p + x])
+					+ 0.05 * (_rd_a[row_m + xm] + _rd_a[row_m + xp] + _rd_a[row_p + xm] + _rd_a[row_p + xp])
+				)
+				var lap_b := (
+					-b
+					+ 0.2 * (_rd_b[row + xm] + _rd_b[row + xp] + _rd_b[row_m + x] + _rd_b[row_p + x])
+					+ 0.05 * (_rd_b[row_m + xm] + _rd_b[row_m + xp] + _rd_b[row_p + xm] + _rd_b[row_p + xp])
+				)
+				var abb := a * b * b
+				_rd_na[idx] = clampf(a + (DU * lap_a - abb + FEED * (1.0 - a)), 0.0, 1.0)
+				_rd_nb[idx] = clampf(b + (DV * lap_b + abb - (KILL + FEED) * b), 0.0, 1.0)
+		var tmp_a := _rd_a
+		_rd_a = _rd_na
+		_rd_na = tmp_a
+		var tmp_b := _rd_b
+		_rd_b = _rd_nb
+		_rd_nb = tmp_b
+
+
+func _upload_rd_texture(create_tex: bool) -> void:
+	if _rd_mat == null:
+		return
+	var n := RD_SIZE * RD_SIZE
+	for i in range(n):
+		var o := i * 3
+		_rd_bytes[o] = int(clampf(_rd_a[i], 0.0, 1.0) * 255.0)
+		_rd_bytes[o + 1] = int(clampf(_rd_b[i], 0.0, 1.0) * 255.0)
+		_rd_bytes[o + 2] = 0
+	if create_tex or _rd_img == null:
+		_rd_img = Image.create_from_data(RD_SIZE, RD_SIZE, false, Image.FORMAT_RGB8, _rd_bytes)
+		_rd_tex = ImageTexture.create_from_image(_rd_img)
+		_rd_mat.set_shader_parameter("prev_texture", _rd_tex)
+		_rd_mat.set_shader_parameter("texture_size", Vector2(RD_SIZE, RD_SIZE))
+	else:
+		_rd_img.set_data(RD_SIZE, RD_SIZE, false, Image.FORMAT_RGB8, _rd_bytes)
+		_rd_tex.update(_rd_img)
+
+
 func _process(_delta: float) -> void:
+	if _rd_mat != null:
+		_step_rd(2)
+		_upload_rd_texture(false)
 	for i in range(panels.size()):
 		if i >= materials.size():
 			break
