@@ -1100,8 +1100,8 @@
     },
     "PostCrisis_Synthesis": {
       "plainBreadcrumb": "Look at The Body That Returned (assembly_return): compare the blue original starting body beside the amber locally kept pose carried over from Floor 206 (with changed links lit turquoise), and inspect what ARRIVED versus what is MISSING.",
-      "bodyHook": "Walk between the blue starting figure and the amber returned figure, trace every turquoise connection, and read the standing words ARRIVED and MISSING beside the Accountability Ledger.",
-      "note": "Quest 3 human-witnessed descent (2026-11-21, APK fadfd554, rev 329 Dual Breadcrumb HUD): Palle walked through F207 during uninterrupted F203->F209 descent. Verdict: 'very thing look good all the way down'.",
+      "bodyHook": "f210-charging-stand (LIVE, final charging column of the 214-floor tower) at [-16.2, -5.2] facing 45",
+      "note": "Act VIII Finale Care Unit final live column of the 214-floor tower: f210-charging-stand (LIVE, HardwareSupply, 60->71.4% CHARGING) placed at [-16.2, -5.2] facing 45 on clean NW concrete beside giant red ARRIVED; live Godot 4.6 Vulkan act8_care_probe.gd 21/21 PASS & visually verified spotless (f210_live_charger.png).",
       "desiringMachine": {
         "machine": "The Body That Returned (assembly_return: dual standing reconstruction comparing original blue Assembly body against latest locally kept F206 amber body, changed links in turquoise) + Two Arrivals + Accountability Ledger + QFEP Formula 3D + Bias From Inside",
         "activates": "Cross-floor state audit showing exact coordinates and rewired connections preserved from F206 while explicitly omitting hand trajectory and intention",
@@ -1111,8 +1111,8 @@
         "mode": "bodily-remainder",
         "note": "The altered pose crosses floors without making the journey — coordinates and turquoise rewired links ARRIVE, while the gesture, effort, and intention that moved the hand stay MISSING."
       },
-      "evidenceTier": "human-witnessed",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-quest-human-witnessed/f203-to-f209-descent-receipt.json"
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json"
     },
     "Wavefunctions_Sky_Stairs": {
       "evidenceTier": "desktop",
@@ -1229,10 +1229,10 @@
     },
     "ML_Synthesis": {
       "stage": "opera-bound",
-      "evidenceTier": "planned",
+      "evidenceTier": "desktop",
       "plainBreadcrumb": "Walk the ML Synthesis corridor and enter the Radical Inside procedural body-passage grammar beside anomaly detection, joint-learn walking, and explainable AI stations before crossing into Foundations Crisis.",
-      "bodyHook": "Enter the radical_body_passage interior staged on F183 and contrast moving inside a procedural skin against observing the external joint_learn_walk and anomaly_detection plots.",
-      "note": "Staged with radical_inside_grammar (commons/artifacts/radical_inside_grammar/radical_body_passage.tscn + radical_body_grammar.gd + radical_fetish_skin.gdshader); kept evidenceTier=planned pending a committed iteration checks.json receipt on disk.",
+      "bodyHook": "Enter the radical_body_passage interior staged on F183 and contrast moving inside a procedural skin against observing the external joint_learn_walk and anomaly_detection plots; f186-dead-charger (NO MAINS, Cut #6, +24 from F162 breaking 32-24-32-24 alternation) stands on the north-center magenta walkway at [0.0, -5.2] facing 0.",
+      "note": "Act VIII Finale Care Unit Cut #6 (+24 from F162 breaking alternation): f186-dead-charger (NO MAINS, BrokenMainsSupply) placed at [0.0, -5.2] facing 0 on the north-center magenta walkway facing the rain skyline window; live Godot 4.6 Vulkan act8_care_probe.gd 21/21 PASS & visually verified spotless (f186_dead_charger.png).",
       "desiringMachine": {
         "machine": "ML Spatial Corridor + Radical Inside Body-Passage Grammar (radical_body_passage) + Explainable AI & Joint-Learn Walk Stations",
         "activates": "Procedural walkable body-passage spaces (8 strategies + 6 extreme shaders) juxtaposed with ML inference, anomaly boundaries, and explainability rigs",
@@ -1241,7 +1241,8 @@
       "queerOperator": {
         "mode": "bodily-remainder",
         "note": "Places an explicit procedural body-passage grammar directly beside explainable-AI and anomaly-detection instruments, insisting that an interiorized bodily surface resists reduction to classification boundaries."
-      }
+      },
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json"
     },
     "Tutorial_3D": {
       "desiringMachine": {
@@ -1364,14 +1365,22 @@
         "machine": "Tier-3 Bauhaus Studio Workstation (F191) + Godel Atrium, Russell Paradox Workbench & Escher Staircase",
         "activates": "Unlocks Paradox & Edge Gates (paradox_gate: undecidable gates and self-referential loops in mindmap_runtime.gd)",
         "couplesInto": "F199 QFEP_Synthesis negotiation nodes and F200-F207 Post-Crisis situated witness rooms"
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json",
+      "bodyHook": "f194-charging-stand (LIVE, HardwareSupply, mains restored) at [16.8, -0.5] facing 270",
+      "note": "Act VIII Finale Care Unit live column: f194-charging-stand (LIVE, HardwareSupply, 60->73.8% CHARGING) placed at [16.8, -0.5] facing 270 on east concrete between = and bifurcation curve; live Godot 4.6 Vulkan act8_care_probe.gd 21/21 PASS & visually verified spotless (f194_live_charger.png)."
     },
     "QFEP_Synthesis": {
       "desiringMachine": {
         "machine": "Tier-3 Bauhaus Studio Workstation (F199) + QFEP Formula 3D, Entropy Meter & Queer Morphology Specimen",
         "activates": "Unlocks situated Witness & Negotiation Nodes (witness_node) staging precision, surprise, and care trade-offs across the playground mind map",
         "couplesInto": "F200-F207 Post-Crisis witness stations and F208-F209 Full General Intellect Synthesis Atelier"
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json",
+      "bodyHook": "f202-dead-charger (NO MAINS, Cut #7, +16 from F186 inside QFEP Synthesis) at [16.8, 0.0] facing 270",
+      "note": "Act VIII Finale Care Unit Cut #7 (+16 from F186, shrinking cut gap inside QFEP Synthesis): f202-dead-charger (NO MAINS, BrokenMainsSupply) placed at [16.8, 0.0] facing 270 dead-center between STEADY and STILL; live Godot 4.6 Vulkan act8_care_probe.gd 21/21 PASS & visually verified spotless (f202_dead_charger.png)."
     },
     "VFM_03_Motion": {
       "evidenceTier": "desktop",
@@ -1815,8 +1824,47 @@
       "note": "Act VI R7 (9ced9aec2 + Astra Rail 1): ch. 62 closes Act VI at 98.1% (887 m walked; 4 FROZEN FALLS); Shaft A blocked 0.59 m down by F148 scaffold-workstation GlassRoof (queued for R8 Rail 1)."
     }
   },
-  "revision": 528,
+  "revision": 533,
   "history": [
+    {
+      "at": "2026-11-25T20:59:18.880Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Synthesis",
+      "summary": "Updated bodyHook"
+    },
+    {
+      "at": "2026-11-25T20:58:58.062Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "PostCrisis_Synthesis",
+      "summary": "Updated bodyHook, note, evidenceTier, evidenceReceipt",
+      "receipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json"
+    },
+    {
+      "at": "2026-11-25T20:58:57.268Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_Synthesis",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json"
+    },
+    {
+      "at": "2026-11-25T20:58:56.182Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Crisis_Synthesis",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json"
+    },
+    {
+      "at": "2026-11-25T20:58:55.299Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Synthesis",
+      "summary": "Updated evidenceTier, bodyHook, note, evidenceReceipt",
+      "receipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json"
+    },
     {
       "at": "2026-11-25T20:32:55.172Z",
       "by": "Antigravity",
@@ -4012,41 +4060,6 @@
       "action": "set_encounter_breadcrumb",
       "target": "spine_f0ba5edc597eb63cbd",
       "summary": "Two towers each carry a one. Say the next number yourself, then press NEXT and see the machine add the last two. SUM sta"
-    },
-    {
-      "at": "2026-11-21T16:47:34.940Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_304b8b9e552a72783a",
-      "summary": "Touch the reaction-diffusion wall, withdraw your hand, then press STEP repeatedly (or RUN and HOLD) — your brief touch s"
-    },
-    {
-      "at": "2026-11-21T16:47:34.789Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_ee82678756259123ee",
-      "summary": "At the shader composition bench, take DOTS down to zero, then remove RIM and GLOW one at a time and bring one back — iso"
-    },
-    {
-      "at": "2026-11-21T16:47:34.608Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_200715227122e9ed73",
-      "summary": "At the water basin, press TIME to freeze the waves, then isolate COLOUR (flat field), NORMAL (lit slopes), and HEIGHT (d"
-    },
-    {
-      "at": "2026-11-21T16:47:34.358Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_2b1b81793fb7b0209b",
-      "summary": "Walk a quarter of the way round the black torus rim — watch the rainbow Fresnel edge travel with your viewpoint — then c"
-    },
-    {
-      "at": "2026-11-21T16:47:34.136Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_12f3b1fe5f120b5a65",
-      "summary": "At the desk controls (GRID SIZE, SHAPE SIZE, ANIMATE), drop GRID SIZE to 1 then step it back up, and compare sliding the"
     }
   ],
   "encounterBreadcrumbs": {
