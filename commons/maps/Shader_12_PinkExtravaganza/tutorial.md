@@ -12,7 +12,7 @@ Find the composition bay: a sphere, cube and sofa face a bench marked DOTS, RIM 
 
 Continue from Water's complete program. Keep PointBody unchanged, keep its coat method, keep the cube and its box collider, and keep the small lamp. Set the tray, bridge and displaced plane aside. Give the point and cube one new material. The circle and repetition return from Patterns. Materials taught us to inspect normals; here their relation to the viewing direction gives a rim. Water showed emission in the large pool; now we control that contribution explicitly. This example holds the geometry still so those amounts can be compared.
 
-Open `res://doc/book/studies/shaders-lineage/Pink.tscn` in the prepared AdaResearch project and Run Current Scene. The supplied launcher mounts your small study beside the existing composition stage. Its LESSON preload names `res://doc/book/iterations/2026-10-10-pink-three-amounts/learner/printed/shaping.gd`; point it at your saved copy to work on your own files. The museum supplies the room, player, camera and XR Tools. All learner construction follows; the production stage does not fill missing code.
+Open `res://doc/book/studies/shaders-lineage/Pink.tscn` in the prepared AdaResearch project and Run Current Scene. The supplied launcher mounts your small study beside the existing composition stage. Its LESSON preload names `res://doc/book/iterations/2026-10-10-pink-three-amounts/learner/printed/shaping.gd`; point it at your saved copy to work on your own files. The project supplies the room, player, camera and XR Tools. All learner construction follows; the production stage does not fill missing code.
 
 ## recipe.gdshader — give each part an amount
 
@@ -173,7 +173,7 @@ func coat(material: Material) -> void:
 
 Start with the opening recipe. Trigger to BASE and back without moving the point. The pattern and emission return; the geometry does not change. Then remove only RIM. Walk around the cube and point: predict which bright part should disappear and which pigment should remain.
 
-Set DOTS and RIM to zero, then raise GLOW by moving the point toward you. Does the surface becoming brighter prove it lights the grey plinth? Turn the small lamp off by setting its `light_energy` to `0.0` and rerun. The museum's other lights still exist, so this is not a darkness test. The automated check uses an explicitly dark diagnostic viewport to separate emission from incident light; it also checks an adjacent grey receiver. Do not infer a light source from a bright pixel alone.
+Set DOTS and RIM to zero, then raise GLOW by moving the point toward you. Does the surface becoming brighter prove it lights the grey plinth? Turn the small lamp off by setting its `light_energy` to `0.0` and rerun. The hall's other lights still exist, so this is not a darkness test. The automated check uses an explicitly dark diagnostic viewport to separate emission from incident light; it also checks an adjacent grey receiver. Do not infer a light source from a bright pixel alone.
 
 For the tested variation, change `REPEATS := Vector2(3, 3)` to `REPEATS := Vector2(4, 2)` and rerun. Predict the change on a flat UV square before looking at the sphere and cube. The mask's layout changes; the rim still depends on viewing angle, and the bodies still have the same boundaries. The complete variant is included with the review files.
 
@@ -199,7 +199,7 @@ This existing edit is a separate observation exercise with supplied geometry. It
 
 ## Return: A body in the plural
 
-Change the unfolding parameter; retain six limbs and three heads. Begin with the supplied study in the museum and compare the two states from the same place. Name what remained fixed before inspecting the code.
+Change the unfolding parameter; retain six limbs and three heads. Begin with the supplied study on the floor and compare the two states from the same place. Name what remained fixed before inspecting the code.
 
 This application reuses transform, shader. The small edit belongs to the learner; the display, main player and physical controls are supplied. Its adapter is `commons/artifacts/spine_studies/station.gd` (`body`), which calls the study’s own setters. Change one parameter, predict the visible consequence, then test another value. Reconstructing every mesh is not a prerequisite for this encounter.
 

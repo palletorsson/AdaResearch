@@ -15,17 +15,17 @@ Read `step`, `select_row`, `deck_position` and `screen_position`. The update is 
 
 ## Walk beside the record
 
-We are in Endless Museum. The desk, the tiles in the basin and the upright lattice show the same Rule 30 history. Twelve rows greet you. Walk along the margin: gold follows your position through the record. Turn back. The later rows remain.
+We are in the Void tower. The desk, the tiles in the basin and the upright lattice show the same Rule 30 history. Twelve rows greet you. Walk along the margin: gold follows your position through the record. Turn back. The later rows remain.
 
 Return to the desk and press REPLAY, then STEP. A single occupied site becomes three. This is the row rule from the opening hall. The previous room expanded the neighbourhood into a three-state volume; here we return to the simpler row to investigate **what happens when its past is kept**. The map's historical name, CA_GameOfLife, does not name this rule. Conway's Life is the next hall's main lesson.
 
 ## Continue with the point
 
-We carry arrays, loops, an old-to-next update and the small PointBody. Save the previous lesson's script, then attach `history.gd` to the existing `PointStudy` Node3D in the museum. Keep unit scale, place it on level floor with about 2 × 2 metres clear, and face its positive Z side. Put the unchanged `point_body.gd` beside it. The museum supplies the camera, lighting, player and XR Tools; these files create the study itself.
+We carry arrays, loops, an old-to-next update and the small PointBody. Save the previous lesson's script, then attach `history.gd` to the existing `PointStudy` Node3D in your working Void scene. Keep unit scale, place it on level floor with about 2 × 2 metres clear, and face its positive Z side. Put the unchanged `point_body.gd` beside it. The Void scene supplies the camera, lighting, player and XR Tools; these files create the study itself.
 
 This is a small comparison you can walk around. One saved row becomes a horizontal band and a vertical strip. Move the held point along Z to select an existing generation. Trigger, or Enter, appends a new row. R restarts. Release parks the point at the selected row. In the installed basin your body selects the row; in this reconstruction your familiar point is the reader. The small tiles are not a replacement floor course.
 
-![The complete printed study temporarily running in the museum: a held point reads the same generation across horizontal tiles and a vertical screen.](images/history-learner.png)
+![The complete printed study temporarily running in the original hall build: a held point reads the same generation across horizontal tiles and a vertical screen.](images/history-learner.png)
 
 *The code below after eleven steps. Gold reads generation three; all twelve saved rows remain.*
 

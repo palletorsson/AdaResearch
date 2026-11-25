@@ -15,15 +15,15 @@ At the large wall in Shaping, move RADIUS and press EDGE. Watch the mark on the 
 
 You bring the cube from Transformation, the grabbable PointBody, functions, distance, colour mixing and Tiling's separation of source from receiver. Earlier shader encounters supplied their material rules. Here you write one of those rules yourself.
 
-Build a small version inside the prepared museum. The same point becomes its radius control. The wall and a square on the cube share one material; you write the function that material evaluates. No stored trace or new mesh topology is needed.
+Build a small version in your working Void scene. The same point becomes its radius control. The wall and a square on the cube share one material; you write the function that material evaluates. No stored trace or new mesh topology is needed.
 
-The museum supplies its floor, player, camera, lighting and XR Tools. The complete program below creates every lesson-owned mesh, collider and label. `point_body.gd` is unchanged from the Tiling learner code, printed once here to keep the dependency available. No prebuilt mesh child is required.
+The Void scene supplies its floor, player, camera, lighting and XR Tools. The complete program below creates every lesson-owned mesh, collider and label. `point_body.gd` is unchanged from the Tiling learner code, printed once here to keep the dependency available. No prebuilt mesh child is required.
 
-## Run it in the museum
+## Run it
 
-Save all three files together. The supplied in-project launch scene is `res://doc/book/studies/shaders-lineage/Shaping.tscn`. Open it and use Run Current Scene. It opens the actual museum at Shader_01_Shaping and mounts the printed files from `res://doc/book/iterations/2026-10-10-shaping-a-rule-on-the-cube/learner/printed/`. Edit those three files for the experiment. The room launcher is supplied support; it creates no lesson geometry and reads no production shader to fill gaps in your program.
+Save all three files together. The supplied in-project launch scene is `res://doc/book/studies/shaders-lineage/Shaping.tscn`. Open it and use Run Current Scene. It opens the original hall build of Shader_01_Shaping and mounts the printed files from `res://doc/book/iterations/2026-10-10-shaping-a-rule-on-the-cube/learner/printed/`. Edit those three files for the experiment. The room launcher is supplied support; it creates no lesson geometry and reads no production shader to fill gaps in your program.
 
-For your own saved copy, change the launcher's `LESSON` preload to its `shaping.gd`. It adds your script as a new Node3D at map-space `(14, 0, 5)` metres, unit scale, turned 180 degrees around Y toward the entrance. The hall node includes a four-metre vestibule, so the launcher's local position is `(14, 0, 9)`. These are local coordinates, not world coordinates. The supplied launcher opens this lesson independently of your saved museum position. Running an empty Node3D alone supplies no player or camera.
+For your own saved copy, change the launcher's `LESSON` preload to its `shaping.gd`. It adds your script as a new Node3D at map-space `(14, 0, 5)` metres, unit scale, turned 180 degrees around Y toward the entrance. The hall node includes a four-metre vestibule, so the launcher's local position is `(14, 0, 9)`. These are local coordinates, not world coordinates. The supplied launcher opens this lesson independently of your saved position. Running an empty Node3D alone supplies no player or camera.
 
 Pick up the point. Raise it to enlarge both circles; lower it to shrink them. Press its action trigger to switch hard/soft edges. The existing desktop pickup action can drive the same PointBody. Releasing it leaves it frozen where you put it. Return its centre to local height 1.2 metres for radius 0.30; press the trigger again to restore the hard edge.
 
@@ -185,8 +185,8 @@ Explain why one uniform changes two images, why their physical diameters differ,
 
 ## Return to the room
 
-The five graphs show other ways to turn an input into a value. Compare STEP and SMOOTHSTEP with your edge switch. The sine graph also uses the museum clock; it does not use your held point's radius or remember a previous image. Those supporting encounters need not become five additional programs.
+The five graphs show other ways to turn an input into a value. Compare STEP and SMOOTHSTEP with your edge switch. The sine graph also uses the scene clock; it does not use your held point's radius or remember a previous image. Those supporting encounters need not become five additional programs.
 
 Keep these three files. Patterns will reuse the circle function and change the coordinates used to read it. Later, Queer Materials introduces how normals affect light; FBM Water separates a bump made through normals from displacement made through vertices. The vertex program and collision remain different systems. We will teach those distinctions there, after this first colour rule.
 
-The approach draws on the distance-field examples in [The Book of Shaders: Shapes](https://thebookofshaders.com/07/), adapted here to the museum's cube, square receivers and carried PointBody.
+The approach draws on the distance-field examples in [The Book of Shaders: Shapes](https://thebookofshaders.com/07/), adapted here to the floor's cube, square receivers and carried PointBody.

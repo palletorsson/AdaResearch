@@ -22,9 +22,9 @@ Take the black point beside the desk. Hold its centre just above either table an
 
 ## Reconstruct the comparison
 
-Save the previous study. Put `field.gd`, `exchange.gd` and the unchanged `point_body.gd` together. Attach `exchange.gd` to the existing `PointStudy` Node3D in your Day Zero museum. Keep unit scale and about 3.3 × 2.4 metres clear, facing its positive Z side. The museum supplies the player, camera, lighting and XR Tools. These files create every child used by this study.
+Save the previous study. Put `field.gd`, `exchange.gd` and the unchanged `point_body.gd` together. Attach `exchange.gd` to the existing `PointStudy` Node3D in your working Void scene. Keep unit scale and about 3.3 × 2.4 metres clear, facing its positive Z side. The Void scene supplies the player, camera, lighting and XR Tools. These files create every child used by this study.
 
-The compact reconstruction has two tables and two flat upright displays. The installed walls are larger and curved; they use the same operation. Use Enter for one step, Space for 100, E to change B's exchange and restart both fields, R to replay, and V to view U or V. In VR the point's trigger plants a seed. The compact model's clock and comparison controls use the keyboard; the installed exhibit has nearby VR desk controls. Desktop learners use the museum's pickup and I while holding the point.
+The compact reconstruction has two tables and two flat upright displays. The installed walls are larger and curved; they use the same operation. Use Enter for one step, Space for 100, E to change B's exchange and restart both fields, R to replay, and V to view U or V. In VR the point's trigger plants a seed. The compact model's clock and comparison controls use the keyboard; the installed exhibit has nearby VR desk controls. Desktop learners use the desktop pickup and I while holding the point.
 
 ## Return to the Shader field
 

@@ -16,7 +16,7 @@ Keep its cube, two square receivers, material, PointBody and edge action. Keep r
 
 Copy the three files from Shaping into your Patterns lesson folder. Keep their names: `shaping.gd`, `circle.gdshader` and `point_body.gd`. Below is the complete resulting program. The host gains a shift value, its uniform connection and a revised label. The shader gains a repeat count and folds its lookup before calculating distance. PointBody is unchanged; its construction needs no new explanation.
 
-The existing museum supplies the player, floor, camera, lights and bundled XR Tools. Open `res://doc/book/studies/shaders-lineage/Patterns.tscn` and Run Current Scene. This supplied launcher opens the actual Patterns hall and adds the learner study in the back-right bank of the patterned passage. Its `LESSON` preload points to `res://doc/book/iterations/2026-10-10-patterns-the-same-circle/learner/printed/shaping.gd`; change that path to use your saved copy. No production artifact fills gaps in the printed program. The launcher positions the study; it does not rebuild its lesson objects.
+The existing project supplies the player, floor, camera, lights and bundled XR Tools. Open `res://doc/book/studies/shaders-lineage/Patterns.tscn` and Run Current Scene. This supplied launcher opens the actual Patterns hall and adds the learner study in the back-right bank of the patterned passage. Its `LESSON` preload points to `res://doc/book/iterations/2026-10-10-patterns-the-same-circle/learner/printed/shaping.gd`; change that path to use your saved copy. No production artifact fills gaps in the printed program. The launcher positions the study; it does not rebuild its lesson objects.
 
 Pick up the point. Keep it at its starting height while moving sideways; then keep its horizontal position while raising it. These gestures change different parameters. Trigger still switches the edge. Release still freezes the point where you leave it.
 
@@ -185,7 +185,7 @@ The other rack offers Truchet arcs, staggered rows and further patterns. They sh
 
 Carry the same material, its coordinate convention and its parameters onward. In Materials, a change in surface orientation will alter how light reads a body; bump and normal mapping belong there. Nothing in this mask has yet moved a vertex or changed collision.
 
-References: the coordinate-repetition exercise draws inspiration from [The Book of Shaders, Patterns](https://thebookofshaders.com/09/). Godot's [`floor` and `fract` reference](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/shader_functions.html) gives their component-wise definitions. The museum adapter and code here use Godot spatial materials.
+References: the coordinate-repetition exercise draws inspiration from [The Book of Shaders, Patterns](https://thebookofshaders.com/09/). Godot's [`floor` and `fract` reference](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/shader_functions.html) gives their component-wise definitions. The adapter and code here use Godot spatial materials.
 
 ---
 
@@ -213,7 +213,7 @@ The fifth reading requests **7 × 8 RGB**. It would require 168 bytes, but the r
 
 ### Reconstruct the data operation
 
-You bring arrays, loops, coordinates, colour components and functions. The museum camera, console, display meshes and XRTools input are supplied. The following is the complete data core used by this installed study. Save it as **saved_record.gd**. Its `capture(image)` method accepts a supplied Godot Image; `fixture()` provides a complete known input when testing without the museum renderer. The code rebuilds the record and its interpretations, not the camera or the console.
+You bring arrays, loops, coordinates, colour components and functions. The camera, console, display meshes and XRTools input are supplied. The following is the complete data core used by this installed study. Save it as **saved_record.gd**. Its `capture(image)` method accepts a supplied Godot Image; `fixture()` provides a complete known input when testing without the installed renderer. The code rebuilds the record and its interpretations, not the camera or the console.
 
 ```gdscript
 extends RefCounted
@@ -283,7 +283,7 @@ func heights(channel: int, signed_values: bool, gain: float) -> PackedFloat32Arr
 
 The cell address is `y * 8 + x`; multiply by three and add 0, 1 or 2 to select red, green or blue. `bytes()` and the receiver image use copies. That makes it possible to interpret or exchange channels without accidentally rewriting the retained source. The decoder checks dimensions and byte count before looking at values. A sign change belongs to decoding; the height scale belongs to the receiver.
 
-Save **record_check.gd** beside the first file. In a Godot project, run `godot --headless --path <project-folder> --script res://record_check.gd` using your Godot executable. This small check requires no `.tscn`, add-on or hidden scene reference. The spatial encounter remains in Endless Museum.
+Save **record_check.gd** beside the first file. In a Godot project, run `godot --headless --path <project-folder> --script res://record_check.gd` using your Godot executable. This small check requires no `.tscn`, add-on or hidden scene reference. The spatial encounter remains on the floor.
 
 ```gdscript
 extends SceneTree

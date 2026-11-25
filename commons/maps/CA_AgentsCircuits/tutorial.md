@@ -22,9 +22,9 @@ Follow one triangular gap across the floor toward the pyramid. Both construction
 
 ## Reconstruct this comparison
 
-Save your earlier study. Put `procedures.gd`, `comparison.gd` and the unchanged `point_body.gd` together. Attach `comparison.gd` to the existing `PointStudy` Node3D in the Day Zero museum, at unit scale. Leave about 4 × 2.5 metres clear and approach its positive Z side. The museum continues to supply the player, camera, lighting and XR Tools. All required study children are built below.
+Save your earlier study. Put `procedures.gd`, `comparison.gd` and the unchanged `point_body.gd` together. Attach `comparison.gd` to the existing `PointStudy` Node3D in your working Void scene, at unit scale. Leave about 4 × 2.5 metres clear and approach its positive Z side. The Void scene continues to supply the player, camera, lighting and XR Tools. All required study children are built below.
 
-The compact model shows one history table and one fixed cube construction. The museum also enlarges its history onto the floor and supplies richer rule controls. This reconstruction stays with Rule 90. Enter or the held point's trigger steps; R replays the selected seed; C switches between one cell and two adjacent cells and replays. C and R are keyboard controls here; use the installed desk's SEED and RST buttons in the full VR encounter. Walking keys remain available.
+The compact model shows one history table and one fixed cube construction. The installed work also enlarges its history onto the floor and the north wall and supplies richer rule controls. This reconstruction stays with Rule 90. Enter or the held point's trigger steps; R replays the selected seed; C switches between one cell and two adjacent cells and replays. C and R are keyboard controls here; use the installed desk's SEED and RST buttons in the full VR encounter. Walking keys remain available.
 
 ## What does a cell read?
 
@@ -37,7 +37,7 @@ For Rule 90 the centre does not affect the answer. Read the old left and right v
 | true | false | true |
 | true | true | false |
 
-The existing explorer evaluates a numbered eight-case rule including the centre. Its Rule 90 gives this same answer for all eight cases. The shorter expression below exposes that particular rule; it does not replace the general evaluator in the museum.
+The existing explorer evaluates a numbered eight-case rule including the centre. Its Rule 90 gives this same answer for all eight cases. The shorter expression below exposes that particular rule; it does not replace the general evaluator in the installed explorer.
 
 `next_row` reads the complete old row and returns a new one. The last address neighbours the first. `history` keeps those rows in chronological order. Each row's horizontal positions are space; advancing along the table shows time. New rows change neither the earlier arrays nor the pyramid's positions.
 
@@ -47,7 +47,7 @@ The existing explorer evaluates a numbered eight-case rule including the centre.
 
 The six placements are four lower corners and two upper positions. This particular recipe has an extra upper branch. It does not inspect neighbouring cubes, read the cellular row, or wait for a clock. The returned list contains one entry per leaf call, including entries that may coincide. Every displayed cube keeps the same size; spacing changes during the construction. The result is a finite collection with overlaps, not a demonstration of an ideal fractal's dimension.
 
-At depth 3 the procedure returns 6 × 6 × 6 = 216 entries. The large museum pyramid uses depth 4: 1,296 entries. The compact model scales all final positions and cube sizes together, so its smaller version retains the recipe's proportions. We supply that recipe to make the comparison inspectable; deriving it is not a prerequisite for the neighbour-rule lesson.
+At depth 3 the procedure returns 6 × 6 × 6 = 216 entries. The large installed pyramid uses depth 4: 1,296 entries. The compact model scales all final positions and cube sizes together, so its smaller version retains the recipe's proportions. We supply that recipe to make the comparison inspectable; deriving it is not a prerequisite for the neighbour-rule lesson.
 
 ## Complete procedures — procedures.gd
 
@@ -88,7 +88,7 @@ func copy_positions(at: Vector3, spacing: float, depth: int) -> Array[Vector3]:
 
 The same PointBody from the previous room supplies its held world position. Converting to study-local X selects an address along the rail. This changes `selected`, not the cells. The readout predicts that address's next value. Release parks the point at the selected address.
 
-`redraw` places every recorded cell, including zeros. Dark tiles show false; they are not holes. Unrecorded rows have zero-size transforms. The table's collider remains solid beneath both states. The miniature cubes are visual instances on a solid plinth; the installed pyramid uses the museum's cube prefab and its colliders. The compact model does not rebuild that larger climbing geometry.
+`redraw` places every recorded cell, including zeros. Dark tiles show false; they are not holes. Unrecorded rows have zero-size transforms. The table's collider remains solid beneath both states. The miniature cubes are visual instances on a solid plinth; the installed pyramid uses the project's cube prefab and its colliders. The compact model does not rebuild that larger climbing geometry.
 
 ## Complete study — comparison.gd
 

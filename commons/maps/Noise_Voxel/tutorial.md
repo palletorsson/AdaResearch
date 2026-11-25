@@ -20,3 +20,62 @@ The room builds on Noise_One: one scalar can become displacement or colour. Here
 For a group, one person controls the bench while others compare the screen and volume. Swap positions. Alone, keep the seed fixed while returning between the three views. The question to carry into Noise_6_Wall is what another receiver can make of a value the threshold rejected.
 
 The full code account is in technical.md. The chapter excerpts are actual source; proposed extensions in critical.md are future experiments, not present controls.
+
+## Build it: move the line, count the floor
+
+The layer floor over shaft B is one layer of the block with a line drawn through its figures: a cell above the line is a cube, a cell below it is the shaft. On the floor one press takes the line from +0.00 to +0.10 and the count from 283 to 169 of 576. This study makes its own 24 by 24 layer and its own line.
+
+In your working Void scene, attach `line_that_decides.gd` to an empty `Node3D` on a clear patch of slab and run the scene. The script needs no other file: it makes its own marks and one label, and prints what it measured.
+
+**Predict.** The line goes up by 0.10. Will the floor lose about a tenth of its cubes? Write down a number. Then predict whether lowering it by 0.10 gives back the same number it took.
+
+<!-- student-code:line_that_decides.gd -->
+```gdscript
+extends Node3D
+## The line that decides: one layer of a field, and a line that turns each figure into a cube or a gap.
+@export var line := 0.0             ## a cell above the line is a cube; a cell below it is a gap
+@export var layer := 12
+@export var seed_value := 31415
+const SIDE := 24
+const CELL := 0.25
+
+
+func measure() -> Dictionary:
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	noise.frequency = 0.09
+	var there: Array[Vector2i] = []
+	var nearest := 9.0
+	for x in SIDE:
+		for z in SIDE:
+			var value := noise.get_noise_3d(x, layer, z)
+			nearest = minf(nearest, absf(value - line))
+			if value > line:
+				there.append(Vector2i(x, z))
+	return {"line": line, "cells_there": there.size(), "of": SIDE * SIDE, "closest_call": snappedf(nearest, 0.0001), "cells": there}
+
+
+func _ready() -> void:
+	var result := measure()
+	var cubes := MultiMesh.new()
+	cubes.transform_format = MultiMesh.TRANSFORM_3D
+	var cube := BoxMesh.new()
+	cube.size = Vector3.ONE * CELL * 0.92
+	cubes.mesh = cube
+	cubes.instance_count = int(result.cells_there)
+	for i in int(result.cells_there):
+		var at: Vector2i = result.cells[i]
+		cubes.set_instance_transform(i, Transform3D(Basis(), Vector3((at.x - SIDE * 0.5) * CELL, 0.5, (at.y - SIDE * 0.5) * CELL)))
+	var body := MultiMeshInstance3D.new()
+	body.multimesh = cubes
+	add_child(body)
+	var label := Label3D.new()
+	label.text = "line %+.2f  |  %d of %d cells are there" % [line, int(result.cells_there), int(result.of)]
+	label.position = Vector3(0, 1.6, 0)
+	label.pixel_size = 0.004
+	add_child(label)
+	print("LINE ", {"line": line, "cells_there": result.cells_there, "of": result.of, "closest_call": result.closest_call})
+```
+
+**Measure.** As printed: `line +0.00  |  259 of 576 cells are there`. With `line = 0.1`: 116. With `line = -0.1`: 436. A tenth on the line took 143 cubes and the same tenth the other way gave 177: the figures crowd near zero, so a small move of the line near zero decides many cells, and not the same many in both directions. `closest_call` in the printed result is how near the nearest figure came to the line (0.0006 here). Your counts are not the floor's 283 and 169, because this is not the floor's field. The question is the same one.

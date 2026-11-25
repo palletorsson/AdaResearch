@@ -18,9 +18,9 @@ Keep Patterns' `shaping.gd` and `point_body.gd`: the two receivers, cube, collid
 
 Hold the pattern fixed at three repeats, radius 0.30 and a gradual edge from 0.22 to 0.38. Its values now become height data. We also make a normal map from those values. The two maps are prepared once, not rebuilt each frame.
 
-For this comparison, the hand controls change jobs. Trigger cycles **FLAT → HEIGHT MAP → NORMAL MAP**. Height controls the strength of the shading relief; sideways movement controls roughness. Neither gesture moves the surface's vertices. We add one fixed local lamp, printed in the host, to make the relief readable alongside the museum lighting.
+For this comparison, the hand controls change jobs. Trigger cycles **FLAT → HEIGHT MAP → NORMAL MAP**. Height controls the strength of the shading relief; sideways movement controls roughness. Neither gesture moves the surface's vertices. We add one fixed local lamp, printed in the host, to make the relief readable alongside the hall lighting.
 
-Open `res://doc/book/studies/shaders-lineage/Materials.tscn` and Run Current Scene in the existing AdaResearch project. The supplied launcher adds the study to the furnished Materials hall. It points to the four sibling files in `res://doc/book/iterations/2026-10-10-materials-light-without-height/learner/printed/`. Edit those files, or change the launcher's `LESSON` preload to your saved `shaping.gd`. The museum supplies its player, camera, floor and bundled XR Tools. Every lesson-owned mesh, collider, label and lamp comes from the printed code.
+Open `res://doc/book/studies/shaders-lineage/Materials.tscn` and Run Current Scene in the existing AdaResearch project. The supplied launcher adds the study to the furnished Materials hall. It points to the four sibling files in `res://doc/book/iterations/2026-10-10-materials-light-without-height/learner/printed/`. Edit those files, or change the launcher's `LESSON` preload to your saved `shaping.gd`. The project supplies its player, camera, floor and bundled XR Tools. Every lesson-owned mesh, collider, label and lamp comes from the printed code.
 
 ## relief_maps.gd — prepare two readings
 

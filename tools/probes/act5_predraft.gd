@@ -253,6 +253,12 @@ func _column(id: String) -> void:
 
 ## The mechanic a chapter leans on, floor by floor. Added as the chapters were planned.
 func _mechanics(map: String) -> void:
+	if "--rail1" in OS.get_cmdline_user_args():
+		await _rail1(map)
+		var receipt := FileAccess.open(folder.path_join("predraft.json"), FileAccess.WRITE)
+		receipt.store_string(JSON.stringify(result, "  "))
+		receipt.close()
+		return
 	match map:
 		"Random_Game":
 			await _stone_watch()
@@ -275,6 +281,121 @@ func _mechanics(map: String) -> void:
 	var file := FileAccess.open(folder.path_join("predraft.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(result, "  "))
 	file.close()
+
+
+## Rail 1 (Round 6): walk-off drops on the centred-shaft floors and footing on the side slabs.
+func _rail1(map: String) -> void:
+	match map:
+		"Random_Game":
+			await _drop_in("shaft_b_drop", 10.0)
+			await _ledge_drop()
+		"Random_Noise_Types", "Noise_One":
+			await _drop_in("shaft_b_drop", 10.0)
+		"Noise_Voxel", "CA_SoftRules":
+			await _drop_in("shaft_a_drop", -10.0)
+			await _drop_in("shaft_b_drop", 10.0)
+		"Noise_Cellular", "Noise_Box":
+			await _footing([["north slab, towards the far room", 0.0, -7.4, 0.0, -11.0], ["north slab, west of the far room", -7.2, -6.2, -7.2, -12.0],
+				["north slab, east of the far room", 7.2, -6.2, 7.2, -12.0]])
+			await _stand_on([["inside the far room", 0.0, -13.3], ["north slab, west end", -7.2, -12.0], ["north slab, east end", 7.2, -12.0]])
+		"Shader_05_Patterns":
+			await _footing([["pattern passage", -12.9, -7.4, -12.9, -11.2], ["great wave", 0.3, -7.4, 0.3, -15.4], ["pattern garden", 13.5, -7.4, 13.5, -11.6],
+				["pattern garden, along the north slab from the great wave", 2.5, -12.5, 11.0, -12.5]])
+			await _stand_on([["in front of the pattern garden", 13.5, -11.4], ["inside the pattern passage", -12.9, -12.9]])
+		"Shader_11_QueerRubber":
+			await _footing([["west slab, mouth of HOLO", -18.5, 8.4, -21.6, 8.4], ["west slab, inside HOLO", -21.6, 8.4, -28.4, 8.4], ["east slab, mouth of LATEX", 18.5, 8.4, 21.6, 8.4]])
+		"Shader_12_PinkExtravaganza":
+			await _footing([["composition stage", 0.0, -7.4, 0.0, -10.2], ["plural body", 15.3, -7.4, 15.3, -11.6],
+				["plural body, along the north slab from the stage", 3.5, -12.6, 13.2, -12.6], ["plural body, lane at z -10.0", 9.0, -10.0, 14.6, -10.0],
+				["plural body, lane at z -15.6", 9.0, -15.6, 14.6, -15.6], ["plural body, lane at z -18.0", 9.0, -18.0, 15.3, -18.0],
+				["plural body, from the north", 15.3, -18.0, 15.3, -15.4], ["plural body, from the east", 20.0, -13.9, 17.0, -13.9],
+				["plural body, north from the slab at x 11.0", 11.0, -6.6, 11.0, -11.6], ["plural body, north from the slab at x 12.5", 12.5, -6.6, 12.5, -11.6],
+				["plural body, north from the slab at x 17.0", 17.0, -6.6, 17.0, -11.6], ["plural body, north from the slab at x 19.0", 19.0, -6.6, 19.0, -11.6]])
+			await _stand_on([["in front of the plural body", 15.3, -11.6], ["beside the plural body", 12.8, -13.9]])
+
+
+## A body set down over a shaft at the corner where the floor below would keep its boards, left alone for six seconds.
+func _drop_in(key: String, shaft_x: float) -> void:
+	var z := 1.9 if (index + 1) % 2 == 1 else -1.9
+	var charge_was := _charge()
+	game.health.set_charge(90.0, "probe")
+	await _stand_body(Vector3(shaft_x + 2.2, floor_y + 0.5, z), 0.0)
+	var lowest := 0.0
+	var trace: Array = []
+	for i in 24:
+		await _wait(0.25)
+		var y: float = (game.body as Node3D).global_position.y - floor_y
+		lowest = minf(lowest, y)
+		if i % 4 == 3: trace.append([snappedf((i + 1) * 0.25, 0.01), snappedf(y, 0.01), snappedf(_charge(), 0.01), int(game.checkpoint)])
+	result[key] = {"entered_at": [shaft_x + 2.2, z], "charge_set": 90.0, "seconds_y_charge_floor": trace, "lowest_y": snappedf(lowest, 0.01),
+		"ends_on_floor": int(game.checkpoint), "grounded": (game.body as CharacterBody3D).is_on_floor(), "under_feet": _under_feet(0.6),
+		"charge_after": snappedf(_charge(), 0.01), "last_cause": str(game.health.get("last_cause"))}
+	_note("%s: the body reaches the floor below with its charge whole" % key, int(game.checkpoint) == index + 1 and _charge() >= 89.9, result[key])
+	game.health.set_charge(charge_was, "probe")
+	await _stand_body(Vector3(0, floor_y + 0.3, 7.0), 0.5)
+	await _wait(1.0)
+
+
+## Off the south edge above the next floor's concrete ledge (commons/void/cliff_landings.gd), on foot.
+func _ledge_drop() -> void:
+	var spec: Dictionary = game.building.spec
+	var ledge: Dictionary = preload("res://commons/void/cliff_landings.gd").landing(spec, index + 1)
+	var edge := float(ledge.side) * float(spec.depth) / 2.0
+	var x := float(ledge.x)
+	game.health.set_charge(90.0, "probe")
+	await _stand_body(Vector3(x, floor_y + 0.3, edge - float(ledge.side) * 1.2), 0.6)
+	var before := _charge()
+	var walk := await _walk_to(Vector3(x, floor_y, edge + float(ledge.side) * 1.9), 6.0)
+	await _wait(1.5)
+	var y: float = (game.body as Node3D).global_position.y - floor_y
+	result["ledge_drop"] = {"ledge_x": x, "side": float(ledge.side), "walk": walk, "y_after": snappedf(y, 0.01), "ends_on_floor": int(game.checkpoint),
+		"grounded": (game.body as CharacterBody3D).is_on_floor(), "under_feet": _under_feet(0.6), "charge_before": snappedf(before, 0.01), "charge_after": snappedf(_charge(), 0.01)}
+	_note("the south ledge takes a walker to the floor below", int(game.checkpoint) == index + 1 and (game.body as CharacterBody3D).is_on_floor(), result["ledge_drop"])
+
+
+## Walk from the slab onto a side slab and say what was underfoot at the start, halfway and at the end.
+func _footing(walks: Array) -> void:
+	var found: Array = []
+	for w in walks:
+		var from := Vector3(float(w[1]), floor_y + 0.3, float(w[2]))
+		var to := Vector3(float(w[3]), floor_y, float(w[4]))
+		await _stand_body(from, 0.6)
+		var start := _under_feet()
+		var half := await _walk_to(from.lerp(to, 0.5), 6.0)
+		var mid := _under_feet()
+		var mid_y: float = (game.body as Node3D).global_position.y - floor_y
+		var rest := await _walk_to(to, 6.0)
+		await _wait(0.4)
+		var end_y: float = (game.body as Node3D).global_position.y - floor_y
+		var row := {"walk": str(w[0]), "from": [w[1], w[2]], "to": [w[3], w[4]], "reached": rest.to, "y_halfway": snappedf(mid_y, 0.01), "y_at_end": snappedf(end_y, 0.01),
+			"grounded": (game.body as CharacterBody3D).is_on_floor(), "under_feet_start": start, "under_feet_halfway": mid, "under_feet_end": _under_feet(),
+			"metres": snappedf(float(half.path_m) + float(rest.path_m), 0.01)}
+		var ahead := (to - from).normalized()
+		var chest: Vector3 = (game.body as Node3D).global_position + Vector3.UP * 1.0
+		var wall := (game.body as CharacterBody3D).get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(chest, chest + ahead * 1.5, 1))
+		row["ahead_within_1_5_m"] = str((wall.collider as Node).get_path()) if not wall.is_empty() and wall.collider != null else ""
+		var shin: Vector3 = (game.body as Node3D).global_position + Vector3.UP * 0.25
+		var kerb := (game.body as CharacterBody3D).get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(shin, shin + ahead * 1.5, 1))
+		row["ahead_at_shin_height"] = str((kerb.collider as Node).get_path()) if not kerb.is_empty() and kerb.collider != null else ""
+		found.append(row)
+		_note("footing: %s" % str(w[0]), (game.body as CharacterBody3D).is_on_floor() and absf(end_y) < 0.25 and absf(mid_y) < 0.25, row)
+	result["footing"] = found
+	await _stand_body(Vector3(0, floor_y + 0.3, 7.0), 0.5)
+
+
+## Set the body down at a place and say whether the floor there bears it.
+func _stand_on(places: Array) -> void:
+	var found: Array = []
+	for p in places:
+		await _stand_body(Vector3(float(p[1]), floor_y + 0.6, float(p[2])), 1.2)
+		var y: float = (game.body as Node3D).global_position.y - floor_y
+		var row := {"place": str(p[0]), "at": [p[1], p[2]], "y": snappedf(y, 0.01), "grounded": (game.body as CharacterBody3D).is_on_floor(),
+			"under_feet": _under_feet(), "floor_now": int(game.checkpoint)}
+		found.append(row)
+		_note("stands: %s" % str(p[0]), (game.body as CharacterBody3D).is_on_floor() and y > -0.3 and int(game.checkpoint) == index, row)
+		if int(game.checkpoint) != index: break
+	result["stands"] = found
+	await _stand_body(Vector3(0, floor_y + 0.3, 7.0), 0.5)
 
 
 ## What is under a standing body: the collider's path and how far below the feet it lies.

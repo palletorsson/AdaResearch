@@ -20,7 +20,7 @@ Take the small black point beside the controls. Carry it to a gold square on the
 
 We will reconstruct this relationship at table scale: the same 24 × 24 rule and beginning, one marked address, one lamp and the familiar PointBody. The installation has three lamps, RUN, TRACE and preset buttons. The compact study uses one lamp and manual steps. Those other controls are not needed to understand this operation.
 
-Save the previous lesson. Attach `life.gd` to your existing `PointStudy` Node3D in the museum; keep unit scale and about 3 × 3 metres clear. Face its positive Z side. Keep the unchanged `point_body.gd` beside it. The established museum provides camera, light, player and XR Tools. These two files create all of the study's geometry and behaviour; no prepared child nodes are required.
+Save the previous lesson. Attach `life.gd` to your existing `PointStudy` Node3D in your working Void scene; keep unit scale and about 3 × 3 metres clear. Face its positive Z side. Keep the unchanged `point_body.gd` beside it. The established scene provides camera, light, player and XR Tools. These two files create all of the study's geometry and behaviour; no prepared child nodes are required.
 
 ## Count the surroundings
 

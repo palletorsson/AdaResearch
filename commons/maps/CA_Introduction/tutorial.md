@@ -15,9 +15,9 @@ Read `answer`, `evolve` and `remember`: one local answer, one simultaneous updat
 
 ## At the board
 
-We are in Endless Museum. The explorer already works. Hold its small black point and move your hand sideways: three marks follow the selected address. The point reads the row; it does not turn a cell on. Press the trigger to advance one generation. The overhead ring receives the same stored rows.
+We are in the Void tower. The explorer already works. Hold its small black point and move your hand sideways: three marks follow the selected address. The point reads the row; it does not turn a cell on. Press the trigger to advance one generation. The overhead ring receives the same stored rows.
 
-Choose Rule 90 and a single seed. Pause before stepping. Pick a cell, read its left neighbour, itself and its right neighbour, and predict its next state from the table below. The museum's side plate can check your answer. Our smaller reconstruction leaves that prediction to you.
+Choose Rule 90 and a single seed. Pause before stepping. Pick a cell, read its left neighbour, itself and its right neighbour, and predict its next state from the table below. The installed side plate can check your answer. Our smaller reconstruction leaves that prediction to you.
 
 ## What we carry
 
@@ -25,7 +25,7 @@ The Shader sequence ended with a field that kept its previous state. We keep tha
 
 Trace gave us an array of positions; Grid gave those positions addresses. Arrays let us read and replace stored entries. Here each address holds a Boolean: `false` or `true`. The address stays; its state changes. We reuse the pickable sphere from the point lessons as a reader. Its hand position selects an address in the study's local frame.
 
-Continue on your existing `PointStudy` node inside the museum, keeping its earlier script as a previous working version. Save both files below in one folder and attach `row.gd` to that node. Use unit scale. This builds a separate small experiment inside the museum. The camera, lighting, player and XR Tools are already present from Day Zero. If the node is not present in your working scene, add an empty Node3D named `PointStudy` under the hall you are editing. Attach only the current lesson host to it. Save each lesson in its own folder before replacing the host; all relative helper paths resolve inside that folder. No authored mesh, label or scene-child reference is required. Face the node's positive Z side; the board is 0.95 metres above its origin. Keep this experiment separate from the installed explorer while comparing them.
+Continue on your existing `PointStudy` node in your working Void scene, keeping its earlier script as a previous working version. Save both files below in one folder and attach `row.gd` to that node. Use unit scale. This builds a separate small experiment beside the installed one. The camera, lighting, player and XR Tools are already present from Day Zero. If the node is not present in your working scene, add an empty Node3D named `PointStudy` under the hall you are editing. Attach only the current lesson host to it. Save each lesson in its own folder before replacing the host; all relative helper paths resolve inside that folder. No authored mesh, label or scene-child reference is required. Face the node's positive Z side; the board is 0.95 metres above its origin. Keep this experiment separate from the installed explorer while comparing them.
 
 The existing project's XRTools setup includes the `XRToolsUserSettings` and `XRToolsRumbleManager` autoloads, from `addons/godot-xr-tools/user_settings/user_settings.gd` and `addons/godot-xr-tools/rumble/rumble_manager.gd`. They are supplied dependencies, not objects to rebuild in this lesson.
 
@@ -194,7 +194,7 @@ func show_reading() -> void:
 
 ## Carried `point_body.gd`
 
-This is the earlier pickable sphere construction, reduced to an 8.5 cm radius for this desk. The finish and desktop hooks are supplied adapters. `held()` accepts an XR pickup or the museum's desktop grab; release leaves the reader parked at its selected cell. The point does not collide with or edit the automaton. The complete helper is here so no prior file is silently missing.
+This is the earlier pickable sphere construction, reduced to an 8.5 cm radius for this desk. The finish and desktop hooks are supplied adapters. `held()` accepts an XR pickup or the desktop grab; release leaves the reader parked at its selected cell. The point does not collide with or edit the automaton. The complete helper is here so no prior file is silently missing.
 
 <!-- student-code:point_body.gd -->
 ```gdscript
@@ -251,7 +251,7 @@ Hold the point to inspect. Trigger or Enter advances the reconstruction once. Re
 
 Build and compare on desktop, then return to the installed exhibit for its full VR controls. Later compact studies name keyboard-only comparison controls explicitly. Reusing PointBody means retaining its construction and behaviour in your code; these listings do not transfer a live object or saved field automatically between halls.
 
-Carry the row engine, its explicit boundary and its independent history. In the next hall we will change what a cell can hold and who counts as its neighbour. The rug and growing network remain encounters in the wider museum; we do not need to rebuild them to understand this step.
+Carry the row engine, its explicit boundary and its independent history. In the next hall we will change what a cell can hold and who counts as its neighbour. The rug and growing network remain encounters on this floor; we do not need to rebuild them to understand this step.
 
 ## Your own test
 

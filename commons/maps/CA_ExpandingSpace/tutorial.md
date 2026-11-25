@@ -16,9 +16,9 @@ First read `input_position` and the proximity branch of `evolve`. Make one patch
 
 In the previous hall, carrying the point changed nothing in the cells. It carried STEP. Here **where you hold it matters**. The bridge and its wall frieze show the same field. Take the black point beside the desk, bring it near a tile and press its trigger. Each press selects HAND and advances one tenth of a simulated second. A nearby tile loses health. Release the point and STEP again: recovery now depends on what remains around the tile.
 
-Try the installed bridge first. Its desk also offers a fixed PROBE and the actual VISITOR as input, RUN for repeated steps, and a full RESTORE. The gold address W appears on both floor and wall. Below 0.2, its floor tile loses collision support. The basin catches you; the ramps return you to the museum floor. A wall panel can show the same value without opening a hole in the wall.
+Try the installed bridge first. Its desk also offers a fixed PROBE and the actual VISITOR as input, RUN for repeated steps, and a full RESTORE. The gold address W appears on both floor and wall. Below 0.2, its floor tile loses collision support. The basin catches you; the ramps return you to the slab. A wall panel can show the same value without opening a hole in the wall.
 
-We reconstruct this operation at one-fifth scale, with the same PointBody and rule. Save the previous lesson. Attach `presence.gd` to your existing `PointStudy` Node3D in the museum. Keep unit scale, about 2 × 3 metres clear, and face its positive Z side. Place the unchanged `point_body.gd` beside it. Day Zero's museum still supplies the player, camera, light and XR Tools. These two files create all study geometry; no prepared child nodes are needed. The small model has manual steps, one point input and a tray beneath its tiles. Walk on the installed bridge, not this table.
+We reconstruct this operation at one-fifth scale, with the same PointBody and rule. Save the previous lesson. Attach `presence.gd` to your existing `PointStudy` Node3D in your working Void scene. Keep unit scale, about 2 × 3 metres clear, and face its positive Z side. Place the unchanged `point_body.gd` beside it. Day Zero's scene still supplies the player, camera, light and XR Tools. These two files create all study geometry; no prepared child nodes are needed. The small model has manual steps, one point input and a tray beneath its tiles. Walk on the installed bridge, not this table.
 
 ## An address keeps a fraction
 
@@ -256,7 +256,7 @@ func on_desktop_drop(_pointer: Node) -> void:
 
 Hold the point's centre about 0.05 metres above W and STEP 21 times without moving it. The value reaches 0.16; the faint tile no longer supplies support. Release the point. Each later Enter press advances recovery without a proximity input. The outer edge of the depleted patch recovers first because it still has healthy neighbours. A wholly empty field has none and will not repair itself merely because you leave.
 
-Now hold the point directly above W but more than 0.27 metres from its centre. Predict the next update before pressing. Height alone can take it outside the radius. Lower it and repeat. You are testing a three-dimensional distance, not painting onto a two-dimensional grid. Desktop learners can use the museum's established grab operation and Enter while holding the point.
+Now hold the point directly above W but more than 0.27 metres from its centre. Predict the next update before pressing. Height alone can take it outside the radius. Lower it and repeat. You are testing a three-dimensional distance, not painting onto a two-dimensional grid. Desktop learners can use the established grab operation and Enter while holding the point.
 
 ## Does the order count?
 
@@ -270,7 +270,7 @@ R restores the full field and permits hand input again. O and V preserve the cho
 
 ## Try a route before explaining it
 
-Return to the installed bridge. RESTORE, choose VISITOR, keep SYNC, and start RUN. Pick a route towards the far end. Pause somewhere because you want to look, then respond to what happens beneath you. The basin and ramps are part of this encounter. If a changed tile alters where you go next, that new position becomes another input. Your movement connects the cellular update to the museum's collision and locomotion systems.
+Return to the installed bridge. RESTORE, choose VISITOR, keep SYNC, and start RUN. Pick a route towards the far end. Pause somewhere because you want to look, then respond to what happens beneath you. The basin and ramps are part of this encounter. If a changed tile alters where you go next, that new position becomes another input. Your movement connects the cellular update to the tower's collision and locomotion systems.
 
 Keep a brief account of one attempt: your intended route, where it changed, and what you did next. A second attempt need not improve the crossing; it might pursue something you noticed on the first. Afterwards, choose one event to examine with the step controls. Continuous play and a controlled comparison can ask different questions of the same work. The compact table remains a hand experiment; it is not the walkable bridge.
 

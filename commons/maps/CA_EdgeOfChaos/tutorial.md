@@ -23,7 +23,7 @@ Walk between the volumes. At Z=5, the selected section contains that centre; at 
 
 ## Reconstruct this experiment
 
-Keep the Day Zero museum and save the previous study. Put `paired.gd`, `difference.gd` and your unchanged `point_body.gd` together. Attach `difference.gd` to the existing `PointStudy`, at unit scale. Approach from positive Z; leave about 3.2 × 2.5 metres clear. The existing museum supplies the player, camera, lighting and XR Tools. Every study mesh, material, label and collider is created below.
+Keep your working Void scene and save the previous study. Put `paired.gd`, `difference.gd` and your unchanged `point_body.gd` together. Attach `difference.gd` to the existing `PointStudy`, at unit scale. Approach from positive Z; leave about 3.2 × 2.5 metres clear. The existing scene supplies the player, camera, lighting and XR Tools. Every study mesh, material, label and collider is created below.
 
 The miniature keeps both complete 11³ volumes and their three section images. Move the held point forward and back along the middle rail to select Z. Trigger or Enter advances one update. It starts with the quiet, uniform, integer comparison above; the full exhibit initially uses its scattered, driven beginning. The miniature uses keyboard controls for parameters. The installation retains its nearby VR buttons and walking reader, plus the enlarged difference floor.
 
@@ -388,7 +388,7 @@ For a concrete starting point, bring **Trace's stored positions** back to `prese
 
 Keep the starting field, update count and SYNC/SCAN and REVERSE settings with that record. Replay it through `evolve` without consulting the live hand. With the same beginning, settings and ordered inputs, each replayed field should match the recorded run. Compare all eighty values, not only the final picture. This agreement tests the recorder; it does not decide whether the encounter was interesting.
 
-Use the live hand to pursue a shape, a disappearing support or something you had not intended. Replay the attempt, find a moment worth revisiting, then make a new attempt in response. The museum bridge already connects bodily position to support and back to possible movement. Its VISITOR source is the tracked body origin; the table records the held point's centre. Do not present a hand replay as a record of a visitor's walk.
+Use the live hand to pursue a shape, a disappearing support or something you had not intended. Replay the attempt, find a moment worth revisiting, then make a new attempt in response. The installed bridge three floors up already connects bodily position to support and back to possible movement. Its VISITOR source is the tracked body origin; the table records the held point's centre. Do not present a hand replay as a record of a visitor's walk.
 
 You can choose another connection. State which input, rule or receiver you changed and keep enough of its beginning to revisit it. Submit the working variant, one observation that changed your question, and one check that its code still does what you say. You are not required to produce an unexpected result or a prettier pattern. This open task has no single supplied answer and adds no new required code to the eight lessons.
 

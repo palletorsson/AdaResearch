@@ -18,7 +18,7 @@ In Pink, the point chose three amounts for a material. Here the same point plant
 
 Every address stores two numbers, U and V, between zero and one. Start with U = 1, V = 0, except three small discs containing U = 0.5, V = 1. The update reads the **old** U and V, and their neighbours, then writes a **new** pair. Every cell in that step reads the same completed old field. Writing into the field while reading it would make update order part of the rule.
 
-The Gray–Scott rule combines neighbour exchange with three local terms. `U * V * V` consumes U and produces V. Feed replenishes U toward one; feed plus loss removes V. This is a discretized model, not a measurement of chemicals in the museum.[^model]
+The Gray–Scott rule combines neighbour exchange with three local terms. `U * V * V` consumes U and produces V. Feed replenishes U toward one; feed plus loss removes V. This is a discretized model, not a measurement of chemicals on the floor.[^model]
 
 Keep the distinction from Water: TIME can make a surface move without retaining its previous surface. Here a completed output becomes the next input. The data texture is separate from the colours you see.
 
@@ -211,11 +211,11 @@ void fragment() {
 }
 ```
 
-## Continue the point and cube in the museum
+## Continue the point and cube
 
-Keep the five files together. The prepared AdaResearch project supplies XRTools, player, camera, lighting and the push-button prefab at `res://commons/interactables/push_button.tscn`. That prefab creates the named `InteractableAreaButton` receiver used below. It supplies a physical press and pointer event; our code decides what the press does. No museum artifact constructs the learner's field or geometry.
+Keep the five files together. The prepared AdaResearch project supplies XRTools, player, camera, lighting and the push-button prefab at `res://commons/interactables/push_button.tscn`. That prefab creates the named `InteractableAreaButton` receiver used below. It supplies a physical press and pointer event; our code decides what the press does. No installed artifact constructs the learner's field or geometry.
 
-Open `res://doc/book/studies/shaders-lineage/State.tscn` and Run Current Scene. The supplied launcher places this small study beside the existing State chamber; set its LESSON preload to your saved `shaping.gd`. Alternatively attach the script to a Node3D at floor level, unit scale, with a clear 3 × 3 metre area in the prepared museum.
+Open `res://doc/book/studies/shaders-lineage/State.tscn` and Run Current Scene. The supplied launcher places this small study beside the existing State chamber; set its LESSON preload to your saved `shaping.gd`. Alternatively attach the script to a Node3D at floor level, unit scale, with a clear 3 × 3 metre area in your working Void scene.
 
 Hold the point. Its local X from −1 to 1 selects left to right; Y from 0.5 to 2.5 selects bottom to top. Trigger plants a disc. Z does not select an address: this is an XY selector, not a contact detector. Outside that rectangle it plants nothing. Moving without triggering plants nothing. Release keeps the point and, while HELD, the field still. The installed large wall additionally accepts direct touch; that input adapter is outside this reconstruction.
 

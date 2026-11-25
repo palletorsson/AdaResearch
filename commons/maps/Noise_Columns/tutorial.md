@@ -10,13 +10,13 @@
 
 ## Look before naming
 
-The three columns are already in the museum. Watch them before pressing REVEAL. Which holds? Which seems to return? FREEZE holds their clock. SPIN turns the held shapes; MARBLE changes the shaft's surface. These are separate operations.
+The three columns are already on this floor. Watch them before pressing REVEAL. Which holds? Which seems to return? FREEZE holds their clock. SPIN turns the held shapes; MARBLE changes the shaft's surface. These are separate operations.
 
 From Wavefunctions you bring the twisted shaft: rings of positions, joined by triangle faces. From Randomness you bring a named seed and a repeatable recipe. Here the new operation is small: **send different sources through the same receiving function**. Noise supplies a number; the shaft decides what it changes.
 
 ## Continue the construction
 
-Use one empty Node3D in your existing museum learner space, at floor level with unit scale. Give it about four metres of width and stand on its local +Z side. Attach `02_column_drivers.gd`. Save `shaft.gd` and your existing `point_body.gd` beside it. All three files are printed below. Day Zero's XR Tools, player, camera, lighting and grip/trigger actions remain supplied by the museum.
+Use one empty Node3D in your working Void scene, at floor level with unit scale. Give it about four metres of width and stand on its local +Z side. Attach `02_column_drivers.gd`. Save `shaft.gd` and your existing `point_body.gd` beside it. All three files are printed below. Day Zero's XR Tools, player, camera, lighting and grip/trigger actions remain supplied by the Void scene.
 
 This is a small reconstruction beside the installed work. It carries Bernini's ring-and-face construction with a narrower profile and fixed half-turn. It isolates the vertical drop; the installed shafts also have ribs, bulges and other offsets. It does not reconstruct the marble shader, capitals or their supports. These display shafts have no colliders. The sphere is our earlier pickable PointBody: hold it and press the trigger to pause or resume this study. Its initial position is set before it enters the physics tree.
 
@@ -106,7 +106,7 @@ The field branch turns time into an address: `(seconds * 0.55, 0)`. The first co
 
 The study explicitly uses Simplex without fractal layers. The installed trio uses Simplex with the resource's layered defaults. Their numerical paths differ; both hand one bounded value to a whole shaft. Layering is a later subject. Neither branch samples independently at every vertex.
 
-The display updates at most twelve times per second. Between updates it holds its last mesh and values. Pausing preserves that displayed shape; it stops this clock without pausing the museum. The held driver remains 0.10 even when the clock runs.
+The display updates at most twelve times per second. Between updates it holds its last mesh and values. Pausing preserves that displayed shape; it stops this clock without pausing the floor. The held driver remains 0.10 even when the clock runs.
 
 ### The carried shaft, with a receiver
 

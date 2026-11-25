@@ -20,15 +20,15 @@ Keep the pickable `PointBody`, the position list from Trace, the distance compar
 
 This is the opening distinction in Noise: neighbours can affect a procedure in different ways. Minimum spacing does not make a smooth scalar field. The columns in the next hall will give a field value a form to change.
 
-## Work inside the museum
+## Work on the floor
 
-Continue in the prepared Endless Museum project. Its floor, light, player, desktop interaction and XR Tools are already running. Create an upright `PointStudy` Node3D at unit scale in the first Noise hall, at map-space `(2, 0, 7)` metres, with Y rotation 90 degrees. That west-side working position was checked in the museum; its local +Z side faces the approach. If placing under a translated hall, use the map's origin rather than treating these numbers as world coordinates.
+Continue in your working Void scene. Its floor, light, player, desktop interaction and XR Tools are already running. Create an upright `PointStudy` Node3D at unit scale in the first Noise hall, at map-space `(2, 0, 7)` metres, with Y rotation 90 degrees. That west-side working position was checked in the original hall build of this floor; its local +Z side faces the approach. If placing under a translated hall, use the map's origin rather than treating these numbers as world coordinates.
 
 Save the two complete files below together. Attach `01_spaced_points.gd` to `PointStudy`. It creates its own frame, label, points and control. No mesh child or scene-path reference is required. The point file is unchanged from Randomness; it is printed again so the dependency is available.
 
 The twelve white spheres have the familiar 0.14-metre radius and frozen release. We give their centres a larger frame—2.4 × 1.4 × 0.12 metres—to keep that body useful to the hand. Its centre is 1.5 metres above the study's origin. The frame shows where centres may be generated; it is not a colliding container for their surfaces.
 
-Hold the black point over a caption and press its action trigger: REDRAW repeats, NEXT SEED increments the seed, LOAD switches 12 / 48, RESTORE returns the generated positions. The choice uses the control's local X coordinate. The same point action works through the museum's existing desktop pickup controls. Release sampled white balls before using these actions; a held sample prevents replacement or restoration.
+Hold the black point over a caption and press its action trigger: REDRAW repeats, NEXT SEED increments the seed, LOAD switches 12 / 48, RESTORE returns the generated positions. The choice uses the control's local X coordinate. The same point action works through the existing desktop pickup controls. Release sampled white balls before using these actions; a held sample prevents replacement or restoration.
 
 ## Complete code — 01_spaced_points.gd
 
@@ -173,7 +173,7 @@ func build_frame() -> void:
 
 ## Follow one candidate
 
-The outer loop asks for one place at a time. The inner loop may try one hundred candidates for that place. Each candidate uses three successive uniform draws: local X, Y and Z. The generator belongs to this study, so other museum artifacts cannot spend its next request.
+The outer loop asks for one place at a time. The inner loop may try one hundred candidates for that place. Each candidate uses three successive uniform draws: local X, Y and Z. The generator belongs to this study, so other works on the floor cannot spend its next request.
 
 `far_enough` reads the centres already in `homes`. One distance smaller than `separation` is enough to refuse the candidate. If there are no earlier centres, there is nothing to conflict with. A distance exactly equal to the separation is allowed.
 
@@ -268,4 +268,4 @@ We can now say when a relation acts: during admission, during display, or after 
 
 After the sampling displays, compare the two pale surfaces in the west bay. Move STRENGTH without changing seed, then try NEXT SEED. ZERO removes displacement; RESET restores the opening. The two actions answer different questions: scaling a retained sample and drawing another one. Both surfaces have the same material and a removable edge overlay.
 
-Reconstruct this optional experiment with the [complete code and explanation](../../artifacts/geometry_noise/tutorial.md). The base geometry is a 2m square, with 289 vertices and 512 triangles. The experimental surfaces do not collide; their plinths and the museum floor remain ordinary supports. Predict the measured RMS at half strength before moving the slider. Keep the original and connectivity; carry the difference to the later field and surface comparisons.
+Reconstruct this optional experiment with the [complete code and explanation](../../artifacts/geometry_noise/tutorial.md). The base geometry is a 2m square, with 289 vertices and 512 triangles. The experimental surfaces do not collide; their plinths and the slab remain ordinary supports. Predict the measured RMS at half strength before moving the slider. Keep the original and connectivity; carry the difference to the later field and surface comparisons.

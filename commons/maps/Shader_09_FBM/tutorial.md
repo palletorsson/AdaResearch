@@ -12,7 +12,7 @@ Cross the glass bridge in the bathhouse. At the entrance console, check the phas
 
 We will make a small version on the dry side of the room. Keep the point from Materials, with its pickup, release and coat method. Keep the box-and-collider construction for a rigid cube, the tray and a narrow glass support. Replace the two vertical squares with one horizontal PlaneMesh. The old circle textures are put aside; the new shader calculates a layered field wherever it needs a value. The sphere controls the new surface; the cube remains rigid beside it.
 
-The large pool also has six pickable balls and a bathing ring. Their buoyancy is a separate museum example, using forces and approximate depth samples. Try releasing one while TIME holds the water: the body still falls and settles. The shader does not provide that behaviour. This lesson builds the small surface study; it does not reconstruct the pool toys.
+The large pool also has six pickable balls and a bathing ring. Their buoyancy is a separate installed example, using forces and approximate depth samples. Try releasing one while TIME holds the water: the body still falls and settles. The shader does not provide that behaviour. This lesson builds the small surface study; it does not reconstruct the pool toys.
 
 ## One field, three readings
 
@@ -20,7 +20,7 @@ The noise operation returns from Noise: choose values at lattice corners, then s
 
 The point's height now controls relief in metres, from 0 to 0.25. Sideways movement controls phase around a circular sampling path. Trigger cycles **COLOUR → NORMAL → HEIGHT**. Release keeps the point, and therefore its chosen field, still. The small example has no automatic clock: you move its phase yourself. The room's TIME button is the larger exhibit's additional control.
 
-In the prepared AdaResearch project, open `res://doc/book/studies/shaders-lineage/Water.tscn` and Run Current Scene. The supplied launcher mounts the study beside the existing basin. It uses the three files in `res://doc/book/iterations/2026-10-10-water-a-surface-that-moves/learner/printed/`; change its `LESSON` preload to use your own saved `shaping.gd`. The museum supplies its player, camera, floor and bundled XR Tools. All three lesson files follow. No production artifact fills in missing construction.
+In the prepared AdaResearch project, open `res://doc/book/studies/shaders-lineage/Water.tscn` and Run Current Scene. The supplied launcher mounts the study beside the existing basin. It uses the three files in `res://doc/book/iterations/2026-10-10-water-a-surface-that-moves/learner/printed/`; change its `LESSON` preload to use your own saved `shaping.gd`. The project supplies its player, camera, floor and bundled XR Tools. All three lesson files follow. No production artifact fills in missing construction.
 
 ## water.gdshader — values, normals, vertices
 
@@ -253,4 +253,4 @@ At the first graph, the defaults are LACUNARITY = 2 and GAIN = 0.5: each octave 
 
 Next, Pink Extravaganza returns to the rigid cube and point. Its required study combines repeated colour, a view-dependent rim and emission while keeping geometry fixed. The displaced water remains a supporting encounter in the room. Keep asking which body receives a rule and which construction supports the player.
 
-References: [The Book of Shaders, chapter 13](https://thebookofshaders.com/13/) offers the layered-noise lineage; Godot's [PlaneMesh](https://docs.godotengine.org/en/4.6/classes/class_planemesh.html) and [spatial shader stages](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/spatial_shader.html). The field is a reduced version of this museum's `layered_water.gdshader`, printed above in full.
+References: [The Book of Shaders, chapter 13](https://thebookofshaders.com/13/) offers the layered-noise lineage; Godot's [PlaneMesh](https://docs.godotengine.org/en/4.6/classes/class_planemesh.html) and [spatial shader stages](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/spatial_shader.html). The field is a reduced version of this project's `layered_water.gdshader`, printed above in full.

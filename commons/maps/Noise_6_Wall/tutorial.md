@@ -38,3 +38,61 @@ With BASIS, coordinates and time held fixed, the first term is identical in all 
 Both shaders expose the same cloud term bound and sum-only mode. The comparison patches always show the sum at gain 2, while DRESS selects what the enclosure and its sphere wear. The actual desktop pointer operates all four controls in the accepted rendered run. The current panel is at (6,4), facing into the room; earlier entrance photographs describe the previous placement. Human VR reach and comfort remain for the deferred headset session.
 
 Next: Noise_Inside_Noise. Keep the distinction between changing the value returned at a coordinate and changing the coordinate at which the question is asked.
+
+## Build it: six terms, each worth half the last
+
+At the east end the cloud on the wall is taken apart into six terms. Each is shown alone and brightened, the sixth `32 times brighter than it counts`. This study adds the same six terms, each twice as fine and at half the weight, and measures how much each one actually moves the sum.
+
+In your working Void scene, attach `six_terms.gd` to an empty `Node3D` on a clear patch of slab and run the scene. The script needs no other file: it makes its own marks and one label, and prints what it measured.
+
+**Predict.** The first term counts for 1/2 and the sixth for 1/64. By how much does the sixth move the wall, compared with the first? And what does the weight add up to after six?
+
+<!-- student-code:six_terms.gd -->
+```gdscript
+extends Node3D
+## Six terms of one cloud: each twice as fine as the last and counting for half as much.
+@export_range(1, 6) var terms := 6
+@export var seed_value := 31415
+const PATCH := 32
+
+
+func term(noise: FastNoiseLite, index: int, x: float, z: float) -> float:
+	var scale := pow(2.0, index)
+	return noise.get_noise_2d(x * scale, z * scale) / (2.0 * scale)      # weight 1/2, 1/4, 1/8 ...
+
+
+func measure() -> Dictionary:
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	noise.frequency = 0.05
+	var share: Array = []
+	var weight := 0.0
+	for index in terms:
+		var squares := 0.0
+		for x in PATCH:
+			for z in PATCH:
+				squares += pow(term(noise, index, x, z), 2.0)
+		share.append(snappedf(sqrt(squares / (PATCH * PATCH)), 0.0001))
+		weight += 1.0 / pow(2.0, index + 1)
+	return {"terms": terms, "weight_sum": snappedf(weight, 0.0001), "rms_of_each_term": share}
+
+
+func _ready() -> void:
+	var result := measure()
+	for index in terms:
+		var bar := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.3, maxf(float(result.rms_of_each_term[index]) * 12.0, 0.005), 0.3)
+		bar.mesh = box
+		bar.position = Vector3(index * 0.45 - 1.1, 0.8 + box.size.y * 0.5, 0)
+		add_child(bar)
+	var label := Label3D.new()
+	label.text = "SUM OF %d  |  weight %.3f" % [terms, float(result.weight_sum)]
+	label.position = Vector3(0, 2.0, 0)
+	label.pixel_size = 0.004
+	add_child(label)
+	print("TERMS ", result)
+```
+
+**Measure.** As printed: `SUM OF 6  |  weight 0.984`, and the printed result lists the size of each term's contribution: 0.0908, 0.0427, 0.0213, 0.0110, 0.0057, 0.0029. Each is about half the one before, and the sixth is a thirty-first of the first, which is why the floor has to show it 32 times too bright. Set `terms = 1` (weight 0.5) and `terms = 5` (0.969): the fifth and sixth together add less than 0.05 of weight. The bars in the scene are those six sizes.
