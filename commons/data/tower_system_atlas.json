@@ -1414,13 +1414,21 @@
     },
     "VFM_08_Arena": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "tools/probes/act3_predraft.gd (commit 4a84e9623) + forum 261125-rx32h",
-      "bodyHook": "Ceiling laser (trace-ceiling-sentry at [-6.0, 2.2], 7.0 m range, -10%/burst) shifted onto odd floor F057 (Shaft A arrival at 4.57 m -> inside reach; parity bug from 23 Nov F056 move).",
-      "note": "Act III Round 4 live probe (4a84e9623): arrival pad & Shaft A lie 4.57 m from trace-ceiling-sentry (parity flipped even F056 -> odd F057 since 261123-fkkqv); moving prop to [0.0, 2.2] clears both Shaft A & B by 10.24 m."
+      "evidenceReceipt": "tools/probes/ceiling_laser_arena.gd 6/6 PASS (2026-11-25, [-2.5, -2.5]) + act3_predraft.gd (4a84e9623)",
+      "bodyHook": "Ceiling laser (trace-ceiling-sentry) relocated to [-2.5, -2.5] (10.55 m from south arrival, 7.91 m from Shaft A, 12.75 m from Shaft B; detection_range 7.0 m, -10%/burst) — parity-proof across both shafts.",
+      "note": "Antigravity parity fix live-verified 6/6 PASS in Godot 4.6 Vulkan (ceiling_laser_arena.gd, 2026-11-25): 0 shots at arrival, 0 mesh intruders, plate 5.63 m under 5.64 m ceiling, live SEARCH->WARNING->BURST under [-2.5, -2.5]."
     }
   },
-  "revision": 415,
+  "revision": 416,
   "history": [
+    {
+      "at": "2026-11-25T09:09:39.130Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "VFM_08_Arena",
+      "summary": "Updated evidenceReceipt, bodyHook, note",
+      "receipt": "tools/probes/ceiling_laser_arena.gd 6/6 PASS (2026-11-25, [-2.5, -2.5]) + act3_predraft.gd (4a84e9623)"
+    },
     {
       "at": "2026-11-25T08:52:28.749Z",
       "by": "Antigravity",
