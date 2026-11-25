@@ -565,7 +565,7 @@
         "note": "Demonstrates why a single static measurement is ambiguous without direction and phase."
       },
       "bodyHook": "Manual wheel turning couples hand rotation to periodic vertical motion.",
-      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): Shaft A wave-cloud drop verified onto F066 corner pad; tutorial VOID_SYNCED.",
+      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): Shaft A wave-cloud drop verified onto F066 corner pad; tutorial VOID_SYNCED.\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): hermetic=true; ch. 29 drafted (86.0% landing).",
       "queerObservations": [
         {
           "id": "qobs_4602c092",
@@ -934,16 +934,18 @@
       },
       "plainBreadcrumb": "Follow a point turning round the unit circle as its height unrolls into a 6 m traveling sine ceiling, sine and cosine electric snakes, a 14 m sine-swell graffiti drone, and an oscillating bridge.",
       "bodyHook": "Follow the turning point on the circle against the projection rods and 6 m sine ceiling, cross the Simple Oscillating Bridge, and compare the sine and cosine snakes.",
-      "note": "Preserved Codex's F34 -> F65 -> F69 3-can spray drone harmonic progression alongside Queue B enrichment.",
+      "note": "Act IV Round 5 live probe (35d8f7431): hermetic=true; unit circle split into (cos, sin); ch. 30 drafted.",
       "queerOperator": {
         "mode": "multi-reading",
         "note": "After two turns the projected graph stops growing while the point on the circle keeps turning — separating a finished trace from an ongoing periodic movement, while Color Paint's graffiti drone reappears as a sine-swell painter."
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
     },
     "WaveFunctions_John_Cage": {
       "plainBreadcrumb": "Listen to the chance-timed John Cage Tech Noir soundscape where events arrive without regular return, and compare the 14 m harmonic-weave graffiti drone (adding a third harmonic to F65's single sine swell) beside Ruth Asawa's looped wire sculpture.",
       "bodyHook": "Stand still while the chance soundscape unfolds around you, then trace the 14 m three-colour harmonic ribbon across the slab.",
-      "note": "Queue D machine coupling authored from live rooms.json + the_unit.json + final.md, preserving Codex's F34->F65->F69 drone link (evidence remains planned).",
+      "note": "Act IV Round 5 live probe (35d8f7431): score kept in silence & hanging wire forms probed; ch. 32 drafted.",
       "desiringMachine": {
         "machine": "Harmonic-Weave Graffiti Drone (unit_drone_graffiti, flight_pattern=sine, sine_route=harmonic, 14 m x 3.6 m) + John Cage Tech Noir Soundscape + Ruth Asawa Sculpture",
         "activates": "Composite harmonic motion (third harmonic added to the same three-can spray drone from F34 and F65) alongside non-periodic chance-timed sound events",
@@ -952,12 +954,14 @@
       "queerOperator": {
         "mode": "multi-reading",
         "note": "The clock still ticks even when events stop repeating on cue — pairing chance-governed silence with the same three-can spray drone adding a third harmonic tests what remains composed when regularity breaks."
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
     },
     "WaveFunctions_AirMusic": {
       "plainBreadcrumb": "Strike the longest metal bar on the resonating metallophone and let go while its sound continues, compare Rack Ambient Drone and Big Pipe System, and run the 14 m sine-paint-flight graffiti drone.",
       "bodyHook": "Lift the mallet from the left cradle, strike the graduated metal bars, and step away while the tone keeps sounding through the hall.",
-      "note": "Queue D machine coupling authored from live rooms.json + the_unit.json + final.md (evidence remains planned).",
+      "note": "Act IV Round 5 live probe (35d8f7431): struck metallophone bar still counted 6.4 s after stick leaves; ch. 32 drafted.",
       "desiringMachine": {
         "machine": "Sine Paint Flight Drone (unit_drone_graffiti, flight_pattern=sine, 14 m x 3.6 m) + Resonating Metallophone + Rack Ambient Drone + Systems Music Test + Big Pipe System",
         "activates": "Sustained acoustic resonance after hand release paired with modular drone audio racks and the fourth floor installation of the three-can spray drone",
@@ -966,12 +970,14 @@
       "queerOperator": {
         "mode": "bodily-remainder",
         "note": "Your hand only supplies the strike — once the bar rings, the consequence outlasts your grip and belongs to the room's air and pipe resonance."
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
     },
     "Random_Entropy": {
       "plainBreadcrumb": "Slide Prefab Disorder from 0 (originals: box, CRT, stool, microscope) through 0.5 (50 separated parts) to 1.0 (four seeded three-source hybrids), then press SORT on the Shannon Entropy Meter to see what the gauge forgets.",
       "bodyHook": "Scrub the reversible disorder slider and trigger KEEP/REPLAY beside the sorting table to judge hybrid structure with your eyes rather than the scalar gauge alone.",
-      "note": "Astra-Codex Act IV Rail 1 desktop PASS (2026-11-25): continuous return deck & entry ramp verified into off-slab signal_room annex; tutorial VOID_SYNCED.",
+      "note": "Astra-Codex Act IV Rail 1 desktop PASS (2026-11-25): continuous return deck & entry ramp verified into off-slab signal_room annex; tutorial VOID_SYNCED.\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): entropy jars & sorting probed; ch. 35 drafted.",
       "desiringMachine": {
         "machine": "Prefab Disorder Reversible Slider (prefab_disorder: 4 prefabs / 50 conserved parts -> originals, scattered parts, seeded 3-source hybrids with KEEP/REPLAY) + Shannon Entropy Meter + Entropy Jars + Hardware Entropy Decay",
         "activates": "Reversible disassembly and three-source prefab hybridization while conserving all 50 mesh parts, contrasted against scalar Shannon entropy readings",
@@ -987,7 +993,7 @@
     "Random_Walk": {
       "plainBreadcrumb": "Watch five beads wander inside the Random Walk Terrarium, then step or run the Constructive Walk Bench (with its room-scale growing copy) to turn a seeded 24-choice planar walk into legal workshop points and rods.",
       "bodyHook": "Follow the single bright red bead in the terrarium, then walk beside the room-scale growing scaffold built from the bench's exact kept seed.",
-      "note": "Queue D machine coupling authored from live rooms.json + constructive_walk_bench registry + final.md (evidence remains planned).",
+      "note": "Act IV Round 5 live probe (35d8f7431): random walk leash & terrarium probed (constructive_walk_workshop 'MODEL B' bench kept unquoted per identity discipline); ch. 37 drafted.",
       "desiringMachine": {
         "machine": "Constructive Walk Bench (constructive_walk_bench: seeded planar/volume walk building legal workshop points & rods with step/run/keep/load/replay and room-scale growing copy) + Random Walk Terrarium + Leash Ensemble + Random Walk 128",
         "activates": "Compiling stochastic walk draws directly into reusable workshop points-and-rods structures where revisits reuse members and boundary proposals spend a draw in place",
@@ -996,7 +1002,9 @@
       "queerOperator": {
         "mode": "denaturalize",
         "note": "A random trail looks like hesitation or intent only in hindsight — feeding seeded draws straight into workshop rods turns memoryless steps into load-bearing geometry."
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
     },
     "CA_ExpandingSpace": {
       "plainBreadcrumb": "Step onto the Decaying Bridge while its cellular-automata tiles vanish into the addressed basin below, and claim the Becoming Catalyst from the floor prompter box (45 s lease) to convert grey-goo Catalyst Foes emerging from the vent into spreading friends.",
@@ -1105,7 +1113,7 @@
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)",
       "plainBreadcrumb": "Look down into Shaft B to see the ivory ceramic spiral's radius breathe sinusoidally, then walk all 51 treads down the 6 m drop from the upper ivory landing straight onto Floor 72's lower jade landing.",
       "bodyHook": "Live floor-plate charging stand (f74-charging-stand at [4.5, 5.4], F066+8) holds the periodic 8-floor Care beat across WaveFunctions.",
-      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f74_live_charger.png).\n[2026-11-25 · Antigravity] Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): SE edge of sine_cylinder_staircase drops cleanly down Shaft B to F075 (spatial/walk-offs.json)."
+      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f74_live_charger.png).\n[2026-11-25 · Antigravity] Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): SE edge of sine_cylinder_staircase drops cleanly down Shaft B to F075 (spatial/walk-offs.json).\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): f74-charging-stand fills 87.8%->100% FULL; ADA/SURFACE STUDIO & ADA/BODY FIT console refused ('My step is what I have measured this tower in'); ch. 33 drafted."
     },
     "Color_Nails": {
       "note": "Astra-Codex desktop Vulkan receipt (2026-11-25): both Shaft A & B ball pools retain 56 live balls while opening clear 2.5x1.2 m southern descent lanes; desktop player walked off both lips and landed cleanly on F034.",
@@ -1262,7 +1270,7 @@
       },
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-rail1/README.md + spatial/walk-offs.json",
-      "note": "Astra-Codex Act IV Rail 1 desktop PASS (2026-11-25): scaffold-workstation moved 2 m north clearing F066 drop roof while DROP TEST still releases & catches ball; tutorial VOID_SYNCED."
+      "note": "Astra-Codex Act IV Rail 1 desktop PASS (2026-11-25): scaffold-workstation moved 2 m north clearing F066 drop roof while DROP TEST still releases & catches ball; tutorial VOID_SYNCED.\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): swaying corridor left unentered (untested on body); ch. 30 drafted."
     },
     "Noise_Perlin_Simplex": {
       "desiringMachine": {
@@ -1427,49 +1435,298 @@
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)",
       "bodyHook": "Live floor-plate charging stand (f66-charging-stand at [0.0, 4.8], F058+8) confirms Model B's Act III closing resolution: intact ceiling cable restores charge.",
-      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f66_live_charger.png).\n[2026-11-25 · Antigravity] Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): pendulum podium moved 1.8 m north + F067 glass roof shifted 2 m north -> clean Shaft B drop to F067 (spatial/walk-offs.json)."
+      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f66_live_charger.png).\n[2026-11-25 · Antigravity] Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): pendulum podium moved 1.8 m north + F067 glass roof shifted 2 m north -> clean Shaft B drop to F067 (spatial/walk-offs.json).\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): f66-charging-stand fills 66->FULL in 3.8 s (83.1%->100% on route); 'The floor turns. The swing does not.'; ch. 29 drafted."
     },
     "Random_Cubes": {
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)",
       "bodyHook": "Second dead floor-plate charging stand (f82-dead-charger, NO MAINS, snapped copper ceiling leads at [14.5, 5.2], F074+8): breaks the 8-floor periodic beat right inside Randomness (0% charge).",
-      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f82_dead_charger.png on clean SE bare concrete)."
+      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f82_dead_charger.png on clean SE bare concrete).\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): f82-dead-charger deck 22->12 mm, NO MAINS, 82.1% unchanged, cut 2.42-3.14 m; NOTHING REFUSED vs THE ENDS HELD; ch. 36 drafted."
     },
     "Random_Space": {
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)",
       "bodyHook": "Live floor-plate charging stand (f90-charging-stand at [-4.5, 5.4], F082+8) restores mains power at the close of Act IV before Noise.",
-      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f90_live_charger.png)."
+      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f90_live_charger.png).\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): f90-charging-stand fills 70.4%->100% FULL; four added waves read as one mound; Act IV closes at 98.2%; ch. 39 drafted."
     },
     "WaveFunctions_3D_Wave_Propagation": {
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-rail1/README.md + spatial/walk-offs.json",
-      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): both Shaft A & B wave-tile drops cleared (exhibits shifted 2 m south) landing cleanly on F070."
+      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): both Shaft A & B wave-tile drops cleared (exhibits shifted 2 m south) landing cleanly on F070.\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): lattice & neighbour response probed; ch. 30 drafted."
     },
     "Random_Definition": {
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-rail1/README.md + spatial/walk-offs.json",
-      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): Shaft B random-return drop verified landing on F078; tutorial VOID_SYNCED."
+      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): Shaft B random-return drop verified landing on F078; tutorial VOID_SYNCED.\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): START/REPLAY SEED 435 produces equal grids; ch. 34 drafted."
     },
     "Random_Remove": {
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-rail1/README.md + spatial/walk-offs.json",
-      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): FASTER 8x + RUN clears 36 tiles in random_removal_arena and opens Shaft A drop to F081."
+      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): FASTER 8x + RUN clears 36 tiles in random_removal_arena and opens Shaft A drop to F081.\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431) [KEEP_MUTATION]: 36-tile shaft A removal under seed 17031 — 1st hole misses planks (-15), 18th hole (tile 6) lands free; RESET replays order; ch. 35 drafted."
     },
     "Random_Pheromone": {
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-rail1/README.md + spatial/walk-offs.json",
-      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): scent basin moved 3.1 m north & ramp turned east, opening SE Shaft B drop to F090."
+      "note": "Astra-Codex Act IV Rail 1 desktop walk-off PASS (2026-11-25): scent basin moved 3.1 m north & ramp turned east, opening SE Shaft B drop to F090.\n[2026-11-25 · Antigravity] Corroborated by Claude act4_predraft.gd (35d8f7431): after WIPE, 25-29 of 120 walkers held Model B's scent line 5-20 s (4 at 40 s), pale wear 0.27->0.88 stayed; ch. 39 drafted."
     },
     "Random_Entropies": {
-      "note": "[2026-11-25 · Antigravity] Astra-Codex Act IV Rail 1 Author-as-Producer lesson (2026-11-25): 4 pink + 4 black chairs exercise compiled & verified (exactly 2 left -> 36 seatings, at least 2 -> 53 seatings, 1 bit/chair)."
+      "note": "Act IV Round 5 live probe (35d8f7431) + Astra Rail 1: f78-power-cell verified; Shannon/Boltzmann chair ensembles probed; ch. 34 drafted.",
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "bodyHook": "Portable power cell (f78-power-cell at [-3.5, 5.8], +20%, room for 8.3 on route) live-verified; Astra Author-as-Producer 4-pink/4-black chair exercise compiled (36 vs 53 seatings)."
     },
     "Randomness_10_PRINT_Algorithm": {
-      "note": "[2026-11-25 · Antigravity] Astra-Codex Act IV Rail 1 access flag (2026-11-25): textile_comparison annex extends past north slab (5 approaches lost footing before controls) — needs a void_slab_extension apron."
+      "note": "Act IV Round 5 live probe (35d8f7431) + Astra Rail 1: Commodore 64 10 PRINT 50/50 screen & scaffold labyrinth verified; ch. 36 drafted (off-slab textile_comparison apron still open).",
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    "WaveFunctions_Effect_Sound": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "bodyHook": "Portable mini pill battery (f70-pill-battery at [-5.5, 4.2], +15%, room for 12.5 on route) live-verified; RAIN fader sets sound level only (does not alter tower_rain.gd).",
+      "note": "Act IV Round 5 live probe (35d8f7431): f70-pill-battery verified; RAIN fader vs tower_rain.gd distinction logged; ch. 31 drafted (audio verified from code, headset listen check queued)."
+    },
+    "Wavefunctions_Bernini": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "note": "Act IV Round 5 live probe (35d8f7431): vowel_sound_board configured 'right here, right now' (repeat: true) — first voice in Book Zero; ch. 31 drafted."
+    },
+    "WaveFunctions_TrigWalkingPath": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "note": "Act IV Round 5 live probe (35d8f7431): hermetic=true; beat = |4.0 - 5.0| = 1.0 Hz verified; ch. 33 drafted."
+    },
+    "WaveFunctions_Synthesis_Lab": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "note": "Act IV Round 5 live probe (35d8f7431): ARRIVAL RECIPE five harmonics & PATCH SPIDER (PULL A CORD TO BREAK IT) verified; ch. 33 drafted."
+    },
+    "Random_Rotate_Random_XYZ": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "note": "Act IV Round 5 live probe (35d8f7431): hermetic=true; turns kept under decay probed; ch. 37 drafted."
+    },
+    "Random_Gaussian": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "bodyHook": "Portable mini pill battery (f85-pill-battery at [0.0, -1.2], +15%, full 15 taken from 72.0%) live-verified.",
+      "note": "Act IV Round 5 live probe (35d8f7431): f85-pill-battery verified; worked sum prints NOT LIVE THROWS; galton_comparison Start button did not answer probe press; ch. 38 drafted."
+    },
+    "Random_Mushrooms": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "note": "Act IV Round 5 live probe (35d8f7431): population scatter & silhouettes probed; ch. 38 drafted."
+    },
+    "Random_Space_Geometry": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "note": "Act IV Round 5 live probe (35d8f7431): seeded room & neighbour continuity probed; ch. 38 drafted."
+    },
+    "Randomness_Examples_of_Randomness": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7",
+      "note": "Act IV Round 5 live probe (35d8f7431): MONTE CARLO board prints 'More samples can still increase error' (PI ~ 3.040000); dartboard FILL did not answer probe press; ch. 39 drafted."
     }
   },
-  "revision": 431,
+  "revision": 457,
   "history": [
+    {
+      "at": "2026-11-25T12:33:11.251Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Randomness_Examples_of_Randomness",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:11.040Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Space_Geometry",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:10.794Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Mushrooms",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:10.560Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Gaussian",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:10.324Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Walk",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:10.051Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Rotate_Random_XYZ",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:09.787Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Randomness_10_PRINT_Algorithm",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:09.534Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Entropies",
+      "summary": "Updated note, evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:09.173Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "WaveFunctions_Synthesis_Lab",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:08.924Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "WaveFunctions_TrigWalkingPath",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:08.707Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "WaveFunctions_AirMusic",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:08.472Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "WaveFunctions_John_Cage",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:08.263Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Wavefunctions_Bernini",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:08.000Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "WaveFunctions_Effect_Sound",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:07.708Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "WaveFunctions_Unit_Circle",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act4_predraft.gd (commit 35d8f7431) + forum 261125-gf6w7"
+    },
+    {
+      "at": "2026-11-25T12:33:07.155Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Random_Space",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): f90-charging-stand fills 70.4%->100% FULL; four added waves read as one mound; Act IV c"
+    },
+    {
+      "at": "2026-11-25T12:33:06.741Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Random_Pheromone",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): after WIPE, 25-29 of 120 walkers held Model B's scent line 5-20 s (4 at 40 s), pale wea"
+    },
+    {
+      "at": "2026-11-25T12:33:06.431Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Random_Cubes",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): f82-dead-charger deck 22->12 mm, NO MAINS, 82.1% unchanged, cut 2.42-3.14 m; NOTHING RE"
+    },
+    {
+      "at": "2026-11-25T12:33:06.210Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Random_Remove",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431) [KEEP_MUTATION]: 36-tile shaft A removal under seed 17031 — 1st hole misses planks (-15)"
+    },
+    {
+      "at": "2026-11-25T12:33:06.011Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Random_Entropy",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): entropy jars & sorting probed; ch. 35 drafted."
+    },
+    {
+      "at": "2026-11-25T12:33:05.587Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Random_Definition",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): START/REPLAY SEED 435 produces equal grids; ch. 34 drafted."
+    },
+    {
+      "at": "2026-11-25T12:33:05.369Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Wavefunctions_Sky_Stairs",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): f74-charging-stand fills 87.8%->100% FULL; ADA/SURFACE STUDIO & ADA/BODY FIT console re"
+    },
+    {
+      "at": "2026-11-25T12:33:05.119Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "WaveFunctions_3D_Wave_Propagation",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): lattice & neighbour response probed; ch. 30 drafted."
+    },
+    {
+      "at": "2026-11-25T12:33:04.885Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "WaveFunctions_Sine_Space",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): swaying corridor left unentered (untested on body); ch. 30 drafted."
+    },
+    {
+      "at": "2026-11-25T12:33:04.554Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "WaveFunctions_Pendulum",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): f66-charging-stand fills 66->FULL in 3.8 s (83.1%->100% on route); 'The floor turns. Th"
+    },
+    {
+      "at": "2026-11-25T12:33:04.238Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "WaveFunctions_Intro",
+      "summary": "Corroborated by Claude act4_predraft.gd (35d8f7431): hermetic=true; ch. 29 drafted (86.0% landing)."
+    },
     {
       "at": "2026-11-25T11:48:55.264Z",
       "by": "Antigravity",
