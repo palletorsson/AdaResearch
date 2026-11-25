@@ -1616,7 +1616,7 @@
     "Shader_05_Patterns": {
       "evidenceTier": "desktop",
       "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
-      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 44 (A rule on the cube) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 44 (A rule on the cube) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code.\n[2026-11-25 · Antigravity] Verified walked access into reference_pattern_garden along x=10.5 (clearing NE structural column at x=13.5; end=(10.50,-654.00,-12.67) dy=0.001 on_floor=true, f104_pattern_garden.png, 25/25 PASS), closing Round 6 Rail 1 access note."
     },
     "Shader_11_QueerRubber": {
       "evidenceTier": "desktop",
@@ -1648,10 +1648,69 @@
       "evidenceTier": "desktop",
       "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
       "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 50 closes Act V at 93.9% over 714 m walked (A / REFERENCE RUN vs B / ONE ADDRESS CHANGED); tutorial VOID_SYNCED."
+    },
+    "Fractal_GoldenSpiral": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f122_live_charger.png) + ada_run/act6-predraft/F122/predraft.json",
+      "bodyHook": "Care Unit Model B wall_charger f122-charging-stand (LIVE, [-5.5, 4.8] — breaks Model B's Ch. 46 32->24->16 guess!)"
+    },
+    "LSystems_Shape_Grammars": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f130_live_charger.png) + ada_run/act6-predraft/F130/predraft.json",
+      "bodyHook": "Care Unit Model B wall_charger f130-charging-stand (LIVE, [16.8, 0.0], open east bay, F122+8 beat)"
+    },
+    "PG_Mirrored_Patterns": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f138_dead_charger.png) + ada_run/act6-predraft/F138/predraft.json",
+      "bodyHook": "Care Unit Model B wall_charger_dead f138-dead-charger (NO MAINS, [16.8, 0.0], open east bay — Cut #4 at 32-floor gap from F106: 32->24->32)"
+    },
+    "ProceduralGeneration_Reaction_Diffusion_Systems": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f146_live_charger.png) + ada_run/act6-predraft/F146/predraft.json",
+      "bodyHook": "Care Unit Model B wall_charger f146-charging-stand (LIVE, [-16.2, 3.8], mains restored on F138+8 beat)"
     }
   },
-  "revision": 488,
+  "revision": 493,
   "history": [
+    {
+      "at": "2026-11-25T15:27:24.011Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ProceduralGeneration_Reaction_Diffusion_Systems",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f146_live_charger.png) + ada_run/act6-predraft/F146/predraft.json"
+    },
+    {
+      "at": "2026-11-25T15:27:23.530Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "PG_Mirrored_Patterns",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f138_dead_charger.png) + ada_run/act6-predraft/F138/predraft.json"
+    },
+    {
+      "at": "2026-11-25T15:27:22.982Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "LSystems_Shape_Grammars",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f130_live_charger.png) + ada_run/act6-predraft/F130/predraft.json"
+    },
+    {
+      "at": "2026-11-25T15:27:21.251Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Fractal_GoldenSpiral",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f122_live_charger.png) + ada_run/act6-predraft/F122/predraft.json"
+    },
+    {
+      "at": "2026-11-25T15:27:17.365Z",
+      "by": "Antigravity",
+      "action": "append_note",
+      "target": "Shader_05_Patterns",
+      "summary": "Verified walked access into reference_pattern_garden along x=10.5 (clearing NE structural column at x=13.5; end=(10.50,-654.00,-12.67) dy=0."
+    },
     {
       "at": "2026-11-25T15:08:02.260Z",
       "by": "Antigravity",
