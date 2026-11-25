@@ -1668,10 +1668,62 @@
       "evidenceTier": "desktop",
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act6-care-infrastructure/checks.json (25/25 PASS, f146_live_charger.png) + ada_run/act6-predraft/F146/predraft.json",
       "bodyHook": "Care Unit Model B wall_charger f146-charging-stand (LIVE, [-16.2, 3.8], mains restored on F138+8 beat)"
+    },
+    "ISO_PortalLandscape": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f154_live_charger.png) + ada_run/act7-predraft/F154/predraft.json",
+      "bodyHook": "Care Unit Model B wall_charger f154-charging-stand (LIVE, [-16.8, 0.0], open west bay, F146+8 beat)"
+    },
+    "Boolean_Gallery": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f162_dead_charger.png) + ada_run/act7-predraft/F162/predraft.json",
+      "bodyHook": "Care Unit Model B wall_charger_dead f162-dead-charger (NO MAINS, [-16.8, 0.0], open west bay — Cut #5 at +24 from F138: 32, 24, 32, 24)"
+    },
+    "SwarmIntelligence_Swarm_Intelligence_Algorithms": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f170_live_charger.png) + ada_run/act7-predraft/F170/predraft.json",
+      "bodyHook": "Care Unit Model B wall_charger f170-charging-stand (LIVE, [16.8, 0.0], open east bay, mains restored on F162+8 beat)"
+    },
+    "GT_Matching": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f178_live_charger.png) + ada_run/act7-predraft/F178/predraft.json",
+      "bodyHook": "Care Unit Model B wall_charger f178-charging-stand (LIVE, [16.2, 4.5], open SE bay, closes Act VII on full charge)"
     }
   },
-  "revision": 493,
+  "revision": 497,
   "history": [
+    {
+      "at": "2026-11-25T20:30:34.493Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Matching",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f178_live_charger.png) + ada_run/act7-predraft/F178/predraft.json"
+    },
+    {
+      "at": "2026-11-25T20:30:32.661Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SwarmIntelligence_Swarm_Intelligence_Algorithms",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f170_live_charger.png) + ada_run/act7-predraft/F170/predraft.json"
+    },
+    {
+      "at": "2026-11-25T20:30:30.877Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Boolean_Gallery",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f162_dead_charger.png) + ada_run/act7-predraft/F162/predraft.json"
+    },
+    {
+      "at": "2026-11-25T20:30:28.619Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_PortalLandscape",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook",
+      "receipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f154_live_charger.png) + ada_run/act7-predraft/F154/predraft.json"
+    },
     {
       "at": "2026-11-25T15:27:24.011Z",
       "by": "Antigravity",
