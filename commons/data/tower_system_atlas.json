@@ -1100,10 +1100,10 @@
     },
     "Wavefunctions_Sky_Stairs": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-sky-stairs-walk/checks.json",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)",
       "plainBreadcrumb": "Look down into Shaft B to see the ivory ceramic spiral's radius breathe sinusoidally, then walk all 51 treads down the 6 m drop from the upper ivory landing straight onto Floor 72's lower jade landing.",
-      "bodyHook": "Walk the full 51-step sine-modulated spiral inside Shaft B (r breathes 1.751 m to 2.090 m) — verified continuous walkable collision across all 21 sampled stations and solid footing at top, mid-flight, and lower jade landing.",
-      "note": "Live desktop walk verified in Godot 4.6 (6/6 PASS, doc/book/iterations/2026-11-21-sky-stairs-walk/checks.json): ShaftFlight 51 ceramic treads + WalkableSpiral + Guardrails, sinusoidal radius span 0.339 m (WAVE_AMPLITUDE=0.17), 21/21 continuous raycast hits across 6.00 m drop (max delta 0.31 m), Model B settled cleanly at top/mid/bottom (|dy|<=0.08 m)."
+      "bodyHook": "Live floor-plate charging stand (f74-charging-stand at [4.5, 5.4], F066+8) holds the periodic 8-floor Care beat across WaveFunctions.",
+      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f74_live_charger.png)."
     },
     "Color_Nails": {
       "note": "Astra-Codex desktop Vulkan receipt (2026-11-25): both Shaft A & B ball pools retain 56 live balls while opening clear 2.5x1.2 m southern descent lanes; desktop player walked off both lips and landed cleanly on F034.",
@@ -1417,10 +1417,60 @@
       "evidenceReceipt": "tools/probes/ceiling_laser_arena.gd 6/6 PASS (2026-11-25, [-2.5, -2.5]) + act3_predraft.gd (4a84e9623)",
       "bodyHook": "Ceiling laser (trace-ceiling-sentry) relocated to [-2.5, -2.5] (10.55 m from south arrival, 7.91 m from Shaft A, 12.75 m from Shaft B; detection_range 7.0 m, -10%/burst) — parity-proof across both shafts.",
       "note": "Antigravity parity fix live-verified 6/6 PASS in Godot 4.6 Vulkan (ceiling_laser_arena.gd, 2026-11-25): 0 shots at arrival, 0 mesh intruders, plate 5.63 m under 5.64 m ceiling, live SEARCH->WARNING->BURST under [-2.5, -2.5]."
+    },
+    "WaveFunctions_Pendulum": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)",
+      "bodyHook": "Live floor-plate charging stand (f66-charging-stand at [0.0, 4.8], F058+8) confirms Model B's Act III closing resolution: intact ceiling cable restores charge.",
+      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f66_live_charger.png)."
+    },
+    "Random_Cubes": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)",
+      "bodyHook": "Second dead floor-plate charging stand (f82-dead-charger, NO MAINS, snapped copper ceiling leads at [14.5, 5.2], F074+8): breaks the 8-floor periodic beat right inside Randomness (0% charge).",
+      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f82_dead_charger.png on clean SE bare concrete)."
+    },
+    "Random_Space": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)",
+      "bodyHook": "Live floor-plate charging stand (f90-charging-stand at [-4.5, 5.4], F082+8) restores mains power at the close of Act IV before Noise.",
+      "note": "Act IV Care infrastructure live-verified in Godot 4.6 Vulkan (20/20 PASS, f90_live_charger.png)."
     }
   },
-  "revision": 416,
+  "revision": 420,
   "history": [
+    {
+      "at": "2026-11-25T10:50:22.106Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Space",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)"
+    },
+    {
+      "at": "2026-11-25T10:50:20.956Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Cubes",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)"
+    },
+    {
+      "at": "2026-11-25T10:50:19.822Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Wavefunctions_Sky_Stairs",
+      "summary": "Updated evidenceReceipt, bodyHook, note",
+      "receipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)"
+    },
+    {
+      "at": "2026-11-25T10:50:18.966Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "WaveFunctions_Pendulum",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "doc/book/iterations/2026-11-25-act4-care-infrastructure/checks.json (20/20 PASS)"
+    },
     {
       "at": "2026-11-25T09:09:39.130Z",
       "by": "Antigravity",
