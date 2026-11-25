@@ -617,10 +617,10 @@
       ],
       "stage": "void-edition",
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-ca-predict-next-row/checks.json",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
       "plainBreadcrumb": "Pick a cell and its two neighbours, predict its next state under Rule 90, press STEP to watch Sierpinski emerge — then test Rule 30 on the exact same single seed.",
       "bodyHook": "Walk inside the overhead circular history ring — enclosed by light while the cells consult only other cells.",
-      "note": "Ghost Student Spine Stop #5 (Floor 106) verified live: 8/8 PASS (Rule 90 010->0 vs 100->1, gen-10 Pascal mod-2, Rule 30 asymmetry, live Dual Breadcrumb HUD) + wrote commons/maps/CA_Introduction/void.md.",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 48 (A state that lingers) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code.",
       "desiringMachine": {
         "machine": "CA Rule Explorer, Overhead Wrap Ring, Persian Rug & Rule 110 Computer",
         "activates": "8-bit local neighbourhood transition rules (Rule 90 Pascal mod-2, Rule 30 chaos, Rule 110 universal gliders, 2D mirrored textile cloth)",
@@ -1009,7 +1009,7 @@
     "CA_ExpandingSpace": {
       "plainBreadcrumb": "Step onto the Decaying Bridge while its cellular-automata tiles vanish into the addressed basin below, and claim the Becoming Catalyst from the floor prompter box (45 s lease) to convert grey-goo Catalyst Foes emerging from the vent into spreading friends.",
       "bodyHook": "Approach the floor hatch so its lid lifts the crystal, fire to convert approaching foes while watching which bridge tiles remain solid under your feet.",
-      "note": "Queue D machine coupling authored from live rooms.json + hazards.json + final.md (evidence remains planned).",
+      "note": "Act V R6 Option 2 (f601e21de): ch. 49 drafted; KEEP_MUTATION on recovery bridge — 20 ticks punches 0.60 m unrecovered hole (SUPPORT OFF after 40 ticks away).",
       "desiringMachine": {
         "machine": "Catalyst Vent (catalyst_vent: 3-foe wave every 2.5 s) + Catalyst Prompter Box (catalyst_prompter_box: floor hatch doors, 45 s crystal lease) + Decaying Bridge + Crossway CA + 3D CA Tree",
         "activates": "Timed Becoming Catalyst deployment turning biome-borne Catalyst Foe waves into friend-propagating agents across an actively decaying cellular-automata floor",
@@ -1018,7 +1018,9 @@
       "queerOperator": {
         "mode": "re-couple",
         "note": "The catalyst never kills a biome-borne foe — one hit phase-shifts it into a coloured friend that walks over to convert its neighbours, propagating care by the same local contagion rules that drive the decaying tiles."
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
     },
     "LSystems_Architecture": {
       "plainBreadcrumb": "Compare flat floor segments that your feet can ignore against extruded L-System Dungeon walls that channel your route, explore branching grammars (Dragon Room, CityGenerator, Coral Fingers), and deploy the floor-hatch catalyst crystal against the vent wave.",
@@ -1277,21 +1279,30 @@
         "machine": "Tier-3 Bauhaus Studio Workstation (F98) + Perlin/Simplex Noise Terrain & Configurable Portal",
         "activates": "Unlocks configurable smooth walkable Noise Basins (basin_noise / NOISE CFG) with contour-shaded terrain heightfields",
         "couplesInto": "Combines with Randomness spiky basins (F74+) and feeds terrain substrates into Shaders, SoftBodies, and Isosurfaces"
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 43 (Try a comparison) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
     },
     "Shader_10_ReactionDiffusion": {
       "desiringMachine": {
         "machine": "Tier-3 Bauhaus Studio Workstation (F105) + Shader State Chamber & Reaction-Diffusion Gallery",
         "activates": "Unlocks 7 reactive surface shader skins (black_lacquer, queer_rubber, pink_extravaganza, reaction_diff, oil_chrome, amber_sss, holo_xray)",
         "couplesInto": "Reskins placed Bauhaus geometry and Morphogenetic blocks across Arc VI-VIII studios and F209"
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + commit aaaa76342 (f108_rd_verify.png)",
+      "note": "Act V R6 Option 2 (f601e21de) + Antigravity shader fix (aaaa76342): ch. 47 drafted; Display_RD live 64x64 Gray-Scott prev_texture bound with 0 SPIR-V warnings (f108_rd_verify.png)."
     },
     "CA_GameOfLife": {
       "desiringMachine": {
         "machine": "Tier-3 Bauhaus Studio Workstation (F108) + CA Bridge, CA Columns & Mirrored Cellular Automata",
         "activates": "Unlocks live Cellular Automata grid stepping (ca_step / CA), evolving placed playground blocks by neighbour rules",
         "couplesInto": "Feeds emergent grid configurations into Fractals (F118 Menger), ProcGen (F130), and F209 Atelier"
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 48 (A state that lingers) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
     },
     "LSystems_Growth": {
       "desiringMachine": {
@@ -1529,22 +1540,334 @@
     },
     "Noise_Cellular": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f98_live_charger.png)",
-      "bodyHook": "Care Unit Model B wall_charger f98-charging-stand (LIVE, [-16.8, 0.0], open west bay, F090+8 beat)"
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)",
+      "bodyHook": "Care Unit Model B wall_charger f98-charging-stand (LIVE, [-16.8, 0.0], open west bay, F090+8 beat)",
+      "note": "Act V R6 Option 2 (f601e21de + 19/19 PASS): ch. 42 drafted; LIVE f98-charging-stand [-16.8, 0.0] holds 8-floor beat on open west bay."
     },
     "Shader_09_FBM": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f106_dead_charger.png)",
-      "bodyHook": "Care Unit Model B wall_charger_dead f106-dead-charger (NO MAINS, [15.2, 4.8], open SE bay, Cut #3 at 24-floor gap from F082 on Ghost Student Spine stop)"
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)",
+      "bodyHook": "Care Unit Model B wall_charger_dead f106-dead-charger (NO MAINS, [15.2, 4.8], open SE bay, Cut #3 at 24-floor gap from F082 on Ghost Student Spine stop)",
+      "note": "Act V R6 Option 2 (f601e21de + 19/19 PASS): ch. 46 Ghost Student Spine hinge; DEAD f106-dead-charger [15.2, 4.8] NO MAINS breaks gap count (32 -> 24 floors), seeding F122 hypothesis."
     },
     "CA_SoftRules": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS, f114_live_charger.png)",
-      "bodyHook": "Care Unit Model B wall_charger f114-charging-stand (LIVE, [6.5, 5.8], mains restored on F106+8 beat)"
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)",
+      "bodyHook": "Care Unit Model B wall_charger f114-charging-stand (LIVE, [6.5, 5.8], mains restored on F106+8 beat)",
+      "note": "Act V R6 Option 2 (f601e21de + 19/19 PASS): ch. 49 drafted; LIVE f114-charging-stand [6.5, 5.8] restores mains on 8-floor beat (one agreement with F106 hypothesis)."
+    },
+    "Random_Game": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 40 drafted; live probe caught Shaft A closed by stone_cross_crossing shock bed (20/shock) — Model B descends via outside ledge for the first time."
+    },
+    "Random_Noise_Types": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 40 (A wait kept) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Noise_Columns": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 41 (Follow the receiving operation) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Noise_One": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)",
+      "bodyHook": "Care Unit Model B coin_pedestal f94-pill-battery (+15%, [-5.0, 4.5]); live-verified 19/19 PASS",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 41 (Follow the receiving operation) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Noise_Voxel": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 41 (Follow the receiving operation) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Noise_6_Wall": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 42 (What remains of a boundary) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Noise_Inside_Noise": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 42 (What remains of a boundary) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Noise_Box": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 43 (Try a comparison) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Noise_Space_10": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 43 (Try a comparison) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Lab_Path": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 43 (Try a comparison) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Shader_01_Shaping": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)",
+      "bodyHook": "Care Unit Model B void_care_power_cell f103-power-cell (+20%, [4.5, 5.5]); live-verified 19/19 PASS",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 44 (A rule on the cube) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Shader_05_Patterns": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 44 (A rule on the cube) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "Shader_11_QueerRubber": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 45 dedicated single-floor chapter; Model B walks 7.15 m into LATEX tunnel and exits bare; parlour chair left in OIL."
+    },
+    "Shader_12_PinkExtravaganza": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 47 (A field kept) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "CA_ElementaryRules": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)",
+      "bodyHook": "Care Unit Model B coin_pedestal f110-pill-battery (+15%, [-3.5, 5.2]); live-verified 19/19 PASS",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 48 (A state that lingers) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "CA_BeyondBinary": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 49 (The surface includes you) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code."
+    },
+    "CA_AgentsCircuits": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 50 (What a difference keeps) drafted & gated 51/51 PASS; tutorial VOID_SYNCED with runnable Godot 4.6 student-code; sierpinski_pyramid bridges CA to Act VI Fractals."
+    },
+    "CA_EdgeOfChaos": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json",
+      "note": "Act V R6 Option 2 (f601e21de + 69fd1a2d3): ch. 50 closes Act V at 93.9% over 714 m walked (A / REFERENCE RUN vs B / ONE ADDRESS CHANGED); tutorial VOID_SYNCED."
     }
   },
-  "revision": 461,
+  "revision": 488,
   "history": [
+    {
+      "at": "2026-11-25T15:08:02.260Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_EdgeOfChaos",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:08:02.069Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_AgentsCircuits",
+      "summary": "Updated note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:28.480Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_AgentsCircuits",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:10.692Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_SoftRules",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)"
+    },
+    {
+      "at": "2026-11-25T15:07:09.986Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_ExpandingSpace",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:09.319Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_BeyondBinary",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:08.147Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_GameOfLife",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:07.348Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_ElementaryRules",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)"
+    },
+    {
+      "at": "2026-11-25T15:07:06.069Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CA_Introduction",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:05.360Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Shader_10_ReactionDiffusion",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + commit aaaa76342 (f108_rd_verify.png)"
+    },
+    {
+      "at": "2026-11-25T15:07:04.565Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Shader_12_PinkExtravaganza",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:03.731Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Shader_09_FBM",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)"
+    },
+    {
+      "at": "2026-11-25T15:07:02.722Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Shader_11_QueerRubber",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:01.182Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Shader_05_Patterns",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:07:00.170Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Shader_01_Shaping",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)"
+    },
+    {
+      "at": "2026-11-25T15:06:58.615Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Lab_Path",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:57.358Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_Perlin_Simplex",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:56.293Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_Space_10",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:52.760Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_Box",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:42.142Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_Cellular",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)"
+    },
+    {
+      "at": "2026-11-25T15:06:37.667Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_Inside_Noise",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:37.188Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_6_Wall",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:36.563Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_Voxel",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:36.148Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_One",
+      "summary": "Updated evidenceTier, evidenceReceipt, bodyHook, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json + doc/book/iterations/2026-11-25-act5-care-infrastructure/checks.json (19/19 PASS)"
+    },
+    {
+      "at": "2026-11-25T15:06:35.712Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Noise_Columns",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:35.119Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Noise_Types",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
+    {
+      "at": "2026-11-25T15:06:33.651Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Random_Game",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act5_predraft.gd (f601e21de) + ada_run/act5-rail2/native-coverage.json"
+    },
     {
       "at": "2026-11-25T13:12:38.100Z",
       "by": "Antigravity",
