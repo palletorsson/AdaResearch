@@ -1,14 +1,12 @@
 # Portal Landscape
 
-**Learning elements — proposed focus**
-
-*The labels below set the revision focus; the existing lesson still needs alignment.*
+**Learning elements**
 
 - Spatial masks
 - Signed field composition
 - Controlled comparisons
 
-The museum desk now exposes the existing ladder directly. TERMS adds overhang, cave, arch and outcrop contributions in order. HOLD keeps a mesh copy in the neighbouring bay, without collision. RESET returns the live hillside and preserves the copy; CLEAR removes it. The domain, sample grid, selected level and display transform remain fixed during the comparison. The names below describe intended tendencies to inspect, not guaranteed arches or traversable passages. RULE reveals the combined expression after observation.
+At the F154 desk, HOLD a copy of the hillside before pressing TERMS. Examine the same patch as overhang, cave, arch and outcrop enter the calculation in order. RESET returns the live hillside and preserves the copy. CLEAR removes it. The held mesh has no collider. The domain, sample grid, selected level and display transform stay fixed. Which named term first gives this particular patch an opening? RULE reveals the combined expression after observation.
 
 Build a landscape by summing signed terms. Before it, the density must already be allowed to read `y` — a heightfield alone can hold no doorway.
 
@@ -57,7 +55,7 @@ func arch(p: Vector3, w: float) -> float:
     return pillars * bands * mask * w
 ```
 
-Vertical pillars times horizontal bands. Solid columns with air between them — a passage, made by multiplying two periodic things.
+The horizontal noise varies the putative pillars across the ground. The sine term cuts bands through the height. A strong product can remove material there if the other terms leave the sum near the selected level.
 
 Add an outcrop.
 
@@ -79,7 +77,7 @@ func density(p: Vector3, w: Array) -> float:
          + outcrop(p, w[3])
 ```
 
-No term draws a portal. A portal is where two subtractions overlap enough to drag the sum across the threshold.
+One subtraction can move a sample across the threshold. A portal asks for more than that. Follow the candidate opening from both sides and see whether the excavated samples make one connected passage.
 
 Name the rungs.
 
@@ -94,7 +92,26 @@ const LANDFORM_WEIGHTS: Dictionary = {
 @export_enum("hillside", "overhung", "quarried", "arched", "compound") var landform: String = "compound"
 ```
 
-A ladder, not four knobs. Each rung adds exactly one claim to the one before it, so any change in the picture is attributable to a single term.
+Each rung adds one term. Try the same ladder at one invented sample. With the script attached to a Node, change the sampled cave contribution and watch which rung first changes sign.
+
+<!-- student-code:one_terrain_sample.gd -->
+```gdscript
+extends Node
+
+@export var cave_sample := 0.70
+
+func _ready() -> void:
+    var density := 0.50
+    print("Hillside: ", density)
+    density -= 0.8 * 0.25
+    print("Overhung: ", density)
+    density -= 0.6 * cave_sample
+    print("Quarried: ", density)
+    density -= 0.4 * 0.10
+    print("Arched: ", density)
+    density += 0.3 * 0.80
+    print("Compound: ", density)
+```
 
 Threshold the sum.
 
@@ -107,4 +124,69 @@ func corner_bits(corners: PackedFloat32Array, iso: float) -> int:
     return bits
 ```
 
-Ground, cliff and doorway leave the field the same way: a sign change on one edge of one cell. The terrain does not contain the passage. The passage was already in the sum.
+
+## Build the five landform rungs in 3D
+
+Attach `landform_rungs_3d.gd` to an empty `Node3D` to step through F154's exact five-term ladder (`hillside`, `overhung`, `quarried`, `arched`, `compound`) as a 3D miniature. Carved hillside cells render in slate blue; rock added by the positive `outcrop` term renders in amber so you can separate subtraction from addition at a glance.
+
+<!-- student-code:landform_rungs_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_enum("hillside", "overhung", "quarried", "arched", "compound") var landform := "compound"
+@export_enum("curved_arch", "square_lintel") var opening_shape := "curved_arch"
+
+const WEIGHTS := {
+    "hillside": [0.0, 0.0, 0.0, 0.0],
+    "overhung": [0.8, 0.0, 0.0, 0.0],
+    "quarried": [0.8, 0.6, 0.0, 0.0],
+    "arched":   [0.8, 0.6, 0.45, 0.0],
+    "compound": [0.8, 0.6, 0.45, 0.35],
+}
+
+func _ready() -> void:
+    var w: Array = WEIGHTS[landform]
+    var nx := 18
+    var ny := 12
+    var nz := 8
+    var step := 0.18
+    var rock_mat := StandardMaterial3D.new()
+    rock_mat.albedo_color = Color(0.24, 0.48, 0.64)
+    var outcrop_mat := StandardMaterial3D.new()
+    outcrop_mat.albedo_color = Color(0.88, 0.60, 0.22)
+    var cell_mesh := BoxMesh.new()
+    cell_mesh.size = Vector3.ONE * step * 0.94
+
+    for ix in nx:
+        for iy in ny:
+            for iz in nz:
+                var p := Vector3(
+                    (ix - (nx - 1) * 0.5) * step,
+                    (iy - 2.0) * step,
+                    (iz - (nz - 1) * 0.5) * step
+                )
+                var h := 0.72 + 0.32 * cos(p.x * 1.4) + 0.12 * sin(p.z * 2.0)
+                var base := (h - p.y) * 0.6
+                var overhang := maxf(0.0, sin(p.y * 2.8) * 0.5 + 0.5) * maxf(0.0, p.x * 0.35) * float(w[0])
+                var cave := maxf(0.0, 1.0 - Vector2(p.x, p.y - 0.45).length() * 1.35) * float(w[1])
+                var arch_cut: float
+                if opening_shape == "square_lintel":
+                    arch_cut = (1.0 if absf(p.x) < 0.48 and p.y > 0.05 and p.y < 0.82 else 0.0) * float(w[2])
+                else:
+                    arch_cut = maxf(0.0, 1.0 - Vector2(p.x * 1.3, p.y - 0.38).length() * 1.4) * float(w[2])
+                var outcrop := maxf(0.0, sin(p.x * 3.5) * cos(p.z * 3.5)) * (1.0 if p.y > h - 0.15 and p.y < h + 0.42 else 0.0) * float(w[3])
+                var total := base - overhang - cave - arch_cut + outcrop
+                if total > 0.0:
+                    var mi := MeshInstance3D.new()
+                    mi.mesh = cell_mesh
+                    mi.material_override = outcrop_mat if (base - overhang - cave - arch_cut <= 0.0 and outcrop > 0.0) else rock_mat
+                    mi.position = p
+                    add_child(mi)
+```
+
+## Associative re-representation — arched cutout versus square lintel
+
+Set `landform = "arched"` and switch `opening_shape` between `"curved_arch"` and `"square_lintel"` while keeping the exact same subtraction weight `0.45`. A circular mask narrows headroom along the upper shoulders before the wall closes; a flat lintel preserves full shoulder height across the whole span — same scalar rung, different doorway geometry.
+
+
+Ground, cliff and doorway leave the field the same way, through a level crossing on an edge. Which neighbouring cells would you need to inspect before calling an opening a doorway? Carry that test down to the enclosing cave.

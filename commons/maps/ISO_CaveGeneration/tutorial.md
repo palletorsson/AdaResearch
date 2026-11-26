@@ -1,8 +1,6 @@
 # Cave Generation
 
-**Learning elements — proposed focus**
-
-*The labels below set the revision focus; the existing lesson still needs alignment.*
+**Learning elements**
 
 - Field scale
 - Sampling resolution
@@ -10,18 +8,28 @@
 
 Give a volume one number per point and march it. Before it, the noise must be given a scale — a ratio between the field and the box that holds it.
 
-Fix the ratio.
+At the two cave studies on F156, find a ledge you could recognise from the other side. How many samples would it take to keep that ledge? Attach this script to a Node. Keep the sampling grid fixed at 64 intervals and double the field scale from 13.5 to 27. Predict which feature gets fewer samples across it.
 
+<!-- student-code:cave_sampling.gd -->
 ```gdscript
-@export var noise_scale: float = 13.5
-@export var chunk_scale: float = 300.0
-@export var iso_level: float = 0.85
+extends Node
+
+@export_range(1.0, 32.0, 0.5) var noise_scale: float = 13.5
+@export_range(1.0, 600.0, 1.0) var chunk_scale: float = 300.0
+@export var noise_offset := Vector3.ZERO
 
 func sample_pos(world_pos: Vector3) -> Vector3:
     return (world_pos + noise_offset) * noise_scale / chunk_scale
+
+func _ready() -> void:
+    var sample_spacing := chunk_scale / 64.0
+    var advance := sample_pos(Vector3.RIGHT * sample_spacing).x - sample_pos(Vector3.ZERO).x
+    var field_unit := sample_spacing / advance
+    print("Metres per field unit: %.2f, grid intervals per unit: %.2f" %
+        [field_unit, field_unit / sample_spacing])
 ```
 
-13.5 over 300 metres is 0.045 per metre, so the first octave spans about 22 m. Noise has no size of its own. This division is where the cave gets one.
+One field unit spans 22.22 metres at the starting setting. It gets 4.74 grid intervals, then 2.37 when the scale doubles. These numbers describe the sampling budget. A noise peak can be narrower than one field unit.
 
 Sum ridged octaves.
 
@@ -74,7 +82,7 @@ func get_params_array():
     return params
 ```
 
-Octave k spans about 22 m / 2^k, and the lattice below samples every 4.69 m. Past the second octave the detail is computed and thrown away by the grid that reads it.
+At the starting setting, each octave halves the nominal scale from 22.22 m to 11.11 m to 5.56 m. The lattice below samples every 4.69 m. By that third reading, finer detail can disappear between samples or reappear as a misleading coarser pattern.
 
 Lay the lattice.
 
@@ -115,3 +123,78 @@ func _create_simple_cave_mesh() -> void:
 ```
 
 `marchingcave` sets `use_fallback = true`, so this runs and the shader never loads: a tube of rings around a winding line, normals turned inward. It reads as a cave and shares nothing with one. One surface was found in a field, the other was drawn, and the hall stands them side by side without saying which is which.
+
+
+## Build the two cave constructions side by side in 3D
+
+F156 places a scalar-field cave beside a tube built from rings around a winding centreline. Attach `field_vs_tube_3d.gd` to an empty `Node3D` to build both constructions next to each other: ridged noise sampled on a 12x12x12 lattice on the left, and an explicit `SurfaceTool` ring tube on the right.
+
+<!-- student-code:field_vs_tube_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_range(4.0, 28.0, 2.0) var field_scale := 13.5
+@export_range(3, 24, 1) var tube_sides := 12
+
+func _ready() -> void:
+    _build_field_cave(Vector3(-2.0, 0.0, 0.0))
+    _build_ring_tube(Vector3(2.0, 0.0, 0.0))
+
+func _build_field_cave(origin: Vector3) -> void:
+    var noise := FastNoiseLite.new()
+    noise.seed = 156
+    noise.frequency = field_scale / 60.0
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = Color(0.24, 0.54, 0.78)
+    var block := BoxMesh.new()
+    block.size = Vector3.ONE * 0.21
+    var n := 11
+    for ix in n:
+        for iy in n:
+            for iz in n:
+                var p := Vector3(ix - 5, iy - 5, iz - 5) * 0.22
+                var r := 1.0 - absf(noise.get_noise_3d(p.x, p.y, p.z))
+                var density := r * r - (p.y * 0.25)
+                if density > 0.56:
+                    var mi := MeshInstance3D.new()
+                    mi.mesh = block
+                    mi.material_override = mat
+                    mi.position = origin + p
+                    add_child(mi)
+
+func _build_ring_tube(origin: Vector3) -> void:
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var rings := 18
+    var ring_pts: Array[Array] = []
+    for r in rings + 1:
+        var t := float(r) / float(rings)
+        var center := Vector3(sin(t * TAU) * 0.35, cos(t * PI) * 0.20, (t - 0.5) * 2.4)
+        var radius := 0.55 + 0.18 * sin(t * TAU * 2.0)
+        var pts: Array[Vector3] = []
+        for s in tube_sides:
+            var a := float(s) / float(tube_sides) * TAU
+            pts.append(origin + center + Vector3(cos(a) * radius, sin(a) * radius, 0.0))
+        ring_pts.append(pts)
+    for r in rings:
+        for s in tube_sides:
+            var ns := (s + 1) % tube_sides
+            var a: Vector3 = ring_pts[r][s]
+            var b: Vector3 = ring_pts[r][ns]
+            var c: Vector3 = ring_pts[r + 1][ns]
+            var d: Vector3 = ring_pts[r + 1][s]
+            st.add_vertex(a); st.add_vertex(b); st.add_vertex(c)
+            st.add_vertex(a); st.add_vertex(c); st.add_vertex(d)
+    st.generate_normals()
+    var tube := MeshInstance3D.new()
+    tube.mesh = st.commit()
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = Color(0.84, 0.48, 0.26)
+    mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+    tube.material_override = mat
+    add_child(tube)
+```
+
+## Associative re-representation — smooth bore versus four-walled shaft
+
+Change `tube_sides` from `12` down to `4` (a square structural shaft) and `3` (a triangular tunnel), then double `field_scale` on the scalar-field specimen beside it. The explicit tube obeys your profile immediately everywhere along its spine because it was drawn from a cross-section; the field cave fragments and merges unpredictably because its boundary is discovered only where samples cross the level.
