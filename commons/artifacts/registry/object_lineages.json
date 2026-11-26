@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "extinguisher_evolution_tool": {
+      "lookup_name": "extinguisher_evolution_tool",
+      "scene": "res://commons/artifacts/fire_extinguisher/extinguisher_tool.tscn",
+      "class_name": "ExtinguisherTool",
+      "name": "Fire Extinguisher · Developmental Lineage Tool",
+      "description": "Evolving handheld fire extinguisher across Acts III and VII: in Forces (F052) it fires ballistic pink liquid under gravity, drag, and recoil that splashes and fades on walls and floors; in Isosurfaces (F152) it materialises Half-Life 2 Episode 3 style translucent frosted pink-aqua Marching Cubes foam with walkable Jolt collision; in Boolean Surfaces (F161) it adds subtractive (-radius) carving.",
+      "category": "developmental_object",
+      "lineage": "fire_extinguisher",
+      "tags": ["extinguisher", "forces", "isosurfaces", "boolean", "marching_cubes", "lineage"]
+    }
+  }
+}

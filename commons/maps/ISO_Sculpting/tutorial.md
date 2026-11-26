@@ -132,6 +132,10 @@ func _ready() -> void:
 
 First flip `erase_after_add` between `true` and `false`: the identical pair of strokes leaves a hollow scoop in one order and refills it into a domed bridge in the other. Then keep `erase_after_add = true` and switch `brush_shape` from `"sphere"` to `"box"`. Even with the exact same `smooth_union` width, a cubic brush leaves crisp flat cheek walls inside the cut while its added deposit rounds into fillets where it meets the two spherical seeds.
 
+## Object lineage · Fire Extinguisher (Stage 3: solidifying isosurface foam)
+
+Return to the fire extinguisher you first pressurized in Forces (`F052`), where its pink liquid splashed on walls and evaporated without leaving a body behind. Switch `extinguisher_jet` to `evolution_stage = "isosurface_foam"` (`commons/artifacts/fire_extinguisher/extinguisher_tool.gd`). Now every sprayed deposit feeds a positive smooth-union blob directly into the room's live Marching Cubes volume (`MarchingCubesSculpt.glsl`) and builds real trimesh collision — turning fleeting liquid into solid frosted pink-aqua ramps, bridges, and cover walls that can hold crates and walking bodies.
+
 <!-- @ -->
 
 The next room scales the same field-making idea towards terrain. Ask what additional relations a volume can describe beyond the single upper height of a conventional landscape.

@@ -1,0 +1,119 @@
+{
+  "schema": "ada.object-lineages/1",
+  "principle": "Objects do not stay static props across 214 floors. Each sequence equips familiar physical objects from Act I Primitives with new algorithmic organs (Section 8.4 Associative Re-Representation + Author as Producer), turning passive geometry into playable spatial instruments.",
+  "lineages": [
+    {
+      "id": "fire_extinguisher",
+      "name": "Fire Extinguisher",
+      "origin_formula": "fire_extinguisher = association(config(cylinder))",
+      "origin_floor": 9,
+      "status": "LIVE_GODOT_4_6",
+      "stages": [
+        {
+          "stage": "primitive",
+          "act": "act-01",
+          "sequence": "primitives",
+          "floor": 9,
+          "map": "Primitives_Columns",
+          "artifact": "mod_fire_extinguisher",
+          "inventory_id": "extinguisher",
+          "capability": "Passive solid red cylinder with valve, handle, hose, and collider — stands, rolls, and occupies mass on a plinth."
+        },
+        {
+          "stage": "forces_liquid",
+          "act": "act-03",
+          "sequence": "forces",
+          "floor": 52,
+          "map": "Vectors_Act4a_KineticForces",
+          "artifact": "extinguisher_evolution_tool",
+          "inventory_id": "extinguisher_jet",
+          "capability": "Pressurized ballistic pink liquid jet under gravity, quadratic drag, and Newton's 3rd-law recoil — splashes glowing pink residue onto walls, floors, and props that evaporates and fades out over time (no solid form yet)."
+        },
+        {
+          "stage": "isosurface_foam",
+          "act": "act-07",
+          "sequence": "isosurfaces",
+          "floor": 152,
+          "map": "ISO_Sculpting",
+          "artifact": "extinguisher_evolution_tool",
+          "inventory_id": "extinguisher_jet",
+          "capability": "Half-Life 2 Episode 3 style solidifying volumetric foam — each sprayed deposit injects an opSmoothUnion SDF blob into a live GPU Marching Cubes scalar field (MarchingCubesSculpt.glsl), materialising translucent frosted pink-aqua ramps, bridges, cover shields, and climbing walls with real walkable Jolt collision."
+        },
+        {
+          "stage": "boolean_carve",
+          "act": "act-07",
+          "sequence": "boolean_surfaces",
+          "floor": 161,
+          "map": "Boolean_Verbs",
+          "artifact": "extinguisher_evolution_tool",
+          "inventory_id": "extinguisher_jet",
+          "capability": "Dual-mode nozzle adding sequential Boolean subtraction (-radius) to carve clean doorways, windows, and tunnels straight through solidified extinguisher foam."
+        },
+        {
+          "stage": "smart_world_tool",
+          "act": "act-08",
+          "sequence": "primitives_return",
+          "floor": 213,
+          "map": "Primitives_Prefab_Test",
+          "artifact": "extinguisher_evolution_tool",
+          "inventory_id": "extinguisher_jet",
+          "capability": "Serializes sprayed foam blobs (Array[Vector4]) into Small Smart Worlds (.world.json) so humans and QFEP agents can co-author solid foam bridges and patch broken Markov blankets."
+        }
+      ]
+    },
+    {
+      "id": "door_wedge",
+      "name": "Door Wedge",
+      "origin_formula": "door_stop = association(config(wedge))",
+      "origin_floor": 6,
+      "status": "PLANNED_LINEAGE",
+      "stages": [
+        { "stage": "primitive", "act": "act-01", "sequence": "primitives", "floor": 6, "capability": "Static inclined prism collected in Act I (carried 207 floors in Book Zero)." },
+        { "stage": "friction_ramp", "act": "act-03", "sequence": "forces", "floor": 52, "capability": "Inclined plane & contact-friction wedge — sliding threshold and mechanical advantage." },
+        { "stage": "tiling_key", "act": "act-02", "sequence": "tiling", "floor": 40, "capability": "Repeating tessellation unit that locks angled spans." },
+        { "stage": "jamb_gauge", "act": "act-08", "sequence": "primitives_return", "floor": 212, "capability": "Threshold & doorway-width adjuster (moving the jamb instead of rotating the carried load)." }
+      ]
+    },
+    {
+      "id": "wooden_crate",
+      "name": "Wooden Crate / Box",
+      "origin_formula": "wooden_box = association(cube)",
+      "origin_floor": 4,
+      "status": "PLANNED_LINEAGE",
+      "stages": [
+        { "stage": "primitive", "act": "act-01", "sequence": "primitives", "floor": 4, "capability": "Unit solid cube with six flat faces." },
+        { "stage": "rigid_stack", "act": "act-03", "sequence": "forces", "floor": 56, "capability": "Flat-face load-bearing stackability vs. rolling spheres under Jolt gravity." },
+        { "stage": "voxel_cell", "act": "act-05", "sequence": "noise", "floor": 95, "capability": "Binary occupancy cell & cellular automaton site." },
+        { "stage": "boolean_room", "act": "act-07", "sequence": "boolean_surfaces", "floor": 162, "capability": "Carved hollow shell turning a solid box into an inhabitable cavity." },
+        { "stage": "packing_vessel", "act": "act-08", "sequence": "primitives_return", "floor": 212, "capability": "Four-bay arrival crate holding bodies until straps are opened." }
+      ]
+    },
+    {
+      "id": "tape_roll",
+      "name": "Printed Tape Roll",
+      "origin_formula": "tape = association(strip)",
+      "origin_floor": 9,
+      "status": "ACTIVE_LINEAGE",
+      "stages": [
+        { "stage": "ink_strip", "act": "act-01", "sequence": "primitives", "floor": 9, "capability": "Authored ink label pressed to concrete." },
+        { "stage": "pigment_band", "act": "act-02", "sequence": "color", "floor": 31, "capability": "Chromatic boundary and hazard striping." },
+        { "stage": "graph_sightline", "act": "act-07", "sequence": "graphtheory", "floor": 171, "capability": "Spanning edge & eye-height sightline cord between seats (F204)." },
+        { "stage": "physical_binder", "act": "act-08", "sequence": "primitives_return", "floor": 213, "capability": "Printed continuous TEXT TAPE with bind_objects=true joining physical bodies and marking landings." }
+      ]
+    },
+    {
+      "id": "the_ball",
+      "name": "The Ball / Sphere",
+      "origin_formula": "point = sphere(radius)",
+      "origin_floor": 0,
+      "status": "ACTIVE_LINEAGE",
+      "stages": [
+        { "stage": "point_socket", "act": "act-01", "sequence": "primitives", "floor": 0, "capability": "Six-socket node & rolling body." },
+        { "stage": "pendulum_orbit", "act": "act-03", "sequence": "forces", "floor": 53, "capability": "Spring-attached bob and mutual-gravity orbiter." },
+        { "stage": "metaball_source", "act": "act-07", "sequence": "isosurfaces", "floor": 158, "capability": "Scalar influence kernel whose sum bridges into continuous fluid surfaces." },
+        { "stage": "swarm_agent", "act": "act-07", "sequence": "swarmintelligence", "floor": 164, "capability": "Local-rule boid / particle-swarm explorer." },
+        { "stage": "loss_probe", "act": "act-08", "sequence": "machinelearning", "floor": 180, "capability": "Rolling body vs. flat cube test on identical loss landscapes (1.2 cm vs 1.31 m)." }
+      ]
+    }
+  ]
+}

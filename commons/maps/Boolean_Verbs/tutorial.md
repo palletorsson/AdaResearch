@@ -115,5 +115,9 @@ func _ready() -> void:
 
 Keep `offset_x = 0.45` and switch `operand_b_shape` from `"sphere"` to `"rotated_box"` and `"cylinder"`. Watch `A MINUS B` and `B MINUS A` side by side: the exact same subtraction verb carves a smooth dome with a sphere, a sharp three-plane architectural notch with a rotated cube, and a through-slot with a cylinder. Notice also how the colour of every newly created cavity wall belongs to the *cutter*, not the host block.
 
+## Object lineage · Fire Extinguisher (Stage 4: boolean carve nozzle)
+
+Switch your `extinguisher_jet` inventory knob from `isosurface_foam` to `boolean_carve`. Instead of adding positive smooth-union blobs (`+radius`), the exact same nozzle now injects sequential subtraction (`-radius`) into the solidified foam field, carving clean doorways, sightlines, and tunnels straight through the ramps and walls you sprayed in `F152`.
+
 
 The next hall, **Boolean_Gallery**, lays out the hidden variants of these verbs. It asks whether a published ladder of values agrees with the code that builds it.

@@ -146,6 +146,10 @@ func _physics_process(delta: float) -> void:
 
 All three bodies begin at `y = 3.2 m` with `mass = 1.0 kg` and fall together through air until `y = 2.0 m`. Inside the liquid the broad plate brakes sharply while the narrow fin slices straight through. Drag is never just a number in the fluid — it is the shape a body presents against its own velocity.
 
+## Object lineage · Fire Extinguisher (Stage 2: fading pink liquid)
+
+In Act I (`F009`), the fire extinguisher was a passive cylinder (`mod_fire_extinguisher`). Here in Forces (`extinguisher_jet` in your inventory, `evolution_stage = "forces_liquid"`), it gains its first active organ: pulling the trigger fires ballistic pink droplets under gravity and quadratic drag while pushing back with Newton's third-law recoil. Wherever droplets strike walls or floors they leave glowing pink wet stains that evaporate over several seconds — pure momentum and fading residue, with no solid form yet. Keep watching this same extinguisher when you reach Isosurfaces (`F152`).
+
 
 ## Into the next room
 

@@ -10,12 +10,15 @@ extends Node
 const Items = preload("res://commons/player/inventory_items.gd")   # by path: a new class_name is not in the cache until the editor scans
 const KitStructure = preload("res://commons/artifacts/playground_kit/kit_structure.gd")
 const Carrier = preload("res://commons/player/inventory_carrier.gd")
+const Collision = preload("res://commons/player/inventory_collision.gd")
 const InstancerLib = preload("res://commons/player/inventory_instancer.gd")
+const DrawDot = preload("res://commons/primitives/point/draw_dot.gd")
 
 signal item_changed(id: String)
 signal config_changed(id: String, cfg: Dictionary)
 signal collected(id: String)
 
+var last_selected := "" # A recalls this after stowing.
 var current := ""                 # item id, "" = none
 var values: Dictionary = {}       # id -> {knob key: value}, over the item's defaults
 var placed: Array[Node3D] = []
@@ -29,6 +32,9 @@ var notice := ""                  # one line for the HAND face: why the last tri
 var budget_override: Dictionary = {}   # a probe's budget instead of items.json's
 var stage_override: Dictionary = {}    # a probe's bench stage instead of workbench.json's
 var _instancer: Node3D = null
+var _preview_key := ""
+var _preview_extent := AABB()
+var _preview_shapes: Array[Dictionary] = []
 
 ## The tool the current item is, "" for a thing to place ("rubber": the trigger erases instead; "pin": it freezes or releases).
 func current_tool() -> String:
@@ -134,11 +140,19 @@ func erase_at(controller: Node3D, reach := 8.0, exclude: Array = []) -> bool:
 func _void() -> Node:
 	return get_tree().get_first_node_in_group("void_game") if is_inside_tree() else null
 var _hand_stamp := -1
-var _born: int = int(Time.get_unix_time_from_system()) - 1   # a hand.json older than this game is not applied unasked
 var _hand_path := ""
+var _hand_payload := ""
 var _since := 0.0
+const PREFAB_STOW_SECONDS := 15.0
+var _prefab_idle := 0.0
+var _prefab_selected := false
+
+func _ready() -> void:
+	# Remember the previous web selection without equipping it in this session.
+	_poll_hand(false)
 
 func _process(delta: float) -> void:
+	_tick_prefab_selection(delta)
 	if not placed.is_empty():_follow_floors()
 	if keep_path != "":
 		_keep_since += delta
@@ -147,18 +161,24 @@ func _process(delta: float) -> void:
 	_since += delta
 	if _since < 1.0:return
 	_since = 0.0
-	var path := Items.hand_path();var stamp := FileAccess.get_modified_time(path)
-	# first sight of a file written BEFORE this game started: its stamp is noted, its content is old news
-	# (the choice made in VR stands); one written since - the page's SEND TO VR, the headset's copy - lands,
-	# as does any change from here on
-	if _hand_path == "" and stamp != 0 and stamp < _born:_hand_path = path;_hand_stamp = stamp;return
-	if path != _hand_path or (stamp != 0 and stamp != _hand_stamp):_read_hand()
+	_poll_hand()
+
+func _poll_hand(apply_change := true) -> void:
+	var path := Items.hand_path()
+	var stamp := FileAccess.get_modified_time(path)
+	# Compare contents as well, since timestamps have only second precision.
+	var payload := FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
+	var falling_back := _hand_path == Items.HAND_USER and path == Items.HAND_RES
+	var changed := path != _hand_path or stamp != _hand_stamp or payload != _hand_payload
+	_hand_path = path
+	_hand_stamp = stamp
+	_hand_payload = payload
+	if apply_change and changed and not falling_back and not payload.is_empty():
+		_read_hand(payload)
 
 ## The web page's hand: {item, config: {id: {...}}}; an unknown or locked item is left alone.
-func _read_hand() -> void:
-	_hand_path = Items.hand_path();_hand_stamp = FileAccess.get_modified_time(_hand_path)
-	if not FileAccess.file_exists(_hand_path):return
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(_hand_path))
+func _read_hand(payload: String) -> void:
+	var data: Variant = JSON.parse_string(payload)
 	if not data is Dictionary:return
 	var cfgs: Variant = data.get("config", {})
 	if cfgs is Dictionary:
@@ -170,7 +190,7 @@ func _read_hand() -> void:
 				_apply_worn(str(id))
 	var want := str(data.get("item", current))
 	if want != current and (want == "" or (not Items.item(want).is_empty() and Items.unlocked(Items.item(want), lab, _void()))):
-		current = want;item_changed.emit(current)
+		_select_current(want)
 
 ## The items as the panel lists them.
 func available() -> Array:
@@ -182,8 +202,28 @@ func available() -> Array:
 
 func set_current(id: String) -> void:
 	if id != "" and (Items.item(id).is_empty() or not Items.unlocked(Items.item(id), lab, _void())):return
+	_select_current(id)
+
+func _select_current(id: String) -> void:
+	renew_prefab_selection()
+	if id != "":last_selected = id
+	var item := Items.item(id) if id != "" else {}
+	_prefab_selected = not item.is_empty() and str(item.get("tool", "")) == "" and str(item.get("mount", "")) != "worn"
 	if id == current:return
 	current = id;notice = "";item_changed.emit(current)
+
+func activate_last() -> String:
+	if last_selected != "":set_current(last_selected)
+	return current
+
+func renew_prefab_selection() -> void:
+	_prefab_idle = 0.0
+
+func _tick_prefab_selection(delta: float) -> void:
+	if not _prefab_selected or is_instance_valid(lifted):return
+	_prefab_idle += delta
+	if _prefab_idle >= PREFAB_STOW_SECONDS:
+		set_current("")
 
 # ── THE BELT (Palle, 2026-11-04: "one thumbstick down, we can choose between the different prefabs") ─────────────
 
@@ -199,8 +239,7 @@ func belt() -> Array:
 func cycle(d := 1) -> String:
 	var b := belt()
 	var i: int = b.find(current)
-	current = str(b[posmod((i if i >= 0 else 0) + d, b.size())]);notice = ""
-	item_changed.emit(current)
+	_select_current(str(b[posmod((i if i >= 0 else 0) + d, b.size())]))
 	return current
 
 ## PICKED UP = COLLECTED: the example's item goes on the belt and into the hand at once, its miniature over the
@@ -208,9 +247,39 @@ func cycle(d := 1) -> String:
 func collect(id: String) -> bool:
 	if Items.item(id).is_empty():return false
 	var fresh := Items.collect(id)
-	if current != id:current = id;item_changed.emit(current)
+	_select_current(id)
 	notice = "";collected.emit(id)
 	return fresh
+
+var _tape_station: WeakRef
+
+func equip_tape(roll: Node) -> void:
+	var cfg: Dictionary = values.get("tape", {}).duplicate()
+	cfg.merge({"kind": roll.kind, "tape": roll.tape, "bind_objects": roll.bind_objects,
+		"freehand_draw": true, "leg": roll.leg if roll.leg > 0.0 else 0.3,
+		"reach": roll.reach, "max_span": roll.max_span, "drag_tick": roll.drag_tick,
+		"print": "floor", "unlimited": true}, true)
+	_tape_station = weakref(roll.get_parent())
+	values["tape"] = cfg
+	_apply_worn("tape")
+	collect("tape")
+	config_changed.emit("tape", config_for("tape"))
+
+func _record_tape_strip(strip: Node3D) -> void:
+	var station: Node = _tape_station.get_ref() if _tape_station != null else null
+	if is_instance_valid(station) and station.has_method("record_strip"):station.record_strip(strip)
+
+func drawing_tool() -> bool:
+	return current_tool() in ["spray", "trace_pen", "trace_bead", "extinguisher_jet"]
+
+func equip_trace_bead(bead: Node3D) -> void:
+	values["trace_bead"] = {
+		"resolution": str(int(bead.resolution_mm)),
+		"grain": str(bead.min_segment_distance),
+		"ink": bead.ink,
+	}
+	collect("trace_bead")
+	_publish_config("trace_bead")
 
 ## The display name of an item, or "empty hand".
 func name_of(id: String) -> String:
@@ -227,11 +296,13 @@ var lifted: Node3D = null
 var yaw_offset := 0.0
 
 func _turned(basis: Basis, square: bool) -> Basis:
+	if load("res://commons/player/badge_verbs.gd").locked("rotate", false): return basis   # BADGE COINS (2026-11-17): ROTATE is locked until its coin is collected
 	var t: float = snappedf(yaw_offset, 90.0) if square else yaw_offset
 	return Basis(Vector3.UP, deg_to_rad(t)) * basis if absf(t) > .01 else basis
 
 ## The placed thing the controller points at is lifted; false (with a notice) if it is not the hand's.
 func lift_pointed(controller: Node3D, reach := 8.0, exclude: Array = []) -> bool:
+	if load("res://commons/player/badge_verbs.gd").locked("pick"): return false   # BADGE COINS (2026-11-17): PICK is locked until its coin is collected (a tap still places onto it)
 	var n: Node = pointed_own(controller, reach, exclude)
 	if n == null or n.get("paid_length") != null:return false   # tape keeps its own grip and undo
 	if not n is Node3D:return false
@@ -249,7 +320,14 @@ func lift_pointed(controller: Node3D, reach := 8.0, exclude: Array = []) -> bool
 ## Where the lifted thing would land now, by its own item's rule.
 func lifted_placement(controller: Node3D, reach := 8.0, exclude: Array = []) -> Dictionary:
 	if not is_instance_valid(lifted):lifted = null;return {"ok": false, "reason": "nothing lifted"}
-	return placement_at(controller, reach, exclude, str(lifted.get_meta("inv_item", "")))
+	var at := placement_at(controller, reach, exclude, str(lifted.get_meta("inv_item", "")))
+	if at.ok and at.floor_drop and lifted is Carrier:
+		at.xform = floor_contact_pose(at, lifted.collider_extent)
+		if not lifted.placement_clear(at.xform, exclude):
+			at.ok = false
+			at.reason = "needs more clearance"
+	if at.ok and lifted.has_meta("badge_nudge"): at.xform.origin += Vector3(lifted.get_meta("badge_nudge"))   # BADGE COINS (2026-11-17): TRANSLATE's push / pull on a lifted thing (badge_verbs.gd)
+	return at
 
 ## The lifted thing set down where the controller points (its collisions back, settled or hung as when it was made).
 func set_down(controller: Node3D, reach := 8.0, exclude: Array = []) -> bool:
@@ -258,7 +336,8 @@ func set_down(controller: Node3D, reach := 8.0, exclude: Array = []) -> bool:
 	if not at.ok:notice = str(at.reason);return false
 	var n: Node3D = lifted;lifted = null
 	n.global_transform = at.xform
-	_set_down_on(n, at)
+	if not at.floor_drop:
+		_set_down_on(n, at)
 	var layers: Dictionary = n.get_meta("inv_lift_layers", {})
 	for c in _bodies_of(n):
 		if c is CollisionObject3D and layers.has(c.get_instance_id()):(c as CollisionObject3D).collision_layer = layers[c.get_instance_id()][0];(c as CollisionObject3D).collision_mask = layers[c.get_instance_id()][1]
@@ -268,7 +347,10 @@ func set_down(controller: Node3D, reach := 8.0, exclude: Array = []) -> bool:
 	else:
 		unpin_node(n)
 		if n.has_method("settle"):n.settle()
+	if at.floor_drop and n is RigidBody3D:
+		PhysicsServer3D.body_set_state(n.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, n.global_transform)
 	if at.on_grid and not at.hang:n.global_position = Vector3(at.point.x, n.global_position.y, at.point.z)
+	renew_prefab_selection()
 	notice = "";return true
 
 static func _bodies_of(n: Node) -> Array:
@@ -294,20 +376,19 @@ func cancel_lift() -> void:
 	placed.erase(n);n.queue_free()
 
 func set_knob(key: String, value: Variant) -> void:
-	if current == "":return
-	if not values.has(current):values[current] = {}
-	values[current][key] = value
-	var cfg := config_for(current);config_changed.emit(current, cfg)
-	if is_instance_valid(held) and held.has_method("apply_config"):held.apply_config(cfg)
-	_apply_worn(current)
+	set_knob_for(current, key, value)
 
 ## A knob of an item that is not the one in the hand (the prism's TAPE face dresses the roll whatever is held).
 func set_knob_for(id: String, key: String, value: Variant) -> void:
 	if Items.item(id).is_empty():return
 	if not values.has(id):values[id] = {}
 	values[id][key] = value
-	config_changed.emit(id, config_for(id))
-	if id == current and is_instance_valid(held) and held.has_method("apply_config"):held.apply_config(config_for(id))
+	_publish_config(id)
+
+func _publish_config(id: String) -> void:
+	var cfg := config_for(id)
+	config_changed.emit(id, cfg)
+	if id == current and is_instance_valid(held) and held.has_method("apply_config"):held.apply_config(cfg)
 	_apply_worn(id)
 
 ## The node worn for an item whether or not it is the current one (the tape's roll keeps its strips and metres).
@@ -327,10 +408,10 @@ func _apply_worn(id: String) -> void:
 ## MINIATURE of itself over the back of the hand (Palle, 2026-10-29: "the current object must be a small
 ## version of the original") - the trigger makes the full-size one. Everything else is put away. `controller`
 ## null puts all away (the bracelet out of PLACE, or dropped). Returns the node now worn, or null.
-func sync_worn(controller: Node3D) -> Node3D:
+func sync_worn(controller: Node3D, wrist_display: Node3D = null) -> Node3D:
 	var it := Items.item(current)
 	var want: bool = controller != null and not it.is_empty() and str(it.get("mount", "")) == "worn" and str(it.get("coming", "")) == ""
-	_sync_mini(controller if not want else null)
+	_sync_mini(wrist_display if controller != null and wrist_display != null else (controller if not want else null))
 	for id in _worn:
 		var n: Node = _worn[id]
 		if is_instance_valid(n) and not (want and str(id) == current) and n.has_method("put_away"):n.put_away()
@@ -345,13 +426,15 @@ func sync_worn(controller: Node3D) -> Node3D:
 		for k in cfg:n.set_meta("config_%s" % str(k), cfg[k])
 		if n.has_method("apply_grid_config"):n.apply_grid_config(cfg)
 		n.name = "Worn_" + current;_worn[current] = n
-	n.wear(controller, float(it.get("scale", 0.4)))   # wear() parents it under the controller
+		if current == "tape":n.tape_placed.connect(_record_tape_strip)
+	n.wear(controller, float(it.get("scale", 0.4)), wrist_display == null)
 	return n
 
 ## The miniature over the hand: made from the item's own scene, scaled to MINI on its longest side, its physics and pickup off, out of every group (a tiny ball must not join the support graph).
 func _sync_mini(controller: Node3D) -> void:
 	var it := Items.item(current)
-	var want: bool = controller != null and not it.is_empty() and str(it.get("coming", "")) == "" and str(it.get("mount", "")) != "worn"
+	var want: bool = controller != null and not it.is_empty() and str(it.get("coming", "")) == "" \
+		and (str(it.get("mount", "")) != "worn" or controller.has_meta("inventory_wrist") or controller is not XRController3D)
 	if not want or current != _mini_id or not is_instance_valid(_mini) or _mini.get_parent() != controller:
 		if is_instance_valid(_mini):_mini.get_parent().remove_child(_mini);_mini.queue_free()
 		_mini = null;_mini_id = ""
@@ -360,14 +443,70 @@ func _sync_mini(controller: Node3D) -> void:
 	var n: Node3D = make_mini(current, MINI)
 	if n == null:return
 	controller.add_child(n)
-	n.position = Vector3(0, .05, .09)
+	if controller.has_meta("inventory_wrist"):
+		_fit_wrist_mini(n)
+	else:
+		n.position = Vector3(0, .05, .09)
 	_mini = n;_mini_id = current
+
+func _fit_wrist_mini(model: Node3D) -> void:
+	var visuals := model.find_children("*","GeometryInstance3D",true,false)
+	if model is GeometryInstance3D: visuals.push_front(model)
+	var bounds := AABB()
+	var has_bounds := false
+	for visual in visuals:
+		if not visual.visible: continue
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if not (visual is MeshInstance3D or visual is MultiMeshInstance3D): continue
+		var box: AABB = visual.get_aabb()
+		if box.size.is_zero_approx(): continue
+		box = (model.global_transform.affine_inverse()*visual.global_transform)*box
+		bounds = bounds.merge(box) if has_bounds else box
+		has_bounds = true
+	if not has_bounds:
+		model.position.y = 0.015
+		return
+	# Catalogue dimensions describe placement. The model itself can be
+	# built at a very different scale, and its pivot may be off centre.
+	var side := maxf(bounds.size.x,maxf(bounds.size.y,bounds.size.z))
+	var factor := 0.057/maxf(side,0.001)
+	var centre := bounds.get_center()
+	model.scale = Vector3.ONE*factor
+	model.position = -Vector3(centre.x,bounds.position.y,centre.z)*factor
 
 ## A miniature of any item: its own scene with its config, scaled so its longest side is `longest`, inert (no physics,
 ## no pickup, out of every group - a tiny ball must not join the support graph). Not parented. Null if it cannot be made.
 func make_mini(id: String, longest: float) -> Node3D:
 	var it := Items.item(id)
 	if it.is_empty():return null
+	if str(it.get("tool", "")) == "trace_bead":
+		var colour := DrawDot._ink_color(str(config_for(id).get("ink", "magenta")))
+		var bead := DrawDot.bead_visual(colour)
+		bead.name = "Mini_" + id
+		bead.scale = Vector3.ONE * (longest / 0.084)
+		return bead
+	if str(it.get("tool", "")) == "trace_pen":
+		var pen := Node3D.new()
+		pen.name = "Mini_" + id
+		preload("res://commons/context/drawingboard/inventory_trace_pen.gd").build_visuals(pen)
+		pen.scale = Vector3.ONE*(longest/0.136)
+		return pen
+	if str(it.get("tool", "")) == "spray":
+		var swatch := Node3D.new()
+		swatch.name = "Mini_" + id
+		var colour := Color.from_string(str(config_for(id).get("pigment", "")), Color("f21876"))
+		preload("res://commons/context/drawingboard/spray_can.gd").build_visuals(swatch, colour)
+		swatch.scale = Vector3.ONE * (longest/0.302)
+		return swatch
+	if str(it.get("tool", "")) == "extinguisher_jet":
+		var mini_ext := Node3D.new()
+		mini_ext.name = "Mini_" + id
+		var cfg := config_for(id)
+		preload("res://commons/artifacts/fire_extinguisher/extinguisher_tool.gd").build_visuals(
+			mini_ext, str(cfg.get("evolution_stage", "forces_liquid")), str(cfg.get("pigment", "ff2e93"))
+		)
+		mini_ext.scale = Vector3.ONE * (longest / 0.44)
+		return mini_ext
 	var path := Items.scene_for(str(it.get("token", "")))
 	if path == "" or not ResourceLoader.exists(path):return null
 	var n: Node = (load(path) as PackedScene).instantiate()
@@ -379,6 +518,10 @@ func make_mini(id: String, longest: float) -> Node3D:
 	# inert before it enters the tree: a pickable's _ready must not register it anywhere first
 	_make_inert(n)
 	n.ready.connect(func():_make_inert(n), CONNECT_ONE_SHOT)   # what its _ready built, inert too
+	if str(it.get("mount", "")) == "worn":
+		n.ready.connect(func():
+			var label := n.get_node_or_null("RollReadout") as Label3D
+			if label != null:label.hide(), CONNECT_ONE_SHOT)
 	var size: Array = it.get("size", [0.1, 0.1, 0.1]);var side: float = maxf(maxf(float(size[0]), float(size[1])), float(size[2]))
 	(n as Node3D).scale = Vector3.ONE * (longest / maxf(side, .01))   # the item's own scale is for the real thing, not the miniature
 	return n
@@ -429,7 +572,7 @@ func config_for(id: String) -> Dictionary:
 ## Make the current item at a transform (the hand's, or in front of a desktop camera) and return it, or null.
 ## Make an item at a transform and return it, or null: the one in the hand with the hand's knobs, or - a kept thing
 ## stood again - `for_id` with the config it was made with (`cfg_over`), outside the budget it already paid.
-func spawn_at(xform: Transform3D, for_id := "", cfg_over: Dictionary = {}) -> Node3D:
+func spawn_at(xform: Transform3D, for_id := "", cfg_over: Dictionary = {}, contact: Dictionary = {}, exclude: Array = []) -> Node3D:
 	var iid: String = for_id if for_id != "" else current
 	var restoring: bool = for_id != ""
 	if iid == "":return null
@@ -451,6 +594,13 @@ func spawn_at(xform: Transform3D, for_id := "", cfg_over: Dictionary = {}) -> No
 		get_tree().current_scene.add_child(carrier);carrier.global_transform = xform
 		if not carrier.build(it, cfg):carrier.queue_free();return null
 		carrier.pitch = pitch()   # the bench's grid for the sand-block rule
+		if contact.get("floor_drop", false):
+			xform = floor_contact_pose(contact, carrier.collider_extent)
+			if not carrier.placement_clear(xform, exclude):
+				notice = "needs more clearance"
+				carrier.get_parent().remove_child(carrier)
+				carrier.queue_free()
+				return null
 		node = carrier
 	if node.get_parent() == null:get_tree().current_scene.add_child(node)
 	node.global_transform = xform
@@ -524,6 +674,7 @@ func kept_rows() -> Array:
 		rows.append({"item": str(n.get_meta("inv_item")), "config": n.get_meta("inv_cfg", {}), "basis": flat,
 			"at": [snappedf(t.origin.x, .001), snappedf(t.origin.y, .001), snappedf(t.origin.z, .001)],
 			"frozen": bool(n.get_meta("inv_slept")) if n.has_meta("inv_slept") else bool(n.get("freeze")), "how": str(n.get("how")) if n.get("how") != null else "", "pinned": bool(n.get("pinned"))})
+		if n.has_meta("inv_scale"): rows[-1]["scale"] = snappedf(float(n.get_meta("inv_scale")), .0001)   # BADGE COINS (2026-11-17): SCALE's size, kept (badge_verbs.gd)
 	return rows
 
 ## Written if it changed since the last write (tmp + rename). Returns true when written.
@@ -556,13 +707,22 @@ func restore_kept() -> int:
 		var cfg: Dictionary = row.get("config", {}) if row.get("config") is Dictionary else {}
 		var n: Node3D = spawn_at(t, str(row.item), cfg)
 		if n == null:continue
+		if row.has("scale"): load("res://commons/player/badge_verbs.gd").apply_scale(n, float(row.scale), false)   # BADGE COINS (2026-11-17): stood again at the size it was left
 		made += 1
 		if n is RigidBody3D:
 			var rb := n as RigidBody3D
 			rb.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC;rb.linear_velocity = Vector3.ZERO;rb.angular_velocity = Vector3.ZERO;rb.freeze = true
 			if n.get("how") != null:n.set("how", str(row.get("how", "")))
 			if n.get("pinned") != null:n.set("pinned", bool(row.get("pinned", false)))
-			if not bool(row.get("frozen", false)):n.set_meta("inv_wake", true)   # a body again when its floor is there
+			var old_stock: bool = (
+				n is Carrier and Items.needs_floor_contact(n.item)
+				and str(row.get("how", "")) in ["floor", "stay"]
+				and not bool(row.get("pinned", false))
+			)
+			if old_stock:
+				rb.set_meta("inv_wake_reach", maxf(.15, n.extent.size.y * .5 + .10))
+			if old_stock or not bool(row.get("frozen", false)):
+				rb.set_meta("inv_wake", true)   # a body again when its floor is there
 	_kept = JSON.stringify({"version": 1, "placed": kept_rows()}, "  ")   # as restored: nothing new to write
 	return made
 
@@ -608,15 +768,33 @@ func _wake_kept() -> void:
 	var space := get_viewport().world_3d.direct_space_state
 	for n in placed:
 		if not is_instance_valid(n) or not n.has_meta("inv_wake") or not n is RigidBody3D:continue
+		if n.has_meta("inv_slept"):continue
 		var ext: Variant = n.get("extent")
-		var low: float = (n.global_transform * (ext as AABB).position).y if ext is AABB else n.global_position.y
-		var from := Vector3(n.global_position.x, low + .05, n.global_position.z)
-		var q := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * .15, 1, [(n as RigidBody3D).get_rid()])
+		if n is Carrier and Items.needs_floor_contact(n.item):
+			ext = n.collider_extent
+		var bounds: AABB = n.global_transform * ext if ext is AABB else AABB(n.global_position, Vector3.ZERO)
+		var from := bounds.get_center()
+		from.y = bounds.position.y + .05
+		var reach := float(n.get_meta("inv_wake_reach", .15))
+		var ignored: Array[RID] = n._own_rids() if n is Carrier else [(n as RigidBody3D).get_rid()]
+		var q := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * reach, 1, ignored)
 		if space.intersect_ray(q).is_empty():continue
-		n.remove_meta("inv_wake");unpin_node(n)
+		n.remove_meta("inv_wake")
+		n.remove_meta("inv_wake_reach")
+		unpin_node(n)
 
 const SURFACES := 0xFFFFFFFF & ~((1 << 17) | (1 << 19))   # all solid bodies but the avatar and the collision hands
 const HANG_REACH := 2.0   # pointing at nothing: the thing hangs this far along the wand (Garry's Mod's frozen prop in the air)
+const FLOOR_DROP_GAP := .02
+
+## Put the bottom of the full-size collision envelope just above the aimed surface.
+static func floor_contact_pose(at: Dictionary, bounds: AABB) -> Transform3D:
+	var pose: Transform3D = at.xform
+	var normal: Vector3 = at.hit.normal
+	var local_normal := pose.basis.transposed() * normal
+	var low := local_normal.dot(bounds.get_center()) - local_normal.abs().dot(bounds.size * .5)
+	pose.origin = at.point + Vector3.UP * ((FLOOR_DROP_GAP - low) / normal.y)
+	return pose
 
 ## Frozen where it is - a carrier by its pin, any other body (a plank) by its freeze.
 static func pin_node(n: Node) -> void:
@@ -658,21 +836,26 @@ static func _facing(controller: Node3D, at: Vector3, square := false) -> Basis:
 ## The ghost asks every frame, the trigger once; one rule. Not ok: `reason` says why (the notice's words).
 func placement_at(controller: Node3D, reach := 8.0, exclude: Array = [], for_id := "") -> Dictionary:
 	var iid: String = for_id if for_id != "" else current   # a lifted thing asks with its own item
-	var out := {"ok": false, "reason": "", "hit": {}, "xform": Transform3D(), "on_grid": false, "point": Vector3.ZERO, "hang": false}
+	var out := {"ok": false, "reason": "", "hit": {}, "xform": Transform3D(), "on_grid": false, "point": Vector3.ZERO, "hang": false, "floor_drop": false}
 	if iid == "":out.reason = "nothing in the hand";return out
 	var it := Items.item(iid)
 	if it.is_empty() or str(it.get("coming", "")) != "":out.reason = "not here yet";return out
 	if str(it.get("tool", "")) != "":out.reason = "a tool is not placed";return out
+	var floor_contact := Items.needs_floor_contact(it)
 	var origin: Vector3 = controller.global_position;var dir: Vector3 = -controller.global_basis.z
-	var q := PhysicsRayQueryParameters3D.create(origin, origin + dir * reach, SURFACES)
+	var q := PhysicsRayQueryParameters3D.create(origin, origin + dir * reach, 1 if floor_contact else SURFACES)
 	q.exclude = exclude;q.hit_from_inside = false
 	var hit := get_viewport().world_3d.direct_space_state.intersect_ray(q)
 	var mount := str(it.get("mount", "any"));var cfg := config_for(iid)
 	if hit.is_empty():
+		if _void() != null:
+			out.reason = "open space: trigger launches the object"
+			return out
 		# FREE HANGING (the policy's rule 4, Garry's Mod's frozen prop in the air): pointing at nothing, the thing goes
 		# HANG_REACH along the wand - a grid thing to the nearest metre point in all three axes, to be frozen there (a
 		# floating platform); a loose thing falls from there. The kit's ball and rod ("hang": false) have rules of
 		# their own and come into the hand instead, as before; a wall thing still needs its wall.
+		if floor_contact:out.reason = "point at the floor or a solid top";return out
 		if not bool(it.get("hang", true)):out.reason = "point at a floor or a wall";return out
 		if mount == "wall":out.reason = str(it.get("name", iid)) + " needs a wall";return out
 		var where_h: Vector3 = origin + dir * HANG_REACH
@@ -684,6 +867,9 @@ func placement_at(controller: Node3D, reach := 8.0, exclude: Array = [], for_id 
 		if for_id == "" and not fits(iid):out.reason = notice;return out   # a moved thing is already paid for
 		out.ok = true;return out
 	out.hit = hit
+	if _void() != null and hit.collider.get_meta("inventory_no_place", false):
+		out.reason = "target: trigger launches the object"
+		return out
 	var n: Vector3 = hit.normal;var vertical: bool = absf(n.y) < 0.5
 	var size: Array = it.get("size", [0.3, 0.3, 0.3]);var scale_k: float = float(it.get("scale", 1.0))
 	var where: Vector3 = hit.position
@@ -705,20 +891,57 @@ func placement_at(controller: Node3D, reach := 8.0, exclude: Array = [], for_id 
 	if bool(it.get("gravity", true)) and not vertical:lift = maxf(lift, .06)   # above whatever is there, then the drop
 	out.xform = Transform3D(basis if vertical else _turned(basis, on_grid), where + n * lift);out.on_grid = on_grid;out.point = where
 	if mount == "wall" and not vertical:out.reason = str(it.get("name", iid)) + " needs a wall";return out
-	if mount == "floor" and vertical:out.reason = str(it.get("name", iid)) + " needs a floor";return out
+	if mount == "floor" and (vertical or (floor_contact and n.y <= .5)):out.reason = str(it.get("name", iid)) + " needs a floor";return out
+	out.floor_drop = floor_contact
 	if for_id == "" and not fits(iid):out.reason = notice;return out   # a moved thing is already paid for
 	out.ok = true;return out
+
+func placement_preview(controller: Node3D, reach: float, exclude: Array) -> Dictionary:
+	var at := placement_at(controller, reach, exclude)
+	if not at.ok or not at.floor_drop:
+		return at
+	var key := instance_key(current)
+	if key != _preview_key:
+		_preview_key = key
+		# Fit the same collider as the placed copy, once per selection/config, in an isolated world.
+		var fixture := SubViewport.new()
+		fixture.own_world_3d = true
+		fixture.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		fixture.process_mode = Node.PROCESS_MODE_DISABLED
+		add_child(fixture)
+		var carrier := Carrier.new()
+		fixture.add_child(carrier)
+		_preview_shapes.clear()
+		if carrier.build(Items.item(current), config_for(current)):
+			_preview_extent = carrier.collider_extent
+			_preview_shapes = carrier.placement_shapes()
+		remove_child(fixture)
+		fixture.queue_free()
+	if _preview_shapes.is_empty():
+		at.ok = false
+		at.reason = "could not make it"
+	else:
+		at.xform = floor_contact_pose(at, _preview_extent)
+		var ignored: Array[RID] = []
+		ignored.assign(exclude)
+		if not Collision.placement_clear(get_viewport().world_3d.direct_space_state, _preview_shapes, at.xform, ignored):
+			at.ok = false
+			at.reason = "needs more clearance"
+	return at
 
 func spawn_where_pointed(controller: Node3D, reach := 8.0, exclude: Array = []) -> Node3D:
 	var at := placement_at(controller, reach, exclude)
 	if not at.ok:notice = at.reason;return null
 	notice = ""
-	var node: Node3D = spawn_at(at.xform)
+	var node: Node3D = spawn_at(at.xform, "", {}, at, exclude)
 	if node == null:
 		if notice == "":notice = "could not make it"   # spawn_at's own reason stands
 		return null
 	var it_s := Items.item(current)
-	_set_down_on(node, at)
+	if at.floor_drop:
+		at.xform = node.global_transform
+	else:
+		_set_down_on(node, at)
 	if at.hang and (str(it_s.get("snap", "")) == "grid" or not bool(it_s.get("gravity", true))):
 		pin_node(node)   # hung in the air: a grid thing or one without gravity is frozen there; a loose thing falls from there
 	elif node.has_method("settle"):node.settle()
@@ -726,11 +949,13 @@ func spawn_where_pointed(controller: Node3D, reach := 8.0, exclude: Array = []) 
 	# the headset's log is the only instrument for "it lands somewhere else in VR" (Palle, 2026-10-30): one line per placement
 	var origin: Node = controller.get_parent() if controller.get_parent() is XROrigin3D else null
 	print("[inventory] placed %s hand=%s hit=%s at=%s now=%s parent=%s origin=%s origin_scale=%s world_scale=%.3f how=%s" % [current, controller.global_position, at.hit.get("position", null), at.xform.origin, node.global_position, str(node.get_parent().get_path()) if node.get_parent() else "-", (origin as Node3D).global_position if origin else "-", (origin as Node3D).scale if origin else "-", XRServer.world_scale, str(node.get("how"))])
-	call_deferred("_report_later", node, current)
+	call_deferred("_report_later", weakref(node), current)
+	renew_prefab_selection()
 	notice = "";return node
 
-func _report_later(node: Node3D, id: String) -> void:
+func _report_later(placed_ref: WeakRef, id: String) -> void:
 	await get_tree().physics_frame;await get_tree().physics_frame
+	var node := placed_ref.get_ref() as Node3D
 	if is_instance_valid(node) and node.is_inside_tree():print("[inventory] %s two physics frames on: now=%s frozen=%s" % [id, node.global_position, str(node.get("freeze"))])
 
 ## Make the current item in a controller's hand: picked up at once by that hand's pickup function; with no
