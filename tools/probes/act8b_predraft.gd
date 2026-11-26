@@ -13,6 +13,13 @@ extends SceneTree
 ## fifteen seconds at the arrival cost, and whether a body that keeps walking loses anything more. On the floor with
 ## the cave over the void: the plate that lays the last panel of its outer way. In the library: shaft A's glass
 ## landing, the south edge, and the corners of shaft B, the way down to the last floor.
+##
+## Two switches, read from the environment, keep a targeted run short:
+##   ACT8B_CORNER=0..4  in the library, only shaft B, starting at that corner (a fall ends the test, so one corner a run).
+##                      Found: only the south-east corner (12.2, 1.9) lands a body on the last floor with its charge whole.
+##   ACT8B_QUICK=1      on the floor with two reports, only its three plates (TELL A, TELL B, WHERE FROM?); on the floor
+##                      with the crawler, only the tour from a true landing (the crawler set back at its row position).
+## run_floor_probe.py empties the result folder before a run: copy what you want kept out of it first.
 
 const Items := preload("res://commons/player/inventory_items.gd")
 const WALKED := ["total-line", "guessing-walk", "drawn-tree", "worn-path", "signed-walk", "step-spiral", "offered-used", "asked-read-measured",
