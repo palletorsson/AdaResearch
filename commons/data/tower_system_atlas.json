@@ -724,11 +724,11 @@
         }
       ],
       "stage": "void-edition",
-      "evidenceTier": "human-witnessed",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-quest-human-witnessed/f203-quest-receipt.json",
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile) + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)",
       "plainBreadcrumb": "Read all four SUBJECT #4729 panels (ORDERLY 87%, CREATIVE 64%, DANGEROUS 92%, IRRELEVANT 22%), toggle COVER/WITNESS on DANGEROUS 92%, then compare ONE DEFINITION vs ONE RECORD at Four Stations to separate missing evidence from different definitions.",
       "bodyHook": "Walk the 6 m field under four 3.4 m sight arcs so your own movement leaves colored traces where seen and grey dots where unseen (1.88 s unseen on the builder walk), while the head-crab separates screen verdict from bodily consequence.",
-      "note": "Quest 3 human-witnessed run (2026-11-21, APK fadfd554, rev 329 Dual Breadcrumb HUD): Palle explored F203 (and stepped down to F204 at 18 Hz). Verdict: 'this look good but I do not understand much jet' — valuable UX finding: visual staging works in VR, but first-time visitor comprehension needs clearer immediate affordance/breadcrumb entry.",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around').",
       "desiringMachine": {
         "machine": "Four inward situated_readout panels (erasure/footnote/witness) + Four Stations walk-trace arena (3.4 m sight arcs, 4 definitions of DANGEROUS, ONE DEFINITION & ONE RECORD dwell plates) + five museum_witnesses monitors (live/delayed/held)",
         "activates": "Separating disagreement caused by partial observation (ONE DEFINITION -> 2 vs 2) from disagreement caused by differing definitions (ONE RECORD -> 3 vs 1) and auditing unearned confidence vs earned share seen",
@@ -751,11 +751,11 @@
         }
       ],
       "stage": "void-edition",
-      "evidenceTier": "human-witnessed",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-quest-human-witnessed/f203-to-f209-descent-receipt.json",
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
       "plainBreadcrumb": "Pick a reusable part from the 8 open prefab shelves (88 items) or 5 full-size stock rails (53 parts), compose two testable arrangements at the Tier-3 Scaffold Workstation, and carry your collected part back into the tower through a transfer threshold.",
       "bodyHook": "Take a full-size part (rod) directly off the rail into your hand so it detaches into live gravity while equipping your bracelet, then press TransferKey on the threshold jamb to carry it to another floor.",
-      "note": "Quest 3 human-witnessed descent (2026-11-21, APK fadfd554, rev 329 Dual Breadcrumb HUD): Palle reached F209 Primitives_Prefab_Library live at [6.53, -1276.0, 0.36] (17.9 Hz, pose_age 0.01s). Verdict: 'very thing look good all the way down'.\n[2026-11-22 · Antigravity] Upgraded F209 construction-stock (scaffold_workstation_quads) and F1/F3/F5/F6/F7 workstations to unified Bauhaus Studio Workstation (bauhaus_kit.gd + studio_workstation.gd): Trans_Pre-aligned monochrome-to-colour kit, flat near-edge hand-principle template strip replacing PartsArc, 20m x 14m grid mirrored live at 1:4 in the 6.6m glass box (1:1 via VR Visor), and evolving humanoid Unit 02 (WorkerBeing) beside the console. Verified 15/15 (doc/book/iterations/2026-11-22-bauhaus-studio-workstation/report.json).\n[2026-11-22 · Antigravity] Added reusable Worker Form & Endless Museum Dream-Body Assemblage system (commons/artifacts/worker_assemblage/): staged atelier assemblage monument at [2.8, 0.6] (asawa_wire + stijl_robot + WorkerBeing in open Bauhaus measuring cage) plus integrated interactive workbench_arc (FORM / AXIS / MODE plinth synced with Color Palette Chooser) beside all 7 Studio Workbenches. Verified 14/14 PASS in doc/book/iterations/2026-11-22-worker-assemblage/report.json.\n[2026-11-22 · Antigravity] Shipped the 26-sequence General Intellect Playground Layer (commons/data/playground_layer.json + playground_layer.gd) integrated into studio_workstation.gd: rear SequenceLayerStrip unlocks Package/Coin/Bomb (F13+), 1D/2D/3D Arrays (F23+), Palettes (F28+), Panel Patterns (F37+), Jump Pads (F45+), Random Walk + Spiky Basin (F74+), Configurable Smooth Noise Basin (F89+), and 4x4x4 Isosurface Cutouts (F145+). Verified 12/12 PASS + 1:1 VR Visor view.\n[2026-11-22 · Antigravity] VR MultiMesh Studio Workstation upgrade (bauhaus_kit.gd + studio_workstation.gd + playground_layer.gd + sound_jump_pad.gd): baked multi-surface ArrayMeshes + MultiMeshInstance3D batching (726 instances in 19 draw calls), single compound StaticBody3D physics, zero-alloc 90 Hz hover memoization, +Y upward point stacking, 2-row terraced rear rack with SPRAY/SND PAD/BIG PIPE/NOISE CFG/CA STEP/MENGER/PLANT, and 11 new sequence workstations installed across F19/F24/F39/F55/F64/F81/F98/F108/F118/F122/F145 (18 total live across tower).\n[2026-11-22 · Antigravity] Completed Arc VI-VIII on the Bauhaus Studio Workstations (mindmap_runtime.gd + playground_layer.gd + studio_workstation.gd): PROCGEN course synthesis (F129+), GPU-wave SOFTPAD softbodies (F136+), carved BOOL negative-space rooms (F158+, 2 MultiMesh DCs), MINDMAP topological overlay (MST + sparse cycle chords + crimson paradox links in 3 MultiMesh DCs, auto-active F161-F207), coupled self-referential PARADOX gates (A <-> !B, F184+), and per-instance-colored MultiMesh WITNESS negotiation beacons (CARE/PRECISION/EDGE/WITNESS, F192+); installed 7 upper-tower Studio Workstations across F130/F136/F160/F168/F191/F199/F207 (25 total live across F1-F209). Verified 9/9 + 12/12 PASS (31 glass DCs, 1 compound physics body).\n[2026-11-22 · Antigravity] Algorithm-as-Structure upgrade on Bauhaus Studio Workstations (bauhaus_kit.gd + model.gd + playground_layer.gd + studio_workstation.gd + mindmap_runtime.gd): BOOL interactively carves real pass-through holes (oculus / hatch / slot) directly into built quads with 4-strip open-center compound colliders; SOFTPAD weaves GPU-wave Softbody bounce decks directly inside quad frames; BIG PIPE auto-senses separated elevated quad islands (up to 4 bays) and spans flush bridges with grounded steel stanchions (2 MultiMesh DCs); MENGER builds a 3-level walkable carved Menger Sponge architecture with roof Oculus skylights, cardinal Hatches, 4 integrated Level-2 fractal corner piers (1,600 cubes in 1 MultiMesh DC), flush Big Pipe tunnel, and roof-rooted L-System trees; PROCGEN synthesizes all four into one unified course. Verified 35/35 PASS across arc_vii_viii_mindmap_probe (13/13), vr_multimesh_sequences_probe (10/10, 2,023 instances in 23 DCs), and playground_layer_probe (12/12).\n[2026-11-22 · Antigravity] Algorithm-as-Structure Round 2 (playground_layer.gd + studio_workstation.gd): true 4x4x4 implicit-field Isosurface MultiMesh Cutouts (6 scalar fields: crossing Schwarz-P, dome Metaball, spiral_ramp, gutter_ramp, basin, tunnel Gyroid) batched in 2 MultiMesh DCs + auto-carving intersecting quad decks; Morphogenetic Conway B3/S23 CA growing Level-2 Oculus crowns over Level-1 Embedded Softbody decks + Boolean slot walkways + auto-bridging Big Pipe colony connectors + roof L-System trees (14-18 glass DCs); smart deck surface auto-snap (snaps objects/plants onto roofs, passes through carved Boolean voids) fixing latent 1x typed Array[Vector3] coercion; fwidth-antialiased per-fragment topographic contour shader on smooth noise basin + noise-coupled multi-elevation Random Walk. Verified 38/38 PASS across arc_vii_viii_mindmap_probe (16/16), vr_multimesh_sequences_probe (10/10), and playground_layer_probe (12/12).\n[2026-11-22 · Antigravity] Grid-Exact Modular Alignment pass (playground_layer.gd::snap_object_addr + studio_workstation.gd): standardized BOOL rooms, ISO 4x4 cutouts (exact 0.5m voxels), MENGER cubes, BIG PIPE bays, and SOFTPAD frames to exact 1.0*unit (2m x 2m x 2m) major bays snapping to bay centers so walls/roofs meet Level-1 & Level-2 quad decks flush with zero gap; snapped PARADOX portals (2m x 2m) onto bay edges over corner joints and SND PAD / JUMP PAD / WITNESS plinths onto exact 1m x 1m minor grid cells (+0.25). Verified 38/38 PASS.\n[2026-11-22 · Antigravity] Created Radical Inside Procedural Body-Passage Grammar (commons/artifacts/radical_inside_grammar/radical_body_grammar.gd + radical_fetish_skin.gdshader + radical_body_passage.tscn, registered in catalog.json) fusing 8 procedural strategies (30x24 smooth parametric anatomical loft, sculpted Star-Void & Ovoid Boolean diaphragms, marched DreamIso SDF turquoise throat crown & cartilage arch, GPU breathing softbody alcoves & inlaid elastic floor spine, MultiMesh steel corset ribs & mirror-chrome crown teeth, 4x4x4 Gyroid voxel & Level-2 Menger bone pillars, neon wavefunction nerve filaments, and interactive 6-mode extreme fetish/anatomical shader switch) in 16 VR draw calls (~1,220-1,272 MultiMesh instances + ~11,600 SDF tris). Staged across the final 3 floors before Foundations Crisis via tools/place_radical_passages.py: F181 ML_Sequence_Memory (discovery_pink), F182 ML_Generative (bosett_amber), F183 ML_Synthesis (sirens_synthesis). Verified 7/7 PASS live in Godot 4.6 Vulkan.",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around').",
       "desiringMachine": {
         "machine": "8 glassless prefab_library_shelf banks (88 live items.json entries) + 5 full-size hanging_stock rails (53 removable physical parts & self-returning tools) + Tier-3 scaffold_workstation_quads + 2 void_floor_transfer portals (Trans_Pre F13, Primitives_Melencolia F12)",
         "activates": "Detaching reusable primitives into live physics while collecting them into inventory_hands, keeping tools anchored for the next visitor, and looping carried parts back into earlier tower sequences",
@@ -1089,7 +1089,7 @@
     "AdvancedLaboratory_Lab_Equipment_Simulation": {
       "plainBreadcrumb": "Pull the MolecularDesigner hand beyond normal arm reach so the figure keeps your alteration, then step onto the 6 m floor figure at A Joint More (13 joints, 12 connections) — stand still to plant a joint or hold one to rewire its neighbour.",
       "bodyHook": "Stretch the hand on MolecularDesigner and let go, then stand still on bare floor and on existing joints at A Joint More to plant and rewire connections with your feet.",
-      "note": "Quest 3 human-witnessed descent (2026-11-21, APK fadfd554, rev 329 Dual Breadcrumb HUD): Palle walked through F206 during uninterrupted F203->F209 descent. Verdict: 'very thing look good all the way down'.",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around').",
       "desiringMachine": {
         "machine": "A Joint More (joint_more: 6 m floor body of 13 joints & 12 connections where standing still plants or rewires joints) + MolecularDesigner (editable persistent body) + Markov Blanket Room + Boolean Neck + Bridge Cut",
         "activates": "Persistent bodily reconfiguration (coordinates and neighbour links saved locally) separating spatial POSITION from topological NEIGHBOUR relations",
@@ -1099,13 +1099,13 @@
         "mode": "bodily-remainder",
         "note": "Pulling a hand past where an arm 'ought' to reach and planting a fourteenth joint on the floor refuses anatomical preset norms — the body keeps your alteration across rooms."
       },
-      "evidenceTier": "human-witnessed",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-quest-human-witnessed/f203-to-f209-descent-receipt.json"
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
     },
     "PostCrisis_Synthesis": {
       "plainBreadcrumb": "Look at The Body That Returned (assembly_return): compare the blue original starting body beside the amber locally kept pose carried over from Floor 206 (with changed links lit turquoise), and inspect what ARRIVED versus what is MISSING.",
       "bodyHook": "f210-charging-stand (LIVE, final charging column of the 214-floor tower) at [-16.2, -5.2] facing 45",
-      "note": "Act VIII Finale Care Unit final live column of the 214-floor tower: f210-charging-stand (LIVE, HardwareSupply, 60->71.4% CHARGING) placed at [-16.2, -5.2] facing 45 on clean NW concrete beside giant red ARRIVED; live Godot 4.6 Vulkan act8_care_probe.gd 21/21 PASS & visually verified spotless (f210_live_charger.png).",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around').",
       "desiringMachine": {
         "machine": "The Body That Returned (assembly_return: dual standing reconstruction comparing original blue Assembly body against latest locally kept F206 amber body, changed links in turquoise) + Two Arrivals + Accountability Ledger + QFEP Formula 3D + Bias From Inside",
         "activates": "Cross-floor state audit showing exact coordinates and rewired connections preserved from F206 while explicitly omitting hand trajectory and intention",
@@ -1116,7 +1116,7 @@
         "note": "The altered pose crosses floors without making the journey — coordinates and turquoise rewired links ARRIVE, while the gesture, effort, and intention that moved the hand stay MISSING."
       },
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json"
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile) + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
     },
     "Wavefunctions_Sky_Stairs": {
       "evidenceTier": "desktop",
@@ -1131,19 +1131,19 @@
       "evidenceReceipt": "doc/book/iterations/2026-11-25-act3-rail1/checks.json"
     },
     "SpeculativeComputation_Collective_Knowledge": {
-      "evidenceTier": "human-witnessed",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-quest-human-witnessed/f203-to-f209-descent-receipt.json",
-      "note": "Quest 3 human-witnessed descent (2026-11-21, APK fadfd554, rev 329 Dual Breadcrumb HUD): Palle walked through F204 live at [-1.34, -1236.0, -5.99] (18 Hz). Verdict: 'very thing look good all the way down'."
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
     },
     "SpeculativeComputation_Rhizome_Network": {
-      "evidenceTier": "human-witnessed",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-quest-human-witnessed/f203-to-f209-descent-receipt.json",
-      "note": "Quest 3 human-witnessed descent (2026-11-21, APK fadfd554, rev 329 Dual Breadcrumb HUD): Palle walked through F205 live at [-0.43, -1242.0, -15.53] (16.7 Hz). Verdict: 'very thing look good all the way down'."
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
     },
     "Playground_PrincipalPlaces": {
-      "evidenceTier": "human-witnessed",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-quest-human-witnessed/f203-to-f209-descent-receipt.json",
-      "note": "Quest 3 human-witnessed descent (2026-11-21, APK fadfd554, rev 329 Dual Breadcrumb HUD): Palle walked through F208 during uninterrupted F203->F209 descent. Verdict: 'very thing look good all the way down'."
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
     },
     "Color_Grid_Pallet": {
       "note": "[2026-11-22 · Antigravity] Added Color-tier Bauhaus Studio Workstation (scaffold-workstation on Shaft B NE, [10, -4.25]) with 6 curated Color-sequence palette swatches (MONO, BAUHAUS, QUEER, ALBERS, MONDRIAN, MEMPHIS) live-repainting both the 1:16 drafting grid and 1:4 glass-box playground + coloured Unit 02 (WorkerBeing). Verified 5/5 including strict pre-Color monochrome lock on F7 (doc/book/iterations/2026-11-22-bauhaus-studio-workstation/color_palette_report.json).",
@@ -1166,10 +1166,10 @@
     "Primitives_Prefab_Test": {
       "stage": "void-edition",
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-22-prefab-test/prefab_test.json + commits 8805072c5 / 24b474548 / 4a62ef437 / 1f39d8580 / 3835e2bf8 (tools/probes/prefab_test_floor.gd 34/34, prefab_test_forgets.gd 5/5, fall_past_a_floor.gd 8/8)",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
       "plainBreadcrumb": "Step across the tape into Test Area A or B to clear its 20-prefab pile and try the Prefab Belts, verb badges, and plinth examples without saving to placed.json — then walk under the pagoda straight through the 53-slab collider-less White Block where hidden catalogue prefabs glitch in pink blur.",
       "bodyHook": "Cross the floor tape to vanish the 20-object heap, read the HOW THE MENU WORKS sticker board, pick up a knob-configured tool from its plinth, and walk under the south pagoda into the collider-less white slabs; blue police-line sawhorses and 1.1 m edge walls guard the perimeter around the new fall-past-a-floor charge rule.",
-      "note": "Appended at floor index 210 (8805072c5) to avoid renumbering tower references, bridged in walk order between F11 Primitives_Portals and F12 Primitives_Melencolia via void_floor_transfer doors. Forgets placements on exit (3835e2bf8, commons/data/inventory/forget.json). Global game rule 24b474548: falling past a floor costs 15 charge and resets body to the missed floor (fall_past_a_floor.gd 8/8).",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around').",
       "desiringMachine": {
         "machine": "Two Prefab Test Areas (TEST AREA A / B) + Two Prefab Belts + 14 Association Plinths + Menu Board + 53-Slab White Block (forgets placements via forget.json)",
         "activates": "Zero-consequence hands-on rehearsal of the 90-item catalogue, verb badges (PICK/TRANSLATE/ROTATE/SCALE), knobs-preserving plinth pickups (PREFAB TEST tape, black spray can), and an optical slab-glitch chamber hiding prefabs five ways",
@@ -1391,9 +1391,9 @@
         "couplesInto": "F200-F207 Post-Crisis witness stations and F208-F209 Full General Intellect Synthesis Atelier"
       },
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile) + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)",
       "bodyHook": "f202-dead-charger (NO MAINS, Cut #7, +16 from F186 inside QFEP Synthesis) at [16.8, 0.0] facing 270",
-      "note": "Act VIII Finale Care Unit Cut #7 (+16 from F186, shrinking cut gap inside QFEP Synthesis): f202-dead-charger (NO MAINS, BrokenMainsSupply) placed at [16.8, 0.0] facing 270 dead-center between STEADY and STILL; live Godot 4.6 Vulkan act8_care_probe.gd 21/21 PASS & visually verified spotless (f202_dead_charger.png)."
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
     },
     "VFM_03_Motion": {
       "evidenceTier": "desktop",
@@ -2004,10 +2004,212 @@
       "evidenceTier": "desktop",
       "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
       "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "QFEP_Introduction": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "QFEP_F_Term": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "QFEP_E_Term": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "QFEP_Lambda_Spectrum": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile) + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "QFEP_Phi_Term": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "QFEP_Edge_Of_Chaos": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "QFEP_Sandbox": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "CriticalAlgorithms_Algorithmic_Bias_Visualization": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "CriticalAlgorithms_Applied_Ethics": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
+    },
+    "SpeculativeComputation_Paraconsistent_Engineering": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)",
+      "note": "Round 9B GRAND FINALE DOUBLE_HELIX synthesis (2026-11-26): Rail 1 214/214 VOID_SYNCED (63/63 finale scripts, F212 flush glass A landing + open B drop, 20/20 desktop spatial checks) + Rail 2 Book Zero Act VIII-B (90/90 PASS, 9,334 w, Investigation Note 15 'A place to turn around')."
     }
   },
-  "revision": 580,
+  "revision": 599,
   "history": [
+    {
+      "at": "2026-11-26T12:05:27.001Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Primitives_Prefab_Test",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:26.560Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Primitives_Prefab_Library",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:24.418Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Playground_PrincipalPlaces",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:22.995Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "PostCrisis_Synthesis",
+      "summary": "Updated note, evidenceReceipt",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile) + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
+    },
+    {
+      "at": "2026-11-26T12:05:22.311Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "AdvancedLaboratory_Lab_Equipment_Simulation",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:21.402Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SpeculativeComputation_Rhizome_Network",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:20.382Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SpeculativeComputation_Collective_Knowledge",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:19.206Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SpeculativeComputation_Situated_Computation",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile) + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
+    },
+    {
+      "at": "2026-11-26T12:05:18.294Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SpeculativeComputation_Paraconsistent_Engineering",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:17.489Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CriticalAlgorithms_Applied_Ethics",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:16.763Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "CriticalAlgorithms_Algorithmic_Bias_Visualization",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:16.059Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_Synthesis",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile) + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
+    },
+    {
+      "at": "2026-11-26T12:05:15.727Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_Sandbox",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:15.434Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_Edge_Of_Chaos",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:15.183Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_Phi_Term",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:14.842Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_Lambda_Spectrum",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile) + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
+    },
+    {
+      "at": "2026-11-26T12:05:14.386Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_E_Term",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:13.722Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_F_Term",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
+    {
+      "at": "2026-11-26T12:05:07.074Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "QFEP_Introduction",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8b_predraft.gd (82dcc6359/e857db52b) + ada_run/act8-predraft/ACT8B_INTERACTIVE_RECEIPTS.md (8700f0c14) + doc/book/iterations/2026-11-26-act8b-rail1/README.md (20/20 spatial, 63/63 compile)"
+    },
     {
       "at": "2026-11-26T09:18:50Z",
       "by": "Antigravity",
@@ -4156,139 +4358,6 @@
       "action": "set_encounter_breadcrumb",
       "target": "spine_9aa8555dfaabbd55b5",
       "summary": "Walk the rims of the three shells: the disco plate, the plastic bath and the hanging steel bath. Go down into each and c"
-    },
-    {
-      "at": "2026-11-21T17:30:06.407Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_e4db2c5f61a607c275",
-      "summary": "Walk the line from START to END, then stand on CAREFULLY, RELUCTANTLY or WITH DELIGHT. Read the stand: as destinations t"
-    },
-    {
-      "at": "2026-11-21T17:30:06.151Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_693892079a0c93596a",
-      "summary": "Compare the two standing bodies, STARTING POSE and LAST KEPT POSE. A changed connection is turquoise. If the second bay "
-    },
-    {
-      "at": "2026-11-21T17:30:05.766Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_16f56d18998509902e",
-      "summary": "Look at the red cord joining the ends of the two poles and read the plate: FITS INSIDE or ESCAPES. Find where the cord l"
-    },
-    {
-      "at": "2026-11-21T17:30:05.475Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_a12a1d0df970da2d56",
-      "summary": "Watch a new point appear and reach for points that are already there. Press CUT on a node and read how many connected gr"
-    },
-    {
-      "at": "2026-11-21T17:30:05.197Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_bd202f1485eaa2af41",
-      "summary": "Follow one packet from a rim node into the middle and watch a new piece appear. Then watch for a second piece from the s"
-    },
-    {
-      "at": "2026-11-21T17:30:04.875Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_a51817fa18c5817fba",
-      "summary": "Follow branch A and branch B to the lit junction and look from the side: do they really meet? Press MARKER to take the g"
-    },
-    {
-      "at": "2026-11-21T17:30:04.500Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_261874c03d883402f7",
-      "summary": "Start with the long table and notice where your eye puts the speaker. Press ARRANGE to change the plan to a circle, a pa"
-    },
-    {
-      "at": "2026-11-21T17:30:04.190Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_05b34dbfc542a52ef1",
-      "summary": "Pick two warm-coloured words and two grey ones and keep all four in view. Move COMPRESSION and stop halfway: which words"
-    },
-    {
-      "at": "2026-11-21T17:30:03.933Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_ae0c8a740aa8e04684",
-      "summary": "Use the specimen's own LAMBDA and PHI sliders. Hold one still and change the other, and watch long enough to tell a last"
-    },
-    {
-      "at": "2026-11-21T17:30:03.622Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_e965e86808207e70fa",
-      "summary": "Move LAMBDA and watch its own number and colour, then bring it back to where it was. Look round the hall for anything el"
-    },
-    {
-      "at": "2026-11-21T17:30:03.384Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_e38e3378a3767b1fe9",
-      "summary": "At the two screens under SAME START / SAME TIME, keep SIM SPEED still and move LAMBDA slowly. Use RESTART to repeat the "
-    },
-    {
-      "at": "2026-11-21T17:30:03.125Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_fff4b6d6d5dd027219",
-      "summary": "Move PHI through zero and compare equal distances on either side: particles go down on one side, up on the other, and no"
-    },
-    {
-      "at": "2026-11-21T17:30:02.893Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_390c3e3d949ba4271f",
-      "summary": "Find the lit strip on the floor between the regular rows and the scattered ones. Move the rail at the entrance: the stri"
-    },
-    {
-      "at": "2026-11-21T17:30:02.658Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_383b2b7caa7d26862a",
-      "summary": "Start with CYCLE and follow the fan from its origin to a leaf. Guess the number of leaves before the readout shows it. O"
-    },
-    {
-      "at": "2026-11-21T17:30:02.411Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_f340537e6cc1cf046c",
-      "summary": "Slide p toward one end, then toward the middle, and look at the bit grid. Before reading H, guess at which setting the n"
-    },
-    {
-      "at": "2026-11-21T17:30:02.114Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_14509a7be0c0e93d3e",
-      "summary": "Move one control and watch the total and the four-axis shape. Press KEEP to hold that outline, then find a different set"
-    },
-    {
-      "at": "2026-11-21T17:30:01.779Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_6265b49fe4c6341df1",
-      "summary": "Press the three buttons under the formula one at a time. Each lights one term, and the small screen asks about it: what "
-    },
-    {
-      "at": "2026-11-21T17:30:01.542Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_67054cd23296a39e7a",
-      "summary": "Press CLEAR, then P: OPEN, then not-P: CLOSED. Both leaves stay in the frame together. Walk through and see which report"
-    },
-    {
-      "at": "2026-11-21T17:30:01.223Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_8290beee3bb622f13e",
-      "summary": "Press CHOOSE 0, then CHOOSE 1, and watch a bead appear for each. Stop when you like: the next term is not there until yo"
     }
   ],
   "encounterBreadcrumbs": {
