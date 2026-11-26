@@ -697,11 +697,11 @@
         }
       ],
       "stage": "void-edition",
-      "evidenceTier": "human-witnessed",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-quest-human-witnessed/f177-quest-receipt.json",
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
       "plainBreadcrumb": "Stand on one candidate line in the floor plane, compare Squared, Huber, and Wavy error bars on the same five observations, flip OUTLIER (0.7->4.7) to watch one point pull them apart, then lengthen STEP (0.5->1.2) to watch downhill steps overshoot worse.",
       "bodyHook": "Your feet are the model parameters (slope east, intercept north); stepping onto q=(0.0,-0.6) with OUTLIER=on and STEP=long turns Squared and Wavy arrow tips red WORSE right ahead of your feet.",
-      "note": "First Quest 3 human-witnessed run (2026-11-21, APK fadfd554, rev 329 Dual Breadcrumb HUD): Palle walked Floor 177 ML_Gradient_Landscape live at [-2.20, -1074.0, 2.48], spine_755a80377aebce95d6 sang to completion in VR, verdict: 'it look good'.",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a).",
       "desiringMachine": {
         "machine": "Candidate-line parameter floor (one-line-three-errors) coupled to three simultaneous loss bars/arrows, OUTLIER & STEP dwell plates, Loss Function Comparator, Gradient Descent bowl/plateau, and PCA",
         "activates": "SCORE vs FOLLOW separation (squared/huber/wavy loss comparison, outlier sensitivity, step-size overshoot)",
@@ -1073,7 +1073,7 @@
     "Godel_Incompleteness": {
       "plainBreadcrumb": "Step on the three Checking Station plates (SSS0, SSSSSSSS0, 0S) to watch the cube-on-trace-balls robot bring derivations to the crate gate — separating finding from checking — then follow the loop marked G on the Gödel Sentence Machine.",
       "bodyHook": "Stand on the SSS0, SSSSSSSS0, and 0S plates to dispatch the robot to the gate, and walk between the standing words TRUE and PROVABLE.",
-      "note": "Queue D machine coupling authored from live rooms.json + checking_station registry + final.md (evidence remains planned).",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a).",
       "desiringMachine": {
         "machine": "The Checking Station (checking_station: cube-on-trace-balls robot feeding toy-syntax derivations axiom 0 / w->Sw to a crate-and-timber verifier gate for SSS0, SSSSSSSS0, 0S) + Gödel Sentence Machine + Rice Verifier Booth + Provability Sorter + Incompleteness Tower",
         "activates": "Physical separation of search (finding a candidate) from mechanical verification (checking a derivation line-by-line) and three distinct ways a formal search can stop",
@@ -1082,7 +1082,9 @@
       "queerOperator": {
         "mode": "denaturalize",
         "note": "A machine failing to find a proof never proves that no proof exists — watching a dropped middle line fail the crate gate exposes the seam between TRUE and PROVABLE."
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
     },
     "AdvancedLaboratory_Lab_Equipment_Simulation": {
       "plainBreadcrumb": "Pull the MolecularDesigner hand beyond normal arm reach so the figure keeps your alteration, then step onto the 6 m floor figure at A Joint More (13 joints, 12 connections) — stand still to plant a joint or hold one to rewire its neighbour.",
@@ -1234,7 +1236,7 @@
       "evidenceTier": "desktop",
       "plainBreadcrumb": "Walk the ML Synthesis corridor and enter the Radical Inside procedural body-passage grammar beside anomaly detection, joint-learn walking, and explainable AI stations before crossing into Foundations Crisis.",
       "bodyHook": "Enter the radical_body_passage interior staged on F183 and contrast moving inside a procedural skin against observing the external joint_learn_walk and anomaly_detection plots; f186-dead-charger (NO MAINS, Cut #6, +24 from F162 breaking 32-24-32-24 alternation) stands on the north-center magenta walkway at [0.0, -5.2] facing 0.",
-      "note": "Act VIII Finale Care Unit Cut #6 (+24 from F162 breaking alternation): f186-dead-charger (NO MAINS, BrokenMainsSupply) placed at [0.0, -5.2] facing 0 on the north-center magenta walkway facing the rain skyline window; live Godot 4.6 Vulkan act8_care_probe.gd 21/21 PASS & visually verified spotless (f186_dead_charger.png).",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a).",
       "desiringMachine": {
         "machine": "ML Spatial Corridor + Radical Inside Body-Passage Grammar (radical_body_passage) + Explainable AI & Joint-Learn Walk Stations",
         "activates": "Procedural walkable body-passage spaces (8 strategies + 6 extreme shaders) juxtaposed with ML inference, anomaly boundaries, and explainability rigs",
@@ -1244,7 +1246,7 @@
         "mode": "bodily-remainder",
         "note": "Places an explicit procedural body-passage grammar directly beside explainable-AI and anomaly-detection instruments, insisting that an interiorized bodily surface resists reduction to classification boundaries."
       },
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json"
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
     },
     "Tutorial_3D": {
       "desiringMachine": {
@@ -1378,9 +1380,9 @@
         "couplesInto": "F199 QFEP_Synthesis negotiation nodes and F200-F207 Post-Crisis situated witness rooms"
       },
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)",
       "bodyHook": "f194-charging-stand (LIVE, HardwareSupply, mains restored) at [16.8, -0.5] facing 270",
-      "note": "Act VIII Finale Care Unit live column: f194-charging-stand (LIVE, HardwareSupply, 60->73.8% CHARGING) placed at [16.8, -0.5] facing 270 on east concrete between = and bifurcation curve; live Godot 4.6 Vulkan act8_care_probe.gd 21/21 PASS & visually verified spotless (f194_live_charger.png)."
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
     },
     "QFEP_Synthesis": {
       "desiringMachine": {
@@ -1942,10 +1944,198 @@
       "evidenceTier": "desktop",
       "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
       "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ML_Evolution": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "ML_Classification": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "ML_Neural_Networks": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "ML_Perception": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "ML_Sequence_Memory": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "ML_Generative": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "Euclid_Parallel": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "NonEuclidean_Spaces": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "Russell_Paradox": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "Escher_Impossible": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "Brouwer_Intuitionism": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
+    },
+    "Florensky_Paraconsistent": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md",
+      "note": "Round 9A DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (41/41 scripts + 4 Section 8.4 form experiments, F194 studio moved to north slab) + Rail 2 Book Zero Act VIII-A (82/82 PASS, 7,984 w, Note 14 'The ledger put down', commit e14c74c8a)."
     }
   },
-  "revision": 564,
+  "revision": 580,
   "history": [
+    {
+      "at": "2026-11-26T09:18:50Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Crisis_Synthesis",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
+    },
+    {
+      "at": "2026-11-26T09:18:35.330Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Florensky_Paraconsistent",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:33.413Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Brouwer_Intuitionism",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:32.866Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Escher_Impossible",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:32.170Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Godel_Incompleteness",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
+    },
+    {
+      "at": "2026-11-26T09:18:31.305Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Russell_Paradox",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:30.249Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "NonEuclidean_Spaces",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:28.035Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Euclid_Parallel",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:26.819Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Synthesis",
+      "summary": "Updated note, evidenceReceipt",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
+    },
+    {
+      "at": "2026-11-26T09:18:18Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Generative",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:02.949Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Sequence_Memory",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:02.230Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Perception",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:18:01.191Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Neural_Networks",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md + doc/book/iterations/2026-11-25-act8-care-infrastructure/checks.json (21/21 PASS)"
+    },
+    {
+      "at": "2026-11-26T09:18:00.004Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Classification",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:17:58.312Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Gradient_Landscape",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T09:17:56.016Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ML_Evolution",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act8a_predraft.gd (e14c74c8a) + ada_run/act8-predraft/ACT8A_INTERACTIVE_RECEIPTS.md + doc/book/iterations/2026-11-26-act8a-rail1/README.md"
+    },
     {
       "at": "2026-11-26T07:45:22.372Z",
       "by": "Antigravity",
@@ -4099,118 +4289,6 @@
       "action": "set_encounter_breadcrumb",
       "target": "spine_8290beee3bb622f13e",
       "summary": "Press CHOOSE 0, then CHOOSE 1, and watch a bead appear for each. Stop when you like: the next term is not there until yo"
-    },
-    {
-      "at": "2026-11-21T17:30:01.004Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_a6f12ceed7e66dc9e9",
-      "summary": "Press STEP and watch the light move one tread at a time around the model. Add up the changes of height on the readout an"
-    },
-    {
-      "at": "2026-11-21T17:30:00.786Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_bc327c11e6cc9047ea",
-      "summary": "Follow the loop marked G through one attempt and watch the machine stop on its verdict. Then read its own label, ILLUSTR"
-    },
-    {
-      "at": "2026-11-21T17:30:00.362Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_53f0d75c0ea70bee36",
-      "summary": "At the workbench, read the rule at cell 5: collect all sets that are not members of themselves. Press IN, then OUT. Each"
-    },
-    {
-      "at": "2026-11-21T17:05:20.977Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_410c6ba5776619bf00",
-      "summary": "At the flow-direction table, find a local direction mark beside a moving agent and predict its next turn, then switch TO"
-    },
-    {
-      "at": "2026-11-21T17:05:20.558Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_d0e406a0319bb8a605",
-      "summary": "Watch the overhead Physarum trace gallery and track one bright filament as the anchor pattern shifts across triad, ring,"
-    },
-    {
-      "at": "2026-11-21T17:05:20.275Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_1322dcc4ed7e01518e",
-      "summary": "Compare the five turning Boolean combinations above the workbench (including A minus B versus B minus A), then walk over"
-    },
-    {
-      "at": "2026-11-21T17:05:20.132Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_0cdaba7efcaa87b736",
-      "summary": "Inspect the coincident-face specimen in the six-row Boolean gallery — notice how two overlapping faces fight for the exa"
-    },
-    {
-      "at": "2026-11-21T17:05:19.912Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_0fb26b437b9bf76b9b",
-      "summary": "Walk down the central line of three Boolean demos sharing a box and a sphere — compare union, intersection, and subtract"
-    },
-    {
-      "at": "2026-11-21T17:05:19.771Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_f6774b8bb3c663881d",
-      "summary": "Pick an opening into the walk-in rhizome body and test whether you can loop through its chambers and return by a differe"
-    },
-    {
-      "at": "2026-11-21T17:05:19.427Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_291440e56a5d96edd7",
-      "summary": "Inspect the wide-necked implicit surface (smoothing constant 2.6 versus 0.4 in earlier rooms) — notice how ray-marched b"
-    },
-    {
-      "at": "2026-11-21T17:05:19.274Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_0d01a902bf3de6d3b8",
-      "summary": "Walk the metaball field to find a narrow neck joining two sources before their centres touch, then press EMPLACE at the "
-    },
-    {
-      "at": "2026-11-21T17:05:19.128Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_45cff7ae8763e93664",
-      "summary": "Hold your gaze on one fixed cube-sized address inside the animated noise display across several updates — watch cells sw"
-    },
-    {
-      "at": "2026-11-21T17:05:18.977Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_d8673281b7d37e2357",
-      "summary": "Compare the marching-cubes cave specimen beside its neighbour — look at passage width, surface scale, and small detail t"
-    },
-    {
-      "at": "2026-11-21T17:05:18.826Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_0894cb6074bf56299b",
-      "summary": "Approach the seven-torus portal landscape from outside so it reads as ringed hills, then look beyond the first mouth to "
-    },
-    {
-      "at": "2026-11-21T17:05:18.679Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_16aa4ade5a1874bced",
-      "summary": "At the amber portal landscape beside its held-copy bay, cycle through all five TERMS starting from plain hills and watch"
-    },
-    {
-      "at": "2026-11-21T17:05:18.409Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_ec54436885d108bee0",
-      "summary": "Walk around the turquoise hill field and inspect the gold vertical line piercing it — switch COLUMN across the surface a"
     }
   ],
   "encounterBreadcrumbs": {
