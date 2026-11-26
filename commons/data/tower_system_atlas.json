@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-25",
+  "updated": "2026-11-26",
   "title": "Ada Research — Void Tower System Atlas",
   "thesis": "Technology is trapped in convention, yet in essence a potential general queer intellect. Ada Research starts as Nature-of-Code tutorials in VR and deliberately lets text, artifacts, machines, body, and space drift apart to form new queer relations inside an unfinished 214-floor skyscraper.",
   "orders": [
@@ -671,10 +671,10 @@
       ],
       "stage": "void-edition",
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-21-swarm-first-neighbour/checks.json",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)",
       "plainBreadcrumb": "Pause the boids table and widen the gold perception radius while all 30 bodies stay frozen — changing who counts as nearby rewrites every steering arrow without touching any weight.",
       "bodyHook": "Model B's hand on the black point exercises external radius authority over the table while remaining unrepresented inside the open flock.",
-      "note": "Ghost Student Spine Stop #7 (Floor 163) verified live: 7/7 PASS (paused drift=0.00000 m, radius 0.06->0.24->0.48 m adds 0->4->12 neighbours, SUM 0.000->15.84->28.18, live Dual Breadcrumb HUD) + wrote commons/maps/SwarmIntelligence_Boids_Algorithm/void.md.",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609).",
       "desiringMachine": {
         "machine": "Boids Neighbour Lens, Boids Aquariums (lane/orb), Drone Comparison & The Unit",
         "activates": "Metric perception-radius control over separation, alignment, and cohesion alongside bounded tank/drone enclosures",
@@ -1057,7 +1057,7 @@
     "SwarmIntelligence_Agent_Based_Modeling_ABM": {
       "plainBreadcrumb": "Follow one ant turning home after finding food, compare three paired Unit robots (ease, phase, and cord-linked keep), and trigger the vent-side catalyst prompter box to convert a curious Catalyst Foe wave into contagious friends.",
       "bodyHook": "Follow a single ant across its state flip, compare the three paired Unit benches side by side, and lift the catalyst crystal from the hatch as foes approach.",
-      "note": "Queue D machine coupling authored from live rooms.json + hazards.json + the_unit.json + final.md (evidence remains planned).",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609).",
       "desiringMachine": {
         "machine": "Three Paired Unit Robots (the_unit: ease, phase on rigid bar, keep on tendon cord) + Catalyst Vent + Curious Catalyst Foe + Catalyst Prompter Box + Ant Colony Optimization + ABM State Table + Listening Horde",
         "activates": "Agent state-switching (foraging vs returning ant, curious foe -> friend contagion, and paired back-drivable Unit force/cord controllers) showing how internal state rewrites which local signal matters",
@@ -1066,7 +1066,9 @@
       "queerOperator": {
         "mode": "multi-reading",
         "note": "The exact same small body obeys completely different cues once its state flips — an ant carrying food ignores search trails, a curious Catalyst Foe flips to friend-propagator, and paired Units negotiate distance via ease, phase, or cord."
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
     },
     "Godel_Incompleteness": {
       "plainBreadcrumb": "Step on the three Checking Station plates (SSS0, SSSSSSSS0, 0S) to watch the cube-on-trace-balls robot bring derivations to the crate gate — separating finding from checking — then follow the loop marked G on the Gödel Sentence Machine.",
@@ -1179,10 +1181,10 @@
     "ISO_ImplicitModeling": {
       "stage": "opera-bound",
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-22-contact/contact_study.json (within/ + field/ + church/) + commits d454772fa / b32fb6165 / 1c19fd81b / d2a6a839a (tools/probes/contact_study.gd desktop + --xr 29/29 PASS)",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
       "plainBreadcrumb": "Approach the 3 m CONTACT pairs to watch two implicit bodies merge four ways (through, cut, cubes, skin) and inside a diamond container, walk the 20-version phase-diagram floor, pass through the 9x CONTACT-within room, and enter the 17.5 m five-body CONTACT church cantilevered off the north side slab.",
       "bodyHook": "Walk toward the south CONTACT stations to drive the two bodies together, read Euler-number phase boundaries painted across the 20-version floor, walk door-to-door through CONTACT-within (1.9 x 2.85 m doorway), and traverse the 33.6 m five-bay CONTACT church nave on the north side slab.",
-      "note": "CONTACT family landed across commits d454772fa, b32fb6165, 2b9f41dc2, 1c19fd81b, and d2a6a839a (134,328 total floor triangles; church 31,950 tris; threaded mesh arrival). Desktop + --xr probe passes 29/29 checks; not yet tried on Quest headset.",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609).",
       "desiringMachine": {
         "machine": "CONTACT Suite (5-station proximity row, 20-version phase-diagram field, 9x CONTACT-within hollow room, 33.6 m north-slab CONTACT church + 4-body baldachin canopy) + Implicit Surface Modeling",
         "activates": "Smooth-union SDF contact (k-reach vs. gap) where floor position selects topological phase (two bodies -> one body -> openings -> melted shut) and scales a surface join up to habitable Bernini cathedral architecture",
@@ -1344,21 +1346,30 @@
         "machine": "Tier-3 Bauhaus Studio Workstation (F145) + ISO Workshop Console & Voxel Noise Demo",
         "activates": "Unlocks 4x4x4 Implicit Isosurface MultiMesh Cutout blocks (iso_cutout: tunnel, crossing, dome, spiral ramp, basin)",
         "couplesInto": "F156 CONTACT implicit rooms, F160 Boolean_Works carved passages, and F209 Atelier"
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
     },
     "Boolean_Works": {
       "desiringMachine": {
         "machine": "Tier-3 Bauhaus Studio Workstation (F160) + CSG Compose Workbench, Subtraction Suite & SDF Cavern Room",
         "activates": "Unlocks carved walkable Boolean spaces (boolean_space: difference tunnels, smooth-union stiles, intersection casts)",
         "couplesInto": "Closes Arc VII volumetric sculpting and feeds carved spaces into Arc VIII spatial mind-map studios"
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
     },
     "GT_Foundations": {
       "desiringMachine": {
         "machine": "Tier-3 Bauhaus Studio Workstation (F168) + Konigsberg Seven Bridges & Two Travelers",
         "activates": "Unlocks live Graph-Edge topology overlays (graph_overlay: shortest path, spanning trees, bottlenecks, cycle rank) on the playground mind map",
         "couplesInto": "Arc VIII spatial reasoning across F191 Crisis_Synthesis, F199 QFEP_Synthesis, and F209 Atelier"
-      }
+      },
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
     },
     "Crisis_Synthesis": {
       "desiringMachine": {
@@ -1697,23 +1708,27 @@
     },
     "ISO_PortalLandscape": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f154_live_charger.png) + ada_run/act7-predraft/F154/predraft.json",
-      "bodyHook": "Care Unit Model B wall_charger f154-charging-stand (LIVE, [-16.8, 0.0], open west bay, F146+8 beat)"
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)",
+      "bodyHook": "Care Unit Model B wall_charger f154-charging-stand (LIVE, [-16.8, 0.0], open west bay, F146+8 beat)",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
     },
     "Boolean_Gallery": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f162_dead_charger.png) + ada_run/act7-predraft/F162/predraft.json",
-      "bodyHook": "Care Unit Model B wall_charger_dead f162-dead-charger (NO MAINS, [-16.8, 0.0], open west bay — Cut #5 at +24 from F138: 32, 24, 32, 24)"
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)",
+      "bodyHook": "Care Unit Model B wall_charger_dead f162-dead-charger (NO MAINS, [-16.8, 0.0], open west bay — Cut #5 at +24 from F138: 32, 24, 32, 24)",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
     },
     "SwarmIntelligence_Swarm_Intelligence_Algorithms": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f170_live_charger.png) + ada_run/act7-predraft/F170/predraft.json",
-      "bodyHook": "Care Unit Model B wall_charger f170-charging-stand (LIVE, [16.8, 0.0], open east bay, mains restored on F162+8 beat)"
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)",
+      "bodyHook": "Care Unit Model B wall_charger f170-charging-stand (LIVE, [16.8, 0.0], open east bay, mains restored on F162+8 beat)",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
     },
     "GT_Matching": {
       "evidenceTier": "desktop",
-      "evidenceReceipt": "doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS, f178_live_charger.png) + ada_run/act7-predraft/F178/predraft.json",
-      "bodyHook": "Care Unit Model B wall_charger f178-charging-stand (LIVE, [16.2, 4.5], open SE bay, closes Act VII on full charge)"
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)",
+      "bodyHook": "Care Unit Model B wall_charger f178-charging-stand (LIVE, [16.2, 4.5], open SE bay, closes Act VII on full charge)",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
     },
     "Fractal_Recursion": {
       "evidenceTier": "desktop",
@@ -1822,10 +1837,363 @@
       "evidenceTier": "desktop",
       "evidenceReceipt": "tools/probes/act6_predraft.gd (9ced9aec2) + ada_run/act6-predraft/ + doc/book/iterations/2026-11-25-act6-rail1/README.md",
       "note": "Act VI R7 (9ced9aec2 + Astra Rail 1): ch. 62 closes Act VI at 98.1% (887 m walked; 4 FROZEN FALLS); Shaft A blocked 0.59 m down by F148 scaffold-workstation GlassRoof (queued for R8 Rail 1)."
+    },
+    "ISO_LookupTable": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_ShapesGallery": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_TorusGyroid": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_Sculpting": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_FlatTerrain": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_Caves": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_CaveGeneration": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_AnimatedNoise": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_Metaballs": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "ISO_RhizomeBody": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "Boolean_Verbs": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "SwarmIntelligence_PhysarumColony": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "SwarmIntelligence_FlowFields": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "SwarmIntelligence_Ant_Colony_Optimization": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "SwarmIntelligence_Particle_Swarm_Optimization": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "GT_Layout": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "GT_Pathfinding": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "GT_Network_Analysis": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "GT_Connectivity": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "GT_Spanning_Trees": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
+    },
+    "GT_Flow": {
+      "evidenceTier": "desktop",
+      "evidenceReceipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md",
+      "note": "Round 8 DOUBLE_HELIX synthesis (2026-11-26): Rail 1 VOID_SYNCED (76/76 scripts compiled, F147/F161/F162 drops verified) + Rail 2 Book Zero Act VII (75/75 PASS, 8,280 w, Note 13, commit 3ba8d3609)."
     }
   },
-  "revision": 533,
+  "revision": 564,
   "history": [
+    {
+      "at": "2026-11-26T07:45:22.372Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Matching",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)"
+    },
+    {
+      "at": "2026-11-26T07:45:22.128Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Flow",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:21.725Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Spanning_Trees",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:21.513Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Connectivity",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:21.245Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Network_Analysis",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)"
+    },
+    {
+      "at": "2026-11-26T07:45:21.046Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Pathfinding",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:20.442Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Layout",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:20.236Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "GT_Foundations",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:19.934Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SwarmIntelligence_Swarm_Intelligence_Algorithms",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)"
+    },
+    {
+      "at": "2026-11-26T07:45:19.740Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SwarmIntelligence_Particle_Swarm_Optimization",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:19.552Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SwarmIntelligence_Ant_Colony_Optimization",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:19.368Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SwarmIntelligence_Agent_Based_Modeling_ABM",
+      "summary": "Updated note, evidenceTier, evidenceReceipt",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:19.192Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SwarmIntelligence_Boids_Algorithm",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)"
+    },
+    {
+      "at": "2026-11-26T07:45:18.984Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SwarmIntelligence_FlowFields",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:18.468Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "SwarmIntelligence_PhysarumColony",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:18.098Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Boolean_Works",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:17.749Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Boolean_Gallery",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)"
+    },
+    {
+      "at": "2026-11-26T07:45:17.116Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "Boolean_Verbs",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:16.792Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_RhizomeBody",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:16.335Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_ImplicitModeling",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:15.376Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_Metaballs",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)"
+    },
+    {
+      "at": "2026-11-26T07:45:14.879Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_AnimatedNoise",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:14.234Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_CaveGeneration",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:13.935Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_Caves",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:13.499Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_PortalLandscape",
+      "summary": "Updated evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)"
+    },
+    {
+      "at": "2026-11-26T07:45:13.080Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_FlatTerrain",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:12.370Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_Sculpting",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:45:12.000Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_TorusGyroid",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md + doc/book/iterations/2026-11-25-act7-care-infrastructure/checks.json (22/22 PASS)"
+    },
+    {
+      "at": "2026-11-26T07:45:11.436Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_ShapesGallery",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:44:58.933Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_LookupTable",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
+    {
+      "at": "2026-11-26T07:44:58.232Z",
+      "by": "Antigravity",
+      "action": "update_floor",
+      "target": "ISO_Introduction",
+      "summary": "Updated evidenceTier, evidenceReceipt, note",
+      "receipt": "tools/probes/act7_predraft.gd (3ba8d3609) + ada_run/act7-predraft/ + doc/book/iterations/2026-11-25-act7-rail1/README.md"
+    },
     {
       "at": "2026-11-25T20:59:18.880Z",
       "by": "Antigravity",
@@ -3843,223 +4211,6 @@
       "action": "set_encounter_breadcrumb",
       "target": "spine_ec54436885d108bee0",
       "summary": "Walk around the turquoise hill field and inspect the gold vertical line piercing it — switch COLUMN across the surface a"
-    },
-    {
-      "at": "2026-11-21T17:05:18.252Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_ca87fea91c0b72063a",
-      "summary": "Watch the two 0.30 m deposits starting 0.90 m apart inside the sculpt volume, then press PAIR to step their centres to 0"
-    },
-    {
-      "at": "2026-11-21T17:05:17.975Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_46b60d9ae52939a462",
-      "summary": "Trace around the torus tube until you return to your start, then step sideways so the central opening narrows in view wh"
-    },
-    {
-      "at": "2026-11-21T17:05:17.816Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_fe1e71ff6047b14418",
-      "summary": "Compare the labelled Chair and Cup in the marching-cubes shapes gallery from two angles — trace the chair's joins and th"
-    },
-    {
-      "at": "2026-11-21T17:05:17.677Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_8500c75f805fd4c11e",
-      "summary": "In the fifteen-case marching-cubes display, read the eight corner indicators of a cube before looking at its triangles —"
-    },
-    {
-      "at": "2026-11-21T17:05:17.542Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_65ebc399e60d2324f8",
-      "summary": "Walk around the blue isosurface specimen with pink triangle edges and follow one boundary across sharp corners and smoot"
-    },
-    {
-      "at": "2026-11-21T17:05:17.390Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_d7d0c5fbd5039ee2df",
-      "summary": "Pick an opening you can see through in the pale morphogenesis surface, touch S to reshape it, and track which numbers ch"
-    },
-    {
-      "at": "2026-11-21T17:05:17.235Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_a6c409cfb5c65f1359",
-      "summary": "At the Turing pattern generator, press STEP once (barely anything shifts), then advance in batches and watch how the edg"
-    },
-    {
-      "at": "2026-11-21T17:05:17.076Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_6bf1d02a5feee8dc55",
-      "summary": "Walk around the bristling radiolaria specimen and look past its biological resemblance to Haeckel plates — trace the geo"
-    },
-    {
-      "at": "2026-11-21T17:05:16.942Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_b5b650371fb958d992",
-      "summary": "Switch MEASURE between strain, collision, and volume on the rounded soft body (only the colouring changes), then keep vo"
-    },
-    {
-      "at": "2026-11-21T17:05:16.794Z",
-      "by": "Antigravity",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_3a0bc7c770a924e80c",
-      "summary": "Walk between two labelled bays of the twelve-encounter soft-body gallery and inspect what stays identical between them b"
-    },
-    {
-      "at": "2026-11-21T16:57:59.426Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_fe143f92d09e558a3d",
-      "summary": "Before you enter the passage between the two pink walls, watch one full swell and release. The two walls get the same pu"
-    },
-    {
-      "at": "2026-11-21T16:57:59.043Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_a2a3236842b2e055e9",
-      "summary": "Stand where you can see the hub and the hanging bodies together. The hub turns at a set pace; watch how late and how loo"
-    },
-    {
-      "at": "2026-11-21T16:57:58.730Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_bfcb48a41f3ff11caf",
-      "summary": "Walk through the hanging strips, then compare how they are held: by the whole top edge, by two corners, by one corner. T"
-    },
-    {
-      "at": "2026-11-21T16:57:58.178Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_e73b7c76b5c70f0550",
-      "summary": "Press into the green cube at one place and watch the dent spread to places you did not touch. One point at the top is he"
-    },
-    {
-      "at": "2026-11-21T16:57:57.837Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_64df0f3f0a9d5f4f82",
-      "summary": "Look at the uneven field, then press STENCIL. Find the part that is now copied four ways or eight ways, and the seams wh"
-    },
-    {
-      "at": "2026-11-21T16:57:57.437Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_29d27e7ddaf67892d0",
-      "summary": "Press DROP and watch the twelve cubes fall and settle. Choose your moment before pressing the next button: the new form "
-    },
-    {
-      "at": "2026-11-21T16:57:57.106Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_7d143405fc7f171871",
-      "summary": "Stand at the cave opening and judge whether your shoulders would fit. Turn on TRACE: gold dots show where the carver wen"
-    },
-    {
-      "at": "2026-11-21T16:57:56.825Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_6f227273cbb6185f70",
-      "summary": "Look at how the pink source cube and the white cube touch, and guess whether anything can pass between them. Press STEP "
-    },
-    {
-      "at": "2026-11-21T16:57:56.416Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_68420bc587925ec968",
-      "summary": "Find the point nearest the root before you press STEP. Then step, and see whether the branch goes to that one alone or l"
-    },
-    {
-      "at": "2026-11-21T16:57:56.182Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_ae954f72b821a0af18",
-      "summary": "Three pink points ask the root to grow toward them. Guess the direction of the first step, then let it grow. Press POLIC"
-    },
-    {
-      "at": "2026-11-21T16:57:55.950Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_790111c366f4d1c031",
-      "summary": "Choose the one of the six bodies you would keep and press HOLD. Change TARGET and see which body the score now puts firs"
-    },
-    {
-      "at": "2026-11-21T16:57:55.715Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_8088c7b00f0736a536",
-      "summary": "Pick a path in the woven slashes and follow it with your eyes, then follow it from its other end. Press HOLD, then ALPHA"
-    },
-    {
-      "at": "2026-11-21T16:57:55.396Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_7262078307b832325d",
-      "summary": "Walk the six plinths from the cube onward: inset, extrude, repeat, vary the amount, change the selection. At the last on"
-    },
-    {
-      "at": "2026-11-21T16:57:55.044Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_c36cdbcee8f375607e",
-      "summary": "Press HOLD to leave a witness copy of the tree. Move the Depth slider a little at a time and watch for the moment the tr"
-    },
-    {
-      "at": "2026-11-21T16:57:54.666Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_4495da9ff293c780bb",
-      "summary": "Watch the amber stem and the blue stem grow by the same rule in shared soil. Press ORDER to give the other one the first"
-    },
-    {
-      "at": "2026-11-21T16:57:54.335Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_2e6700fc798800a6f3",
-      "summary": "Look at the plan while it is only a line and ask whether you could walk into it. Press CONTINUE and watch it take on a f"
-    },
-    {
-      "at": "2026-11-21T16:57:54.064Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_d031bc7977820a9f5e",
-      "summary": "Press READ F and watch the same sentence drawn with forward read another way: x and y change places. Press TURN to chang"
-    },
-    {
-      "at": "2026-11-21T16:57:53.834Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_c0a93cf2086f2c23ec",
-      "summary": "Follow the pale point at the tip of the line. At a fork it saves its place, draws a branch and returns to the fork: the "
-    },
-    {
-      "at": "2026-11-21T16:57:53.602Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_729fa05fb629cd9905",
-      "summary": "Press HOLD to keep a copy of the drawing, then TURN to change the angle. The sentence under both is the same; the two bo"
-    },
-    {
-      "at": "2026-11-21T16:57:53.370Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_2a5299161458f36733",
-      "summary": "Press NEXT at the bar and say what was done to it without using its name. Then press HISTORY: the older rows leave the v"
-    },
-    {
-      "at": "2026-11-21T16:57:53.139Z",
-      "by": "fable-prefab-belt",
-      "action": "set_encounter_breadcrumb",
-      "target": "spine_f0ba5edc597eb63cbd",
-      "summary": "Two towers each carry a one. Say the next number yourself, then press NEXT and see the machine add the last two. SUM sta"
     }
   ],
   "encounterBreadcrumbs": {
