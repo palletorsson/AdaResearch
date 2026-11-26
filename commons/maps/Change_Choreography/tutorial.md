@@ -8,13 +8,15 @@
 - Accumulated angle
 - Prescribed motion
 
-Watch the rods turn together, then notice one that is out of step. Look back toward the spring. Both repeat. What keeps each one moving?
+Watch two rods in the array (`phase_rod_array`) as you switch from equal rates to DRIFT. Compare a rod from each half. Does the angle between them stay put? Remember the spring on the previous floor. There you had to disturb a body before you could watch it return.
 
 ## Make the small study
 
 Use two sphere points as the tips of two arms. Give each an angle and a turning rate. OFFSET changes one angle once; DRIFT changes how quickly that angle advances.
 
-**The hall adds:** The hall adds a whole rod array and eyes that follow you. The conveyor nearby shows what repeated arrivals can do to a physical queue.
+The installed rod array has twenty rotors and eyes that follow you. Its back two rows turn 4% faster in DRIFT.
+
+At **The Frame You Were Given** (`frame_partition_study`), change NUMBER OF SLICES and follow the top of one rectangle against the fixed curve. At the conveyor (`force_trial_conveyor`), pull the gate open, let a few pieces through, then release it. Read the count **BEYOND GATE**. One control changes how closely you sample a given curve. The other changes which bodies pass. Which count would you save to describe each experiment?
 
 Save `07_phase.gd` beside your shared files and use it on `PointStudy`. [Setup and complete shared code](../../../doc/book/course/forces-shared-code.md).
 
@@ -74,7 +76,70 @@ Press OFFSET with equal rates and watch the 45° gap persist. Restart, press DRI
 
 ## Model notes
 
-The study accumulates angle so a rate change preserves the current position. The museum’s full rod array calculates angle from elapsed time, frequency and phase; changing frequency there can cause a jump. Neither calculation applies a spring force or torque.
+The study accumulates angle, so a rate change preserves the current position. The installed rods compute angle from elapsed time, frequency and phase. Changing frequency there can produce an immediate jump in angle. Switch to DRIFT at two different times and compare where the first changed rod appears.
+
+
+## Associative re-representation — one drifting angle array, three choreographies
+
+`07_phase.gd` moves two spheres around circles. Attach `phase_forms_3d.gd` to an empty `Node3D` to drive an 8-element array with `4%` phase drift (`TAU / 6.0` on the front four, `1.04x` faster on the back four) across three spatial interpretations: orbiting dots, swinging corridor gates, or rising floor bars.
+
+<!-- student-code:phase_forms_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_enum("orbiting_dots", "swinging_gates", "rising_bars") var phase_form := "swinging_gates"
+@export var drift_ratio := 1.04
+
+var _nodes: Array[MeshInstance3D] = []
+var _angles: Array[float] = []
+var _rates: Array[float] = []
+
+func _ready() -> void:
+	var front_mat := StandardMaterial3D.new()
+	front_mat.albedo_color = Color(0.22, 0.74, 0.88)
+	var back_mat := StandardMaterial3D.new()
+	back_mat.albedo_color = Color(0.96, 0.36, 0.56)
+
+	for i in 8:
+		_angles.append(0.0)
+		_rates.append((TAU / 6.0) * (drift_ratio if i >= 4 else 1.0))
+		var mi := MeshInstance3D.new()
+		mi.material_override = back_mat if i >= 4 else front_mat
+		if phase_form == "swinging_gates":
+			var g := BoxMesh.new()
+			g.size = Vector3(0.75, 1.60, 0.08)
+			mi.mesh = g
+		elif phase_form == "rising_bars":
+			var b := BoxMesh.new()
+			b.size = Vector3(0.42, 0.24, 0.42)
+			mi.mesh = b
+		else:
+			var s := SphereMesh.new()
+			s.radius = 0.14
+			s.height = 0.28
+			mi.mesh = s
+		add_child(mi)
+		_nodes.append(mi)
+
+func _process(delta: float) -> void:
+	for i in 8:
+		_angles[i] = fposmod(_angles[i] + _rates[i] * delta, TAU)
+		var col := i % 4
+		var row := i / 4
+		var base := Vector3((col - 1.5) * 1.1, 1.0, (row - 0.5) * 1.4)
+		if phase_form == "swinging_gates":
+			_nodes[i].position = base
+			_nodes[i].rotation.y = _angles[i]
+		elif phase_form == "rising_bars":
+			var h := 0.20 + (0.5 + 0.5 * sin(_angles[i])) * 1.30
+			_nodes[i].position = Vector3(base.x, h * 0.5, base.z)
+			_nodes[i].scale.y = h / 0.24
+		else:
+			_nodes[i].position = base + Vector3(sin(_angles[i]), cos(_angles[i]), 0.0) * 0.38
+```
+
+Watch the exact same `4%` phase drift in all three modes: on `"orbiting_dots"` you track an angle gap; on `"swinging_gates"` the front and back rows periodically align into an open corridor and then seal into crossed walls; on `"rising_bars"` the drift becomes a slowly beating wave across a walkable grid.
+
 
 ## Into the next room
 

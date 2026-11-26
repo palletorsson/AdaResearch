@@ -72,6 +72,87 @@ Choose PAIR / FIVE in the hall, then enter the field. Your presence adds another
 
 This softened attraction is an authored model. Far from the softening length it approaches an inverse-square force. It does not guarantee a circular orbit. Equal and opposite forces preserve the isolated pair’s total momentum within numerical tolerance; the simulation does not conserve energy exactly. Once the visitor joins, the spheres alone are no longer an isolated system.
 
+
+## Associative re-representation — equal spheres versus asymmetric mass & form
+
+`08_attraction.gd` sets two equal spheres orbiting around an invisible midpoint. Attach `mutual_orbit_forms_3d.gd` to an empty `Node3D` to watch the exact same softened mutual-gravity rule (`force` on `a`, `-force` on `b`) draw coloured 3D orbital ribbons while swapping equal spheres for a heavy cube paired with a light sphere.
+
+<!-- student-code:mutual_orbit_forms_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_enum("equal_spheres", "heavy_cube_light_sphere", "twin_planks") var pair_form := "heavy_cube_light_sphere"
+@export var strength := 4.0
+@export var softening := 1.2
+
+var _a: RigidBody3D
+var _b: RigidBody3D
+var _timer := 0.0
+
+func _ready() -> void:
+	_a = _make_body(Vector3(-1.5, 1.2, 0.0), Vector3(0.0, 0.0, 0.6), Color(0.24, 0.78, 0.90), true)
+	_b = _make_body(Vector3(1.5, 1.2, 0.0), Vector3(0.0, 0.0, -0.6), Color(0.96, 0.38, 0.56), false)
+	if pair_form == "heavy_cube_light_sphere":
+		_a.mass = 8.0
+		_b.mass = 1.0
+		_a.linear_velocity = Vector3(0.0, 0.0, 0.15)
+		_b.linear_velocity = Vector3(0.0, 0.0, -1.20)
+
+func _make_body(pos: Vector3, vel: Vector3, col: Color, is_a: bool) -> RigidBody3D:
+	var rb := RigidBody3D.new()
+	rb.gravity_scale = 0.0
+	rb.mass = 2.0
+	rb.position = pos
+	rb.linear_velocity = vel
+	var mi := MeshInstance3D.new()
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = col
+	mi.material_override = mat
+	if pair_form == "heavy_cube_light_sphere" and is_a:
+		var c := BoxMesh.new()
+		c.size = Vector3.ONE * 0.65
+		mi.mesh = c
+	elif pair_form == "twin_planks":
+		var p := BoxMesh.new()
+		p.size = Vector3(0.85, 0.12, 0.24)
+		mi.mesh = p
+	else:
+		var s := SphereMesh.new()
+		s.radius = 0.22
+		s.height = 0.44
+		mi.mesh = s
+	rb.add_child(mi)
+	add_child(rb)
+	return rb
+
+func _physics_process(delta: float) -> void:
+	var disp := _b.global_position - _a.global_position
+	var denom := pow(disp.length_squared() + softening * softening, 1.5)
+	var force := disp * strength * _a.mass * _b.mass / denom
+	_a.apply_central_force(force)
+	_b.apply_central_force(-force)
+	_timer += delta
+	if _timer >= 0.14:
+		_timer = 0.0
+		_crumb(_a.position, Color(0.24, 0.78, 0.90))
+		_crumb(_b.position, Color(0.96, 0.38, 0.56))
+
+func _crumb(pos: Vector3, col: Color) -> void:
+	var m := MeshInstance3D.new()
+	var s := SphereMesh.new()
+	s.radius = 0.045
+	s.height = 0.09
+	m.mesh = s
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = col
+	m.material_override = mat
+	m.position = pos
+	add_child(m)
+```
+
+Compare `"equal_spheres"` against `"heavy_cube_light_sphere"`. Both runs apply exact equal-and-opposite forces (`+force` and `-force`), yet multiplying the cube's mass shifts the shared turning centre right into the cube so the lighter sphere whips around it while the cube barely wobbles — making Newton's third law visible in the asymmetry of the trails.
+
+
 ## Into the next room
 
 These points attract while passing through each other. Bring back collision to ask what lets one body support another.

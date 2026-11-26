@@ -76,6 +76,83 @@ At the full table, move the load toward one side before removing a leg. Predict 
 
 A mesh alone supplies no physical support. This example pairs visible dimensions with collision dimensions; the contact result depends on the latter. The walkers nearby add foot placement and control, which this small reconstruction leaves for later.
 
+
+## Associative re-representation — cubes stack where spheres roll
+
+`09_support.gd` tests one cube on one moving leg. Attach `support_shapes_3d.gd` to an empty `Node3D` to run the exact same gravity and support-offset test (`leg_shift = 0.14 m`) on three different stacked forms in live Godot physics: three stacked cubes, three stacked spheres, or a cantilevered plank bridge.
+
+<!-- student-code:support_shapes_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_enum("cube_stack", "sphere_stack", "plank_bridge") var load_form := "cube_stack"
+@export_range(0.0, 0.5, 0.02) var leg_shift := 0.14
+
+func _ready() -> void:
+	var floor_body := StaticBody3D.new()
+	_add_box(floor_body, Vector3(8.0, 0.2, 8.0), Color(0.22, 0.25, 0.30))
+	floor_body.position = Vector3(0.0, -0.1, 0.0)
+	add_child(floor_body)
+
+	var leg := StaticBody3D.new()
+	leg.position = Vector3(leg_shift, 0.5, 0.0)
+	_add_box(leg, Vector3(0.55, 1.0, 0.55), Color(0.92, 0.38, 0.56))
+	add_child(leg)
+
+	if load_form == "plank_bridge":
+		var plank := RigidBody3D.new()
+		plank.position = Vector3(0.0, 1.12, 0.0)
+		plank.mass = 2.0
+		_add_box(plank, Vector3(1.60, 0.16, 0.45), Color(0.96, 0.78, 0.24))
+		add_child(plank)
+		var rider := RigidBody3D.new()
+		rider.position = Vector3(-0.55, 1.48, 0.0)
+		rider.mass = 1.5
+		_add_box(rider, Vector3.ONE * 0.42, Color(0.24, 0.78, 0.88))
+		add_child(rider)
+	else:
+		for i in 3:
+			var rb := RigidBody3D.new()
+			rb.mass = 1.5
+			rb.position = Vector3(0.0, 1.28 + float(i) * 0.54, 0.0)
+			if load_form == "sphere_stack":
+				var mi := MeshInstance3D.new()
+				var sp := SphereMesh.new()
+				sp.radius = 0.26
+				sp.height = 0.52
+				mi.mesh = sp
+				var mat := StandardMaterial3D.new()
+				mat.albedo_color = Color(0.24, 0.78, 0.88)
+				mi.material_override = mat
+				rb.add_child(mi)
+				var cs := CollisionShape3D.new()
+				var sh := SphereShape3D.new()
+				sh.radius = 0.26
+				cs.shape = sh
+				rb.add_child(cs)
+			else:
+				_add_box(rb, Vector3.ONE * 0.52, Color(0.24, 0.78, 0.88))
+			add_child(rb)
+
+func _add_box(body: PhysicsBody3D, sz: Vector3, col: Color) -> void:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = sz
+	mi.mesh = bm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = col
+	mi.material_override = mat
+	body.add_child(mi)
+	var cs := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = sz
+	cs.shape = sh
+	body.add_child(cs)
+```
+
+Keep `leg_shift = 0.14 m` fixed and run all three `load_form` modes. The flat-faced cubes distribute contact over a polygon and stay stacked; the spheres meet only at points and immediately spill off the support; the plank bridge converts the small offset into a lever arm that tips the rider. Same gravity, same support — geometry decides stability.
+
+
 ## Into the next room
 
 Contact can hold a body still. Next, let contact pass motion from one body to another.
