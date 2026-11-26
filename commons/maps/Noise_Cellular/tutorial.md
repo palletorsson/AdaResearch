@@ -71,3 +71,79 @@ func _ready() -> void:
 ```
 
 **Measure.** As printed: `16 seeds  |  walls on 14.9% of the floor`. With `seeds = 64`: 30.5%. With `seeds = 4`: 4.3%. Four times the seeds gives about twice the wall each time: the number of cells goes up by four and each cell's edge is half as long. Nothing in the script builds a wall. The posts stand where a comparison changes its answer. On the floor the membranes of the rooms stop a body and the open strands do not; this study has no collision at all.
+## Associative re-representation — change the distance rule, keep every seed fixed
+
+`nearest_seed.gd` uses Euclidean straight-line distance (`distance_squared_to`). Attach `voronoi_metrics_3d.gd` to an empty `Node3D` to keep the exact same 16 seed positions while swapping the metric that defines "nearest" — and swapping solid walls for open overhead strands.
+
+<!-- student-code:voronoi_metrics_3d.gd -->
+```gdscript
+extends Node3D
+
+@export var seeds := 16
+@export_enum("euclidean", "manhattan_diamond", "chebyshev_square") var metric := "euclidean"
+@export_enum("solid_walls", "open_strands") var partition_form := "solid_walls"
+@export var seed_value := 98
+
+func _dist(a: Vector2, b: Vector2) -> float:
+	var d := (a - b).abs()
+	if metric == "manhattan_diamond":
+		return d.x + d.y
+	if metric == "chebyshev_square":
+		return maxf(d.x, d.y)
+	return d.length()
+
+func _ready() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var room := 7.0
+	var side := 36
+	var pts: Array[Vector2] = []
+	var seed_mat := StandardMaterial3D.new()
+	seed_mat.albedo_color = Color(0.98, 0.78, 0.22)
+	for _i in seeds:
+		var p := Vector2(rng.randf() * room, rng.randf() * room)
+		pts.append(p)
+		var dot := MeshInstance3D.new()
+		var sp := SphereMesh.new()
+		sp.radius = 0.11
+		sp.height = 0.22
+		dot.mesh = sp
+		dot.material_override = seed_mat
+		dot.position = Vector3(p.x - room * 0.5, 0.15, p.y - room * 0.5)
+		add_child(dot)
+
+	var owners: Array[int] = []
+	for x in side:
+		for z in side:
+			var pos := Vector2((x + 0.5) * room / side, (z + 0.5) * room / side)
+			var best := 0
+			var best_d := _dist(pos, pts[0])
+			for i in range(1, seeds):
+				var d := _dist(pos, pts[i])
+				if d < best_d:
+					best_d = d
+					best = i
+			owners.append(best)
+
+	var wall_mat := StandardMaterial3D.new()
+	wall_mat.albedo_color = Color(0.26, 0.72, 0.92) if partition_form == "open_strands" else Color(0.32, 0.44, 0.62)
+	var cell := room / float(side)
+	var wall_mesh := BoxMesh.new()
+	wall_mesh.size = Vector3(cell, 0.12 if partition_form == "open_strands" else 1.25, cell)
+	var y_pos := 1.85 if partition_form == "open_strands" else 0.625
+
+	var count := 0
+	for x in side - 1:
+		for z in side - 1:
+			var here := owners[x * side + z]
+			if here != owners[(x + 1) * side + z] or here != owners[x * side + z + 1]:
+				count += 1
+				var mi := MeshInstance3D.new()
+				mi.mesh = wall_mesh
+				mi.material_override = wall_mat
+				mi.position = Vector3(x * cell - room * 0.5, y_pos, z * cell - room * 0.5)
+				add_child(mi)
+	print("Metric %s / form %s / boundary cells: %d" % [metric, partition_form, count])
+```
+
+Keep `seeds = 16` and `seed_value = 98` fixed so the 16 gold spheres never move. Switch `metric` from `"euclidean"` to `"manhattan_diamond"` and `"chebyshev_square"`: the exact same nearest-neighbour rule turns organic irregular rooms into 45-degree chamfered corridors and stepped orthogonal hallways. Then switch `partition_form` to `"open_strands"` to lift the same decision boundary overhead where a walking body can pass underneath.

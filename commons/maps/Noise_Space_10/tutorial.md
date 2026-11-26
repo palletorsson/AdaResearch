@@ -1,8 +1,6 @@
 # Test a route, then change its height
 
-**Learning elements — proposed focus**
-
-_The labels below set the revision focus; the existing lesson still needs alignment._
+**Learning elements**
 
 - Terrain sections
 - Proposed routes
@@ -76,3 +74,81 @@ func _ready() -> void:
 ```
 
 **Measure.** As printed: `HEIGHT 0.00  |  section 8.00 m  |  steepest segment 0.0 deg`, the floor's own reading. With `height = 1.0` the steepest of the sixteen segments is 26.1 degrees and the route climbs 0.835 m in all. With `height = 2.0` the climb doubles to 1.671 m and the steepest segment is 44.4 degrees, not 52: a slope is an angle, and angles do not double with heights. The stones in the scene are a picture of the route, without collision. Whether a body can walk a slope is a separate test that this study does not make.
+## Associative re-representation — walk the same slope with three different bodies
+
+`route_height.gd` measures the steepest segment as a number of degrees. Attach `route_bodies_3d.gd` to an empty `Node3D` to build the 8-metre path as a coloured 3D ribbon (teal where climbable, crimson where steeper than `max_walk_deg`) and place three different traversing bodies on the steepest pitch.
+
+<!-- student-code:route_bodies_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_range(0.0, 2.0, 0.25) var height := 1.0
+@export_range(10.0, 45.0, 5.0) var max_walk_deg := 25.0
+@export_enum("upright_walker", "wide_cart", "rolling_ball") var traveller_form := "upright_walker"
+@export var seed_value := 31415
+
+func _ready() -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	noise.frequency = 0.25
+	var steps := 16
+	var length := 8.0
+	var run := length / float(steps)
+
+	var ys: Array[float] = []
+	for i in steps + 1:
+		ys.append(noise.get_noise_2d(0.0, -4.0 + float(i) * run) * height)
+
+	var ok_mat := StandardMaterial3D.new()
+	ok_mat.albedo_color = Color(0.22, 0.76, 0.66)
+	var steep_mat := StandardMaterial3D.new()
+	steep_mat.albedo_color = Color(0.95, 0.28, 0.42)
+
+	var worst_idx := 0
+	var worst_deg := -1.0
+	for i in steps:
+		var a := Vector3(0.0, ys[i], -4.0 + float(i) * run)
+		var b := Vector3(0.0, ys[i + 1], -4.0 + float(i + 1) * run)
+		var deg := absf(rad_to_deg(atan2(b.y - a.y, run)))
+		if deg > worst_deg:
+			worst_deg = deg
+			worst_idx = i
+		var seg := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.90, 0.06, a.distance_to(b))
+		seg.mesh = box
+		seg.position = (a + b) * 0.5
+		seg.rotation.x = -atan2(b.y - a.y, run)
+		seg.material_override = steep_mat if deg > max_walk_deg else ok_mat
+		add_child(seg)
+
+	var mid := Vector3(0.0, (ys[worst_idx] + ys[worst_idx + 1]) * 0.5, -4.0 + (float(worst_idx) + 0.5) * run)
+	var pitch := -atan2(ys[worst_idx + 1] - ys[worst_idx], run)
+	var body := MeshInstance3D.new()
+	var bmat := StandardMaterial3D.new()
+	bmat.albedo_color = Color(0.98, 0.82, 0.24)
+	body.material_override = bmat
+	if traveller_form == "wide_cart":
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.85, 0.35, 1.35)
+		body.mesh = bm
+		body.position = mid + Vector3(0.0, 0.22, 0.0)
+		body.rotation.x = pitch
+	elif traveller_form == "rolling_ball":
+		var sp := SphereMesh.new()
+		sp.radius = 0.34
+		sp.height = 0.68
+		body.mesh = sp
+		body.position = mid + Vector3(0.0, 0.37, 0.0)
+	else:
+		var cap := CapsuleMesh.new()
+		cap.radius = 0.22
+		cap.height = 1.60
+		body.mesh = cap
+		body.position = mid + Vector3(0.0, 0.84, 0.0)
+	add_child(body)
+	print("Traveller %s at steepest segment #%d (%.1f deg)" % [traveller_form, worst_idx, worst_deg])
+```
+
+Keep `height = 1.0` (steepest segment `26.1 deg`) and swap `traveller_form` across `"upright_walker"`, `"wide_cart"`, and `"rolling_ball"`. The upright walker can still plant short steps across a ridge; the long rigid cart bridges crests and catches its underside; the sphere rolls backward on every non-zero grade unless held. Walkability is never a property of the heightfield alone — it is a test between a ground and a body.

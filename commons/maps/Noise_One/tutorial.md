@@ -1,8 +1,6 @@
 # Noise One: follow the receiving operation
 
-**Learning elements — proposed focus**
-
-_The labels below set the revision focus; the existing lesson still needs alignment._
+**Learning elements**
 
 - Signed-value mappings
 - Position offsets
@@ -93,3 +91,57 @@ func _ready() -> void:
 ```
 
 **Measure.** As printed the label reads `CLIP  |  2 of 6 samples read black`. Set `remap = true`: `REMAP  |  0 of 6 samples read black`, and the six reliefs have not moved. Set `amplitude = 0.2` on CLIP: the dents are ten times deeper and the count is still 2. The value was never changed. REMAP changed how one receiver takes it; `amplitude` changed how the other does. The installed rings use their own field, so your six values are not theirs; the two operations are.
+## Associative re-representation — swap the receiving body, keep the field
+
+`one_value_two_bodies.gd` compares radial denting against greyscale clipping on six beads. Attach `receiver_forms_3d.gd` to an empty `Node3D` to feed the exact same 24-sample Perlin ring into three completely different physical receivers: radial beads, pitching louver planks, or stepped skyline columns.
+
+<!-- student-code:receiver_forms_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_enum("beads_radial", "tilted_planks", "stacked_columns") var receiver_form := "tilted_planks"
+@export var remap := false
+@export var amplitude := 0.25
+@export var seed_value := 31415
+
+func _ready() -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	noise.frequency = 1.4
+	var samples := 24
+	var radius := 1.10
+
+	for i in samples:
+		var angle := TAU * float(i) / float(samples)
+		var v := noise.get_noise_2d(cos(angle) * radius, sin(angle) * radius)
+		var shade := v * 0.5 + 0.5 if remap else maxf(v, 0.0)
+		var mi := MeshInstance3D.new()
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.20 + shade * 0.72, 0.34 + shade * 0.50, 0.54 + shade * 0.36)
+		mi.material_override = mat
+
+		if receiver_form == "tilted_planks":
+			var plank := BoxMesh.new()
+			plank.size = Vector3(0.24, 0.55, 0.04)
+			mi.mesh = plank
+			mi.position = Vector3(cos(angle) * radius, 0.90, sin(angle) * radius)
+			mi.rotation.y = -angle + PI * 0.5
+			mi.rotation.x = v * amplitude * 4.2
+		elif receiver_form == "stacked_columns":
+			var h := maxf(0.08, 0.55 + v * amplitude * 2.4)
+			var col := BoxMesh.new()
+			col.size = Vector3(0.16, h, 0.16)
+			mi.mesh = col
+			mi.position = Vector3(cos(angle) * radius, h * 0.5, sin(angle) * radius)
+		else:
+			var sp := SphereMesh.new()
+			sp.radius = 0.08
+			sp.height = 0.16
+			mi.mesh = sp
+			var r := radius + v * amplitude
+			mi.position = Vector3(cos(angle) * r, 0.90, sin(angle) * r)
+		add_child(mi)
+```
+
+Keep `seed_value` and `amplitude` fixed and switch `receiver_form` across all three modes. The scalar numbers never change, yet beads only nudge a silhouette, planks tilt into louvers that open or close sightlines across the ring, and columns turn negative readings into low sills you could step over. A noise field does not decide what kind of space appears; the receiving body does.

@@ -1,8 +1,6 @@
 # Read a decision before changing its source
 
-**Learning elements — proposed focus**
-
-_The labels below set the revision focus; the existing lesson still needs alignment._
+**Learning elements**
 
 - Occupancy arrays
 - Thresholds
@@ -79,3 +77,69 @@ func _ready() -> void:
 ```
 
 **Measure.** As printed: `line +0.00  |  259 of 576 cells are there`. With `line = 0.1`: 116. With `line = -0.1`: 436. A tenth on the line took 143 cubes and the same tenth the other way gave 177: the figures crowd near zero, so a small move of the line near zero decides many cells, and not the same many in both directions. `closest_call` in the printed result is how near the nearest figure came to the line (0.0006 here). Your counts are not the floor's 283 and 169, because this is not the floor's field. The question is the same one.
+## Associative re-representation — same occupied count, three spatial bodies
+
+`line_that_decides.gd` counts how many of 576 cells stay above `line`. Attach `threshold_forms_3d.gd` to an empty `Node3D` to place a `1.70 m` turquoise standing body inside the exact same occupied mask while swapping the geometry assigned to every surviving cell.
+
+<!-- student-code:threshold_forms_3d.gd -->
+```gdscript
+extends Node3D
+
+@export var line := 0.0
+@export_enum("low_tiles", "tall_pillars", "spheres") var cell_form := "tall_pillars"
+@export var seed_value := 31415
+
+func _ready() -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	noise.frequency = 0.14
+	var side := 14
+	var step := 0.42
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.28, 0.56, 0.80)
+
+	var mesh: Mesh
+	var y_center := 0.10
+	if cell_form == "tall_pillars":
+		var p := BoxMesh.new()
+		p.size = Vector3(step * 0.92, 2.0, step * 0.92)
+		mesh = p
+		y_center = 1.0
+	elif cell_form == "spheres":
+		var s := SphereMesh.new()
+		s.radius = step * 0.48
+		s.height = step * 0.96
+		mesh = s
+		y_center = step * 0.48
+	else:
+		var b := BoxMesh.new()
+		b.size = Vector3(step * 0.94, 0.16, step * 0.94)
+		mesh = b
+		y_center = 0.08
+
+	var occupied := 0
+	for x in side:
+		for z in side:
+			if noise.get_noise_3d(x, 12, z) > line:
+				occupied += 1
+				var mi := MeshInstance3D.new()
+				mi.mesh = mesh
+				mi.material_override = mat
+				mi.position = Vector3((x - (side - 1) * 0.5) * step, y_center, (z - (side - 1) * 0.5) * step)
+				add_child(mi)
+
+	var body := MeshInstance3D.new()
+	var cap := CapsuleMesh.new()
+	cap.radius = 0.24
+	cap.height = 1.70
+	body.mesh = cap
+	body.position = Vector3(0.0, 0.85, 0.0)
+	var bmat := StandardMaterial3D.new()
+	bmat.albedo_color = Color(0.18, 0.90, 0.78)
+	body.material_override = bmat
+	add_child(body)
+	print("Form %s / line %+.2f / occupied %d of %d" % [cell_form, line, occupied, side * side])
+```
+
+Switch `cell_form` across `"low_tiles"`, `"tall_pillars"`, and `"spheres"` at `line = 0.0`. Every mode reports the exact same `occupied` count, yet low tiles form stepping stones over a shaft, tall pillars turn the occupied set into walls that trap shoulders, and spheres open curved diagonal crevices between adjacent cells. Occupancy is only a boolean table until you choose what stands in each `true` slot.

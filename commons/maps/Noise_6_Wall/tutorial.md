@@ -1,8 +1,6 @@
 # Noise 6 Wall — hold, accumulate, dress
 
-**Learning elements — proposed focus**
-
-_The labels below set the revision focus; the existing lesson still needs alignment._
+**Learning elements**
 
 - Layered fields
 - Colour composition
@@ -96,3 +94,87 @@ func _ready() -> void:
 ```
 
 **Measure.** As printed: `SUM OF 6  |  weight 0.984`, and the printed result lists the size of each term's contribution: 0.0908, 0.0427, 0.0213, 0.0110, 0.0057, 0.0029. Each is about half the one before, and the sixth is a thirty-first of the first, which is why the floor has to show it 32 times too bright. Set `terms = 1` (weight 0.5) and `terms = 5` (0.969): the fifth and sixth together add less than 0.05 of weight. The bars in the scene are those six sizes.
+## Associative re-representation — smooth cloud, terraced blocks, or angled slats
+
+`six_terms.gd` bars measure each octave's RMS energy. Attach `octave_forms_3d.gd` to an empty `Node3D` to render the live six-term accumulated field across an 18x18 surface and swap how that single sum takes physical form.
+
+<!-- student-code:octave_forms_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_range(1, 6) var terms := 6
+@export_enum("smooth_sheet", "stepped_cubes", "tilted_slats") var surface_form := "smooth_sheet"
+@export var seed_value := 31415
+
+func _sample_sum(noise: FastNoiseLite, x: float, z: float) -> float:
+	var value := 0.0
+	var amp := 0.5
+	var freq := 1.0
+	for _i in terms:
+		value += amp * absf(noise.get_noise_2d(x * freq, z * freq))
+		amp *= 0.5
+		freq *= 2.0
+	return value
+
+func _ready() -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	noise.frequency = 0.18
+	var n := 18
+	var step := 0.22
+
+	if surface_form == "smooth_sheet":
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var pts: Array[Array] = []
+		for ix in n:
+			var row: Array[Vector3] = []
+			for iz in n:
+				var x := (ix - (n - 1) * 0.5) * step
+				var z := (iz - (n - 1) * 0.5) * step
+				row.append(Vector3(x, _sample_sum(noise, float(ix), float(iz)) * 1.4, z))
+			pts.append(row)
+		for ix in n - 1:
+			for iz in n - 1:
+				var a: Vector3 = pts[ix][iz]
+				var b: Vector3 = pts[ix + 1][iz]
+				var c: Vector3 = pts[ix + 1][iz + 1]
+				var d: Vector3 = pts[ix][iz + 1]
+				st.add_vertex(a); st.add_vertex(b); st.add_vertex(c)
+				st.add_vertex(a); st.add_vertex(c); st.add_vertex(d)
+		st.generate_normals()
+		var sheet := MeshInstance3D.new()
+		sheet.mesh = st.commit()
+		var sm := StandardMaterial3D.new()
+		sm.albedo_color = Color(0.86, 0.44, 0.68)
+		sm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		sheet.material_override = sm
+		add_child(sheet)
+		return
+
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.86, 0.44, 0.68)
+	for ix in n:
+		for iz in n:
+			var s := _sample_sum(noise, float(ix), float(iz))
+			var x := (ix - (n - 1) * 0.5) * step
+			var z := (iz - (n - 1) * 0.5) * step
+			var mi := MeshInstance3D.new()
+			mi.material_override = mat
+			if surface_form == "tilted_slats":
+				var slat := BoxMesh.new()
+				slat.size = Vector3(step * 0.90, 0.04, step * 0.90)
+				mi.mesh = slat
+				mi.position = Vector3(x, 0.5 + s * 0.6, z)
+				mi.rotation.x = s * 1.8
+			else:
+				var h := maxf(0.06, s * 1.4)
+				var cube := BoxMesh.new()
+				cube.size = Vector3(step * 0.94, h, step * 0.94)
+				mi.mesh = cube
+				mi.position = Vector3(x, h * 0.5, z)
+			add_child(mi)
+```
+
+Compare `terms = 1` versus `terms = 6` across all three `surface_form` modes. On `"smooth_sheet"` the fifth and sixth terms add fine creases along ridges; on `"stepped_cubes"` those tiny high-frequency perturbations barely alter discrete terrace height; on `"tilted_slats"` even small changes catch specular reflections across the whole field.

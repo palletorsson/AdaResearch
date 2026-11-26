@@ -1,8 +1,6 @@
 # Noise Inside Noise — find the borrowed address
 
-**Learning elements — proposed focus**
-
-_The labels below set the revision focus; the existing lesson still needs alignment._
+**Learning elements**
 
 - Domain warping
 - Function composition
@@ -71,3 +69,95 @@ func _ready() -> void:
 ```
 
 **Measure.** As printed: `WARP 0.80  |  addresses shift 0.222 on average  |  answers change by 0.052`. With `warp = 0.0` both are zero and `q` equals `p`: the two bodies agree. With `warp = 1.6` the shift doubles exactly, to 0.444, and the change in the answers goes to 0.086, which is less than double. The address is moved in a straight line; the field it lands in is not straight. The first place in the printed result shows one `p`, its `q` and the two figures, as the floor's readout does.
+## Build the visible address shift and swap the supporting body in 3D
+
+`borrowed_address.gd` reports the mean address shift as text. Attach `warp_arrows_3d.gd` to an empty `Node3D` to see the yellow vector rods pulling every origin `p` (cyan) toward its borrowed coordinate `q = p + warp * offset` (pink), and compare how the exact same domain warp looks on a flat grid, a sphere shell, and a cube shell.
+
+<!-- student-code:warp_arrows_3d.gd -->
+```gdscript
+extends Node3D
+
+@export_range(0.0, 1.6, 0.2) var warp := 0.8
+@export_enum("flat_grid", "sphere_shell", "box_shell") var support_form := "flat_grid"
+@export var seed_value := 31415
+
+func _ready() -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_value
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	noise.frequency = 0.42
+	var cyan := _mat(Color(0.20, 0.86, 0.92))
+	var pink := _mat(Color(0.96, 0.30, 0.62))
+	var gold := _mat(Color(0.98, 0.82, 0.24))
+
+	var n := 10
+	for ix in n:
+		for iz in n:
+			var u := (float(ix) / float(n - 1) - 0.5) * 2.8
+			var v := (float(iz) / float(n - 1) - 0.5) * 2.8
+			var p := Vector2(u, v)
+			var offset := Vector2(
+				noise.get_noise_2d(p.x + 31.7, p.y),
+				noise.get_noise_2d(p.x, p.y + 17.3)
+			)
+			var q := p + warp * offset
+			var val := noise.get_noise_2d(q.x, q.y)
+
+			if support_form == "flat_grid":
+				var p3 := Vector3(p.x, 0.25, p.y)
+				var q3 := Vector3(q.x, 0.25 + val * 0.45, q.y)
+				_dot(p3, 0.04, cyan)
+				_dot(q3, 0.055, pink)
+				_rod(p3, q3, gold)
+			elif support_form == "sphere_shell":
+				var theta := (float(ix) / float(n)) * TAU
+				var phi := (float(iz) + 0.5) / float(n) * PI
+				var dir := Vector3(sin(phi) * cos(theta), cos(phi), sin(phi) * sin(theta))
+				var r := 1.05 + val * 0.32
+				_dot(dir * r + Vector3(0.0, 1.35, 0.0), 0.065, pink if val >= 0.0 else cyan)
+			else:
+				var bx := clampf(u, -1.0, 1.0)
+				var bz := clampf(v, -1.0, 1.0)
+				var h := 0.95 + val * 0.40
+				var box := MeshInstance3D.new()
+				var bm := BoxMesh.new()
+				bm.size = Vector3(0.24, maxf(0.10, h), 0.24)
+				box.mesh = bm
+				box.material_override = pink if val >= 0.0 else cyan
+				box.position = Vector3(bx * 1.25, h * 0.5, bz * 1.25)
+				add_child(box)
+
+func _dot(pos: Vector3, r: float, mat: StandardMaterial3D) -> void:
+	var mi := MeshInstance3D.new()
+	var s := SphereMesh.new()
+	s.radius = r
+	s.height = r * 2.0
+	mi.mesh = s
+	mi.material_override = mat
+	mi.position = pos
+	add_child(mi)
+
+func _rod(a: Vector3, b: Vector3, mat: StandardMaterial3D) -> void:
+	var d := b - a
+	if d.length() < 0.005:
+		return
+	var mi := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.012
+	c.bottom_radius = 0.012
+	c.height = d.length()
+	mi.mesh = c
+	mi.material_override = mat
+	mi.position = (a + b) * 0.5
+	mi.quaternion = Quaternion(Vector3.UP, d.normalized())
+	add_child(mi)
+
+func _mat(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	return m
+```
+
+## Associative re-representation — flat chart versus spherical and cubic supports
+
+Keep `warp = 0.8` fixed and switch `support_form` across `"flat_grid"`, `"sphere_shell"`, and `"box_shell"`. On the flat grid you directly read the arrows from `p` to `q`; on the sphere shell the same borrowed values pinch toward the poles because of the angular chart; on the box shell they step along orthogonal columns. Input warping and support geometry always act together.
