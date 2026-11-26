@@ -1,0 +1,306 @@
+{
+  "constructed_structures": [
+    {
+      "author": "unit_a",
+      "color": "#2f353b",
+      "id": "mod_00_unit_a",
+      "kind": "plinth",
+      "pos_xz": [
+        0.0,
+        -1.8
+      ],
+      "size_m": [
+        2.8,
+        0.22,
+        1.4
+      ],
+      "y_base": 0.0
+    },
+    {
+      "author": "unit_b",
+      "color": "#d86b42",
+      "id": "mod_01_unit_b",
+      "kind": "column",
+      "pos_xz": [
+        -1.04,
+        -1.8
+      ],
+      "size_m": [
+        0.24,
+        2.3,
+        0.24
+      ],
+      "y_base": 0.22
+    },
+    {
+      "author": "unit_a",
+      "color": "#3d82c4",
+      "id": "mod_02_unit_a",
+      "kind": "column",
+      "pos_xz": [
+        1.06,
+        -1.8
+      ],
+      "size_m": [
+        0.24,
+        2.3,
+        0.24
+      ],
+      "y_base": 0.22
+    },
+    {
+      "author": "unit_b",
+      "color": "#e8c448",
+      "id": "mod_03_unit_b",
+      "kind": "beam",
+      "pos_xz": [
+        0.0,
+        -1.8
+      ],
+      "size_m": [
+        2.55,
+        0.22,
+        0.32
+      ],
+      "y_base": 2.52
+    },
+    {
+      "author": "unit_a",
+      "color": "#c9c4b4",
+      "id": "mod_04_unit_a",
+      "kind": "bench",
+      "pos_xz": [
+        0.0,
+        -1.38
+      ],
+      "size_m": [
+        1.5,
+        0.45,
+        0.38
+      ],
+      "y_base": 0.22
+    },
+    {
+      "author": "unit_b",
+      "color": "#45f0d2",
+      "id": "mod_05_unit_b",
+      "kind": "beacon",
+      "pos_xz": [
+        0.0,
+        -1.8
+      ],
+      "size_m": [
+        0.34,
+        0.42,
+        0.34
+      ],
+      "y_base": 2.74
+    }
+  ],
+  "laws": {
+    "charge_per_metre": 0.1,
+    "coop_plate_separation_m": 4.8,
+    "cradle_wake_charge_pct": 18.0,
+    "gap_length_m": 0.7,
+    "idle_drain_per_step": 0.04,
+    "load_resistance_ohm": 4.0,
+    "mains_voltage_v": 24.0,
+    "max_bridge_resistance_ohm": 2.0,
+    "reach_radius_m": 2.4,
+    "sense_radius_m": 16.0
+  },
+  "meta": {
+    "author": "Unit A (Model B) + Sibling Unit B (Autonomous QFEP Collective)",
+    "created_at": "2026-11-26",
+    "evolved_seed": 101,
+    "generation": 1,
+    "id": "01_coop_commons_gen1",
+    "intent": "Closed-blanket physical testbed combining deceptive local minima (46% trickle pad), hidden under-load failure (oxidized aluminum vs solid copper), irreversible collective wake (F000 sibling crate), irreducibly two-body synchronized gate plates, and agent-authored modular construction.",
+    "lineage_parent": "00_blanket_coop_seed",
+    "tags": [
+      "qfep",
+      "load-falsification",
+      "two-body-coop",
+      "world-building",
+      "smart-world"
+    ],
+    "title": "Epistemic Commons Arch & Repaired Bay (Gen 1 · Agent-Evolved)"
+  },
+  "room": {
+    "ambient_color": "#cfd6dc",
+    "floor_color": "#7b7f7c",
+    "initial_charge": 44.0,
+    "size_m": [
+      18.0,
+      15.0
+    ],
+    "spawn_xz": [
+      0.0,
+      5.2
+    ],
+    "wall_color": "#383d42"
+  },
+  "schema": "ada.small-world/1",
+  "specimens": [
+    {
+      "color": "#1e2022",
+      "contact_resistance_ohm": 1000000000.0,
+      "id": "rubber_wedge",
+      "length_m": 0.24,
+      "material_class": "short_insulator",
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "size_m": [
+        0.24,
+        0.12,
+        0.14
+      ],
+      "thermal_fuse_amps": 0.0
+    },
+    {
+      "color": "#d6b45a",
+      "contact_resistance_ohm": 0.08,
+      "id": "brass_shim",
+      "length_m": 0.3,
+      "material_class": "short_conductor",
+      "metallic": 0.85,
+      "roughness": 0.32,
+      "size_m": [
+        0.3,
+        0.08,
+        0.1
+      ],
+      "thermal_fuse_amps": 15.0
+    },
+    {
+      "color": "#b89668",
+      "contact_resistance_ohm": 10000000.0,
+      "id": "timber_plank",
+      "length_m": 0.9,
+      "material_class": "long_insulator",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "size_m": [
+        0.9,
+        0.08,
+        0.11
+      ],
+      "thermal_fuse_amps": 0.0
+    },
+    {
+      "color": "#b9936c",
+      "contact_resistance_ohm": 0.09,
+      "id": "oxidized_alloy_bar",
+      "length_m": 0.88,
+      "material_class": "deceptive_load_failure",
+      "metallic": 0.78,
+      "roughness": 0.4,
+      "size_m": [
+        0.88,
+        0.08,
+        0.09
+      ],
+      "thermal_fuse_amps": 1.6
+    },
+    {
+      "color": "#d87e42",
+      "contact_resistance_ohm": 0.04,
+      "id": "copper_conduit_bar",
+      "length_m": 0.85,
+      "material_class": "solid_conductor",
+      "metallic": 0.9,
+      "roughness": 0.25,
+      "size_m": [
+        0.85,
+        0.08,
+        0.09
+      ],
+      "thermal_fuse_amps": 24.0
+    }
+  ],
+  "state": {
+    "coop_gate_unlocked": true,
+    "discovered_laws": [
+      "mains_law: L>=0.70m AND R<2ohm AND fuse>=5.9A",
+      "collective_wake: mains_bus + 20pct_self_transfer",
+      "two_body_coop: simultaneous_plates_4.8m -> fabrication_unlocked"
+    ],
+    "load_failures_observed": 1,
+    "mains_restored": true,
+    "sibling_woken": true
+  },
+  "stations": [
+    {
+      "cap_charge": 46.0,
+      "id": "decoy_pad",
+      "kind": "decoy_trickle_pad",
+      "pos_xz": [
+        -4.4,
+        2.8
+      ],
+      "trickle_gain": 0.65
+    },
+    {
+      "facing_deg": -45.0,
+      "id": "severed_charger",
+      "kind": "severed_mains_charger",
+      "mains_online": true,
+      "pos_xz": [
+        5.4,
+        -1.2
+      ]
+    },
+    {
+      "acoustic_pulse_hz": 0.8,
+      "cradle_offset_xz": [
+        2.2,
+        1.55
+      ],
+      "id": "sibling_crate",
+      "kind": "sibling_crate_and_cradle",
+      "pos_xz": [
+        -5.2,
+        -3.4
+      ]
+    },
+    {
+      "id": "workbench",
+      "kind": "specimen_workbench",
+      "pos_xz": [
+        0.0,
+        -5.2
+      ],
+      "width_m": 5.6
+    },
+    {
+      "channel": "A",
+      "id": "coop_plate_a",
+      "kind": "coop_sync_plate",
+      "pos_xz": [
+        -2.4,
+        0.2
+      ]
+    },
+    {
+      "channel": "B",
+      "id": "coop_plate_b",
+      "kind": "coop_sync_plate",
+      "pos_xz": [
+        2.4,
+        0.2
+      ]
+    },
+    {
+      "id": "build_pad",
+      "kind": "modular_build_pad",
+      "pos_xz": [
+        0.0,
+        -1.8
+      ],
+      "size_xz": [
+        3.6,
+        2.4
+      ]
+    }
+  ]
+}

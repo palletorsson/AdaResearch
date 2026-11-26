@@ -1,0 +1,108 @@
+{
+  "schema": "ada.small-world/1",
+  "meta": {
+    "id": "02_acoustic_sculpture_studio",
+    "title": "Acoustic Resonance & Modular Arch Studio (Art Scenario Template)",
+    "author": "Ada Research · Palle & Antigravity",
+    "lineage_parent": null,
+    "generation": 0,
+    "created_at": "2026-11-26",
+    "intent": "Demonstrates that the ada.small-world/1 format is not locked to one puzzle: a bright gallery-workshop studio with live power, twin cooperative composition plates, and modular Bauhaus building stock for staging spatial art installations and co-authored structures.",
+    "tags": ["art-project", "sculpture-studio", "smart-world", "bauhaus", "co-authoring"]
+  },
+  "room": {
+    "size_m": [18.0, 15.0],
+    "floor_color": "#cfd2cd",
+    "wall_color": "#e6e4dc",
+    "ambient_color": "#fff8ee",
+    "spawn_xz": [0.0, 5.2],
+    "initial_charge": 92.0
+  },
+  "laws": {
+    "charge_per_metre": 0.08,
+    "idle_drain_per_step": 0.02,
+    "sense_radius_m": 16.0,
+    "reach_radius_m": 2.40,
+    "mains_voltage_v": 24.0,
+    "load_resistance_ohm": 4.0,
+    "gap_length_m": 0.70,
+    "max_bridge_resistance_ohm": 2.0,
+    "cradle_wake_charge_pct": 12.0,
+    "coop_plate_separation_m": 4.8
+  },
+  "state": {
+    "mains_restored": true,
+    "sibling_woken": true,
+    "coop_gate_unlocked": true,
+    "discovered_laws": [
+      "studio_power_online",
+      "open_modular_fabrication_enabled"
+    ]
+  },
+  "stations": [
+    {
+      "id": "severed_charger",
+      "kind": "severed_mains_charger",
+      "pos_xz": [5.8, -1.6],
+      "facing_deg": -45.0,
+      "mains_online": true
+    },
+    {
+      "id": "coop_plate_a",
+      "kind": "coop_sync_plate",
+      "pos_xz": [-2.4, 0.6],
+      "channel": "A"
+    },
+    {
+      "id": "coop_plate_b",
+      "kind": "coop_sync_plate",
+      "pos_xz": [2.4, 0.6],
+      "channel": "B"
+    },
+    {
+      "id": "build_pad",
+      "kind": "modular_build_pad",
+      "pos_xz": [0.0, -2.0],
+      "size_xz": [4.4, 3.0]
+    }
+  ],
+  "specimens": [],
+  "constructed_structures": [
+    {
+      "id": "studio_plinth_0",
+      "kind": "plinth",
+      "pos_xz": [0.0, -2.0],
+      "size_m": [2.6, 0.24, 1.4],
+      "y_base": 0.0,
+      "color": "#2f3337",
+      "author": "template"
+    },
+    {
+      "id": "studio_monolith_a",
+      "kind": "column",
+      "pos_xz": [-0.95, -2.0],
+      "size_m": [0.24, 2.5, 0.24],
+      "y_base": 0.24,
+      "color": "#d84a38",
+      "author": "template"
+    },
+    {
+      "id": "studio_monolith_b",
+      "kind": "column",
+      "pos_xz": [0.95, -2.0],
+      "size_m": [0.24, 2.5, 0.24],
+      "y_base": 0.24,
+      "color": "#2e64b8",
+      "author": "template"
+    },
+    {
+      "id": "studio_lintel",
+      "kind": "beam",
+      "pos_xz": [0.0, -2.0],
+      "size_m": [2.4, 0.22, 0.30],
+      "y_base": 2.74,
+      "color": "#e8c448",
+      "author": "template"
+    }
+  ]
+}

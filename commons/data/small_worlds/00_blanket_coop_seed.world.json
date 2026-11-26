@@ -1,0 +1,144 @@
+{
+  "schema": "ada.small-world/1",
+  "meta": {
+    "id": "00_blanket_coop_seed",
+    "title": "Severed Mains & Two-Body Fabrication Bay (Gen 0)",
+    "author": "Ada Research · Palle & Antigravity",
+    "lineage_parent": null,
+    "generation": 0,
+    "created_at": "2026-11-26",
+    "intent": "Closed-blanket physical testbed combining deceptive local minima (46% trickle pad), hidden under-load failure (oxidized aluminum vs solid copper), irreversible collective wake (F000 sibling crate), irreducibly two-body synchronized gate plates, and agent-authored modular construction.",
+    "tags": ["qfep", "load-falsification", "two-body-coop", "world-building", "smart-world"]
+  },
+  "room": {
+    "size_m": [18.0, 15.0],
+    "floor_color": "#7b7f7c",
+    "wall_color": "#383d42",
+    "ambient_color": "#cfd6dc",
+    "spawn_xz": [0.0, 5.2],
+    "initial_charge": 44.0
+  },
+  "laws": {
+    "charge_per_metre": 0.10,
+    "idle_drain_per_step": 0.04,
+    "sense_radius_m": 16.0,
+    "reach_radius_m": 2.40,
+    "mains_voltage_v": 24.0,
+    "load_resistance_ohm": 4.0,
+    "gap_length_m": 0.70,
+    "max_bridge_resistance_ohm": 2.0,
+    "cradle_wake_charge_pct": 18.0,
+    "coop_plate_separation_m": 4.8
+  },
+  "state": {
+    "mains_restored": false,
+    "sibling_woken": false,
+    "coop_gate_unlocked": false,
+    "discovered_laws": []
+  },
+  "stations": [
+    {
+      "id": "decoy_pad",
+      "kind": "decoy_trickle_pad",
+      "pos_xz": [-4.4, 2.8],
+      "cap_charge": 46.0,
+      "trickle_gain": 0.65
+    },
+    {
+      "id": "severed_charger",
+      "kind": "severed_mains_charger",
+      "pos_xz": [5.4, -1.2],
+      "facing_deg": -45.0,
+      "mains_online": false
+    },
+    {
+      "id": "sibling_crate",
+      "kind": "sibling_crate_and_cradle",
+      "pos_xz": [-5.2, -3.4],
+      "cradle_offset_xz": [2.2, 1.55],
+      "acoustic_pulse_hz": 0.80
+    },
+    {
+      "id": "workbench",
+      "kind": "specimen_workbench",
+      "pos_xz": [0.0, -5.2],
+      "width_m": 5.6
+    },
+    {
+      "id": "coop_plate_a",
+      "kind": "coop_sync_plate",
+      "pos_xz": [-2.4, 0.2],
+      "channel": "A"
+    },
+    {
+      "id": "coop_plate_b",
+      "kind": "coop_sync_plate",
+      "pos_xz": [2.4, 0.2],
+      "channel": "B"
+    },
+    {
+      "id": "build_pad",
+      "kind": "modular_build_pad",
+      "pos_xz": [0.0, -1.8],
+      "size_xz": [3.6, 2.4]
+    }
+  ],
+  "specimens": [
+    {
+      "id": "rubber_wedge",
+      "material_class": "short_insulator",
+      "length_m": 0.24,
+      "contact_resistance_ohm": 1000000000.0,
+      "thermal_fuse_amps": 0.0,
+      "color": "#1e2022",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "size_m": [0.24, 0.12, 0.14]
+    },
+    {
+      "id": "brass_shim",
+      "material_class": "short_conductor",
+      "length_m": 0.30,
+      "contact_resistance_ohm": 0.08,
+      "thermal_fuse_amps": 15.0,
+      "color": "#d6b45a",
+      "roughness": 0.32,
+      "metallic": 0.85,
+      "size_m": [0.30, 0.08, 0.10]
+    },
+    {
+      "id": "timber_plank",
+      "material_class": "long_insulator",
+      "length_m": 0.90,
+      "contact_resistance_ohm": 10000000.0,
+      "thermal_fuse_amps": 0.0,
+      "color": "#b89668",
+      "roughness": 0.90,
+      "metallic": 0.0,
+      "size_m": [0.90, 0.08, 0.11]
+    },
+    {
+      "id": "oxidized_alloy_bar",
+      "material_class": "deceptive_load_failure",
+      "length_m": 0.88,
+      "contact_resistance_ohm": 0.09,
+      "thermal_fuse_amps": 1.6,
+      "color": "#b9936c",
+      "roughness": 0.40,
+      "metallic": 0.78,
+      "size_m": [0.88, 0.08, 0.09]
+    },
+    {
+      "id": "copper_conduit_bar",
+      "material_class": "solid_conductor",
+      "length_m": 0.85,
+      "contact_resistance_ohm": 0.04,
+      "thermal_fuse_amps": 24.0,
+      "color": "#d87e42",
+      "roughness": 0.25,
+      "metallic": 0.90,
+      "size_m": [0.85, 0.08, 0.09]
+    }
+  ],
+  "constructed_structures": []
+}
