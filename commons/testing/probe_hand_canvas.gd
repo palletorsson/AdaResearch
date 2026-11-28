@@ -5,7 +5,11 @@ extends Node3D
 ## is brought to the glass until its index tip is on the face - one indicator touches; (C) swept 60 cm along
 ## the glass it paints a thin line (painted pixels counted); (D) the OPEN hand (grip and trigger released) laid
 ## flat on the glass: five or six indicators touch; (E) swept the same way it paints far more - the wash;
-## (F) clear() empties it. Writes ada_run/inventory/hand_canvas.png + hand_canvas.json.
+## (F) clear() empties it. Then the paint's opacity (2026-11-28), with strokes told to the canvas directly: (G) a
+## finished line is as solid as paint_alpha; (H) a resting finger builds nothing up; (I) a second stroke across
+## the first is denser there; (J) the wash is at wash_alpha; (K) a stroke in progress is shown see-through while
+## the dry layer waits; (L) on screen a red card behind the glass shows through a line.
+## Writes ada_run/inventory/hand_canvas.png, hand_canvas_see_through.png + hand_canvas.json.
 ## Run: godot --path . --xr-mode off --resolution 1280x800 res://commons/testing/probe_hand_canvas.tscn
 
 const Rig = preload("res://commons/player/museum_rig.tscn")
@@ -84,6 +88,65 @@ func _ready() -> void:
 	await RenderingServer.frame_post_draw
 	var px_f: int = _painted()
 	_check(report, "F clear: the hand lifted off, the paint is gone", lifted and px_f < 50, {"lifted": lifted, "pixels": px_f})
+	# SEE-THROUGH PAINT (2026-11-28). From here the canvas is told where indicators touch, without the hands:
+	# opacity is a matter of the layers, and a told stroke lands on the pixel that is then read.
+	_pose(_right, rig.global_transform.affine_inverse() * Transform3D(Basis(), Vector3(0.6, 1.0, 1.5)))
+	canvas.set_physics_process(false)
+	var p_line: float = canvas.paint_alpha;var p_wash: float = minf(canvas.wash_alpha, canvas.paint_alpha)
+	# G - a left line (three indicators, 16 px wide), lifted: it is as solid as paint_alpha and no more
+	await _tell_stroke("L", Vector2(200, 400), Vector2(1000, 400), 3)
+	var g_a: float = canvas.image().get_pixel(600, 400).a
+	_check(report, "G see-through: a finished line is as solid as paint_alpha, not solid", absf(g_a - p_line) < 0.04, {"alpha": snappedf(g_a, 0.001), "paint_alpha": p_line})
+	# H - the same three indicators RESTING on one spot for 45 ticks, lifted: no denser than a line
+	await _tell_stroke("L", Vector2(300, 150), Vector2(300, 150), 3, 45)
+	var h_a: float = canvas.image().get_pixel(300, 150).a
+	_check(report, "H no build-up: a finger resting 45 ticks leaves paint no denser than a line", absf(h_a - p_line) < 0.04, {"alpha": snappedf(h_a, 0.001)})
+	# I - a right line across the left one: denser where they cross, a line's opacity elsewhere, both colours there
+	await _tell_stroke("R", Vector2(600, 100), Vector2(600, 700), 3)
+	var img_i: Image = canvas.image()
+	var cross: Color = img_i.get_pixel(600, 400);var alone: Color = img_i.get_pixel(600, 200)
+	var want_cross: float = 1.0 - (1.0 - p_line) * (1.0 - p_line)
+	_check(report, "I layering: where a second stroke crosses the first the paint is denser, by one layer over another",
+		absf(cross.a - want_cross) < 0.05 and absf(alone.a - p_line) < 0.04 and cross.b > alone.b + 0.05,
+		{"crossing_alpha": snappedf(cross.a, 0.001), "expected": snappedf(want_cross, 0.001), "alone_alpha": snappedf(alone.a, 0.001), "crossing_rgb": [snappedf(cross.r, 0.01), snappedf(cross.g, 0.01), snappedf(cross.b, 0.01)], "alone_rgb": [snappedf(alone.r, 0.01), snappedf(alone.g, 0.01), snappedf(alone.b, 0.01)]})
+	# J - the whole hand (six indicators): a wash, at wash_alpha
+	await _tell_stroke("R", Vector2(200, 620), Vector2(1000, 620), 6)
+	var img_j: Image = canvas.image()
+	var j_a: float = img_j.get_pixel(800, 620).a;var j_over: float = img_j.get_pixel(600, 620).a   # x 600: the wash over the line of I
+	var want_over: float = 1.0 - (1.0 - p_line) * (1.0 - p_wash)
+	_check(report, "J the wash: the whole hand paints at wash_alpha, and over an earlier line the two add up", absf(j_a - p_wash) < 0.04 and absf(j_over - want_over) < 0.05,
+		{"alpha": snappedf(j_a, 0.001), "wash_alpha": p_wash, "over_the_line": snappedf(j_over, 0.001), "expected_over": snappedf(want_over, 0.001)})
+	# K - a stroke still WET (the hand not lifted): the pane already shows it see-through, and the dry layer has none of it
+	var wet_points: Array = []
+	for k in 3:wet_points.append({"key": "probe:L:%d" % k, "px": Vector2(1100, 300)})
+	for i in 6:
+		canvas.touch("L", wet_points)
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var k_shown: float = canvas.image().get_pixel(1100, 300).a
+	var k_dry: float = canvas._vp.get_texture().get_image().get_pixel(1100, 300).a
+	var k_wet: float = (canvas._wet["L"].vp as SubViewport).get_texture().get_image().get_pixel(1100, 300).a
+	_check(report, "K wet: a stroke in progress is opaque in its own layer and shown at the line's opacity; the dry layer waits",
+		absf(k_shown - p_line) < 0.04 and k_dry < 0.02 and k_wet > 0.98, {"shown": snappedf(k_shown, 0.001), "dry": snappedf(k_dry, 0.001), "wet_layer": snappedf(k_wet, 0.001)})
+	# L - on SCREEN: a red card behind the glass shows through the blue line (opaque blue has red 0.23)
+	var card := MeshInstance3D.new();var cq := QuadMesh.new();cq.size = Vector2(3.0, 2.0);card.mesh = cq
+	var cm := StandardMaterial3D.new();cm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED;cm.albedo_color = Color(1, 0, 0);card.material_override = cm
+	add_child(card);card.global_position = canvas.global_position + Vector3(0, 1.25, -0.4)
+	for i in 6:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var screen: Image = get_viewport().get_texture().get_image()
+	var cam3: Camera3D = get_viewport().get_camera_3d()
+	var on_line: Color = _screen_at(screen, cam3, Vector2(500, 400));var beside: Color = _screen_at(screen, cam3, Vector2(500, 330))
+	_check(report, "L the room shows through: a red card behind the glass is seen through the blue line",
+		on_line.r > 0.35 and on_line.b > on_line.r * 0.5 and on_line.b > beside.b + 0.15 and beside.r > 0.6,
+		{"through_the_line": [snappedf(on_line.r, 0.01), snappedf(on_line.g, 0.01), snappedf(on_line.b, 0.01)], "beside_it": [snappedf(beside.r, 0.01), snappedf(beside.g, 0.01), snappedf(beside.b, 0.01)]})
+	screen.save_png(out_dir.path_join("hand_canvas_see_through.png"))
+	canvas.touch("L", [])
+	for i in 8:
+		canvas.touch("L", []);canvas.touch("R", [])
+		await get_tree().process_frame
+	canvas.image().save_png(out_dir.path_join("hand_canvas_paint_see_through.png"))
 	var passed := 0
 	for ch in report.checks:
 		if ch.ok:passed += 1
@@ -168,6 +231,25 @@ func _sweep(dx: float) -> void:
 		_pose(_right, rig.global_transform.affine_inverse() * xf)
 		await get_tree().physics_frame
 	start = start
+
+## A stroke told to the canvas without a hand: `n` indicators of `side` moved from a to b (canvas pixels) over
+## `ticks` ticks, then lifted, and the stroke given the frames it takes to go into the dry layer.
+func _tell_stroke(side: String, a: Vector2, b: Vector2, n: int, ticks := 24) -> void:
+	for i in ticks + 1:
+		var at: Vector2 = a.lerp(b, float(i) / ticks);var points: Array = []
+		for k in n:points.append({"key": "probe:%s:%d" % [side, k], "px": at})
+		canvas.touch(side, points)
+		await get_tree().process_frame
+	for i in 8:
+		canvas.touch(side, [])
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+
+## The screen's colour where a canvas pixel is seen.
+func _screen_at(screen: Image, cam3: Camera3D, px: Vector2) -> Color:
+	var local := Vector3(px.x / canvas.px_per_m - canvas.width / 2, canvas.height - px.y / canvas.px_per_m, canvas.SURFACE_THICKNESS)
+	var at: Vector2 = cam3.unproject_position(canvas.to_global(local))
+	return screen.get_pixel(clampi(int(at.x), 0, screen.get_width() - 1), clampi(int(at.y), 0, screen.get_height() - 1))
 
 func _painted() -> int:
 	var img: Image = canvas.image();var n := 0
