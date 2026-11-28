@@ -63,6 +63,8 @@ TOUCH = 0.02         # m: shallower is resting contact
 FAR = 1.5            # m: a move longer than this is not a nudge: decide by eye
 FAR_HIT = 1.0        # m: the same for two works that intersect (an edge may ask for more than a collision may)
 ANKLE = 0.15         # m: a contact below this is two bases overlapping on the floor
+ROOM = 25.0          # m2: a work with a footprint over this is a room-scale piece; it is not slid for a contact
+ASTRIDE = 6.0        # a way out over this many times the contact's depth (+10 cm): one stands astride the other
 SEAT = 0.06          # m: a thing sunk no deeper than this into what it stands on is lifted out; deeper is not a seat
 OBJECT = 4.0         # m2: a footprint under this is an object that can be lifted; above it, a floor or a build
 KIT_NOT = ("museum", "stage", "candidate", "prefab", "association")      # name stems that many unrelated works share
@@ -212,8 +214,18 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
         return wid.startswith("shaft-") or (b is not None and any(
             va.inter(b, hole) >= 0.3 * max(va.area(b), 0.01) for name, hole, top, opening in fl.fixed if opening and name.startswith("shaft")))
 
+    def built_in(wid):
+        """a hall whatever its size, or a thing mounted on a wall: not nudged for any reason"""
+        if wid in rows and str(rows[wid].get("artifact", "")).endswith("_hall"):
+            return "a hall"
+        if wid in props and str(props[wid].get("kind", "")).startswith("wall_"):
+            return "mounted on a wall"
+        return ""
+
     def movable(wid):
         fixed = rows[wid]["pinned"] if wid in rows else ""
+        if built_in(wid):
+            return False
         if in_shaft(wid) or wid.startswith("stage-"):
             return False      # a shaft's own piece; or staging (a bay, a bench, a mural), which carries or frames other works
         return (wid in rows and not (fixed == "a hall or a ground" or fixed.startswith("one of a set") or fixed.startswith("stands in a shaft"))) or wid in props
@@ -246,7 +258,7 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
             continue
         up = e["clear_a"].get("y")
         small = min((a, b), key=area)
-        if "(columns)" not in (a, b) and e.get("plan_overlap_m2", 0.0) >= 0.5 * area(small):
+        if "(columns)" not in (a, b) and e.get("plan_overlap_m2", 0.0) >= 0.4 * area(small):
             # one stands ON or IN the other. Sliding it off its support is not a nudge. If it is an object sunk a
             # little into what carries it, lift it out; a thing standing on the floor is never lifted off the floor
             upper = a if (up or 0.0) >= 0 else b
@@ -270,8 +282,14 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
         if e.get("parts") and len(boxed) == len(e["parts"][:3]):
             out.append({"problem": what, "why_no_move": "the contact is with a boxed stand-in (a part drawn in lines, or too dense to give a surface): look before moving"})
             continue
-        if e.get("where") and e["where"][1] < ANKLE and e["depth_m"] <= 0.12 and first > 0.4:
+        if "(columns)" not in (a, b) and e.get("where") and e["where"][1] < ANKLE and e["depth_m"] <= 0.12:
             out.append({"problem": what, "why_no_move": "their bases overlap on the floor, %.0f cm deep: nothing meets above the ankle. Left" % (e["depth_m"] * 100)})
+            continue
+        if area(mover) > ROOM:
+            out.append({"problem": what, "why_no_move": "%s is a room-scale piece (%.0f m2 of floor): where it stands is a staging decision, not a nudge" % (mover, area(mover))})
+            continue
+        if first > ASTRIDE * e["depth_m"] + 0.1:
+            out.append({"problem": what, "why_no_move": "the contact is %.0f cm deep but the way out is %.2f m: one stands astride the other. Decide by eye" % (e["depth_m"] * 100, first)})
             continue
         if first > FAR_HIT:
             out.append({"problem": what, "why_no_move": "it would have to go %.1f m to be clear: a staging decision, not a nudge" % first})
@@ -281,8 +299,8 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
         to = [round(at[0] + (step if axis == "x" else 0), 2), round(at[1] + (step if axis == "z" else 0), 2)]
         offer(what, mover, at, to, "3D: first guess, run the check again")
     for e in found["edge"]:
-        if e["pinned"]:
-            out.append({"problem": "%s is over the slab's edge (%s) and is %s" % (e["id"], ", ".join("%s %.2f m" % kv for kv in e["over"].items() if kv[1] > EDGE), e["pinned"]), "why_no_move": "pinned"})
+        if e["pinned"] or built_in(e["id"]):
+            out.append({"problem": "%s is over the slab's edge (%s) and is %s" % (e["id"], ", ".join("%s %.2f m" % kv for kv in e["over"].items() if kv[1] > EDGE), e["pinned"] or built_in(e["id"])), "why_no_move": "pinned"})
             continue
         at = place(e["id"])
         o = e["over"]
@@ -297,9 +315,9 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
         ways = [(h[0] - b[2], "x"), (h[2] - b[0], "x"), (h[1] - b[3], "z"), (h[3] - b[1], "z")]      # out to the west, east, north, south
         step, axis = min(ways, key=lambda s: abs(s[0]))
         step += CLEAR if step >= 0 else -CLEAR
-        if e["pinned"] or in_shaft(e["id"]) or abs(step) > FAR or at is None:
+        if e["pinned"] or built_in(e["id"]) or in_shaft(e["id"]) or abs(step) > FAR or at is None:
             out.append({"problem": "%s reaches %.2f m2 into shaft %s" % (e["id"], e["in_the_opening_m2"], e["shaft"]),
-                        "why_no_move": e["pinned"] or ("stands in the shaft: taken as meant" if in_shaft(e["id"]) else "more than a nudge")})
+                        "why_no_move": e["pinned"] or built_in(e["id"]) or ("stands in the shaft: taken as meant" if in_shaft(e["id"]) else "more than a nudge")})
             continue
         to = [round(at[0] + (step if axis == "x" else 0), 2), round(at[1] + (step if axis == "z" else 0), 2)]
         offer("%s (%s) reaches %.2f m2 into shaft %s" % (e["id"], e["artifact"], e["in_the_opening_m2"], e["shaft"]),
