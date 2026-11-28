@@ -61,10 +61,12 @@ EDGE = 0.05          # m: less than this is not an overlap
 CLEAR = 0.05         # m: the room a suggested move leaves
 TOUCH = 0.02         # m: shallower is resting contact
 FAR = 1.5            # m: a move longer than this is not a nudge: decide by eye
+FAR_HIT = 1.0        # m: the same for two works that intersect (an edge may ask for more than a collision may)
+ANKLE = 0.15         # m: a contact below this is two bases overlapping on the floor
 SEAT = 0.06          # m: a thing sunk no deeper than this into what it stands on is lifted out; deeper is not a seat
 OBJECT = 4.0         # m2: a footprint under this is an object that can be lifted; above it, a floor or a build
 KIT_NOT = ("museum", "stage", "candidate", "prefab", "association")      # name stems that many unrelated works share
-PROBE = 2            # tools/probes/floor_collisions.gd VERSION: an older result on file is run again
+PROBE = 3            # tools/probes/floor_collisions.gd VERSION: an older result on file is run again
 
 
 def floor_hash(record: dict) -> str:
@@ -260,11 +262,19 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
         sign = 1.0 if mover == a else -1.0
         dx, dz = e["clear_a"]["x"] * sign, e["clear_a"]["z"] * sign
         axis, step = ("x", dx) if abs(dx) <= abs(dz) else ("z", dz)
-        # the boxes clear of each other is always enough and often far more than is needed: the first guess is how
-        # deep the parts really are in each other, and half again. The next check says if it was enough.
-        first = min(abs(step) + CLEAR, e["depth_m"] * 1.5 + CLEAR)
-        if first > FAR:
-            out.append({"problem": what, "why_no_move": "they are %.1f m into each other's parts: a staging decision, not a nudge" % e["depth_m"]})
+        # the probe (VERSION 3) gives the way OUT along each axis for every pair of parts that cross. The first pass
+        # used the depth of the contact and half again, to move things less: 11 of 47 such moves did not clear
+        # their pair (a part inside another has further to go than it is deep) and were put back.
+        first = abs(step) + CLEAR
+        boxed = [q for q in e.get("parts", [])[:3] if str(q[0]).endswith("~") or str(q[1]).endswith("~")]
+        if e.get("parts") and len(boxed) == len(e["parts"][:3]):
+            out.append({"problem": what, "why_no_move": "the contact is with a boxed stand-in (a part drawn in lines, or too dense to give a surface): look before moving"})
+            continue
+        if e.get("where") and e["where"][1] < ANKLE and e["depth_m"] <= 0.12 and first > 0.4:
+            out.append({"problem": what, "why_no_move": "their bases overlap on the floor, %.0f cm deep: nothing meets above the ankle. Left" % (e["depth_m"] * 100)})
+            continue
+        if first > FAR_HIT:
+            out.append({"problem": what, "why_no_move": "it would have to go %.1f m to be clear: a staging decision, not a nudge" % first})
             continue
         step = first if step >= 0 else -first
         at = place(mover)
