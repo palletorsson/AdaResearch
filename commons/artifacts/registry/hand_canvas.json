@@ -1,7 +1,7 @@
 {
   "registry_info": {
     "category": "hand_canvas",
-    "description": "The hand canvas: a large pane of glass the hands paint on - every fingertip an indicator, the stroke by how many touch at once. Palle, 2026-10-30; after Point Trace's GlassWall.",
+    "description": "The hand canvas: five sheets of glass that each keep the slice of the hand, arm or head that crosses them. Palle, 2026-10-30 and 2026-11-28; after Point Trace's GlassWall.",
     "created": "2026-10-30"
   },
   "artifacts": {
@@ -10,7 +10,7 @@
       "scene": "res://commons/artifacts/hand_canvas/hand_canvas.tscn",
       "class_name": "HandCanvas",
       "name": "Hand canvas",
-      "description": "A 4 x 2.5 m pane of glass on uprights, like Point Trace's GlassWall, that the HANDS paint: every fingertip of a tracked hand and the knuckle under the middle finger are indicators; one within 2.5 cm of the face leaves a mark, and each frame it stays, a segment. One fingertip paints a thin line, two a double-width one, three wider, four a broad band, the whole hand a soft wash; the left and right hands in their own colours. The paint is see-through (2026-11-28): a line is as solid as paint_alpha (0.55), a wash as wash_alpha, strokes layer where they cross, and the room shows through. A stroke in progress is drawn in a wet layer per hand and stamped into the dry layer when the hand lifts, so a resting finger builds nothing up. Pens mark it too (ada_writable_board). Config: width, height, px_per_m, touch_depth, left_colour, right_colour, paint_alpha, wash_alpha.",
+      "description": "A stack of five 4 x 2.5 m sheets of glass, 4 cm apart, on two uprights (Palle, 2026-11-28: 'thin layers of glass describing the slice of a body, or hand movement, like a petscan'). Each sheet keeps the SLICE of what crosses its plane: a finger a small disc, longer when it lies along the glass; the palm a band between the four rays from wrist to knuckle; the wrist and forearm larger discs; the shoulders and trunk a bar and a band; a head that leans in a ring. One fingertip on the front sheet is a dot, a hand pushed in to the wrist is cut on every sheet, and what moves leaves its trail on each sheet it crosses, in the left or right hand's colour. The paint is see-through: a slice is as solid as paint_alpha (0.55), slices layer where they cross, and the far sheets show through the near. What is crossing a sheet now is drawn in a wet layer and stamped into the dry one when nothing crosses it any more, so a resting hand builds nothing up. Pens mark the front sheet too (ada_writable_board). Config: width, height, px_per_m, sheets, sheet_gap, left_colour, right_colour, body_colour, paint_alpha.",
       "category": "hand_canvas",
       "complexity": "beginner",
       "include_in_map_data": true,

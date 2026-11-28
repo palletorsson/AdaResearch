@@ -856,14 +856,15 @@
       "floor": 0,
       "mount": "floor",
       "snap": "grid",
-      "size": [4.0, 2.5, 0.1],
+      "size": [4.0, 2.5, 0.3],
       "defaults": {},
       "knobs": [
         {"key": "_yaw", "label": "Turned", "choices": [ "0", "90", "180", "270" ], "names": [ "north", "east", "south", "west" ]},
         {"key": "width", "label": "Width", "range": [2, 8, 1], "unit": " m"},
         {"key": "height", "label": "Height", "range": [1.5, 3, 0.5], "unit": " m"},
-        {"key": "touch_depth", "label": "Touch", "range": [0.01, 0.06, 0.005], "unit": " m"},
-        {"key": "press_depth", "label": "Press through", "range": [0, 0.2, 0.02], "unit": " m"}
+        {"key": "sheets", "label": "Sheets", "range": [1, 8, 1], "unit": ""},
+        {"key": "sheet_gap", "label": "Between sheets", "range": [0.02, 0.12, 0.01], "unit": " m"},
+        {"key": "paint_alpha", "label": "Paint", "range": [0.2, 1, 0.05], "unit": ""}
       ]
     },
     {
