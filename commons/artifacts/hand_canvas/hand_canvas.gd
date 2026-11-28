@@ -158,7 +158,8 @@ func _build() -> void:
 	body.position = Vector3(0, height / 2, -depth / 2);body.add_child(cs);add_child(body)
 	var label := Label3D.new();label.font_size = 26;label.pixel_size = .0025
 	label.text = "HAND CANVAS · %s of glass · reach in: each keeps the slice of what passes through it" % ("one sheet" if sheets == 1 else "%d sheets" % sheets)
-	label.modulate = Color("9fb3b1");label.position = Vector3(0, -.06, .06);add_child(label)
+	# over the top bar: under the pane's foot, where it used to be, it is in the floor the canvas stands on
+	label.modulate = Color("9fb3b1");label.position = Vector3(0, height + .14, .04);add_child(label)
 	_hands.clear();_arms.clear();marks = 0
 
 func _box(n: String, at: Vector3, size: Vector3, col: Color, lit := false) -> void:
