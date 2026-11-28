@@ -23,9 +23,13 @@ Three steps, each using what the tower already has:
     python tools/void_floor_check.py --3d=all         ... and then every other floor too: its works' real boxes,
                                                       for the edge and the sparse lists (two hours the first time)
 
-Writes ada_run/floor-check/REPORT.md, report.json and moves.json. To take the suggestions (all, or after deleting
+Writes ada_run/floor-check/REPORT.md, report.json and moves.json, and for every floor with a suggestion a picture,
+plans/fNNN.png: the floor as it stands above, as suggested below. To take the suggestions (all, or after deleting
 the rows you do not want):   python tools/void_fit.py apply ada_run/floor-check/moves.json
 It moves nothing itself.
+
+Two things that run into each other ON PURPOSE (a chair put up on a couch) are named once in
+commons/void/floor_check_meant.json, {"<Map>": [["<id>", "<id>", "why"]]}, and are not reported again.
 
 What it calls a problem:  really colliding (3D: surfaces through each other by 2 cm or more);  over the slab's edge
 (a measured work more than 5 cm past it, slab extensions counted as slab);  over a shaft's edge (in the opening by
@@ -98,6 +102,7 @@ def flags(items: list, fl: va.Floor) -> dict:
             bare += 0 if any(va.inter(c, it["box"]) > 0 for it in items) else 1
     out["density"] = {"works": len(solid), "halls": len(halls), "cover": round(cover, 3), "filled": round(filled, 3), "bare_cells": bare, "cells": cells,
                       "unmeasured": len([it for it in items if not it["measured"]]), "sparse": filled < 0.05}
+    out["boxes"] = {it["id"]: [round(v, 2) for v in it["box"]] for it in items}
     return out
 
 
@@ -150,26 +155,62 @@ def run_3d(index: int, name: str) -> dict | None:
     return data if data.get("map") == name else None
 
 
-def suggest(found: dict, solid3d: dict | None, record: dict) -> list:
-    """decisions for tools/void_fit.py apply, each with what it is for"""
+def lands_badly(found: dict, fl: va.Floor, wid: str, at: list, to: list) -> str:
+    """what a work would run into where a straight move puts it: a shaft, a column, the edge, another work.
+    Compared with where it stands now, so a move that only makes an old overlap smaller is not refused."""
+    b = found["boxes"].get(wid)
+    if b is None:
+        return ""
+    dx, dz = to[0] - at[0], to[1] - at[1]
+    new = (b[0] + dx, b[1] + dz, b[2] + dx, b[3] + dz)
+    main = (-fl.W, -fl.D, fl.W, fl.D)
+    for name, hole, top, opening in fl.fixed:
+        if opening and name.startswith("shaft") and va.inter(new, hole) > va.inter(b, hole) + 0.02:
+            return "would put it %.1f m2 into %s" % (va.inter(new, hole), name)
+        if name == "column" and va.inter(new, hole) > va.inter(b, hole) + 0.01:
+            return "would put it on the column at (%g, %g)" % ((hole[0] + hole[2]) / 2, (hole[1] + hole[3]) / 2)
+    slab = [main] + [o for k, o in found["boxes"].items() if found["rows"].get(k, {}).get("artifact") == "void_slab_extension"]
+    if va.area(new) - sum(va.inter(new, r) for r in slab) > va.area(b) - sum(va.inter(b, r) for r in slab) + 0.02:
+        return "would put it over the slab's edge"
+    for other, o in found["boxes"].items():
+        if other == wid or va.area(o) >= va.wl.ENCLOSURE:
+            continue
+        if va.inter(new, o) > va.inter(b, o) + 0.05:
+            return "would put it %.1f m2 into the box of %s" % (va.inter(new, o), other)
+    return ""
+
+
+def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> list:
+    """decisions for tools/void_fit.py apply, each with what it is for. A straight move is offered only if the
+    place it leads to is free; otherwise the problem is listed with what stood in the way."""
     rows, out = found["rows"], []
+
+    def offer(what: str, wid: str, at: list, to: list, sure: str) -> None:
+        trouble = lands_badly(found, fl, wid, at, to)
+        if trouble:
+            out.append({"problem": what, "why_no_move": "the straight move to (%g, %g) %s: it needs a place, not a nudge" % (to[0], to[1], trouble), "tried": {"id": wid, "from": at, "to": to}})
+        else:
+            out.append({"problem": what, "move": {"id": wid, "from": at, "to": to}, "how_sure": sure})
     props = {p["id"]: p for p in record.get("props", []) if p.get("id") and p.get("position")}
 
     def place(wid):
         return rows[wid]["home"] if wid in rows else list(props[wid]["position"]) if wid in props else None
 
     def movable(wid):
-        return (wid in rows and not rows[wid]["pinned"]) or wid in props
+        fixed = rows[wid]["pinned"] if wid in rows else ""
+        return (wid in rows and not (fixed == "a hall or a ground" or fixed.startswith("one of a set") or fixed.startswith("stands in a shaft"))) or wid in props
 
     for e in (solid3d or {}).get("pairs", []):
         if e["verdict"] != "intersecting" or not e.get("clear_a"):
             continue
         a, b = e["a"], e["b"]
+        if frozenset((a, b)) in found.get("meant", {}):
+            continue      # looked at and kept: commons/void/floor_check_meant.json
         size = lambda w: rows[w]["area"] if w in rows else 1.0 if w in props else 1e9
         who = [w for w in sorted((a, b), key=size) if movable(w)]
         what = "%s is %.0f cm into %s at (%.1f, %.1f), %.1f m up" % (a, e["depth_m"] * 100, b, e["where"][0], e["where"][2], e["where"][1])
         if not who:
-            out.append({"problem": what, "why_no_move": "neither can be moved by a nudge (the building, a hall, a set of copies, or unmeasured): decide by eye"})
+            out.append({"problem": what, "why_no_move": "neither is a thing to nudge (the building, a hall, or one of a set of copies): decide by eye"})
             continue
         up = e["clear_a"].get("y")
         if up is not None and abs(up) < min(abs(e["clear_a"]["x"]), abs(e["clear_a"]["z"])):
@@ -192,7 +233,7 @@ def suggest(found: dict, solid3d: dict | None, record: dict) -> list:
         step += CLEAR if step >= 0 else -CLEAR
         at = place(mover)
         to = [round(at[0] + (step if axis == "x" else 0), 2), round(at[1] + (step if axis == "z" else 0), 2)]
-        out.append({"problem": what, "move": {"id": mover, "from": at, "to": to}, "how_sure": "3D: first guess, run the check again"})
+        offer(what, mover, at, to, "3D: first guess, run the check again")
     for e in found["edge"]:
         if e["pinned"]:
             out.append({"problem": "%s is over the slab's edge (%s) and is %s" % (e["id"], ", ".join("%s %.2f m" % kv for kv in e["over"].items() if kv[1] > EDGE), e["pinned"]), "why_no_move": "pinned"})
@@ -203,8 +244,8 @@ def suggest(found: dict, solid3d: dict | None, record: dict) -> list:
             continue
         to = [round(at[0] + max(o["west"], 0) + (CLEAR if o["west"] > EDGE else 0) - max(o["east"], 0) - (CLEAR if o["east"] > EDGE else 0), 2),
               round(at[1] + max(o["north"], 0) + (CLEAR if o["north"] > EDGE else 0) - max(o["south"], 0) - (CLEAR if o["south"] > EDGE else 0), 2)]
-        out.append({"problem": "%s (%s) is over the slab's edge: %s" % (e["id"], e["artifact"], ", ".join("%s %.2f m" % kv for kv in o.items() if kv[1] > EDGE)),
-                    "move": {"id": e["id"], "from": at, "to": to}, "how_sure": "its box, measured by " + found["measured_by"]})
+        offer("%s (%s) is over the slab's edge: %s" % (e["id"], e["artifact"], ", ".join("%s %.2f m" % kv for kv in o.items() if kv[1] > EDGE)),
+              e["id"], at, to, "its box, measured by " + found["measured_by"])
     for e in found["shaft"]:
         b, h, at = e["box"], e["hole"], place(e["id"])
         ways = [(h[0] - b[2], "x"), (h[2] - b[0], "x"), (h[1] - b[3], "z"), (h[3] - b[1], "z")]      # out to the west, east, north, south
@@ -214,9 +255,96 @@ def suggest(found: dict, solid3d: dict | None, record: dict) -> list:
             out.append({"problem": "%s reaches %.2f m2 into shaft %s" % (e["id"], e["in_the_opening_m2"], e["shaft"]), "why_no_move": e["pinned"] or "more than a nudge"})
             continue
         to = [round(at[0] + (step if axis == "x" else 0), 2), round(at[1] + (step if axis == "z" else 0), 2)]
-        out.append({"problem": "%s (%s) reaches %.2f m2 into shaft %s" % (e["id"], e["artifact"], e["in_the_opening_m2"], e["shaft"]),
-                    "move": {"id": e["id"], "from": at, "to": to}, "how_sure": "its box, measured by " + found["measured_by"]})
+        offer("%s (%s) reaches %.2f m2 into shaft %s" % (e["id"], e["artifact"], e["in_the_opening_m2"], e["shaft"]),
+              e["id"], at, to, "its box, measured by " + found["measured_by"])
     return out
+
+
+def draw(index: int, name: str, fl: va.Floor, found: dict, solid3d: dict | None, ideas: list, path: Path) -> None:
+    """One picture a floor: as it stands above, as suggested below. Red: what is wrong and where. Green: where the
+    work would stand; a thin red outline stays where it stood. Shafts white, columns dark, halls as outlines."""
+    from PIL import Image, ImageDraw
+    S, pad, head = 22, 26, 44      # pixels a metre
+    reach = 3.0                    # metres drawn beyond the slab: what hangs over the edge is the point
+    w, h = int((2 * fl.W + 2 * reach) * S), int((2 * fl.D + 2 * reach) * S)
+    notes = [("%d. " % (n + 1)) + idea["problem"] + "  ->  " + (
+        "move %s to (%g, %g)" % (idea["move"]["id"], *idea["move"]["to"]) if idea.get("move") else
+        "raise %s to %g m" % (idea["raise"]["id"], idea["raise"]["to"]) if idea.get("raise") else "no move: " + idea["why_no_move"]) for n, idea in enumerate(ideas)]
+    img = Image.new("RGB", (w + 2 * pad, head + 2 * (h + 30) + 16 * len(notes) + 20), (243, 242, 238))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.text((pad, 10), "floor %d  %s      measured by %s      red: the problem   green: the suggestion   amber outline: a move tried and refused" % (index, name, found["measured_by"]), fill=(20, 20, 20))
+    moved = {}      # id -> (dx, dz, n)
+    lifted = {}
+    for n, idea in enumerate(ideas):
+        if idea.get("move"):
+            moved[idea["move"]["id"]] = (idea["move"]["to"][0] - idea["move"]["from"][0], idea["move"]["to"][1] - idea["move"]["from"][1], n + 1)
+        if idea.get("raise"):
+            lifted[idea["raise"]["id"]] = (idea["raise"]["to"] - idea["raise"]["from"], n + 1)
+    tried = {idea["tried"]["id"]: (idea["tried"]["to"][0] - idea["tried"]["from"][0], idea["tried"]["to"][1] - idea["tried"]["from"][1], n + 1)
+             for n, idea in enumerate(ideas) if idea.get("tried")}
+    stuck = {wid: n + 1 for n, idea in enumerate(ideas) if not idea.get("move") and not idea.get("raise") and not idea.get("tried")
+             for wid in found["boxes"] if idea["problem"].startswith(wid + " ")}
+    marks = [(e["where"], e["a"], e["b"]) for e in (solid3d or {}).get("pairs", []) if e["verdict"] == "intersecting" and e.get("where")]
+    shafts = [f[1] for f in fl.fixed if f[3] and f[0].startswith("shaft")]
+    columns = [f[1] for f in fl.fixed if f[0] == "column"]
+    props = [f[1] for f in fl.fixed if not f[3] and f[0] != "column" and not f[0].startswith("work ")]
+    for panel, title in enumerate(("as it stands", "as suggested")):
+        top = head + panel * (h + 30)
+        px = lambda x, z: (pad + (x + fl.W + reach) * S, top + 14 + (z + fl.D + reach) * S)      # north (-z) up
+        box = lambda b: [px(b[0], b[1]), px(b[2], b[3])]
+        d.text((pad, top), title, fill=(60, 60, 60))
+        d.rectangle(box((-fl.W, -fl.D, fl.W, fl.D)), fill=(231, 228, 221), outline=(110, 110, 110))
+        for wid, b in found["boxes"].items():
+            if found["rows"].get(wid, {}).get("artifact") == "void_slab_extension":
+                d.rectangle(box(b), fill=(231, 228, 221), outline=(110, 110, 110))
+        for hole in shafts:
+            d.rectangle(box(hole), fill=(250, 250, 250), outline=(140, 140, 140))
+        for c in columns:
+            d.rectangle(box(c), fill=(120, 112, 104))
+        if found["measured_by"] == "the size surveys":      # the 3D check measures props itself
+            for b in props:
+                d.rectangle(box(b), fill=(198, 186, 166, 160), outline=(150, 140, 120))
+        for wid, b in found["boxes"].items():
+            if found["rows"].get(wid, {}).get("artifact") == "void_slab_extension":
+                continue
+            if va.area(b) >= va.wl.ENCLOSURE:
+                d.rectangle(box(b), outline=(150, 150, 175))
+                continue
+            if wid in moved and panel == 1:
+                dx, dz, n = moved[wid]
+                d.rectangle(box(b), outline=(205, 60, 60))      # where it stood
+                nb = (b[0] + dx, b[1] + dz, b[2] + dx, b[3] + dz)
+                d.rectangle(box(nb), fill=(70, 160, 95, 210), outline=(30, 110, 55), width=2)
+                a0, a1 = px((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), px((nb[0] + nb[2]) / 2, (nb[1] + nb[3]) / 2)
+                d.line([a0, a1], fill=(30, 110, 55), width=2)
+                d.text((a1[0] + 4, a1[1] - 12), "%d  %s  %.2f m" % (n, wid[:26], (dx * dx + dz * dz) ** 0.5), fill=(20, 90, 45))
+            elif wid in tried or wid in stuck:
+                # a problem with no straight way out: red in both panels, and where the move would have led, in amber
+                n = tried[wid][2] if wid in tried else stuck[wid]
+                d.rectangle(box(b), fill=(205, 60, 60, 200), outline=(150, 30, 30), width=2)
+                c = px((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+                d.text((c[0] + 6, c[1] - 12), "%d  %s%s" % (n, wid[:26], "  no straight move" if panel == 1 else ""), fill=(150, 30, 30))
+                if wid in tried and panel == 1:
+                    dx, dz, _ = tried[wid]
+                    d.rectangle(box((b[0] + dx, b[1] + dz, b[2] + dx, b[3] + dz)), outline=(225, 150, 30), width=2)
+            elif wid in moved or wid in lifted:
+                n = moved[wid][2] if wid in moved else lifted[wid][1]
+                colour = (205, 60, 60) if panel == 0 else (70, 160, 95)
+                d.rectangle(box(b), fill=colour + (200,), outline=(150, 30, 30) if panel == 0 else (30, 110, 55), width=2)
+                c = px((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+                label = "%d  %s" % (n, wid[:26]) + ("  up %.1f cm" % (lifted[wid][0] * 100) if wid in lifted and panel == 1 else "")
+                d.text((c[0] + 6, c[1] - 12), label, fill=(150, 30, 30) if panel == 0 else (20, 90, 45))
+            else:
+                d.rectangle(box(b), fill=(170, 168, 160, 150), outline=(95, 95, 95))
+        if panel == 0:
+            for where, a, b in marks:
+                x, y = px(where[0], where[2])
+                d.ellipse([x - 8, y - 8, x + 8, y + 8], outline=(205, 30, 40), width=3)
+    y = head + 2 * (h + 30) + 4
+    for line in notes:
+        d.text((pad, y), line[:230], fill=(40, 40, 40)); y += 16
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
 
 
 def main() -> int:
@@ -231,8 +359,12 @@ def main() -> int:
         if isinstance(r.get("floor"), int):
             order.setdefault(r["floor"], []).append(r["key"])
     meas = va.wl.measured()
+    meant_file = ROOT / "commons/void/floor_check_meant.json"      # {map: [[a, b, "why it is meant"], ...]}
+    meant_all = json.loads(meant_file.read_text(encoding="utf-8")) if meant_file.exists() else {}
     floors = [int(x) for x in args[0].split(",")] if args and not args[0].startswith("--") else list(range(len(rooms)))
     (OUT / "3d").mkdir(parents=True, exist_ok=True)
+    if len(floors) == len(rooms):
+        shutil.rmtree(OUT / "plans", ignore_errors=True)      # a full run redraws them all: no stale picture stays
 
     found, read = {}, {}
     for i in floors:
@@ -280,13 +412,15 @@ def main() -> int:
             report.append({"floor": i, "map": rooms[i]["map"], "error": f["error"]})
             continue
         solid3d = on_file(i)
+        f["meant"] = {frozenset(row[:2]): (row[2] if len(row) > 2 else "") for row in meant_all.get(rooms[i]["map"], [])}
         if solid3d:
             f = found[i] = with_3d(f, solid3d, read[i])
-        ideas = suggest(f, solid3d, rooms[i])
+        ideas = suggest(f, solid3d, rooms[i], read[i])
         row = {"floor": i, "map": rooms[i]["map"], "suspects_2d": len(f["pairs"]) + len(f["columns"]), "checked_3d": solid3d is not None,
                "measured_by": f["measured_by"], "density": f["density"], "suggestions": ideas}
         if solid3d:
-            hits = [e for e in solid3d["pairs"] if e["verdict"] == "intersecting"]
+            row["meant"] = [[e["a"], e["b"], f["meant"][frozenset((e["a"], e["b"]))]] for e in solid3d["pairs"] if e["verdict"] == "intersecting" and frozenset((e["a"], e["b"])) in f["meant"]]
+            hits = [e for e in solid3d["pairs"] if e["verdict"] == "intersecting" and frozenset((e["a"], e["b"])) not in f["meant"]]
             row["intersecting"] = [{k: e[k] for k in ("a", "b", "depth_m", "where")} | {"parts": e.get("parts", [])[:3]} for e in hits]
             row["touching"] = len([e for e in solid3d["pairs"] if e["verdict"] == "touching"])
             cleared += len([e for e in solid3d["pairs"] if e["verdict"] in ("boxes only", "apart in height", "nested")])
@@ -297,6 +431,9 @@ def main() -> int:
         shaft += [(i, e) for e in f["shaft"]]
         if f["density"]["sparse"]:
             sparse.append(i)
+        if ideas:
+            row["plan"] = "plans/f%03d.png" % i
+            draw(i, rooms[i]["map"], read[i], f, solid3d, ideas, OUT / row["plan"])
         for idea in ideas:
             if idea.get("move") or idea.get("raise"):
                 change = {"position": idea["move"]["to"]} if idea.get("move") else {"height": idea["raise"]["to"]}
@@ -313,10 +450,15 @@ def main() -> int:
               "In 3D: **%d pairs really intersect**; %d box overlaps turned out to be nothing." % (len(real), cleared),
               "**%d works over the slab's edge, %d over a shaft's edge, %d sparse floors.** %d moves suggested in `moves.json`." % (len(edges), len(shaft), len(sparse), len(moves)), "",
               "Apply (after deleting the rows you do not want): `python tools/void_fit.py apply ada_run/floor-check/moves.json`, then run this again.", ""]
+    drawn = [r for r in report if r.get("plan")]
+    lines += ["Before and after, a picture a floor: " + ", ".join("[%d](%s)" % (r["floor"], r["plan"]) for r in drawn), ""] if drawn else []
     lines += ["## Really colliding (3D)", "", "| floor | pair | depth | where (x, up, z) | suggestion |", "|---|---|---|---|---|"]
     for i, e in sorted(real, key=lambda r: -r[1]["depth_m"]):
         idea = next((s for s in next(r for r in report if r["floor"] == i)["suggestions"] if s["problem"].startswith(e["a"] + " is")), None)
         lines.append("| %s | `%s` x `%s` | %.0f cm | %s | %s |" % (name(i), e["a"], e["b"], e["depth_m"] * 100, e["where"], say(idea) if idea else ""))
+    kept = [(r["floor"], m) for r in report for m in r.get("meant", [])]
+    if kept:
+        lines += ["", "Meant, and so not listed (`commons/void/floor_check_meant.json`): " + "; ".join("%s `%s` x `%s` (%s)" % (name(i), m[0], m[1], m[2]) for i, m in kept)]
     lines += ["", "## Over the slab's edge", "", "| floor | work | over by | suggestion |", "|---|---|---|---|"]
     for i, e in edges:
         idea = next((s for s in next(r for r in report if r["floor"] == i)["suggestions"] if s["problem"].startswith(e["id"] + " ")), None)
