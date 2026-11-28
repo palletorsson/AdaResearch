@@ -24,9 +24,13 @@ Three steps, each using what the tower already has:
                                                       for the edge and the sparse lists (two hours the first time)
 
 Writes ada_run/floor-check/REPORT.md, report.json and moves.json, and for every floor with a suggestion a picture,
-plans/fNNN.png: the floor as it stands above, as suggested below. To take the suggestions (all, or after deleting
-the rows you do not want):   python tools/void_fit.py apply ada_run/floor-check/moves.json
-It moves nothing itself.
+plans/fNNN.png: the floor as it stands above, as suggested below. It moves nothing until asked:
+
+    python tools/void_floor_check.py --apply          take the suggestions in moves.json that rest on the 3D check
+    python tools/void_floor_check.py --apply=all      and those that rest only on the size surveys
+                                                      (delete the rows you do not want from moves.json first)
+--apply writes through tools/rooms_door.py (a snapshot first), stages the same rows on HEAD's copy, and leaves a
+record in applied.json. Then run --3d again: the floors that changed are checked again, and that is the proof.
 
 Two things that run into each other ON PURPOSE (a chair put up on a couch) are named once in
 commons/void/floor_check_meant.json, {"<Map>": [["<id>", "<id>", "why"]]}, and are not reported again.
@@ -41,6 +45,7 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -56,6 +61,9 @@ EDGE = 0.05          # m: less than this is not an overlap
 CLEAR = 0.05         # m: the room a suggested move leaves
 TOUCH = 0.02         # m: shallower is resting contact
 FAR = 1.5            # m: a move longer than this is not a nudge: decide by eye
+SEAT = 0.06          # m: a thing sunk no deeper than this into what it stands on is lifted out; deeper is not a seat
+OBJECT = 4.0         # m2: a footprint under this is an object that can be lifted; above it, a floor or a build
+KIT_NOT = ("museum", "stage", "candidate", "prefab", "association")      # name stems that many unrelated works share
 PROBE = 2            # tools/probes/floor_collisions.gd VERSION: an older result on file is run again
 
 
@@ -196,9 +204,25 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
     def place(wid):
         return rows[wid]["home"] if wid in rows else list(props[wid]["position"]) if wid in props else None
 
+    def in_shaft(wid):
+        """a third of it or more is in a shaft's opening, or it is named for one: it was put there, the way down"""
+        b = found["boxes"].get(wid)
+        return wid.startswith("shaft-") or (b is not None and any(
+            va.inter(b, hole) >= 0.3 * max(va.area(b), 0.01) for name, hole, top, opening in fl.fixed if opening and name.startswith("shaft")))
+
     def movable(wid):
         fixed = rows[wid]["pinned"] if wid in rows else ""
+        if in_shaft(wid) or wid.startswith("stage-"):
+            return False      # a shaft's own piece; or staging (a bay, a bench, a mural), which carries or frames other works
         return (wid in rows and not (fixed == "a hall or a ground" or fixed.startswith("one of a set") or fixed.startswith("stands in a shaft"))) or wid in props
+
+    def kit(a, b):
+        """sky-slide-deck and sky-slide-single: two parts of one build, joined where they meet"""
+        ta, tb = a.split("-"), b.split("-")
+        return len(ta) > 2 and len(tb) > 2 and ta[:2] == tb[:2] and ta[0] not in KIT_NOT
+
+    def area(wid):
+        return va.area(found["boxes"][wid]) if wid in found["boxes"] else 1e9
 
     for e in (solid3d or {}).get("pairs", []):
         if e["verdict"] != "intersecting" or not e.get("clear_a"):
@@ -212,25 +236,37 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
         if not who:
             out.append({"problem": what, "why_no_move": "neither is a thing to nudge (the building, a hall, or one of a set of copies): decide by eye"})
             continue
+        if "(columns)" in (a, b) and e.get("where") and e["where"][1] < 0.0:
+            out.append({"problem": what, "why_no_move": "it meets the building under the floor's surface, where nobody sees it: left"})
+            continue
+        if kit(a, b):
+            out.append({"problem": what, "why_no_move": "two parts of one build (%s-...): taken as a joint. Name the pair in floor_check_meant.json, or move it by eye" % "-".join(a.split("-")[:2])})
+            continue
         up = e["clear_a"].get("y")
-        if up is not None and abs(up) < min(abs(e["clear_a"]["x"]), abs(e["clear_a"]["z"])):
-            # one stands IN the other from above: lift the upper one out, do not slide it off
-            upper = a if up >= 0 else b
+        small = min((a, b), key=area)
+        if "(columns)" not in (a, b) and e.get("plan_overlap_m2", 0.0) >= 0.5 * area(small):
+            # one stands ON or IN the other. Sliding it off its support is not a nudge. If it is an object sunk a
+            # little into what carries it, lift it out; a thing standing on the floor is never lifted off the floor
+            upper = a if (up or 0.0) >= 0 else b
             row = next((r for r in record.get("artifacts", []) + record.get("copies", []) if r.get("id") == upper), None)
-            if row is None or not movable(upper):
-                out.append({"problem": what, "why_no_move": "%s sits %.1f cm into the other from above and has no height of its own to raise" % (upper, abs(up) * 100)})
-            else:
+            if up is not None and abs(up) <= SEAT and upper == small and row is not None and movable(upper) and area(upper) < OBJECT:
                 out.append({"problem": what, "raise": {"id": upper, "from": float(row.get("height", 0)), "to": round(float(row.get("height", 0)) + abs(up) + 0.005, 3)},
                             "how_sure": "3D: first guess, run the check again"})
+            else:
+                out.append({"problem": what, "why_no_move": "%s stands on or in the other (%.0f%% of its footprint): not a nudge, decide by eye" % (
+                    small, min(100.0, 100.0 * e.get("plan_overlap_m2", 0.0) / max(area(small), 0.01)))})
             continue
         mover = who[0]
         sign = 1.0 if mover == a else -1.0
         dx, dz = e["clear_a"]["x"] * sign, e["clear_a"]["z"] * sign
         axis, step = ("x", dx) if abs(dx) <= abs(dz) else ("z", dz)
-        if abs(step) > FAR:
-            out.append({"problem": what, "why_no_move": "they are %.1f m into each other's parts: a staging decision, not a nudge" % abs(step)})
+        # the boxes clear of each other is always enough and often far more than is needed: the first guess is how
+        # deep the parts really are in each other, and half again. The next check says if it was enough.
+        first = min(abs(step) + CLEAR, e["depth_m"] * 1.5 + CLEAR)
+        if first > FAR:
+            out.append({"problem": what, "why_no_move": "they are %.1f m into each other's parts: a staging decision, not a nudge" % e["depth_m"]})
             continue
-        step += CLEAR if step >= 0 else -CLEAR
+        step = first if step >= 0 else -first
         at = place(mover)
         to = [round(at[0] + (step if axis == "x" else 0), 2), round(at[1] + (step if axis == "z" else 0), 2)]
         offer(what, mover, at, to, "3D: first guess, run the check again")
@@ -251,8 +287,9 @@ def suggest(found: dict, solid3d: dict | None, record: dict, fl: va.Floor) -> li
         ways = [(h[0] - b[2], "x"), (h[2] - b[0], "x"), (h[1] - b[3], "z"), (h[3] - b[1], "z")]      # out to the west, east, north, south
         step, axis = min(ways, key=lambda s: abs(s[0]))
         step += CLEAR if step >= 0 else -CLEAR
-        if e["pinned"] or abs(step) > FAR or at is None:
-            out.append({"problem": "%s reaches %.2f m2 into shaft %s" % (e["id"], e["in_the_opening_m2"], e["shaft"]), "why_no_move": e["pinned"] or "more than a nudge"})
+        if e["pinned"] or in_shaft(e["id"]) or abs(step) > FAR or at is None:
+            out.append({"problem": "%s reaches %.2f m2 into shaft %s" % (e["id"], e["in_the_opening_m2"], e["shaft"]),
+                        "why_no_move": e["pinned"] or ("stands in the shaft: taken as meant" if in_shaft(e["id"]) else "more than a nudge")})
             continue
         to = [round(at[0] + (step if axis == "x" else 0), 2), round(at[1] + (step if axis == "z" else 0), 2)]
         offer("%s (%s) reaches %.2f m2 into shaft %s" % (e["id"], e["artifact"], e["in_the_opening_m2"], e["shaft"]),
@@ -347,9 +384,142 @@ def draw(index: int, name: str, fl: va.Floor, found: dict, solid3d: dict | None,
     img.save(path)
 
 
+def _object(text: str, at: int) -> tuple:
+    """the span of the {...} that holds position `at` (strings respected going forward)"""
+    i, depth = at, 0
+    while True:
+        i -= 1
+        if text[i] == "}":
+            depth += 1
+        elif text[i] == "{":
+            if depth == 0:
+                break
+            depth -= 1
+    j, depth, ins, esc = i, 0, False, False
+    while True:
+        c = text[j]
+        if ins:
+            esc = (c == "\\" and not esc)
+            if c == '"' and not esc:
+                ins = False
+        elif c == '"':
+            ins = True
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return i, j + 1
+        j += 1
+
+
+def _number(v) -> str:
+    return json.dumps(int(v) if float(v) == int(v) and isinstance(v, int) else round(float(v), 4))
+
+
+def set_in_text(raw: str, rows: list, only_if_from: dict | None = None) -> tuple:
+    """Change the position or height of these rows and NOTHING else: not a space of any other row, of this floor or
+    another. rows: moves.json's. only_if_from: {(map, id): {key: value}}; a row whose present value differs is left
+    (HEAD's copy of a row another session has since moved). Returns (text, done, skipped)."""
+    import void_fit
+    done, skipped = [], []
+    for r in rows:
+        try:
+            s0, e0 = void_fit._span(raw, r["map"])
+        except AssertionError:
+            skipped.append((r, "the floor is not in this copy"))
+            continue
+        block = raw[s0:e0]
+        hits = [m.start() for m in re.finditer(r'"id":\s*"%s"' % re.escape(r["id"]), block)]
+        spans = []
+        for h in hits:
+            o0, o1 = _object(block, h)
+            try:
+                obj = json.loads(block[o0:o1])
+            except ValueError:
+                continue
+            if obj.get("id") == r["id"] and "position" in obj and (o0, o1) not in [(x[0], x[1]) for x in spans]:
+                spans.append((o0, o1, obj))
+        if len(spans) != 1:
+            skipped.append((r, "the row is not in this copy" if not spans else "%d rows with this id" % len(spans)))
+            continue
+        o0, o1, obj = spans[0]
+        text, before = block[o0:o1], {}
+        wanted = (only_if_from or {}).get((r["map"], r["id"]))
+        if wanted is not None and any(obj.get(k) != v for k, v in wanted.items()):
+            skipped.append((r, "this copy has it at %s, not %s" % ({k: obj.get(k) for k in wanted}, wanted)))
+            continue
+        ok = True
+        for key, value in r["set"].items():
+            pattern = r'"%s":\s*(\[[^\]]*\]|-?[0-9.eE+-]+)' % key
+            top = [m for m in re.finditer(pattern, text) if text[:m.start()].count("{") - text[:m.start()].count("}") == 1]
+            if len(top) != 1:
+                ok = False
+                break
+            m = top[0]
+            before[key] = obj.get(key)
+            if isinstance(value, list):
+                parts = m.group(1)[1:-1].split(",")
+                if len(parts) != len(value):
+                    ok = False
+                    break
+                new = "[" + ",".join(re.sub(r"-?[0-9.eE+-]+", _number(v).replace("\\", "\\\\"), part, count=1) for part, v in zip(parts, value)) + "]"
+            else:
+                new = _number(value)
+            text = text[:m.start(1)] + new + text[m.end(1):]
+        if not ok or json.loads(text) != {**obj, **r["set"]}:
+            skipped.append((r, "its text did not take the change cleanly"))
+            continue
+        block = block[:o0] + text + block[o1:]
+        raw = raw[:s0] + block + raw[e0:]
+        done.append({"map": r["map"], "id": r["id"], "from": before, "to": r["set"], "why": r.get("note", "")})
+    return raw, done, skipped
+
+
+def apply(which: str) -> int:
+    """Write the suggestions into the floor file, through its door (a snapshot first, the result parsed and read
+    back), and stage the same rows on HEAD's copy so that a commit carries these and nobody else's.
+    which: "3d" (the default) takes the decisions that rest on the 3D check; "all" also those from the size surveys."""
+    import rooms_door
+    every = json.loads((OUT / "moves.json").read_text(encoding="utf-8"))
+    rows = [r for r in every if which == "all" or r.get("basis") == "3D"]
+    held = [r for r in every if r not in rows]
+    kept = {}
+
+    def on_working(raw):
+        text, kept["done"], kept["skipped"] = set_in_text(raw, rows)
+        return text
+    how = rooms_door.edit(on_working)
+    done = kept.get("done", [])
+    was = {(d["map"], d["id"]): d["from"] for d in done}
+
+    def on_head(raw):
+        text, kept["staged"], kept["unstaged"] = set_in_text(raw, [r for r in rows if (r["map"], r["id"]) in was], was)
+        return text
+    try:
+        rooms_door.stage_from_head(on_head)
+        staged = "%d of them staged on HEAD's copy" % len(kept.get("staged", []))
+    except Exception as error:
+        staged = "NOT staged (%s: %s)" % (type(error).__name__, str(error)[:160])
+    say = lambda pairs: [{"map": r["map"], "id": r["id"], "set": r["set"], "why_not": why} for r, why in pairs]
+    (OUT / "applied.json").write_text(json.dumps({
+        "when": time.strftime("%Y-%m-%d %H:%M"), "written": how, "staged": staged, "applied": done,
+        "not_applied": say(kept.get("skipped", [])), "in_the_working_file_only": say(kept.get("unstaged", [])), "held": held}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print("floor file %s: %d changes on %d floors; %s; %d not applied; %d decisions held back (they rest on the size surveys only)" % (
+        how, len(done), len({d["map"] for d in done}), staged, len(kept.get("skipped", [])), len(held)))
+    for r, why in kept.get("skipped", []):
+        print("   not applied: %s %s: %s" % (r["map"], r["id"], why))
+    for r, why in kept.get("unstaged", []):
+        print("   in the working file only: %s %s: %s" % (r["map"], r["id"], why))
+    print("-> ada_run/floor-check/applied.json")
+    return 0
+
+
 def main() -> int:
     args = sys.argv[1:]
     opt = {a.split("=", 1)[0]: (a.split("=", 1)[1] if "=" in a else "") for a in args if a.startswith("--")}
+    if "--apply" in opt:
+        return apply(opt["--apply"] or "3d")
     rooms = json.loads((ROOT / "commons/void/rooms.json").read_text(encoding="utf-8"))["floors"]
     frame = json.loads((ROOT / "commons/void/layout.json").read_text(encoding="utf-8"))
     catalog = json.loads((ROOT / "commons/void/catalog.json").read_text(encoding="utf-8"))["props"]
@@ -437,7 +607,10 @@ def main() -> int:
         for idea in ideas:
             if idea.get("move") or idea.get("raise"):
                 change = {"position": idea["move"]["to"]} if idea.get("move") else {"height": idea["raise"]["to"]}
+                if any(m["map"] == rooms[i]["map"] and m["id"] == (idea.get("move") or idea["raise"])["id"] and m["set"] == change for m in moves):
+                    continue
                 moves.append({"map": rooms[i]["map"], "id": (idea.get("move") or idea["raise"])["id"], "set": change,
+                              "basis": "3D" if solid3d else "survey",
                               "note": "%s tools/void_floor_check.py: %s (%s)" % (time.strftime("%Y-%m-%d"), idea["problem"], idea["how_sure"])})
         report.append(row)
 
@@ -449,7 +622,7 @@ def main() -> int:
                   len(floors), len(suspects), len([i for i in suspects if on_file(i)]), len(unchecked)),
               "In 3D: **%d pairs really intersect**; %d box overlaps turned out to be nothing." % (len(real), cleared),
               "**%d works over the slab's edge, %d over a shaft's edge, %d sparse floors.** %d moves suggested in `moves.json`." % (len(edges), len(shaft), len(sparse), len(moves)), "",
-              "Apply (after deleting the rows you do not want): `python tools/void_fit.py apply ada_run/floor-check/moves.json`, then run this again.", ""]
+              "Apply (after deleting the rows you do not want from `moves.json`): `python tools/void_floor_check.py --apply`, then `--3d` again: the floors that changed are checked again.", ""]
     drawn = [r for r in report if r.get("plan")]
     lines += ["Before and after, a picture a floor: " + ", ".join("[%d](%s)" % (r["floor"], r["plan"]) for r in drawn), ""] if drawn else []
     lines += ["## Really colliding (3D)", "", "| floor | pair | depth | where (x, up, z) | suggestion |", "|---|---|---|---|---|"]
