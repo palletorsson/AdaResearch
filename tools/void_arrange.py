@@ -63,7 +63,7 @@ class Floor:
         self.i, self.map = index, record.get("map")
         self.W, self.D = frame["width"] / 2, frame["depth"] / 2
         sp = (frame.get("spawn_points") or {}).get(str(index), [0, 0.06, 7.8])
-        self.spawn = (float(sp[0]), float(sp[2]))
+        self.spawn = (float(sp[0]), float(sp[-1]))      # [x, y, z], or [x, z] as floors 18 to 20 give it
         n = math.hypot(*self.spawn) or 1.0
         self.fwd = (-self.spawn[0] / n, -self.spawn[1] / n)
         cols = (frame.get("floor_columns") or {}).get(str(index), {"x": frame["column_x"], "z": frame["column_z"]})

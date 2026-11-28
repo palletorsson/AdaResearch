@@ -23,6 +23,7 @@ extends SceneTree
 ## labels, lights, particles, and whatever hangs wholly above 3.2 m (the ceiling's services). A mesh drawn in lines or
 ## of more than 20,000 triangles is boxed instead, and its name ends in ~.
 
+const VERSION := 2              # of what the report holds: tools/void_floor_check.py runs a floor again when this moves
 const LAYER := 1 << 28          # the temporary colliders
 const LAYER_ONE := 1 << 29      # one of them, singled out to measure a depth
 const GROUND_M2 := 60.0
@@ -132,6 +133,16 @@ func run() -> void:
 						if float(d.depth) > deepest: deepest = float(d.depth); at = d.at
 						(entry.parts as Array).append([parts[h.pa].name, parts[h.pb].name, snappedf(float(d.depth), 0.001)])
 					entry.depth_m = snappedf(deepest, 0.001)
+					# how far work a would have to go, along x, along z or straight up, for none of the crossing parts'
+					# boxes to overlap any more (b the other way): a first guess for a move, to be checked by running again
+					var need := Vector3.ZERO; var side := Vector3.ZERO
+					for h in crossing:
+						var la: Vector3 = parts[h.pa].lo; var ha: Vector3 = parts[h.pa].hi; var lb: Vector3 = parts[h.pb].lo; var hb: Vector3 = parts[h.pb].hi
+						var over: Vector3 = ha.min(hb) - la.max(lb)
+						need = need.max(over)
+						side += ((la + ha) - (lb + hb)).sign() * over
+					entry["clear_a"] = {"x": snappedf(need.x * (1.0 if side.x >= 0.0 else -1.0), 0.01), "y": snappedf(need.y * (1.0 if side.y >= 0.0 else -1.0), 0.001),
+						"z": snappedf(need.z * (1.0 if side.z >= 0.0 else -1.0), 0.01)}
 					entry.where = _on_floor(at)
 					entry.verdict = "touching" if deepest < TOUCH_M else "intersecting"
 					entry["part_pairs"] = crossing.size()
@@ -147,7 +158,7 @@ func run() -> void:
 			"bottom": snappedf(o.lo.y - floor_y, 0.01) if (o.parts as Array).size() > 0 else 0.0, "top": snappedf(o.hi.y - floor_y, 0.01) if (o.parts as Array).size() > 0 else 0.0})
 	var counts := {}
 	for e in pairs: counts[e.verdict] = int(counts.get(e.verdict, 0)) + 1
-	var result := {"floor": index, "map": str(game.building.content.data.floors[index].map), "works": out_owners, "parts": parts.size(), "pairs": pairs, "counts": counts}
+	var result := {"probe": VERSION, "floor": index, "map": str(game.building.content.data.floors[index].map), "works": out_owners, "parts": parts.size(), "pairs": pairs, "counts": counts}
 	var file := FileAccess.open(folder.path_join("collisions.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(result, "  ")); file.close()
 	holder.queue_free()
