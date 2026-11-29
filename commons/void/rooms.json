@@ -57431,7 +57431,22 @@
       "map": "FormFinding_Catenary",
       "title": "FormFinding_Catenary",
       "origin": false,
-      "walls": [],
+      "walls": [
+        {
+          "id": "laundry-backdrop",
+          "from": [
+            -4.35,
+            -7.0
+          ],
+          "to": [
+            4.35,
+            -7.0
+          ],
+          "height": 4.2,
+          "finish": "concrete",
+          "base": 0
+        }
+      ],
       "artifacts": [
         {
           "id": "f1_film_catenoid_sections_3_1",
@@ -57454,10 +57469,10 @@
           "artifact": "cable_builder",
           "position": [
             0,
-            7
+            4.8
           ],
           "station": "SE",
-          "facing": 180,
+          "facing": 0,
           "height": 0,
           "scale": 1,
           "config": {}
@@ -57466,8 +57481,8 @@
           "id": "f1_catenoid_9_5",
           "artifact": "catenoid",
           "position": [
-            -5,
-            -2
+            -4.2,
+            -0.8
           ],
           "station": "NW",
           "facing": 180,
@@ -57479,8 +57494,8 @@
           "id": "f1_helicoid_4_7",
           "artifact": "helicoid",
           "position": [
-            5,
-            -2
+            4.2,
+            -0.8
           ],
           "station": "NE",
           "facing": 180,
@@ -57505,8 +57520,8 @@
           "id": "f1_laundry_line_cathedral_2_9",
           "artifact": "laundry_line_cathedral",
           "position": [
-            0.0,
-            -8.05
+            0,
+            -5.4
           ],
           "station": "NE",
           "facing": 180,
@@ -57515,9 +57530,89 @@
           "config": {}
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "catenoid-counter",
+          "kind": "counter_wall",
+          "position": [
+            -4.2,
+            -2.0
+          ],
+          "facing": 0,
+          "scale": 1
+        },
+        {
+          "id": "helicoid-counter",
+          "kind": "counter_wall",
+          "position": [
+            4.2,
+            -2.0
+          ],
+          "facing": 0,
+          "scale": 1
+        },
+        {
+          "id": "catenoid-light",
+          "kind": "work_light",
+          "position": [
+            -5.9,
+            0.9
+          ],
+          "facing": 315,
+          "scale": 1
+        },
+        {
+          "id": "helicoid-light",
+          "kind": "work_light",
+          "position": [
+            5.9,
+            0.9
+          ],
+          "facing": 45,
+          "scale": 1
+        },
+        {
+          "id": "laundry-light",
+          "kind": "work_light",
+          "position": [
+            2.9,
+            -3.4
+          ],
+          "facing": 55,
+          "scale": 1
+        }
+      ],
       "impact_cells": [],
-      "route": [],
+      "route": [
+        {
+          "label": "TAKE A CURVE IN YOUR HAND",
+          "position": [
+            0,
+            6.3
+          ]
+        },
+        {
+          "label": "THE CHAIN, REVOLVED",
+          "position": [
+            -4.2,
+            0.5
+          ]
+        },
+        {
+          "label": "A STRAIGHT LINE ROTATES AS IT RISES",
+          "position": [
+            4.2,
+            0.5
+          ]
+        },
+        {
+          "label": "THE SAME CURVE, MIRRORED UPWARD",
+          "position": [
+            0,
+            -2.9
+          ]
+        }
+      ],
       "supply_leads": false
     },
     {
