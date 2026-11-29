@@ -57829,16 +57829,67 @@
           "config": {}
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "mobile-light",
+          "kind": "work_light",
+          "position": [
+            2.4,
+            5.0
+          ],
+          "facing": 68,
+          "scale": 1
+        },
+        {
+          "id": "tower-light",
+          "kind": "work_light",
+          "position": [
+            3.6,
+            -0.6
+          ],
+          "facing": 39,
+          "scale": 1
+        }
+      ],
       "impact_cells": [],
-      "route": [],
+      "route": [
+        {
+          "label": "BALANCED BY ARITHMETIC",
+          "position": [
+            -3.9,
+            4.0
+          ]
+        },
+        {
+          "label": "WHERE FORCES CANCEL",
+          "position": [
+            0,
+            -0.9
+          ]
+        }
+      ],
       "supply_leads": false
     },
     {
       "map": "FormFinding_Annealing",
       "title": "FormFinding_Annealing / 5 original placements",
       "origin": false,
-      "walls": [],
+      "walls": [
+        {
+          "id": "benches-backdrop",
+          "from": [
+            6.7,
+            1.6
+          ],
+          "to": [
+            6.7,
+            6.4
+          ],
+          "height": 2.6,
+          "finish": "unfinished",
+          "base": 0
+        }
+      ],
       "artifacts": [
         {
           "id": "f4_energy_landscape_bench_3_2",
@@ -57903,7 +57954,7 @@
             -6,
             5
           ],
-          "facing": 270,
+          "facing": 90,
           "height": 0,
           "scale": 1,
           "config": {}
@@ -57936,7 +57987,22 @@
       ],
       "props": [],
       "impact_cells": [],
-      "route": [],
+      "route": [
+        {
+          "label": "WILLING TO GET WORSE",
+          "position": [
+            0,
+            4.6
+          ]
+        },
+        {
+          "label": "GETTING OUT",
+          "position": [
+            3.4,
+            3.8
+          ]
+        }
+      ],
       "supply_leads": false
     },
     {
