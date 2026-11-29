@@ -50,6 +50,10 @@ const LECTERN_YAW := -90.0
 var lectern_at: Vector2 = LECTERN_AT
 var lectern_yaw: float = LECTERN_YAW
 var _lectern_given: bool = false
+## Euclid floor: x stations (of -16, -12, ... 16) whose measuring arch is left out. An arch spans the two rails,
+## so from the south it is seen edge-on as one post: the arch at x = 0 stands on the landing's axis, in front of
+## whatever a floor has placed between the rails there. A floor's row can set it: config "open_arches": [0].
+var open_arches: Array = []
 
 var _built: bool = false
 var _time: float = 0.0
@@ -66,6 +70,11 @@ var _f184_rails_mm: MultiMeshInstance3D = null
 var _f184_arches_mm: MultiMeshInstance3D = null
 var _f184_measure_gate: Node3D = null
 var _f184_measure_lbl: Label3D = null
+## Where the measure gate rests while the visitor is away from the rails. Seen from the south the gate is edge-on,
+## one bright post: following a visitor who stands at the landing it stood on the axis in front of the plaque.
+const F184_GATE_REST_X := 2.0
+const F184_GATE_REACH := 1.0      # metres beyond a rail within which the gate glides with the visitor
+var _f184_gate_x: float = F184_GATE_REST_X
 var _f184_gap_m: float = 1.60
 
 # F185 Non-Euclidean
@@ -127,6 +136,8 @@ func apply_grid_config(config: Dictionary) -> void:
 		seed_val = int(config.seed)
 	if config.has("lectern"):
 		_place_lectern_from(config["lectern"])
+	if config.has("open_arches") and config["open_arches"] is Array:
+		open_arches = config["open_arches"]
 	if is_inside_tree():
 		_built = false
 		_build_floor_paradox()
@@ -806,6 +817,11 @@ func _tick_f184_euclid() -> void:
 		var h: float = 3.95
 		var post_c := Color("1a1e28")
 		var lint_c := rail_col.lerp(Color("222834"), 0.45)
+		if _arch_left_out(ax):
+			for part in 3:
+				a_mm.set_instance_transform(aslot + part, Transform3D(Basis.from_scale(Vector3.ZERO), Vector3(ax, 0.0, 5.0)))
+			aslot += 3
+			continue
 		a_mm.set_instance_transform(aslot, Transform3D(Basis.from_scale(Vector3(0.14, h, 0.16)), Vector3(ax, h * 0.5, 5.0 - hg)))
 		a_mm.set_instance_color(aslot, post_c)
 		a_mm.set_instance_transform(aslot + 1, Transform3D(Basis.from_scale(Vector3(0.14, h, 0.16)), Vector3(ax, h * 0.5, 5.0 + hg)))
@@ -814,13 +830,25 @@ func _tick_f184_euclid() -> void:
 		a_mm.set_instance_color(aslot + 2, lint_c)
 		aslot += 3
 
-	var mx: float = clampf(_player_local.x, -14.5, 14.5) if _player_detected else (sin(_time * 0.55) * 10.0)
+	var mx: float = sin(_time * 0.55) * 10.0
+	if _player_detected:
+		var at_x: float = clampf(_player_local.x, -14.5, 14.5)
+		if absf(_player_local.z - 5.0) <= _euclid_half_gap(at_x) + F184_GATE_REACH:
+			_f184_gate_x = at_x
+		mx = _f184_gate_x
 	var m_hg: float = _euclid_half_gap(mx)
 	_f184_gap_m = m_hg * 2.0
 	_f184_measure_gate.position = Vector3(mx, 0.0, 5.0)
 	_f184_measure_gate.scale = Vector3(1.0, 1.0, maxf(0.25, m_hg / 0.90))
 	var tag: String = "CONSTANT" if _sub_mode == 0 else ("CONVERGING" if _sub_mode == 1 else "DIVERGING")
 	_f184_measure_lbl.text = "GAP = %.2f M · %s" % [_f184_gap_m, tag]
+
+
+func _arch_left_out(ax: float) -> bool:
+	for given in open_arches:
+		if (given is float or given is int) and absf(float(given) - ax) < 0.5:
+			return true
+	return false
 
 
 func _tick_f185_noneuclidean() -> void:

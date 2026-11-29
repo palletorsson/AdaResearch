@@ -85279,12 +85279,12 @@
           "id": "f1_science_screen_3_5",
           "artifact": "science_screen",
           "position": [
-            2,
-            7
+            7.6,
+            6.0
           ],
           "station": "SE",
           "height": 1.5,
-          "facing": 0,
+          "facing": 270,
           "scale": 1,
           "config": {
             "mode": "grid"
@@ -85453,6 +85453,9 @@
               4.28,
               7.4,
               -90
+            ],
+            "open_arches": [
+              0
             ]
           }
         }
