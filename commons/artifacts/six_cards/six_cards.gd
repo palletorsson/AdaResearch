@@ -28,6 +28,11 @@ const Yard := preload("res://commons/artifacts/consequence_yard/consequence_yard
 const NOTE_FONT := "res://commons/font/handwriting/PatrickHand.ttf"
 const TITLE_FONT := "res://commons/font/handwriting/ArchitectsDaughter.ttf"
 const PITCH := 1.5                      # six cards between the slab's two north columns
+## The record board stands in the pocket west of the west column, turned to whoever comes round the west end of
+## the sentence wall. Until 2026-11-29 it stood east of the east column at (7.4, 1.6), 3.4 m wide: that bay is
+## the Bauhaus workstation's now, and its desk stood through the board.
+const BOARD_AT := Vector3(-6.6, 0, 2.0)
+const BOARD_WIDE := 2.2
 const CARD_W := 1.34
 const CARD_H := 1.95
 const CARD := Color("c4a070")
@@ -246,7 +251,7 @@ func _build_once() -> void:
 		mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mark)
 		_city.floor_words(self, Vector3(holder.position.x, 0.02, 1.25), "CHECK" if i < 5 else "CHECK?", 34, Color(0.98, 0.97, 0.94))
-	_board = _city.board(self, Vector3(7.4, 0, 1.6), 3.4, 1.7)
+	_board = _city.board(self, BOARD_AT, BOARD_WIDE, 1.7)
 
 
 ## ---- for a test ----
