@@ -57625,8 +57625,8 @@
           "id": "f2_mass_spring_bench_2_2",
           "artifact": "mass_spring_bench",
           "position": [
-            -5,
-            6
+            -4.6,
+            0.2
           ],
           "station": "SW",
           "facing": 90,
@@ -57638,11 +57638,11 @@
           "id": "f2_verlet_workbench_6_2",
           "artifact": "verlet_workbench",
           "position": [
-            0,
-            0
+            -0.5,
+            -4.6
           ],
           "station": "SE",
-          "facing": 270,
+          "facing": 0,
           "height": 0,
           "scale": 1,
           "config": {
@@ -57653,11 +57653,11 @@
           "id": "f2_frozen_glass_vessel_9_2",
           "artifact": "frozen_glass_vessel",
           "position": [
-            5,
-            -5
+            1.0,
+            3.6
           ],
           "station": "NE",
-          "facing": 270,
+          "facing": 0,
           "height": 0,
           "scale": 1,
           "config": {}
@@ -57682,8 +57682,8 @@
           "id": "f2_science_screen_8_9",
           "artifact": "science_screen",
           "position": [
-            2,
-            6
+            5.6,
+            2.6
           ],
           "station": "SE",
           "facing": 270,
@@ -57692,9 +57692,82 @@
           "config": {}
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "cloth-backdrop",
+          "kind": "closure_backdrop",
+          "position": [
+            0,
+            -6.0
+          ],
+          "facing": 0,
+          "scale": 1
+        },
+        {
+          "id": "lattice-stud-wall",
+          "kind": "unfinished_wall",
+          "position": [
+            -5.8,
+            0.2
+          ],
+          "facing": 90,
+          "scale": 1
+        },
+        {
+          "id": "vessel-light",
+          "kind": "work_light",
+          "position": [
+            2.6,
+            5.4
+          ],
+          "facing": 45,
+          "scale": 1
+        },
+        {
+          "id": "cloth-light",
+          "kind": "work_light",
+          "position": [
+            2.8,
+            -2.4
+          ],
+          "facing": 56,
+          "scale": 1
+        },
+        {
+          "id": "lattice-light",
+          "kind": "work_light",
+          "position": [
+            -4.6,
+            3.4
+          ],
+          "facing": 0,
+          "scale": 1
+        }
+      ],
       "impact_cells": [],
-      "route": [],
+      "route": [
+        {
+          "label": "A FOSSIL OF FORCES",
+          "position": [
+            1.0,
+            5.3
+          ]
+        },
+        {
+          "label": "THE ROCKING CARRIES A FROZEN RESULT",
+          "position": [
+            -3.0,
+            1.0
+          ]
+        },
+        {
+          "label": "NUDGED, NOT SOLVED",
+          "position": [
+            -0.5,
+            -2.9
+          ]
+        }
+      ],
       "supply_leads": false
     },
     {
