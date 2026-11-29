@@ -85200,6 +85200,27 @@
             "guide": "parallel",
             "editor_label": "Three corners on one straight line | A and B on the floor, the visitor is C; a gold line through C and three wedges along it; a plate tilts the line, then hides it"
           }
+        },
+        {
+          "id": "crisis-spatial-f184-euclid",
+          "artifact": "crisis_spatial_paradox",
+          "station": "SW",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "mode": "euclid_parallel",
+            "seed": 184,
+            "lectern": [
+              4.28,
+              7.4,
+              -90
+            ]
+          }
         }
       ],
       "props": [],
@@ -85496,6 +85517,22 @@
             "ratio": "half",
             "editor_label": "Every door, half as far | a plank over the north edge to a cardboard funnel 6 m long; inside every door is as far as the last and the tip stays 6 m ahead: the disk's rim, walked"
           }
+        },
+        {
+          "id": "crisis-spatial-f185-noneuclidean",
+          "artifact": "crisis_spatial_paradox",
+          "station": "SW",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "mode": "noneuclidean_spaces",
+            "seed": 185
+          }
         }
       ],
       "props": [],
@@ -85762,6 +85799,22 @@
             "fences": "one",
             "editor_label": "Every fence has something beyond it | a plank-rail yard of four things and the one thing outside it; FENCE IT IN builds the next fence; the fourth is tape"
           }
+        },
+        {
+          "id": "crisis-spatial-f186-russell",
+          "artifact": "crisis_spatial_paradox",
+          "station": "SW",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "mode": "russell_paradox",
+            "seed": 186
+          }
         }
       ],
       "props": [],
@@ -86011,6 +86064,22 @@
             "planks": "none",
             "editor_label": "Lay the missing plank | four rising landings round the tower; a plate lays the planks across each gap and the next gap is one level up; the fourth ends at tape"
           }
+        },
+        {
+          "id": "crisis-spatial-f187-godel",
+          "artifact": "crisis_spatial_paradox",
+          "station": "SW",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "mode": "godel_incompleteness",
+            "seed": 187
+          }
         }
       ],
       "props": [],
@@ -86179,6 +86248,22 @@
             "tall": 1.5,
             "fit_width": 6.5,
             "editor_label": "AGAIN in standing red letters | where four flights up leave you: at the door; on the west wing"
+          }
+        },
+        {
+          "id": "crisis-spatial-f188-escher",
+          "artifact": "crisis_spatial_paradox",
+          "station": "SW",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "mode": "escher_impossible",
+            "seed": 188
           }
         }
       ],
@@ -86404,6 +86489,22 @@
             "fit_width": 8,
             "editor_label": "WITNESS in standing red letters | what a constructive 'there is' has to hand over: the thing, and its check; on the west wing"
           }
+        },
+        {
+          "id": "crisis-spatial-f189-brouwer",
+          "artifact": "crisis_spatial_paradox",
+          "station": "SW",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "mode": "brouwer_intuitionism",
+            "seed": 189
+          }
         }
       ],
       "props": [],
@@ -86559,6 +86660,22 @@
             "tall": 1.2,
             "fit_width": 8,
             "editor_label": "ANYTHING in standing red letters | what both would license if the rule let it, and here does not; on the west wing"
+          }
+        },
+        {
+          "id": "crisis-spatial-f190-florensky",
+          "artifact": "crisis_spatial_paradox",
+          "station": "SW",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "mode": "florensky_paraconsistent",
+            "seed": 190
           }
         }
       ],
@@ -86820,6 +86937,27 @@
             "tall": 1.5,
             "fit_width": 4,
             "editor_label": "MAY in standing red letters | the permission in the large sentence, without a reason to obey it; on the west wing"
+          }
+        },
+        {
+          "id": "crisis-spatial-f191-synthesis",
+          "artifact": "crisis_spatial_paradox",
+          "station": "SW",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "mode": "crisis_synthesis",
+            "seed": 191,
+            "lectern": [
+              4.34,
+              7.66,
+              -45
+            ]
           }
         }
       ],

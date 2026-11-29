@@ -84190,6 +84190,43 @@
         1.6
       ],
       "category": "worker_assemblage"
+    },
+    "crisis_spatial_paradox": {
+      "lookup_name": "crisis_spatial_paradox",
+      "name": "Foundations Crisis Spatial Paradox Spine (F184-F191)",
+      "scene": "res://commons/artifacts/crisis_spatial_paradox/crisis_spatial_paradox.tscn",
+      "category": "foundations_crisis",
+      "artifact_type": "structure",
+      "complexity": "advanced",
+      "include_in_map_data": true,
+      "map_ready": true,
+      "map_sequences": [
+        "foundationscrisis"
+      ],
+      "footprint": [
+        38,
+        5,
+        14
+      ],
+      "size_group": "room_scale",
+      "tags": [
+        "foundations-crisis",
+        "spatial",
+        "paradox",
+        "euclid",
+        "noneuclidean",
+        "russell",
+        "godel",
+        "escher",
+        "brouwer",
+        "florensky",
+        "walkable",
+        "multimesh"
+      ],
+      "description": "Room-scale walkable architectural paradoxes across Floors 184-191: bending 32m parallel tracks (F184), warping curvature canopy & holonomy arrow (F185), self-inverting Russell Set enclosure (F186), advancing unclosable Godel proof arches (F187), Escher ascending cloister + seam reveal (F188), Brouwer footstep-constructed causeway (F189), Florensky twin-truth paraconsistent sanctuary (F190), and 7-crack Convergence Crown (F191).",
+      "walkable": true,
+      "carries_own_collision": false,
+      "museum_import": true
     }
   },
   "props": {
