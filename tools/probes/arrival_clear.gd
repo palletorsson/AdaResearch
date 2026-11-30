@@ -35,6 +35,9 @@ func run() -> void:
 	var checks := []
 	for layer in root.find_children("*", "CanvasLayer", true, false):      # the game's overlays, not a work's own layers
 		if layer.get_viewport() == root: layer.hide()
+	for strider in root.find_children("ColossalFacadeStrider*", "Node3D", true, false):      # its search beam tints the storey
+		strider.process_mode = Node.PROCESS_MODE_DISABLED
+		(strider as Node3D).visible = false
 	game.place_player(Vector3(-3.6, level + 0.3, 8.6))
 	for i in 30: await physics_frame
 	var cam := Camera3D.new()

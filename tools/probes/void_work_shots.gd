@@ -7,6 +7,8 @@ extends SceneTree
 ##   [--dist=2.5]  stand this far from the box centre (default: far enough to hold the whole box)
 ##   [--view=x,h,z:x,h,z;...]  extra pictures from a chosen eye to a chosen point (h = metres over the slab), saved as
 ##       view_1.png ...: the look from a lookout, down a gallery, across a shaft. With --works=none only these are taken.
+##   [--strider]  leave the facade strider as it is. By default it is stopped and hidden for the pictures: it walks the
+##       outside of the tower and its search beam, a translucent cone 74 m long, tints a whole storey pink or blue.
 var game: Node3D
 
 func _initialize() -> void:
@@ -34,6 +36,7 @@ func shoot() -> void:
 	var only: PackedStringArray = []
 	var settle := 600
 	var from_front := false
+	var keep_strider := false
 	var dist := -1.0
 	var views: Array = []
 	for arg in OS.get_cmdline_user_args():
@@ -41,6 +44,7 @@ func shoot() -> void:
 		if arg.begins_with("--works="):only = arg.trim_prefix("--works=").split(",")
 		if arg.begins_with("--settle="):settle = int(arg.trim_prefix("--settle="))
 		if arg == "--from=front":from_front = true
+		if arg == "--strider":keep_strider = true
 		if arg.begins_with("--dist="):dist = float(arg.trim_prefix("--dist="))
 		if arg.begins_with("--view="):
 			for pair in arg.trim_prefix("--view=").split(";", false):
@@ -63,6 +67,10 @@ func shoot() -> void:
 	# photographed the Pollock canvas as a plain grey sheet - its painting lives on a layer in its own viewport)
 	for canvas in root.find_children("*", "CanvasLayer", true, false):
 		if canvas.get_viewport() == root:canvas.hide()
+	if not keep_strider:
+		for strider in root.find_children("ColossalFacadeStrider*", "Node3D", true, false):
+			strider.process_mode = Node.PROCESS_MODE_DISABLED      # paused where it stands ...
+			(strider as Node3D).visible = false                     # ... and out of the picture, beam and all
 	var base: float = game.building.spec.levels[floor]
 	var cam := Camera3D.new();cam.fov = 60.0;cam.far = 200.0;root.add_child(cam);cam.current = true
 	var report := []
