@@ -113,7 +113,22 @@ def edit(change, floors_may_change=False, path=ROOMS):
     back = path.read_bytes().decode('utf-8')
     if json.loads(back) != json.loads(after):
         raise RuntimeError('the file on disk is not what was written; restore the last snapshot (python tools/rooms_door.py list)')
+    if path == ROOMS:
+        how += ''.join('\n   AT THE ARRIVAL NOW: ' + line for line in arrival_news(before, after))
     return how
+
+
+def arrival_news(before, after):
+    """What this change put in a visitor's way where they land, or turned away from the floor: the lines of
+    tools/validate_void_rooms.arrival_findings that are true of the file after and were not before. Said, not
+    refused: the row may be meant (name it in commons/void/arrival_meant.json), and the file is already written."""
+    try:
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from validate_void_rooms import arrival_findings
+        old = set(arrival_findings(json.loads(before)))
+        return [line for line in arrival_findings(json.loads(after)) if line not in old]
+    except Exception as error:
+        return ['(the arrival advice could not be read: %s)' % error]
 
 
 def stage_from_head(change):

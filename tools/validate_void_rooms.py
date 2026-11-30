@@ -199,6 +199,123 @@ def validate(data, frame_path=None):
     return errors
 
 
+_READ = []
+
+
+def measured_offsets():
+    """(map, row id) -> the row's box as the tower drew it, relative to its pivot, with the facing and scale it had
+    then: (x0, z0, x1, z1, bottom, top, facing, scale). From the size surveys under ada_run/ (tools/void_size_survey.py),
+    the newest run of a floor winning; where a run kept `foot`, the parts that begin below head height, that is the
+    box. ada_run is not tracked: on a machine without the surveys this is empty and the catalogue is used."""
+    if _READ:
+        return _READ[0]      # read once in a process: the door asks twice, before and after a change
+    out = {}
+    _READ.append(out)
+    runs = sorted((ROOT / 'ada_run/void-size-survey').glob('*-[0-9]*/survey.json'), key=lambda p: p.stat().st_mtime)
+    for run in runs:
+        try:
+            floors = json.loads(run.read_text(encoding='utf-8'))['floors'].values()
+        except (OSError, ValueError, KeyError):
+            continue
+        for floor in floors:
+            for work in floor.get('works', []):
+                box, at = work.get('foot') or work.get('box'), work.get('at')
+                if box and at and all(isinstance(v, (int, float)) for v in list(box) + list(at)):
+                    out[(floor.get('map'), work.get('id'))] = (box[0]-at[0], box[2]-at[1], box[3]-at[0], box[5]-at[1], box[1], box[4],
+                                                               float(work.get('facing') or 0), float(work.get('scale') or 1))
+    return out
+
+
+def arrival_findings(data, frame_path=None):
+    """What stands in a visitor's way where they land, and screens nobody can stand in front of.
+
+    Advice for whoever places a row, never a refusal: a console can be meant to stand at the landing. Rows looked
+    at and kept are named in commons/void/arrival_meant.json, {"<Map>": {"<row id>": "why"}}, and not reported.
+
+    The landing is the floor's own spawn point (layout.json spawn_points: 25 floors do not land at (0, 7.8)) and
+    the visitor looks along spawn_facing (north when none is given). A floor without a spawn point is not read.
+      in the way   a prop taller than 0.35 m, or a work no larger than 4.5 m, that stands within 0.45 m of the line
+                   from the landing to 1.5 m ahead and below 2 m. A work's box is the one the tower measured
+                   (measured_offsets: it knows a console drawn two metres from its pivot), turned and scaled to
+                   the row as it is now; without a measurement the catalogue footprint, or 1.3 m square.
+      faces away   a science screen or film monitor with no floor 1.2 m in front of it (off the slab, or over a
+                   shaft): its front is local +z.
+    Not seen: a wall of a larger work across the way, legs the tower adds under a raised row, and anything drawn as
+    a MultiMesh. tools/probes/arrival_clear.gd and a picture from the landing remain the proof.
+    """
+    frame = json.loads((frame_path or VOID / 'layout.json').read_text(encoding='utf-8-sig'))
+    catalog = json.loads((VOID / 'catalog.json').read_text(encoding='utf-8'))
+    try:
+        meant = json.loads((VOID / 'arrival_meant.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        meant = {}
+    measured = measured_offsets() if frame_path is None else {}
+    spawns, yaws = frame.get('spawn_points', {}), frame.get('spawn_facing', {})
+    shafts = [rect(s['x'], 0, frame['shaft_width'], frame['shaft_depth']) for s in frame['shafts']]
+    half_w, half_d = frame['width'] / 2, frame['depth'] / 2
+
+    def turned(box, degrees):      # a box round the pivot, turned as a row's facing turns it (Godot: +z to +x at 90)
+        c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+        corners = [(x * c + z * s, -x * s + z * c) for x in (box[0], box[2]) for z in (box[1], box[3])]
+        return (min(p[0] for p in corners), min(p[1] for p in corners), max(p[0] for p in corners), max(p[1] for p in corners))
+
+    found = []
+    for index, floor in enumerate(data.get('floors', [])):
+        kept = meant.get(floor.get('map') or '', {})
+        works = floor.get('artifacts', []) + floor.get('copies', [])
+        spawn = spawns.get(str(index))
+        if isinstance(spawn, list) and len(spawn) == 3:
+            yaw = float(yaws.get(str(index), 0))
+            for row, is_prop in [(r, False) for r in works] + [(r, True) for r in floor.get('props', [])]:
+                if row.get('id') in kept or 'position' not in row:
+                    continue
+                scale, facing, lift = float(row.get('scale') or 1), float(row.get('facing') or 0), float(row.get('height') or 0)
+                seen = None if is_prop else measured.get((floor.get('map'), row.get('id')))
+                if is_prop:
+                    size = catalog['props'].get(row.get('kind'), {}).get('size', [1.3, 1.0, 1.3])
+                    box, bottom, top = turned((-size[0]*scale/2, -size[2]*scale/2, size[0]*scale/2, size[2]*scale/2), facing), lift, lift + size[1]*scale
+                elif seen:
+                    grow = scale / seen[7] if seen[7] else 1.0
+                    box, bottom, top = turned(tuple(v * grow for v in seen[:4]), facing - seen[6]), seen[4], seen[5]
+                else:
+                    # the catalogue writes a footprint as [width, depth], [width, height, depth] or {width, depth}
+                    foot = (catalog['artifacts'].get(row.get('artifact')) or {}).get('footprint')
+                    if isinstance(foot, dict):
+                        foot = [foot.get('width'), foot.get('depth')]
+                    elif isinstance(foot, list) and len(foot) == 3:
+                        foot = [foot[0], foot[2]]
+                    usable = isinstance(foot, list) and len(foot) == 2 and all(isinstance(v, (int, float)) for v in foot)
+                    w, d = (foot[0] * scale, foot[1] * scale) if usable else (1.3, 1.3)
+                    box, bottom, top = turned((-w/2, -d/2, w/2, d/2), facing), lift, lift + 1.0
+                if top < .35 or bottom > 2.0:
+                    continue      # underfoot, or overhead
+                if not is_prop and max(box[2] - box[0], box[3] - box[1]) > 4.5:
+                    continue      # a room or a hall: the visitor stands in it, it is not in their way
+                x, z = row['position']
+                # the box as the arriving visitor has it: across (to their right) and ahead
+                span = turned((box[0] + x - spawn[0], box[1] + z - spawn[2], box[2] + x - spawn[0], box[3] + z - spawn[2]), -yaw)
+                across, ahead = (span[0], span[2]), (-span[3], -span[1])      # looking north, north of the landing is ahead
+                if across[0] < .45 and across[1] > -.45 and ahead[0] < 1.5 and ahead[1] > -.3:
+                    where = 'on the spot where the visitor lands' if ahead[0] < .3 else '%.1f m in front of where the visitor lands' % ahead[0]
+                    found.append(f"Floor {index}: {row['id']} stands {where}")
+        if any(row.get('artifact') == 'void_slab_extension' for row in works):
+            continue      # a side slab gives a screen at the edge somewhere to be seen from
+        for row in works:
+            kind = str(row.get('artifact'))
+            if row.get('id') in kept or 'position' not in row or not (kind == 'science_screen' or kind.startswith('film_')):
+                continue
+            x, z = row['position']
+            if abs(x) > half_w or abs(z) > half_d:
+                continue
+            turn = math.radians(float(row.get('facing') or 0))
+            px, pz = x + math.sin(turn) * 1.2, z + math.cos(turn) * 1.2
+            if abs(px) > half_w - .3 or abs(pz) > half_d - .3:
+                found.append(f"Floor {index}: {row['id']} faces off the slab, nobody can stand in front of it")
+            elif not floor.get('solid_slab', False) and any(b[0] < px < b[2] and b[1] < pz < b[3] for b in shafts):
+                found.append(f"Floor {index}: {row['id']} faces a shaft's opening, nobody can stand in front of it")
+    return found
+
+
 def editor_validation(data, frame_path=None):
     """Placement heuristics advise the designer; invalid resources/data block save.
 
@@ -222,10 +339,18 @@ def editor_validation(data, frame_path=None):
         for item in floor.get('artifacts', [])+floor.get('copies', []):
             if (item.get('artifact'),item.get('scale')) in allowed:
                 warnings.append(f"Floor {index}: {item['id']} retains original museum scale {item['scale']}, above the ordinary editor limit; spatial integration is pending")
+    try:
+        warnings += arrival_findings(data, frame_path)
+    except Exception as error:      # advice must never stop a save
+        warnings.append('arrival advice could not be read: %s' % error)
     return {'valid': not errors, 'errors': errors, 'warnings': warnings}
 
 
 if __name__ == '__main__':
+    if '--arrival' in sys.argv:      # the arrival advice alone, for the floor file as it stands
+        sys.stdout.reconfigure(encoding='utf-8')
+        print(chr(10).join(arrival_findings(json.loads((VOID / 'rooms.json').read_text(encoding='utf-8')))))
+        sys.exit(0)
     if '--catalog' in sys.argv:
         print(json.dumps(available_artifacts()))
         sys.exit(0)
