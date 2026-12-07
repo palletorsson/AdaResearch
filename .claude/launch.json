@@ -85,6 +85,36 @@
       ],
       "port": 8008,
       "autoPort": false
+    },
+    {
+      "name": "edition-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4173",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:\\Users\\palle\\Documents\\GitHub\\ada_encyclopedia\\edition\\out"
+      ],
+      "port": 4173,
+      "autoPort": false
+    },
+    {
+      "name": "edition-frame-test",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4174",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/palle/Documents/GitHub/AdaResearch_46/ada_run/exposition/frame-test"
+      ],
+      "port": 4174,
+      "autoPort": false
     }
   ]
 }
