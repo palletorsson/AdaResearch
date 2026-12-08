@@ -7,6 +7,9 @@ Check it: `lean formal/AdaKnowledgeTree.lean` (Lean 4 core only, no Mathlib).
 The principle (Palle, 2026-12-08): a thing is introduced and placed before it is used. A world that runs
 at all already uses things nothing in it introduced. Those are the GIVENS below.
 
+0. THE LAWS, proved for every walk before any data is read. `closed_iff_introduced_before_used`: the check
+   this file runs decides exactly the principle. `a_track_that_keeps_its_sources_closes` and
+   `a_closing_track_keeps_the_one_home`: a track is the least walk that closes and contains its hall.
 1. THE TOWER. A hall holds the files its tutorial prints, the `class_name` they declare, the files a linked
    shared-code page hands it (12), and the files it says it carries. It uses each carried file as held by
    the hall its text names ("Carried unchanged from [Hall]: `file`", 157 such statements), and whatever its
@@ -43,7 +46,7 @@ def Closed (base : List Nat) (walk : List Hall) : Prop := firstGap base walk = n
 instance (base : List Nat) (walk : List Hall) : Decidable (Closed base walk) := by
   unfold Closed; infer_instance
 
-/-! ## The law, before any data -/
+/-! ## The laws, before any data -/
 
 /-- If the first hall uses a name it does not itself introduce, no walk that starts there closes over
     nothing. For a world to start, something is already given. -/
@@ -55,6 +58,213 @@ theorem a_first_use_forces_a_given (h : Hall) (rest : List Hall) (f : Nat)
   | none =>
     have none_missing := List.find?_eq_none.mp found f used
     simp [notOwn] at none_missing
+
+/-- The principle, said without any procedure: wherever a hall stands in a walk, each name it uses is given,
+    or its own, or held by a hall before it. -/
+def IntroducedBeforeUsed (base : List Nat) (walk : List Hall) : Prop :=
+  ∀ (before : List Hall) (h : Hall) (after : List Hall), walk = before ++ h :: after →
+    ∀ u, u ∈ h.uses → u ∈ base ∨ u ∈ h.intro ∨ ∃ g, g ∈ before ∧ u ∈ g.intro
+
+/-- One step of the walk. -/
+theorem closed_cons (base : List Nat) (h : Hall) (rest : List Hall) :
+    Closed base (h :: rest) ↔ (∀ u, u ∈ h.uses → u ∈ h.intro ++ base) ∧ Closed (h.intro ++ base) rest := by
+  unfold Closed
+  rw [firstGap]
+  cases found : h.uses.find? (fun f => !(h.intro ++ base).contains f) with
+  | some f =>
+    have isUsed := List.mem_of_find?_eq_some found
+    have notHeld := List.find?_some found
+    simp at notHeld
+    constructor
+    · intro impossible; cases impossible
+    · intro both
+      have held := both.1 f isUsed
+      simp at held
+      rcases held with a | b
+      · exact absurd a notHeld.1
+      · exact absurd b notHeld.2
+  | none =>
+    have allHeld := List.find?_eq_none.mp found
+    simp at allHeld
+    constructor
+    · intro closed
+      refine ⟨fun u used => ?_, closed⟩
+      have rest' := allHeld u used
+      by_cases own : u ∈ h.intro
+      · simp [own]
+      · simp [rest' own]
+    · intro both
+      exact both.2
+
+/-- `firstGap` is a procedure. This says what it decides: a walk closes exactly when the principle holds in it.
+    So every `Closed` statement below is a statement of the principle, not only the result of a run. -/
+theorem closed_iff_introduced_before_used (walk : List Hall) :
+    ∀ base : List Nat, Closed base walk ↔ IntroducedBeforeUsed base walk := by
+  induction walk with
+  | nil =>
+    intro base
+    constructor
+    · intro _ before h after split
+      cases before <;> cases split
+    · intro _
+      rfl
+  | cons a rest ih =>
+    intro base
+    rw [closed_cons, ih]
+    constructor
+    · intro both before h after split u used
+      cases before with
+      | nil =>
+        cases split
+        have held := both.1 u used
+        simp at held
+        rcases held with own | given
+        · exact Or.inr (Or.inl own)
+        · exact Or.inl given
+      | cons b before' =>
+        cases split
+        rcases both.2 before' h after rfl u used with held | own | ⟨g, earlier, holds⟩
+        · simp at held
+          rcases held with fromFirst | given
+          · exact Or.inr (Or.inr ⟨a, by simp, fromFirst⟩)
+          · exact Or.inl given
+        · exact Or.inr (Or.inl own)
+        · exact Or.inr (Or.inr ⟨g, by simp [earlier], holds⟩)
+    · intro principle
+      constructor
+      · intro u used
+        rcases principle [] a rest rfl u used with given | own | ⟨g, none, _⟩
+        · simp [given]
+        · simp [own]
+        · cases none
+      · intro before h after split u used
+        rcases principle (a :: before) h after (by simp [split]) u used with given | own | ⟨g, earlier, holds⟩
+        · exact Or.inl (by simp [given])
+        · exact Or.inr (Or.inl own)
+        · simp at earlier
+          rcases earlier with isFirst | inBefore
+          · subst isFirst
+            exact Or.inl (by simp [holds])
+          · exact Or.inr (Or.inr ⟨g, inBefore, holds⟩)
+
+/-- More givens never break a walk. -/
+theorem more_givens_never_break_a_walk (base more : List Nat) (walk : List Hall)
+    (wider : ∀ x, x ∈ base → x ∈ more) (closed : Closed base walk) : Closed more walk := by
+  rw [closed_iff_introduced_before_used] at closed ⊢
+  intro before h after split u used
+  rcases closed before h after split u used with given | own | earlier
+  · exact Or.inl (wider u given)
+  · exact Or.inr (Or.inl own)
+  · exact Or.inr (Or.inr earlier)
+
+/-- A walk that closes contains, for every name one of its halls uses and neither holds nor is given,
+    a hall that holds it. -/
+theorem a_closed_walk_holds_what_it_uses (base : List Nat) (walk : List Hall) (closed : Closed base walk)
+    (h : Hall) (inWalk : h ∈ walk) (u : Nat) (used : u ∈ h.uses) (notGiven : u ∉ base) (notOwn : u ∉ h.intro) :
+    ∃ g, g ∈ walk ∧ u ∈ g.intro := by
+  rw [closed_iff_introduced_before_used] at closed
+  obtain ⟨before, after, split⟩ := List.append_of_mem inWalk
+  rcases closed before h after split u used with given | own | ⟨g, earlier, holds⟩
+  · exact absurd given notGiven
+  · exact absurd own notOwn
+  · exact ⟨g, by simp [split, earlier], holds⟩
+
+/-- The law of the track: keep, with every hall you keep, each hall that holds a name it uses, and the
+    shorter walk closes too. -/
+theorem a_track_that_keeps_its_sources_closes (base : List Nat) (walk : List Hall) (keep : Hall → Bool)
+    (closed : Closed base walk)
+    (sources : ∀ h, h ∈ walk → keep h = true → ∀ u, u ∈ h.uses → u ∉ base → u ∉ h.intro →
+      ∀ g, g ∈ walk → u ∈ g.intro → keep g = true) :
+    Closed base (walk.filter keep) := by
+  rw [closed_iff_introduced_before_used] at closed ⊢
+  intro before h after split u used
+  obtain ⟨l₁, l₂, whole, left, right⟩ := List.filter_eq_append_iff.mp split
+  obtain ⟨m₁, m₂, tail, dropped, kept, _⟩ := List.filter_eq_cons_iff.mp right
+  have full : walk = (l₁ ++ m₁) ++ h :: m₂ := by simp [whole, tail]
+  by_cases given : u ∈ base
+  · exact Or.inl given
+  by_cases own : u ∈ h.intro
+  · exact Or.inr (Or.inl own)
+  rcases closed (l₁ ++ m₁) h m₂ full u used with g1 | o1 | ⟨g, earlier, holds⟩
+  · exact absurd g1 given
+  · exact absurd o1 own
+  · have hInWalk : h ∈ walk := by simp [full]
+    have gInWalk : g ∈ walk := by
+      rw [full]; simp at earlier ⊢; rcases earlier with a | b
+      · exact Or.inl a
+      · exact Or.inr (Or.inl b)
+    have gKept := sources h hInWalk kept u used given own g gInWalk holds
+    simp at earlier
+    rcases earlier with inLeft | inDropped
+    · refine Or.inr (Or.inr ⟨g, ?_, holds⟩)
+      rw [← left]
+      simp [inLeft, gKept]
+    · exact absurd gKept (dropped g inDropped)
+
+/-- No name twice. -/
+def allDifferent : List Nat → Bool
+  | [] => true
+  | a :: rest => !rest.contains a && allDifferent rest
+
+/-- Every name held anywhere in a walk, hall after hall. -/
+def names (walk : List Hall) : List Nat := walk.foldr (fun h acc => h.intro ++ acc) []
+
+/-- Names that are all different stay apart when the list is cut in two. -/
+theorem allDifferent_append (xs ys : List Nat) (different : allDifferent (xs ++ ys) = true) :
+    (∀ x, x ∈ xs → x ∉ ys) ∧ allDifferent ys = true := by
+  induction xs with
+  | nil => exact ⟨fun _ inNil => (by cases inNil), different⟩
+  | cons a rest ih =>
+    simp [allDifferent] at different
+    obtain ⟨apart, tail⟩ := ih different.2
+    refine ⟨fun x inXs => ?_, tail⟩
+    simp at inXs
+    rcases inXs with isHead | inRest
+    · subst isHead; exact different.1.2
+    · exact apart x inRest
+
+/-- What a hall of the walk holds is among the names of the walk. -/
+theorem mem_names (walk : List Hall) (g : Hall) (u : Nat) (inWalk : g ∈ walk) (holds : u ∈ g.intro) :
+    u ∈ names walk := by
+  induction walk with
+  | nil => cases inWalk
+  | cons a rest ih =>
+    simp [names] at inWalk ⊢
+    rcases inWalk with isHead | inRest
+    · subst isHead; exact Or.inl holds
+    · exact Or.inr (by simpa [names] using ih inRest)
+
+/-- If all the names of a walk are different, each name has one home. -/
+theorem one_home_of_allDifferent (walk : List Hall) (different : allDifferent (names walk) = true) :
+    ∀ g g', g ∈ walk → g' ∈ walk → ∀ u, u ∈ g.intro → u ∈ g'.intro → g = g' := by
+  induction walk with
+  | nil => intro g _ inNil; cases inNil
+  | cons a rest ih =>
+    have parts := allDifferent_append a.intro (names rest) (by simpa [names] using different)
+    intro g g' inWalk inWalk' u holds holds'
+    simp at inWalk inWalk'
+    rcases inWalk with isHead | inRest <;> rcases inWalk' with isHead' | inRest'
+    · rw [isHead, isHead']
+    · subst isHead
+      exact absurd (mem_names rest g' u inRest' holds') (parts.1 u holds)
+    · subst isHead'
+      exact absurd (mem_names rest g u inRest holds) (parts.1 u holds')
+    · exact ih parts.2 g g' inRest inRest' u holds holds'
+
+/-- When every name has one home, a shorter walk that closes cannot leave that home out. Together with the
+    law before it: the track is the least walk that closes and contains its hall. -/
+theorem a_closing_track_keeps_the_one_home (base : List Nat) (walk : List Hall) (keep : Hall → Bool)
+    (oneHome : ∀ g g', g ∈ walk → g' ∈ walk → ∀ u, u ∈ g.intro → u ∈ g'.intro → g = g')
+    (closed : Closed base (walk.filter keep))
+    (h : Hall) (inWalk : h ∈ walk) (kept : keep h = true)
+    (u : Nat) (used : u ∈ h.uses) (notGiven : u ∉ base) (notOwn : u ∉ h.intro)
+    (home : Hall) (homeInWalk : home ∈ walk) (holds : u ∈ home.intro) : keep home = true := by
+  have inTrack : h ∈ walk.filter keep := List.mem_filter.mpr ⟨inWalk, kept⟩
+  obtain ⟨g, gInTrack, gHolds⟩ :=
+    a_closed_walk_holds_what_it_uses base (walk.filter keep) closed h inTrack u used notGiven notOwn
+  obtain ⟨gInWalk, gKept⟩ := List.mem_filter.mp gInTrack
+  have same := oneHome g home gInWalk homeInWalk u gHolds holds
+  rw [← same]; exact gKept
 
 /-! ## The givens
 
@@ -325,15 +535,38 @@ set_option maxRecDepth 100000 in
 /-- Over nothing the tower fails on floor 0 (Point_Zero), at `Node3D`. The world was already running. -/
 theorem tower_does_not_close_over_nothing : firstGap [] tower = some (0, 47) := by decide +kernel
 
-def allDifferent : List Nat → Bool
-  | [] => true
-  | a :: rest => !rest.contains a && allDifferent rest
-
 set_option maxRecDepth 100000 in
 /-- Every name is held by one hall only. So when a walk needs a name there is one hall that can give it,
     and a track that cannot be shortened by one hall is the shortest there is. -/
-theorem every_name_has_one_home :
-    allDifferent (tower.foldr (fun h acc => h.intro ++ acc) []) = true := by decide +kernel
+theorem every_name_has_one_home : allDifferent (names tower) = true := by decide +kernel
+
+/-! ### The laws, in this tower
+
+The statements above were computed. These three follow from them by the laws, and they speak of EVERY
+choice of halls, not of the tracks this file happens to list. -/
+
+/-- The principle holds in the tower, said without the procedure. -/
+theorem in_the_tower_everything_is_introduced_before_it_is_used : IntroducedBeforeUsed givens tower :=
+  (closed_iff_introduced_before_used tower givens).mp tower_closes_over_its_givens
+
+/-- Choose any halls of the tower. If with each hall you keep every hall that holds a name it uses, the
+    walk closes. -/
+theorem in_the_tower_a_track_that_keeps_its_sources_closes (keep : Hall → Bool)
+    (sources : ∀ h, h ∈ tower → keep h = true → ∀ u, u ∈ h.uses → u ∉ givens → u ∉ h.intro →
+      ∀ g, g ∈ tower → u ∈ g.intro → keep g = true) :
+    Closed givens (tower.filter keep) :=
+  a_track_that_keeps_its_sources_closes givens tower keep tower_closes_over_its_givens sources
+
+/-- Choose any halls of the tower so that the walk closes. Then for every hall you kept and every name
+    it uses, you kept the one hall that holds it. No closing track is shorter than the one listed. -/
+theorem in_the_tower_no_closing_track_skips_a_home (keep : Hall → Bool)
+    (closed : Closed givens (tower.filter keep))
+    (h : Hall) (inTower : h ∈ tower) (kept : keep h = true)
+    (u : Nat) (used : u ∈ h.uses) (notGiven : u ∉ givens) (notOwn : u ∉ h.intro)
+    (home : Hall) (homeInTower : home ∈ tower) (holds : u ∈ home.intro) : keep home = true :=
+  a_closing_track_keeps_the_one_home givens tower keep
+    (one_home_of_allDifferent tower every_name_has_one_home) closed h inTower kept u used notGiven notOwn
+    home homeInTower holds
 
 /-- ⟨floor, name⟩: a carried file of which the hall's own text names a copy in a study folder. -/
 def supplied : List (Nat × Nat) := [
@@ -402,7 +635,7 @@ theorem trackC_repaired_closes_with_folders : Closed givens (withFolders trackCR
 /-! ## A track for every hall
 
 For one hall: the halls to take first, itself last. Lean checks that each track closes and that no hall
-in it can be left out. Since every name has one home, that makes it the shortest.
+in it can be left out. By `in_the_tower_no_closing_track_skips_a_home` no closing track is shorter.
 -/
 
 /-- The halls on these floors, in tower order. -/
@@ -1012,9 +1245,18 @@ theorem the_works_tree_closes_over_its_givens : Closed worksGivens worksTree := 
 /-! ## What each statement rests on -/
 
 #print axioms a_first_use_forces_a_given
+#print axioms closed_iff_introduced_before_used
+#print axioms more_givens_never_break_a_walk
+#print axioms a_closed_walk_holds_what_it_uses
+#print axioms a_track_that_keeps_its_sources_closes
+#print axioms one_home_of_allDifferent
+#print axioms a_closing_track_keeps_the_one_home
 #print axioms tower_closes_over_its_givens
 #print axioms tower_does_not_close_over_nothing
 #print axioms every_name_has_one_home
+#print axioms in_the_tower_everything_is_introduced_before_it_is_used
+#print axioms in_the_tower_a_track_that_keeps_its_sources_closes
+#print axioms in_the_tower_no_closing_track_skips_a_home
 #print axioms trackA_first_gap_by_hand
 #print axioms trackA_closes_with_folders
 #print axioms trackB_first_gap_by_hand
