@@ -331,7 +331,9 @@ def editor_validation(data, frame_path=None):
                'wall covers an artifact access footprint', 'wall covers the basin',
                'prop exceeds storey clearance', 'prop covers an artifact access footprint',
                'prop intersects a wall', 'prop covers the basin',
-               'catalyst cells overlap the origin')
+               'catalyst cells overlap the origin',
+               # a work's height is placement too: one row above its storey on one floor refused every save (2026-12-08)
+               'artifact anchor exceeds storey clearance')
     warnings = [issue for issue in issues if any(issue.endswith(s) for s in spatial)]
     errors = [issue for issue in issues if issue not in warnings]
     allowed = original_scale_allowances(frame_path)
@@ -359,7 +361,9 @@ if __name__ == '__main__':
         definition = json.loads((VOID/'trials/playable.json').read_text(encoding='utf8'))['trials'][trial] if trial else {}
         frame_path = ROOT / definition['layout'].removeprefix('res://') if trial else None
         rooms_path = ROOT / definition['rooms'].removeprefix('res://') if trial else VOID/'rooms.json'
-        data = json.load(sys.stdin) if '--stdin' in sys.argv else json.loads(rooms_path.read_text(encoding='utf-8'))
+        # stdin as UTF-8 bytes: the console codec (cp1252 here) turns one dash into three characters, and a
+        # 199-character label then counts as 201 and is refused as too long (2026-12-08)
+        data = json.loads(sys.stdin.buffer.read().decode('utf-8-sig')) if '--stdin' in sys.argv else json.loads(rooms_path.read_text(encoding='utf-8'))
         report = editor_validation(data, frame_path) if '--editor' in sys.argv else None
         errors = report['errors'] if report else validate(data, frame_path)
     except Exception as exc:

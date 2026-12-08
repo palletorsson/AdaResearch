@@ -352,6 +352,7 @@
                   "portal_span",
                   "arrival_crate",
                   "wall_charger",
+                  "wall_charger_dead",
                   "ceiling_laser",
                   "laser_pickup",
                   "smoke_supply",
@@ -493,10 +494,17 @@
             "properties": {
               "label": {
                 "type": "string",
-                "maxLength": 100
+                "maxLength": 320,
+                "description": "A route caption. The tower draws it on the floor only on Trans_ maps and trials; elsewhere it is read in the editor. 320 since 2026-12-08: two-line captions up to 226 characters were in the file and the 100 limit refused every save."
               },
               "position": {
                 "$ref": "#/definitions/pair"
+              },
+              "facing": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360,
+                "description": "Yaw of the caption in degrees; the tower turns it by any angle."
               },
               "height": {
                 "type": "number",
