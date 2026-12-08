@@ -268,6 +268,101 @@ theorem fewer_uses_never_break_a_walk (walk : List Hall) (lighter : Hall → Hal
     rw [List.map_cons, closed_cons, sameIntro]
     rw [closed_cons] at closed
     exact ⟨fun u used => closed.1 u (fewer a u used), ih (a.intro ++ base) closed.2⟩
+
+/-! ### The anomalies of a world -/
+
+/-- What a walk uses that nothing in it has introduced by then. Walk the halls holding only what they
+    introduce; collect every use that is not held. -/
+def anomaliesFrom (held : List Nat) : List Hall → List Nat
+  | [] => []
+  | h :: rest =>
+    h.uses.filter (fun u => !(h.intro ++ held).contains u) ++ anomaliesFrom (h.intro ++ held) rest
+
+/-- The anomalies of a walk: what it must already be given to run at all. -/
+def anomalies (walk : List Hall) : List Nat := anomaliesFrom [] walk
+
+theorem closed_iff_anomalies_given_from (walk : List Hall) :
+    ∀ held base : List Nat, Closed (held ++ base) walk ↔ ∀ u, u ∈ anomaliesFrom held walk → u ∈ base := by
+  induction walk with
+  | nil => intro held base; simp [Closed, firstGap, anomaliesFrom]
+  | cons h rest ih =>
+    intro held base
+    rw [closed_cons, ← List.append_assoc, ih (h.intro ++ held) base]
+    constructor
+    · intro both u inAnomalies
+      simp only [anomaliesFrom, List.mem_append, List.mem_filter] at inAnomalies
+      rcases inAnomalies with ⟨used, notHeld⟩ | later
+      · have held' := both.1 u used
+        simp at notHeld
+        simp at held'
+        rcases held' with a | b | c
+        · exact absurd a notHeld.1
+        · exact absurd b notHeld.2
+        · exact c
+      · exact both.2 u later
+    · intro all
+      refine ⟨fun u used => ?_, fun u later => all u ?_⟩
+      · by_cases isHeld : u ∈ h.intro ++ held
+        · exact List.mem_append_left _ isHeld
+        · refine List.mem_append_right _ (all u ?_)
+          simp only [anomaliesFrom, List.mem_append, List.mem_filter]
+          refine Or.inl ⟨used, ?_⟩
+          simp at isHeld
+          simp [isHeld]
+      · simp only [anomaliesFrom, List.mem_append]
+        exact Or.inr later
+
+/-- A walk closes over a base exactly when the base holds every anomaly of the walk. So the anomalies are
+    the least thing a world can be given: it runs on them, and on nothing that lacks one of them. -/
+theorem closed_iff_anomalies_given (base : List Nat) (walk : List Hall) :
+    Closed base walk ↔ ∀ u, u ∈ anomalies walk → u ∈ base := by
+  have general := closed_iff_anomalies_given_from walk [] base
+  simpa [anomalies] using general
+
+/-- Every world runs on its own anomalies. -/
+theorem a_world_closes_over_its_anomalies (walk : List Hall) : Closed (anomalies walk) walk :=
+  (closed_iff_anomalies_given (anomalies walk) walk).mpr (fun _ isAnomaly => isAnomaly)
+
+/-- No world runs on a base that lacks one of its anomalies. -/
+theorem no_world_runs_without_an_anomaly (base : List Nat) (walk : List Hall) (u : Nat)
+    (isAnomaly : u ∈ anomalies walk) (missing : u ∉ base) : ¬ Closed base walk :=
+  fun closed => missing ((closed_iff_anomalies_given base walk).mp closed u isAnomaly)
+
+/-! ### The order is free where the tracks are whole -/
+
+/-- Two walks that each close can follow each other: what the first introduced can only help the second. -/
+theorem walks_can_follow_each_other (first second : List Hall) :
+    ∀ base : List Nat, Closed base first → Closed base second → Closed base (first ++ second) := by
+  induction first with
+  | nil => intro base _ closedSecond; exact closedSecond
+  | cons h rest ih =>
+    intro base closedFirst closedSecond
+    rw [List.cons_append, closed_cons]
+    rw [closed_cons] at closedFirst
+    exact ⟨closedFirst.1, ih (h.intro ++ base) closedFirst.2
+      (more_givens_never_break_a_walk base (h.intro ++ base) second
+        (fun _ isGiven => List.mem_append_right _ isGiven) closedSecond)⟩
+
+/-- Any walks that each close, taken one after another in any order and as often as one likes, close. -/
+theorem closed_walks_in_any_order (base : List Nat) (walks : List (List Hall))
+    (each : ∀ w, w ∈ walks → Closed base w) : Closed base walks.flatten := by
+  induction walks with
+  | nil => simp [Closed, firstGap]
+  | cons w rest ih =>
+    rw [List.flatten_cons]
+    exact walks_can_follow_each_other w rest.flatten base (each w (by simp))
+      (ih (fun w' inRest => each w' (by simp [inRest])))
+
+/-- Keep-first list of the different members. -/
+def distinctFrom (seen : List Nat) : List Nat → List Nat
+  | [] => []
+  | a :: rest => if seen.contains a then distinctFrom seen rest else a :: distinctFrom (a :: seen) rest
+
+/-- Walk a tree of halls holding what descends from `held`: a hall joins when one of the names it uses is held. -/
+def descendants (held : List Nat) : List Hall → List Nat
+  | [] => held
+  | h :: rest =>
+    if h.uses.any held.contains then descendants (h.intro ++ held) rest else descendants held rest
 '''
 
 
@@ -317,6 +412,24 @@ def first_gap(held, walk):
             if u not in held:
                 return floor, u
     return None
+
+
+def anomalies_of(walk):
+    """Every use nothing in the walk has introduced by then, in the order met (the Lean `anomalies`)."""
+    held, out = set(), []
+    for _, intro, uses in walk:
+        held |= set(intro)
+        out += [u for u in uses if u not in held]
+    return out
+
+
+def distinct(seq):
+    seen, out = set(), []
+    for x in seq:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
 
 
 def write_checked(path, text):
@@ -454,6 +567,69 @@ def works_layer(names):
             'sideways': sum(1 for e in data['edges'] if e['kind'] == 'associate')}
 
 
+def grammar_layer():
+    """The spine grammar, read through tools/grammar.py's OWN functions (imported, not copied): the numbered works
+    with what their cards introduce and what their forms use, the axis levels, and the tree of cards. None when
+    the grammar or its tool is not in this checkout."""
+    if not (ROOT / 'tools/grammar.py').is_file() or not (ROOT / 'commons/modular/grammar.json').is_file():
+        return None
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import grammar as gr
+    d = gr.load()
+    g, terms, doc = d['grammar'], d['terms'], d['doc']
+    ops = list(g['operations'])
+    rows = doc.get('main', [])
+    pos = {r['key']: i for i, r in enumerate(rows)}
+    carded, cards_before, _ = gr.at.place_cards(doc, terms)
+    cards = {t: v['card'] for t, v in terms.items() if isinstance(v.get('card'), dict)}
+    order = {t: (pos[k], cards_before[k].index(t)) for t, k in carded.items() if k in pos}
+    placed = sorted(order, key=order.get)
+    deep, _own, _unknown = gr.term_ops(g, terms)
+    walk = []
+    for r in rows:
+        f = r.get('form') or {}
+        used = set()
+        for n in [f.get('term')] + ([f.get('of_form')] if f.get('kind') == 'child' else []):
+            if n in terms:
+                used |= deep[n]
+        if f.get('kind') == 'collection' and f.get('op') in g['operations']:
+            used.add(f['op'])
+        intro = []
+        for t in cards_before.get(r['key'], []):
+            if t not in order:
+                continue
+            for o in [cards[t].get('op')] + list(cards[t].get('with') or []):
+                if o and o not in intro:
+                    intro.append(o)
+        for o in list(intro) + sorted(used):
+            if o not in ops:
+                ops.append(o)            # a word the grammar does not declare still gets a number
+        if intro or used:
+            walk.append({'n': pos[r['key']] + 1, 'intro': intro, 'uses': sorted(used, key=ops.index), 'key': r['key'],
+                         'floor': r.get('floor'), 'cards': [t for t in cards_before.get(r['key'], []) if t in order]})
+    axes = [{'n': order[t][0] + 1, 'card': t, 'intro': list(gr.axes_of(cards[t])),
+             'uses': [(a, l - 1) for a, l in gr.axes_of(cards[t]) if l > 1]} for t in placed]
+
+    def carded_parts(t, seen=()):
+        out = []
+        for f in (terms.get(t) or {}).get('from') or []:
+            if f == t or f in seen or f not in terms:
+                continue
+            out += [f] if f in cards else carded_parts(f, seen + (t,))
+        return list(dict.fromkeys(out))
+
+    tree = [{'n': order[t][0] + 1, 'card': t, 'floor': rows[order[t][0]].get('floor'), 'op': cards[t].get('op'),
+             'formula': str(cards[t].get('formula', '')), 'parts': carded_parts(t)} for t in placed]
+    result = gr.check(d)
+    return {'ops': ops, 'sig': {o: (g['operations'].get(o) or {}).get('sig', '') for o in ops}, 'walk': walk,
+            'axes': axes, 'tree': tree, 'works': len(rows), 'formed': sum(1 for r in rows if r.get('form')),
+            'cards': len(cards), 'unplaced': [t for t in cards if t not in order],
+            'checker': {kind: [v for k, v in result['violations'] if k == kind] for kind in ('earned', 'axes')},
+            'terms': len(terms), 'edges': sum(len(v.get('from') or []) for v in terms.values()),
+            'from_nothing': [k for k, v in terms.items() if not (v.get('from') or [])],
+            'from_no_term': sorted({f for v in terms.values() for f in (v.get('from') or []) if f not in terms})}
+
+
 def main():
     floors = json.loads(read('commons/void/rooms.json'))['floors']
     names = [f['map'] for f in floors]
@@ -582,11 +758,13 @@ def main():
     w('Check it: `lean formal/AdaKnowledgeTree.lean` (Lean 4 core only, no Mathlib).')
     w('')
     w('The principle (Palle, 2026-12-08): a thing is introduced and placed before it is used. A world that runs')
-    w('at all already uses things nothing in it introduced. Those are the GIVENS below.')
+    w('at all already uses things nothing in it introduced. Those are the GIVENS below; `anomalies` finds them')
+    w('from the walk itself, and a world runs on a base exactly when the base holds them (`closed_iff_anomalies_given`).')
     w('')
     w('0. THE LAWS, proved for every walk before any data is read. `closed_iff_introduced_before_used`: the check')
     w('   this file runs decides exactly the principle. `a_track_that_keeps_its_sources_closes` and')
     w('   `a_closing_track_keeps_the_one_home`: a track is the least walk that closes and contains its hall.')
+    w('   `closed_walks_in_any_order`: walks that close can follow each other in any order.')
     w('1. THE TOWER. A hall holds the files its tutorial prints, the `class_name` they declare, the files a linked')
     w('   shared-code page hands it (%d), and the files it says it carries. It uses each carried file as held by' % handed_count)
     w('   the hall its text names ("Carried unchanged from [Hall]: `file`", %d such statements), and whatever its' % statements)
@@ -596,6 +774,8 @@ def main():
     w('   be taken from a folder under `doc/book/studies/` when the hall\'s own text names one that holds it).')
     w('3. THE CONCEPTS. The introduction table, its declared exceptions, and the works that stand early.')
     w('4. THE AUTHORED TREE OF WORKS, checked against its own insertion floors.')
+    w('5. THE GRAMMAR OF THE TIMELINE. What each numbered work has earned, the axes, and the tree of cards,')
+    w('   with the formulas as they are written on the cards.')
     w('')
     w('%d halls, %d names, %d of them given.' % (len(halls), len(symbols), len(given_list)))
     w('-/')
@@ -641,7 +821,8 @@ def main():
     w('')
     rests += ['closed_iff_introduced_before_used', 'more_givens_never_break_a_walk', 'a_closed_walk_holds_what_it_uses',
               'a_track_that_keeps_its_sources_closes', 'one_home_of_allDifferent', 'a_closing_track_keeps_the_one_home',
-              'fewer_uses_never_break_a_walk']
+              'fewer_uses_never_break_a_walk', 'closed_iff_anomalies_given', 'a_world_closes_over_its_anomalies',
+              'no_world_runs_without_an_anomaly', 'walks_can_follow_each_other', 'closed_walks_in_any_order']
     w('/-! ## The givens')
     w('')
     for kind, title in (('engine', 'ENGINE: classes the first line of a script extends; no hall can print them'),
@@ -726,6 +907,71 @@ def main():
             w('    home homeInTower holds')
             w('')
             rests.append('in_the_tower_no_closing_track_skips_a_home')
+    tower_anomalies = distinct(anomalies_of(halls))
+    same_names = set(tower_anomalies) == set(given_list)
+    w('/-! ### The anomalies of the tower')
+    w('')
+    w('`givens` is a list this file was handed. `anomalies tower` is what the walk itself turns up: every use that')
+    w('nothing above it has introduced. -/')
+    w('')
+    w('set_option maxRecDepth 100000 in')
+    if same_names:
+        w('/-- The walk turns up the same %d names as the list. The givens are not a choice. -/' % len(given_list))
+        w('theorem the_anomalies_of_the_tower_are_its_givens :')
+        w('    (anomalies tower).all givens.contains = true ∧ givens.all (anomalies tower).contains = true := by')
+        w('  decide +kernel')
+        w('')
+        w('/-- The tower runs on a base exactly when the base holds all %d. -/' % len(given_list))
+        w('theorem the_tower_runs_exactly_on_its_givens (base : List Nat) :')
+        w('    Closed base tower ↔ ∀ g, g ∈ givens → g ∈ base := by')
+        w('  rw [closed_iff_anomalies_given]')
+        w('  have same := the_anomalies_of_the_tower_are_its_givens')
+        w('  constructor')
+        w('  · intro all g isGiven')
+        w('    exact all g (by simpa using List.all_eq_true.mp same.2 g isGiven)')
+        w('  · intro all u isAnomaly')
+        w('    exact all u (by simpa using List.all_eq_true.mp same.1 u isAnomaly)')
+        w('')
+        w('/-- Leave out any one of them and the tower does not run, whatever else it is given. -/')
+        w('theorem the_tower_runs_on_nothing_less (base : List Nat) (g : Nat) (isGiven : g ∈ givens)')
+        w('    (missing : g ∉ base) : ¬ Closed base tower :=')
+        w('  fun closed => missing ((the_tower_runs_exactly_on_its_givens base).mp closed g isGiven)')
+        w('')
+        rests += ['the_anomalies_of_the_tower_are_its_givens', 'the_tower_runs_exactly_on_its_givens', 'the_tower_runs_on_nothing_less']
+    else:
+        w('/-- The walk turns up other names than the list of givens: the tower has gaps beyond them. -/')
+        w('theorem the_anomalies_of_the_tower : distinctFrom [] (anomalies tower) = %s := by decide +kernel' % lean_list(ident[u] for u in tower_anomalies))
+        w('')
+        rests.append('the_anomalies_of_the_tower')
+    w('/-- What a walk lacks beyond the givens: every such name once, in the order the walk meets them.')
+    w('    `firstGap` stops at the first; this is the whole list. -/')
+    w('def lacks (walk : List Hall) : List Nat :=')
+    w('  distinctFrom [] ((anomalies walk).filter (fun u => !givens.contains u))')
+    w('')
+
+    def lack_of(walk):
+        return distinct([u for u in anomalies_of(walk) if u not in givens])
+
+    def home_of(sym):
+        tail = sym.rsplit('@', 1)[-1]
+        return int(tail) if '@' in sym and tail.isdigit() else None
+
+    def write_lacks(title, name, lean_walk, walk):
+        lack = lack_of(walk)
+        w('set_option maxRecDepth 100000 in')
+        w('/-- Everything %s lacks, not only the first (%d):' % (title, len(lack)))
+        for u in lack:
+            w('      %s' % spell(u))
+        w('-/')
+        w('theorem %s : lacks %s = %s := by decide +kernel' % (name, lean_walk, lean_list(ident[u] for u in lack)))
+        rests.append(name)
+        held_on = sorted({home_of(u) for u in lack if home_of(u) is not None})
+        report.append('  %s lacks %d names, held on %s%s' % (
+            title, len(lack), ', '.join('F%03d' % f for f in held_on) or 'no floor',
+            '' if all(home_of(u) is not None for u in lack) else '; and ' + ', '.join(u for u in lack if home_of(u) is None)))
+        return lack
+
+    report.append('anomalies of the tower: %d names; the same names as the givens: %s' % (len(tower_anomalies), same_names))
     w('/-- ⟨floor, name⟩: a carried file of which the hall\'s own text names a copy in a study folder. -/')
     w('def supplied : List (Nat × Nat) := [')
     lines.extend(wrapped(['(%d, %d)' % (f, ident[s]) for f, s in supplied]))
@@ -766,6 +1012,8 @@ def main():
                     key, mode, gap[0], names[gap[0]], spell(gap[1]), ', which the track skips' if src is not None else ''))
                 w('theorem %s_first_gap%s : firstGap givens %s = %s := by decide +kernel' % (low, tail, wrap % low, lean_opt(gap)))
                 rests.append('%s_first_gap%s' % (low, tail))
+                w('')
+                write_lacks('%s, %s,' % (key, mode), '%s_lacks%s' % (low, tail), wrap % low, [source[i] for i in order])
             w('')
         if results[key + ' with the study folders'] is not None:
             # the repair: before each gap, the hall the missing name is held by, until the track closes
@@ -841,6 +1089,34 @@ def main():
         w('  decide +kernel')
         w('')
         rests += ['alone_%s_stand_alone' % low, 'every_track_closes_%s' % low, 'no_hall_can_be_left_out_%s' % low, 'every_hall_is_counted_%s' % low]
+        w('/-- %s: the track of every hall, as a walk. -/' % mode.capitalize())
+        w('def allTracks%s : List (List Hall) :=' % tag)
+        w('  alone%s.map (fun f => %s) ++ tracks%s.map (fun t => %s)' % (tag, wrap % '[f]', tag, wrap % 't.2'))
+        w('')
+        w('theorem each_track_closes_%s : ∀ w, w ∈ allTracks%s → Closed givens w := by' % (low, tag))
+        w('  intro w inTracks')
+        w('  rcases List.mem_append.mp inTracks with isAlone | isLeaning')
+        w('  · rcases List.mem_map.mp isAlone with ⟨f, inList, same⟩')
+        w('    rw [← same]')
+        w('    exact Option.isNone_iff_eq_none.mp (List.all_eq_true.mp alone_%s_stand_alone f inList)' % low)
+        w('  · rcases List.mem_map.mp isLeaning with ⟨t, inList, same⟩')
+        w('    rw [← same]')
+        w('    exact Option.isNone_iff_eq_none.mp (List.all_eq_true.mp every_track_closes_%s t inList)' % low)
+        w('')
+        w('/-- Choose any halls, in any order, as often as you like, and take each with its track: the walk closes.')
+        w('    The tower gives one order; the principle holds in every order that keeps the tracks whole. -/')
+        w('theorem any_tracks_in_any_order_close_%s (chosen : List (List Hall))' % low)
+        w('    (areTracks : ∀ w, w ∈ chosen → w ∈ allTracks%s) : Closed givens chosen.flatten :=' % tag)
+        w('  closed_walks_in_any_order givens chosen (fun w inChosen => each_track_closes_%s w (areTracks w inChosen))' % low)
+        w('')
+        w('/-- One such order: the %d halls that stand alone, walked from the bottom of the tower up. -/' % len(alone))
+        w('theorem the_alone_halls_close_walked_upward_%s :' % low)
+        w('    Closed givens (alone%s.reverse.map (fun f => %s)).flatten :=' % (tag, wrap % '[f]'))
+        w('  any_tracks_in_any_order_close_%s _ (fun w inChosen => by' % low)
+        w('    rcases List.mem_map.mp inChosen with ⟨f, inReversed, same⟩')
+        w('    exact List.mem_append_left _ (List.mem_map.mpr ⟨f, List.mem_reverse.mp inReversed, same⟩))')
+        w('')
+        rests += ['each_track_closes_%s' % low, 'any_tracks_in_any_order_close_%s' % low, 'the_alone_halls_close_walked_upward_%s' % low]
         sizes = {}
         for _, t in leaning:
             sizes[len(t)] = sizes.get(len(t), 0) + 1
@@ -848,6 +1124,20 @@ def main():
             mode, len(alone), len(leaning), ', '.join('%d halls x%d' % kv for kv in sorted(sizes.items()))))
         if longest:
             report.append('  longest: floor %d %s <- %s' % (longest[0], names[longest[0]], ', '.join('F%03d' % f for f in longest[1][:-1])))
+
+    up_gap = first_gap(given_list, list(reversed(halls)))
+    w('set_option maxRecDepth 100000 in')
+    if up_gap is None:
+        w('/-- Walked from the bottom up, the whole tower closes too. -/')
+        w('theorem the_tower_closes_walked_upward : Closed givens tower.reverse := by decide +kernel')
+        rests.append('the_tower_closes_walked_upward')
+    else:
+        w('/-- The order is not free everywhere: walked from the bottom up, hall by hall, the tower breaks at once.')
+        w('    Floor %d (%s) uses %s. -/' % (up_gap[0], names[up_gap[0]], spell(up_gap[1])))
+        w('theorem the_tower_walked_upward_breaks : firstGap givens tower.reverse = %s := by decide +kernel' % lean_opt(up_gap))
+        rests.append('the_tower_walked_upward_breaks')
+    w('')
+    report.append('tower walked upward: %s' % ('closes' if up_gap is None else 'first gap floor %d %s uses %s' % (up_gap[0], names[up_gap[0]], up_gap[1])))
 
     # ---------------------------------------------------------------- the stations
     station_rows = []
@@ -929,6 +1219,9 @@ def main():
                 w('/-- The station walk, %s, does not close: floor %d (%s) uses %s. -/' % (mode, gap[0], names[gap[0]], spell(gap[1])))
                 w('theorem the_station_walk_first_gap_%s : firstGap givens (%s) = %s := by decide +kernel' % (tail, wrap, lean_opt(gap)))
                 rests.append('the_station_walk_first_gap_%s' % tail)
+                w('')
+                write_lacks('the station walk, %s,' % mode, 'the_station_walk_lacks_%s' % tail, '(%s)' % wrap,
+                            [(halls if tail == 'by_hand' else light)[i] for i in station_floors])
             w('')
         if added:
             w('/-- The station floors together with every floor their tracks need: %s added.' % ', '.join('%d (%s)' % (f, names[f]) for f in added))
@@ -1223,9 +1516,168 @@ def main():
             w('/-- With the %d late and %d unplaced works given, it closes. -/' % (len(late), len(unplaced)))
             w('theorem the_works_tree_closes_over_its_givens : Closed worksGivens worksTree := by decide +kernel')
             rests += ['the_works_tree_first_breaks', 'the_works_tree_closes_over_its_givens']
+            if set(anomalies_of(t_halls)) == set(t_givens):
+                w('')
+                w('set_option maxRecDepth 100000 in')
+                w('/-- And on nothing less: those %d works are exactly what the tree uses before it has them. -/' % len(t_givens))
+                w('theorem the_anomalies_of_the_works_tree_are_its_givens :')
+                w('    (anomalies worksTree).all worksGivens.contains = true ∧ worksGivens.all (anomalies worksTree).contains = true := by')
+                w('  decide +kernel')
+                rests.append('the_anomalies_of_the_works_tree_are_its_givens')
         w('')
         report.append('works tree: %d halls, %d works inserted, %d develop/combine edges; late %s; unplaced %s' % (
             len(t_halls), len(floor_of), tree['edges'], late or 'none', unplaced or 'none'))
+
+    # ---------------------------------------------------------------- the grammar of the timeline
+    gram = grammar_layer()
+    if gram is None:
+        report.append('grammar: skipped (tools/grammar.py or commons/modular/grammar.json is not here)')
+    else:
+        def plain(text):
+            return str(text).replace('-/', '- /').replace('/-', '/ -').replace('\n', ' ')
+
+        g_ops, g_walk, g_axes, g_tree = gram['ops'], gram['walk'], gram['axes'], gram['tree']
+        op_id = {o: i for i, o in enumerate(g_ops)}
+        steps = sorted({x for a in g_axes for x in a['intro'] + a['uses']})
+        step_id = {x: i for i, x in enumerate(steps)}
+        card_id = {c['card']: i for i, c in enumerate(g_tree)}
+        earned_walk = [(h['n'], h['intro'], h['uses']) for h in g_walk]
+        axes_walk = [(a['n'], a['intro'], a['uses']) for a in g_axes]
+        tree_walk = [(c['n'], [c['card']], c['parts']) for c in g_tree]
+        unearned = distinct(anomalies_of(earned_walk))
+        unearned_pairs = []
+        held_ops = set()
+        for h in g_walk:
+            held_ops |= set(h['intro'])
+            unearned_pairs += [(h, o) for o in h['uses'] if o not in held_ops]
+        earned_gap = first_gap([], earned_walk)
+        axes_gap = first_gap([], axes_walk)
+        tree_gap = first_gap([], tree_walk)
+        roots = [c['card'] for c in g_tree if not c['parts']]
+        descended = set(roots[:1])
+        for c in g_tree:
+            if any(p in descended for p in c['parts']):
+                descended.add(c['card'])
+        agrees = len(unearned_pairs) == len(gram['checker']['earned']) and (axes_gap is None) == (not gram['checker']['axes'])
+        w('/-! ## The grammar of the timeline: what each work has earned')
+        w('')
+        w('`commons/modular/grammar.json` (Palle, 2026-11-09: "make a grammar that can work throughout the whole spine")')
+        w('names the operations, each with a signature. A CARD (`commons/modular/terms.json`) is the step that introduces an')
+        w('operation, with a formula; `tools/artifact_timeline.py` places it before the first numbered work made of the')
+        w('form. The rule (Palle, 2026-11-08: each floor only what it has earned): a work may use an operation only after')
+        w('the card that introduces it. Read through the functions of `tools/grammar.py`, so a term has one reading.')
+        w('%d numbered works, %d with a form; %d cards, %d placed%s.' % (
+            gram['works'], gram['formed'], gram['cards'], len(g_tree),
+            '' if not gram['unplaced'] else ' (not placed: %s)' % ', '.join(gram['unplaced'])))
+        w('The terms file as a whole: %d terms, %d `from` edges, %s; made from nothing: %s.' % (
+            gram['terms'], gram['edges'],
+            'none to a name that is no term' if not gram['from_no_term'] else 'to no term: ' + ', '.join(gram['from_no_term']),
+            ', '.join(gram['from_nothing']) or 'none'))
+        w('')
+        w('THE OPERATIONS')
+        for o in g_ops:
+            w('  %3d  %-12s %s' % (op_id[o], o, plain(gram['sig'].get(o) or '(not declared in the grammar)')))
+        w('')
+        w('THE CARDS, in the order they are met: the number of the work each stands before, the floor, the operation,')
+        w('the formula as written')
+        for c in g_tree:
+            w('  %3d  #%04d  floor %3s  %-11s %s' % (card_id[c['card']], c['n'], c['floor'], c['op'], plain(c['formula'])))
+        w('')
+        w('THE AXIS LEVELS')
+        w('  ' + ', '.join('%d %s:%d' % (step_id[x], x[0], x[1]) for x in steps))
+        w('-/')
+        w('')
+        w('/-- The numbered works that have a card before them or a form of their own (%d of %d). `floor` is the' % (len(g_walk), gram['works']))
+        w('    work\'s number on the timeline, `intro` the operations its cards introduce, `uses` the operations its')
+        w('    form uses. -/')
+        w('def earnedWalk : List Hall := [')
+        for i, h in enumerate(g_walk):
+            w('  ⟨%d, %s, %s⟩%s  -- %s, floor %s%s' % (
+                h['n'], lean_list(op_id[o] for o in h['intro']), lean_list(op_id[o] for o in h['uses']),
+                ',' if i < len(g_walk) - 1 else '', h['key'], h['floor'],
+                '' if not h['cards'] else '; card: ' + ', '.join(h['cards'])))
+        w(']')
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        if earned_gap is None:
+            w('/-- Every work uses only operations a card before it has introduced. The timeline is earned. -/')
+            w('theorem the_timeline_is_earned : Closed [] earnedWalk := by decide +kernel')
+            rests.append('the_timeline_is_earned')
+        else:
+            first = next(h for h in g_walk if h['n'] == earned_gap[0])
+            w('/-- The first work that takes what it has not earned: #%d %s (floor %s) uses `%s`. -/' % (
+                first['n'], first['key'], first['floor'], earned_gap[1]))
+            w('theorem the_timeline_first_takes_unearned : firstGap [] earnedWalk = some (%d, %d) := by decide +kernel' % (
+                earned_gap[0], op_id[earned_gap[1]]))
+            w('')
+            w('set_option maxRecDepth 100000 in')
+            w('/-- The whole list of operations used before their card: %s. -/' % ', '.join('`%s`' % o for o in unearned))
+            w('theorem all_the_timeline_takes_unearned : distinctFrom [] (anomalies earnedWalk) = %s := by decide +kernel' % lean_list(op_id[o] for o in unearned))
+            w('')
+            w('set_option maxRecDepth 100000 in')
+            w('/-- Given %s, every work uses only what a card before it has introduced. -/' % ('that one' if len(unearned) == 1 else 'those'))
+            w('theorem the_rest_of_the_timeline_is_earned : Closed %s earnedWalk := by decide +kernel' % lean_list(op_id[o] for o in unearned))
+            rests += ['the_timeline_first_takes_unearned', 'all_the_timeline_takes_unearned', 'the_rest_of_the_timeline_is_earned']
+        w('')
+        w('/-- One hall per placed card: the axis levels it raises. To raise a level it uses the level below. -/')
+        w('def axesWalk : List Hall := [')
+        for i, a in enumerate(g_axes):
+            w('  ⟨%d, %s, %s⟩%s  -- %s' % (a['n'], lean_list(step_id[x] for x in a['intro']), lean_list(step_id[x] for x in a['uses']),
+                                           ',' if i < len(g_axes) - 1 else '', a['card']))
+        w(']')
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        if axes_gap is None:
+            w('/-- No axis skips a level. -/')
+            w('theorem the_axes_rise_one_level_at_a_time : Closed [] axesWalk := by decide +kernel')
+            rests.append('the_axes_rise_one_level_at_a_time')
+        else:
+            w('/-- An axis skips a level: at #%d, `%s:%d` is used before a card raises it. -/' % (axes_gap[0], axes_gap[1][0], axes_gap[1][1]))
+            w('theorem the_axes_first_skip : firstGap [] axesWalk = some (%d, %d) := by decide +kernel' % (axes_gap[0], step_id[axes_gap[1]]))
+            rests.append('the_axes_first_skip')
+        w('')
+        w('/-- One hall per placed card, in the order met: the card, and the cards it is made from (its nearest carded')
+        w('    parts through `from`). -/')
+        w('def cardTree : List Hall := [')
+        for i, c in enumerate(g_tree):
+            w('  ⟨%d, [%d], %s⟩%s  -- %s' % (c['n'], card_id[c['card']], lean_list(card_id[p] for p in c['parts'] if p in card_id),
+                                             ',' if i < len(g_tree) - 1 else '', plain(c['formula'])))
+        w(']')
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        if tree_gap is None:
+            w('/-- Every card is made of cards met before it. The tree of cards runs on nothing: it has no anomaly. -/')
+            w('theorem every_card_is_made_of_cards_before_it : Closed [] cardTree := by decide +kernel')
+            rests.append('every_card_is_made_of_cards_before_it')
+        else:
+            w('/-- A card is made of a card that is met later, or never: at #%d, `%s`. -/' % (tree_gap[0], tree_gap[1]))
+            w('theorem the_card_tree_first_breaks : firstGap [] cardTree = some (%d, %d) := by decide +kernel' % (tree_gap[0], card_id.get(tree_gap[1], 9999)))
+            rests.append('the_card_tree_first_breaks')
+        w('')
+        if len(roots) == 1:
+            w('set_option maxRecDepth 100000 in')
+            w('/-- One card is made of no card: `%s`. (Palle, 2026-11-08: "The point is genesis.") -/' % roots[0])
+            w('theorem the_card_tree_has_one_root :')
+            w('    (cardTree.filter (fun h => h.uses.isEmpty)).map (·.intro) = [[%d]] := by decide +kernel' % card_id[roots[0]])
+            w('')
+            rests.append('the_card_tree_has_one_root')
+            if len(descended) == len(g_tree):
+                w('set_option maxRecDepth 100000 in')
+                w('/-- And every card descends from it. -/')
+                w('theorem every_card_descends_from_the_point :')
+                w('    cardTree.all (fun h => h.intro.all (descendants [%d] cardTree).contains) = true := by decide +kernel' % card_id[roots[0]])
+                w('')
+                rests.append('every_card_descends_from_the_point')
+        report.append('grammar: %d numbered works, %d with a form; %d cards, %d placed; %d halls in the earned walk' % (
+            gram['works'], gram['formed'], gram['cards'], len(g_tree), len(g_walk)))
+        report.append('  used before its card: %s' % (', '.join('#%d %s (floor %s) uses %s' % (h['n'], h['key'], h['floor'], o) for h, o in unearned_pairs) or 'nothing'))
+        report.append('  axes: %s; card tree: %s; cards made of no card: %s; descend from the first: %d of %d' % (
+            'no level skipped' if axes_gap is None else 'first skip at #%d' % axes_gap[0],
+            'closes over nothing' if tree_gap is None else 'first break at #%d' % tree_gap[0],
+            ', '.join(roots) or 'none', len(descended), len(g_tree)))
+        report.append('  agrees with tools/grammar.py check (earned %d, axes %d): %s' % (
+            len(gram['checker']['earned']), len(gram['checker']['axes']), agrees))
+        report.append('  terms file: %d terms, %d from-edges; made from nothing: %s' % (gram['terms'], gram['edges'], ', '.join(gram['from_nothing'])))
 
     w('/-! ## What each statement rests on -/')
     w('')

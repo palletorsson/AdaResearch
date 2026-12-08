@@ -5,11 +5,13 @@ Written by `formal/build_knowledge_tree.py` from the repository as it stands; do
 Check it: `lean formal/AdaKnowledgeTree.lean` (Lean 4 core only, no Mathlib).
 
 The principle (Palle, 2026-12-08): a thing is introduced and placed before it is used. A world that runs
-at all already uses things nothing in it introduced. Those are the GIVENS below.
+at all already uses things nothing in it introduced. Those are the GIVENS below; `anomalies` finds them
+from the walk itself, and a world runs on a base exactly when the base holds them (`closed_iff_anomalies_given`).
 
 0. THE LAWS, proved for every walk before any data is read. `closed_iff_introduced_before_used`: the check
    this file runs decides exactly the principle. `a_track_that_keeps_its_sources_closes` and
    `a_closing_track_keeps_the_one_home`: a track is the least walk that closes and contains its hall.
+   `closed_walks_in_any_order`: walks that close can follow each other in any order.
 1. THE TOWER. A hall holds the files its tutorial prints, the `class_name` they declare, the files a linked
    shared-code page hands it (12), and the files it says it carries. It uses each carried file as held by
    the hall its text names ("Carried unchanged from [Hall]: `file`", 157 such statements), and whatever its
@@ -19,6 +21,8 @@ at all already uses things nothing in it introduced. Those are the GIVENS below.
    be taken from a folder under `doc/book/studies/` when the hall's own text names one that holds it).
 3. THE CONCEPTS. The introduction table, its declared exceptions, and the works that stand early.
 4. THE AUTHORED TREE OF WORKS, checked against its own insertion floors.
+5. THE GRAMMAR OF THE TIMELINE. What each numbered work has earned, the axes, and the tree of cards,
+   with the formulas as they are written on the cards.
 
 214 halls, 713 names, 14 of them given.
 -/
@@ -277,6 +281,101 @@ theorem fewer_uses_never_break_a_walk (walk : List Hall) (lighter : Hall → Hal
     rw [List.map_cons, closed_cons, sameIntro]
     rw [closed_cons] at closed
     exact ⟨fun u used => closed.1 u (fewer a u used), ih (a.intro ++ base) closed.2⟩
+
+/-! ### The anomalies of a world -/
+
+/-- What a walk uses that nothing in it has introduced by then. Walk the halls holding only what they
+    introduce; collect every use that is not held. -/
+def anomaliesFrom (held : List Nat) : List Hall → List Nat
+  | [] => []
+  | h :: rest =>
+    h.uses.filter (fun u => !(h.intro ++ held).contains u) ++ anomaliesFrom (h.intro ++ held) rest
+
+/-- The anomalies of a walk: what it must already be given to run at all. -/
+def anomalies (walk : List Hall) : List Nat := anomaliesFrom [] walk
+
+theorem closed_iff_anomalies_given_from (walk : List Hall) :
+    ∀ held base : List Nat, Closed (held ++ base) walk ↔ ∀ u, u ∈ anomaliesFrom held walk → u ∈ base := by
+  induction walk with
+  | nil => intro held base; simp [Closed, firstGap, anomaliesFrom]
+  | cons h rest ih =>
+    intro held base
+    rw [closed_cons, ← List.append_assoc, ih (h.intro ++ held) base]
+    constructor
+    · intro both u inAnomalies
+      simp only [anomaliesFrom, List.mem_append, List.mem_filter] at inAnomalies
+      rcases inAnomalies with ⟨used, notHeld⟩ | later
+      · have held' := both.1 u used
+        simp at notHeld
+        simp at held'
+        rcases held' with a | b | c
+        · exact absurd a notHeld.1
+        · exact absurd b notHeld.2
+        · exact c
+      · exact both.2 u later
+    · intro all
+      refine ⟨fun u used => ?_, fun u later => all u ?_⟩
+      · by_cases isHeld : u ∈ h.intro ++ held
+        · exact List.mem_append_left _ isHeld
+        · refine List.mem_append_right _ (all u ?_)
+          simp only [anomaliesFrom, List.mem_append, List.mem_filter]
+          refine Or.inl ⟨used, ?_⟩
+          simp at isHeld
+          simp [isHeld]
+      · simp only [anomaliesFrom, List.mem_append]
+        exact Or.inr later
+
+/-- A walk closes over a base exactly when the base holds every anomaly of the walk. So the anomalies are
+    the least thing a world can be given: it runs on them, and on nothing that lacks one of them. -/
+theorem closed_iff_anomalies_given (base : List Nat) (walk : List Hall) :
+    Closed base walk ↔ ∀ u, u ∈ anomalies walk → u ∈ base := by
+  have general := closed_iff_anomalies_given_from walk [] base
+  simpa [anomalies] using general
+
+/-- Every world runs on its own anomalies. -/
+theorem a_world_closes_over_its_anomalies (walk : List Hall) : Closed (anomalies walk) walk :=
+  (closed_iff_anomalies_given (anomalies walk) walk).mpr (fun _ isAnomaly => isAnomaly)
+
+/-- No world runs on a base that lacks one of its anomalies. -/
+theorem no_world_runs_without_an_anomaly (base : List Nat) (walk : List Hall) (u : Nat)
+    (isAnomaly : u ∈ anomalies walk) (missing : u ∉ base) : ¬ Closed base walk :=
+  fun closed => missing ((closed_iff_anomalies_given base walk).mp closed u isAnomaly)
+
+/-! ### The order is free where the tracks are whole -/
+
+/-- Two walks that each close can follow each other: what the first introduced can only help the second. -/
+theorem walks_can_follow_each_other (first second : List Hall) :
+    ∀ base : List Nat, Closed base first → Closed base second → Closed base (first ++ second) := by
+  induction first with
+  | nil => intro base _ closedSecond; exact closedSecond
+  | cons h rest ih =>
+    intro base closedFirst closedSecond
+    rw [List.cons_append, closed_cons]
+    rw [closed_cons] at closedFirst
+    exact ⟨closedFirst.1, ih (h.intro ++ base) closedFirst.2
+      (more_givens_never_break_a_walk base (h.intro ++ base) second
+        (fun _ isGiven => List.mem_append_right _ isGiven) closedSecond)⟩
+
+/-- Any walks that each close, taken one after another in any order and as often as one likes, close. -/
+theorem closed_walks_in_any_order (base : List Nat) (walks : List (List Hall))
+    (each : ∀ w, w ∈ walks → Closed base w) : Closed base walks.flatten := by
+  induction walks with
+  | nil => simp [Closed, firstGap]
+  | cons w rest ih =>
+    rw [List.flatten_cons]
+    exact walks_can_follow_each_other w rest.flatten base (each w (by simp))
+      (ih (fun w' inRest => each w' (by simp [inRest])))
+
+/-- Keep-first list of the different members. -/
+def distinctFrom (seen : List Nat) : List Nat → List Nat
+  | [] => []
+  | a :: rest => if seen.contains a then distinctFrom seen rest else a :: distinctFrom (a :: seen) rest
+
+/-- Walk a tree of halls holding what descends from `held`: a hall joins when one of the names it uses is held. -/
+def descendants (held : List Nat) : List Hall → List Nat
+  | [] => held
+  | h :: rest =>
+    if h.uses.any held.contains then descendants (h.intro ++ held) rest else descendants held rest
 
 /-! ## The givens
 
@@ -580,6 +679,38 @@ theorem in_the_tower_no_closing_track_skips_a_home (keep : Hall → Bool)
     (one_home_of_allDifferent tower every_name_has_one_home) closed h inTower kept u used notGiven notOwn
     home homeInTower holds
 
+/-! ### The anomalies of the tower
+
+`givens` is a list this file was handed. `anomalies tower` is what the walk itself turns up: every use that
+nothing above it has introduced. -/
+
+set_option maxRecDepth 100000 in
+/-- The walk turns up the same 14 names as the list. The givens are not a choice. -/
+theorem the_anomalies_of_the_tower_are_its_givens :
+    (anomalies tower).all givens.contains = true ∧ givens.all (anomalies tower).contains = true := by
+  decide +kernel
+
+/-- The tower runs on a base exactly when the base holds all 14. -/
+theorem the_tower_runs_exactly_on_its_givens (base : List Nat) :
+    Closed base tower ↔ ∀ g, g ∈ givens → g ∈ base := by
+  rw [closed_iff_anomalies_given]
+  have same := the_anomalies_of_the_tower_are_its_givens
+  constructor
+  · intro all g isGiven
+    exact all g (by simpa using List.all_eq_true.mp same.2 g isGiven)
+  · intro all u isAnomaly
+    exact all u (by simpa using List.all_eq_true.mp same.1 u isAnomaly)
+
+/-- Leave out any one of them and the tower does not run, whatever else it is given. -/
+theorem the_tower_runs_on_nothing_less (base : List Nat) (g : Nat) (isGiven : g ∈ givens)
+    (missing : g ∉ base) : ¬ Closed base tower :=
+  fun closed => missing ((the_tower_runs_exactly_on_its_givens base).mp closed g isGiven)
+
+/-- What a walk lacks beyond the givens: every such name once, in the order the walk meets them.
+    `firstGap` stops at the first; this is the whole list. -/
+def lacks (walk : List Hall) : List Nat :=
+  distinctFrom [] ((anomalies walk).filter (fun u => !givens.contains u))
+
 /-- ⟨floor, name⟩: a carried file of which the hall's own text names a copy in a study folder. -/
 def supplied : List (Nat × Nat) := [
   (179, 451), (180, 452), (181, 453), (182, 454), (184, 456), (184, 521), (184, 525), (185, 457), (185, 522),
@@ -615,6 +746,12 @@ set_option maxRecDepth 100000 in
 theorem trackA_first_gap_by_hand : firstGap givens trackA = some (182, 454) := by decide +kernel
 
 set_option maxRecDepth 100000 in
+/-- Everything TrackA, by hand, lacks, not only the first (1):
+      `point_body.gd` as held on floor 181 (ML_Classification)
+-/
+theorem trackA_lacks_by_hand : lacks trackA = [454] := by decide +kernel
+
+set_option maxRecDepth 100000 in
 theorem trackA_closes_with_folders : Closed givens (withFolders trackA) := by decide +kernel
 
 def trackB : List Hall := [f003, f006, f026, f027, f043, f059, f060, f061, f063, f120, f124, f127, f136, f140, f149, f151, f163]
@@ -624,8 +761,22 @@ set_option maxRecDepth 100000 in
 theorem trackB_first_gap_by_hand : firstGap givens trackB = some (6, 673) := by decide +kernel
 
 set_option maxRecDepth 100000 in
+/-- Everything TrackB, by hand, lacks, not only the first (2):
+      `trace_archive.gd` as held on floor 4 (Point_Trace)
+      `face_body.gd` as held on floor 5 (Point_Triangle_Context)
+-/
+theorem trackB_lacks_by_hand : lacks trackB = [673, 189] := by decide +kernel
+
+set_option maxRecDepth 100000 in
 /-- TrackB, with the study folders, does not close: floor 6 (Primitives_Polythedra) uses `trace_archive.gd` as held on floor 4 (Point_Trace), which the track skips. -/
 theorem trackB_first_gap_with_folders : firstGap givens (withFolders trackB) = some (6, 673) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Everything TrackB, with the study folders, lacks, not only the first (2):
+      `trace_archive.gd` as held on floor 4 (Point_Trace)
+      `face_body.gd` as held on floor 5 (Point_Triangle_Context)
+-/
+theorem trackB_lacks_with_folders : lacks (withFolders trackB) = [673, 189] := by decide +kernel
 
 /-- With floors 4 (Point_Trace), 5 (Point_Triangle_Context) taken before, TrackB closes with the study folders. -/
 def trackBRepaired : List Hall := [f003, f004, f005, f006, f026, f027, f043, f059, f060, f061, f063, f120, f124, f127, f136, f140, f149, f151, f163]
@@ -640,8 +791,24 @@ set_option maxRecDepth 100000 in
 theorem trackC_first_gap_by_hand : firstGap givens trackC = some (182, 454) := by decide +kernel
 
 set_option maxRecDepth 100000 in
+/-- Everything TrackC, by hand, lacks, not only the first (4):
+      `point_body.gd` as held on floor 181 (ML_Classification)
+      `point_body.gd` as held on floor 187 (Euclid_Parallel)
+      `line_skin.gd` as held on floor 187 (Euclid_Parallel)
+      `reports.gd` as held on floor 193 (Florensky_Paraconsistent)
+-/
+theorem trackC_lacks_by_hand : lacks trackC = [454, 460, 294, 557] := by decide +kernel
+
+set_option maxRecDepth 100000 in
 /-- TrackC, with the study folders, does not close: floor 189 (Russell_Paradox) uses `point_body.gd` as held on floor 187 (Euclid_Parallel), which the track skips. -/
 theorem trackC_first_gap_with_folders : firstGap givens (withFolders trackC) = some (189, 460) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Everything TrackC, with the study folders, lacks, not only the first (2):
+      `point_body.gd` as held on floor 187 (Euclid_Parallel)
+      `line_skin.gd` as held on floor 187 (Euclid_Parallel)
+-/
+theorem trackC_lacks_with_folders : lacks (withFolders trackC) = [460, 294] := by decide +kernel
 
 /-- With floor 187 (Euclid_Parallel) taken before, TrackC closes with the study folders. -/
 def trackCRepaired : List Hall := [f001, f043, f050, f076, f081, f120, f145, f166, f182, f187, f189, f190, f195, f203, f204]
@@ -742,6 +909,33 @@ theorem every_hall_is_counted_by_hand :
     tower.all (fun h => aloneByHand.contains h.floor || tracksByHand.any (fun t => t.1 == h.floor)) = true := by
   decide +kernel
 
+/-- By hand: the track of every hall, as a walk. -/
+def allTracksByHand : List (List Hall) :=
+  aloneByHand.map (fun f => walkOf [f]) ++ tracksByHand.map (fun t => walkOf t.2)
+
+theorem each_track_closes_by_hand : ∀ w, w ∈ allTracksByHand → Closed givens w := by
+  intro w inTracks
+  rcases List.mem_append.mp inTracks with isAlone | isLeaning
+  · rcases List.mem_map.mp isAlone with ⟨f, inList, same⟩
+    rw [← same]
+    exact Option.isNone_iff_eq_none.mp (List.all_eq_true.mp alone_by_hand_stand_alone f inList)
+  · rcases List.mem_map.mp isLeaning with ⟨t, inList, same⟩
+    rw [← same]
+    exact Option.isNone_iff_eq_none.mp (List.all_eq_true.mp every_track_closes_by_hand t inList)
+
+/-- Choose any halls, in any order, as often as you like, and take each with its track: the walk closes.
+    The tower gives one order; the principle holds in every order that keeps the tracks whole. -/
+theorem any_tracks_in_any_order_close_by_hand (chosen : List (List Hall))
+    (areTracks : ∀ w, w ∈ chosen → w ∈ allTracksByHand) : Closed givens chosen.flatten :=
+  closed_walks_in_any_order givens chosen (fun w inChosen => each_track_closes_by_hand w (areTracks w inChosen))
+
+/-- One such order: the 164 halls that stand alone, walked from the bottom of the tower up. -/
+theorem the_alone_halls_close_walked_upward_by_hand :
+    Closed givens (aloneByHand.reverse.map (fun f => walkOf [f])).flatten :=
+  any_tracks_in_any_order_close_by_hand _ (fun w inChosen => by
+    rcases List.mem_map.mp inChosen with ⟨f, inReversed, same⟩
+    exact List.mem_append_left _ (List.mem_map.mpr ⟨f, List.mem_reverse.mp inReversed, same⟩))
+
 /-- With the study folders: halls that need no other hall first (187). -/
 def aloneWithFolders : List Nat := [
   0, 1, 2, 3, 9, 10, 13, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
@@ -804,29 +998,68 @@ theorem every_hall_is_counted_with_folders :
     tower.all (fun h => aloneWithFolders.contains h.floor || tracksWithFolders.any (fun t => t.1 == h.floor)) = true := by
   decide +kernel
 
+/-- With the study folders: the track of every hall, as a walk. -/
+def allTracksWithFolders : List (List Hall) :=
+  aloneWithFolders.map (fun f => withFolders (walkOf [f])) ++ tracksWithFolders.map (fun t => withFolders (walkOf t.2))
+
+theorem each_track_closes_with_folders : ∀ w, w ∈ allTracksWithFolders → Closed givens w := by
+  intro w inTracks
+  rcases List.mem_append.mp inTracks with isAlone | isLeaning
+  · rcases List.mem_map.mp isAlone with ⟨f, inList, same⟩
+    rw [← same]
+    exact Option.isNone_iff_eq_none.mp (List.all_eq_true.mp alone_with_folders_stand_alone f inList)
+  · rcases List.mem_map.mp isLeaning with ⟨t, inList, same⟩
+    rw [← same]
+    exact Option.isNone_iff_eq_none.mp (List.all_eq_true.mp every_track_closes_with_folders t inList)
+
+/-- Choose any halls, in any order, as often as you like, and take each with its track: the walk closes.
+    The tower gives one order; the principle holds in every order that keeps the tracks whole. -/
+theorem any_tracks_in_any_order_close_with_folders (chosen : List (List Hall))
+    (areTracks : ∀ w, w ∈ chosen → w ∈ allTracksWithFolders) : Closed givens chosen.flatten :=
+  closed_walks_in_any_order givens chosen (fun w inChosen => each_track_closes_with_folders w (areTracks w inChosen))
+
+/-- One such order: the 187 halls that stand alone, walked from the bottom of the tower up. -/
+theorem the_alone_halls_close_walked_upward_with_folders :
+    Closed givens (aloneWithFolders.reverse.map (fun f => withFolders (walkOf [f]))).flatten :=
+  any_tracks_in_any_order_close_with_folders _ (fun w inChosen => by
+    rcases List.mem_map.mp inChosen with ⟨f, inReversed, same⟩
+    exact List.mem_append_left _ (List.mem_map.mpr ⟨f, List.mem_reverse.mp inReversed, same⟩))
+
+set_option maxRecDepth 100000 in
+/-- The order is not free everywhere: walked from the bottom up, hall by hall, the tower breaks at once.
+    Floor 213 (Primitives_Prefab_Test) uses `prefab_stock.gd` as held on floor 212 (Primitives_Prefab_Library). -/
+theorem the_tower_walked_upward_breaks : firstGap givens tower.reverse = some (213, 533) := by decide +kernel
+
 /-! ## The stations
 
 A tutorial station (`tutorial_plinth` in `commons/void/rooms.json`) stands on a floor and names one file on
-its plaque. 22 stations stand on 14 floors today. Read as introductions: does each stand where its file
+its plaque. 41 stations stand on 32 floors today. Read as introductions: does each stand where its file
 is printed, and does a visitor who takes only the floors with a station, from the roof down, meet
 everything before it is used?
 
-Against Track A of the syllabus: no station on floor 2 (Point_Coordinates), floor 52 (Vectors_Act4a_KineticForces), floor 53 (Vectors_Act4b_Oscillation), floor 85 (Random_Gaussian), floor 101 (Noise_Perlin_Simplex); a station outside the track on floor 3 (Point_Lines).
+Against Track A of the syllabus: no station on floor 2 (Point_Coordinates), floor 52 (Vectors_Act4a_KineticForces), floor 53 (Vectors_Act4b_Oscillation), floor 85 (Random_Gaussian), floor 101 (Noise_Perlin_Simplex); a station outside the track on floor 3 (Point_Lines), floor 6 (Primitives_Polythedra), floor 27 (Tutorial_3D), floor 43 (Array_Patterns), floor 60 (FormFinding_Catenary), floor 61 (FormFinding_Relaxation), floor 76 (WaveFunctions_Synthesis_Lab), floor 81 (Randomness_10_PRINT_Algorithm), floor 127 (LSystems_Architecture), floor 136 (PG_Caves_Mazes), floor 140 (SoftBodies_Cloth_Physics), floor 145 (SoftBodies_Affect_Theory_Visualization), floor 151 (ISO_TorusGyroid), floor 163 (Boolean_Works), floor 189 (Russell_Paradox), floor 190 (Godel_Incompleteness), floor 195 (QFEP_Introduction), floor 203 (CriticalAlgorithms_Algorithmic_Bias_Visualization), floor 204 (CriticalAlgorithms_Applied_Ethics).
 -/
 
 /-- ⟨floor, name⟩: every station, with the file its plaque names as held on its own floor. -/
 def stations : List (Nat × Nat) := [
   (0, 160),  -- tutorial-f000-counter, counter.gd
   (3, 282),  -- tutorial-f003-lines, line.gd
+  (6, 277),  -- tutorial-f006-closure, lesson.gd
   (26, 263),  -- tutorial-f026-row, lesson.gd
   (26, 263),  -- tutorial-f026-grid, lesson.gd
+  (27, 264),  -- tutorial-f027-flight, lesson.gd
+  (43, 12),  -- tutorial-f043-patterns, 04_surface_frame.gd
   (48, 2),  -- tutorial-f048-direction, 01_vectors.gd
   (48, 2),  -- tutorial-f048-addition, 01_vectors.gd
   (48, 2),  -- tutorial-f048-projection, 01_vectors.gd
   (50, 7),  -- tutorial-f050-mass, 03_mass.gd
   (50, 7),  -- tutorial-f050-trolley, 03_mass.gd
+  (60, 234),  -- tutorial-f060-catenary, hanging_span.gd
+  (61, 611),  -- tutorial-f061-relaxation, spring_history.gd
   (67, 9),  -- tutorial-f067-tray, 03_sine_surface.gd
   (67, 9),  -- tutorial-f067-corridor, 03_sine_surface.gd
+  (76, 39),  -- tutorial-f076-synth, 12_five_amounts.gd
+  (81, 14),  -- tutorial-f081-tenprint, 04_two_diagonals.gd
   (84, 23),  -- tutorial-f084-terrarium, 07_a_point_keeps_steps.gd
   (96, 605),  -- tutorial-f096-six-steps, six_terms.gd
   (96, 605),  -- tutorial-f096-room, six_terms.gd
@@ -836,8 +1069,20 @@ def stations : List (Nat × Nat) := [
   (120, 245),  -- tutorial-f120-wall, koch.gd
   (124, 216),  -- tutorial-f124-grammar, grammar.gd
   (124, 590),  -- tutorial-f124-flora, sentence.gd
+  (127, 55),  -- tutorial-f127-arch, architecture.gd
+  (136, 124),  -- tutorial-f136-caves, carver.gd
+  (140, 231),  -- tutorial-f140-cloth, hanging_sheet.gd
+  (145, 621),  -- tutorial-f145-affect, study.gd
+  (151, 229),  -- tutorial-f151-gyroid, gyroid_diagonal.gd
+  (163, 155),  -- tutorial-f163-sightline, conical_sightline.gd
+  (163, 602),  -- tutorial-f163-recursive, sightline_and_void_3d.gd
   (166, 205),  -- tutorial-f166-lens, flock.gd
-  (182, 671)  -- tutorial-f182-network, tiny_network.gd
+  (182, 671),  -- tutorial-f182-network, tiny_network.gd
+  (189, 581),  -- tutorial-f189-russell, russell_study.gd
+  (190, 214),  -- tutorial-f190-godel, godel_study.gd
+  (195, 74),  -- tutorial-f195-qfep, balance.gd
+  (203, 99),  -- tutorial-f203-bias, bias_study.gd
+  (204, 588)  -- tutorial-f204-ethics, seating.gd
 ]
 
 /-- Names a hall holds without printing them: carried, or handed by a shared-code page. -/
@@ -860,20 +1105,40 @@ theorem every_station_stands_where_its_file_is_printed :
       = true := by decide +kernel
 
 /-- The floors that have a station, roof first. -/
-def stationFloors : List Nat := [0, 3, 26, 48, 50, 67, 84, 96, 110, 111, 120, 124, 166, 182]
+def stationFloors : List Nat := [0, 3, 6, 26, 27, 43, 48, 50, 60, 61, 67, 76, 81, 84, 96, 110, 111, 120, 124, 127, 136, 140, 145, 151, 163, 166, 182, 189, 190, 195, 203, 204]
 
 set_option maxRecDepth 100000 in
-/-- The station walk, by hand, does not close: floor 182 (ML_Neural_Networks) uses `point_body.gd` as held on floor 181 (ML_Classification). -/
-theorem the_station_walk_first_gap_by_hand : firstGap givens (walkOf stationFloors) = some (182, 454) := by decide +kernel
+/-- The station walk, by hand, does not close: floor 6 (Primitives_Polythedra) uses `trace_archive.gd` as held on floor 4 (Point_Trace). -/
+theorem the_station_walk_first_gap_by_hand : firstGap givens (walkOf stationFloors) = some (6, 673) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-/-- The station walk, with the study folders, closes. -/
-theorem the_station_walk_closes_with_folders : Closed givens (withFolders (walkOf stationFloors)) := by decide +kernel
+/-- Everything the station walk, by hand, lacks, not only the first (6):
+      `trace_archive.gd` as held on floor 4 (Point_Trace)
+      `face_body.gd` as held on floor 5 (Point_Triangle_Context)
+      `point_body.gd` as held on floor 181 (ML_Classification)
+      `point_body.gd` as held on floor 187 (Euclid_Parallel)
+      `line_skin.gd` as held on floor 187 (Euclid_Parallel)
+      `reports.gd` as held on floor 193 (Florensky_Paraconsistent)
+-/
+theorem the_station_walk_lacks_by_hand : lacks (walkOf stationFloors) = [673, 189, 454, 460, 294, 557] := by decide +kernel
 
-/-- The station floors together with every floor their tracks need: 178 (GT_Matching), 179 (ML_Evolution), 180 (ML_Gradient_Landscape), 181 (ML_Classification) added.
+set_option maxRecDepth 100000 in
+/-- The station walk, with the study folders, does not close: floor 6 (Primitives_Polythedra) uses `trace_archive.gd` as held on floor 4 (Point_Trace). -/
+theorem the_station_walk_first_gap_with_folders : firstGap givens (withFolders (walkOf stationFloors)) = some (6, 673) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Everything the station walk, with the study folders, lacks, not only the first (4):
+      `trace_archive.gd` as held on floor 4 (Point_Trace)
+      `face_body.gd` as held on floor 5 (Point_Triangle_Context)
+      `point_body.gd` as held on floor 187 (Euclid_Parallel)
+      `line_skin.gd` as held on floor 187 (Euclid_Parallel)
+-/
+theorem the_station_walk_lacks_with_folders : lacks (withFolders (walkOf stationFloors)) = [673, 189, 460, 294] := by decide +kernel
+
+/-- The station floors together with every floor their tracks need: 4 (Point_Trace), 5 (Point_Triangle_Context), 178 (GT_Matching), 179 (ML_Evolution), 180 (ML_Gradient_Landscape), 181 (ML_Classification), 187 (Euclid_Parallel), 193 (Florensky_Paraconsistent) added.
     By `in_the_tower_no_closing_track_skips_a_home` no walk through all the stations that closes by hand
     is shorter. -/
-def stationFloorsCompleted : List Nat := [0, 3, 26, 48, 50, 67, 84, 96, 110, 111, 120, 124, 166, 178, 179, 180, 181, 182]
+def stationFloorsCompleted : List Nat := [0, 3, 4, 5, 6, 26, 27, 43, 48, 50, 60, 61, 67, 76, 81, 84, 96, 110, 111, 120, 124, 127, 136, 140, 145, 151, 163, 166, 178, 179, 180, 181, 182, 187, 189, 190, 193, 195, 203, 204]
 
 set_option maxRecDepth 100000 in
 theorem the_completed_station_walk_closes_by_hand : Closed givens (walkOf stationFloorsCompleted) := by
@@ -892,7 +1157,7 @@ The uses below are counted TODAY, from `commons/void/rooms.json`, by the rule th
 (`tools/build_runner_manifest.py`, imported by the generator): a work has the level of its catalog kind,
 a floor has the level of its chapter, and a work stands early when its level is above its floor's.
 That is a rule of levels (ten of them), coarser than the table's 33 concepts. And it only sees a work
-whose kind has a level: 772 placed works have one, 960 have none and are not judged here at all.
+whose kind has a level: 780 placed works have one, 981 have none and are not judged here at all.
 -/
 
 /-- One introduction: the concept (its row in the table), its floor, its level, its chapter. -/
@@ -1016,126 +1281,127 @@ theorem a_sound_exception_is_spent_before_the_introduction (x : Waiver) (u : Use
 
 def waivers : List Waiver := [
   ⟨13, 0, 30, [], false⟩,  -- W01_LUMINANCE_BEFORE_COLOR
-  ⟨13, 0, 30, [235, 166, 679, 678, 362, 692, 690, 691, 644, 645, 646, 647, 648, 686, 675], false⟩,  -- W02_SINGLE_RED_SIGNAL_BEFORE_COLOR
+  ⟨13, 0, 30, [237, 168, 687, 686, 366, 700, 698, 699, 652, 653, 654, 655, 656, 694, 683], false⟩,  -- W02_SINGLE_RED_SIGNAL_BEFORE_COLOR
   ⟨7, 0, 14, [], false⟩,  -- W03_STATIC_PLACEMENT_BEFORE_TRANSLATION
-  ⟨18, 0, 76, [229], true⟩,  -- W04_GPU_SCATTER_IN_SPHERE_FIELD
-  ⟨15, 2, 47, [5, 713], true⟩,  -- W05_COORDINATE_AXES_BEFORE_VECTORS
-  ⟨17, 3, 64, [410], true⟩,  -- W06_MODULOR_SCALE_GAUGE_BEFORE_WAVES
+  ⟨18, 0, 76, [231], true⟩,  -- W04_GPU_SCATTER_IN_SPHERE_FIELD
+  ⟨15, 2, 47, [5, 721], true⟩,  -- W05_COORDINATE_AXES_BEFORE_VECTORS
+  ⟨17, 3, 64, [414], true⟩,  -- W06_MODULOR_SCALE_GAUGE_BEFORE_WAVES
   ⟨17, 0, 64, [29], true⟩,  -- W07_AMBIENT_AUDIO_RACK_BEFORE_WAVES
-  ⟨27, 18, 18, [672], true⟩,  -- W08_BOOLEAN_TUNNEL_OMEN_IN_TRANSFORMATION
-  ⟨20, 39, 102, [704, 203], true⟩,  -- W09_PATTERN_CLOTH_SHADERS_BEFORE_SHADER_CHAPTER
-  ⟨25, 59, 64, [380, 668, 280, 183, 386, 569, 302], true⟩,  -- W10_FORM_FINDING_RELAXATION_BEFORE_SOFT_BODIES
-  ⟨24, 77, 102, [630, 513, 516, 497, 506, 468, 508, 498, 25, 86, 564, 458, 185, 192, 163, 9], true⟩,  -- W11_RANDOMNESS_PROCEDURAL_GENERATORS
-  ⟨19, 59, 59, [673], true⟩  -- W12_VOID_DESCENT_PERLIN_IN_FORM_FINDING
+  ⟨27, 18, 18, [680], true⟩,  -- W08_BOOLEAN_TUNNEL_OMEN_IN_TRANSFORMATION
+  ⟨20, 39, 102, [712, 205], true⟩,  -- W09_PATTERN_CLOTH_SHADERS_BEFORE_SHADER_CHAPTER
+  ⟨25, 59, 64, [384, 676, 282, 185, 390, 575, 304], true⟩,  -- W10_FORM_FINDING_RELAXATION_BEFORE_SOFT_BODIES
+  ⟨24, 77, 102, [637, 518, 521, 502, 511, 473, 513, 503, 25, 88, 570, 463, 187, 194, 165, 9], true⟩,  -- W11_RANDOMNESS_PROCEDURAL_GENERATORS
+  ⟨19, 59, 59, [681], true⟩  -- W12_VOID_DESCENT_PERLIN_IN_FORM_FINDING
 ]
 
 theorem every_exception_ends_before_its_concept_begins : waivers.all Waiver.sound = true := by decide +kernel
 
 /-- Every placed work whose kind has a level: ⟨floor, work, level⟩. -/
 def uses : List Use := [
-  ⟨1, 471, 1⟩, ⟨2, 5, 6⟩, ⟨2, 235, 1⟩, ⟨2, 116, 1⟩, ⟨2, 166, 1⟩, ⟨2, 229, 1⟩, ⟨2, 29, 6⟩, ⟨3, 46, 1⟩, ⟨3, 318, 1⟩,
-  ⟨3, 701, 1⟩, ⟨3, 410, 6⟩, ⟨3, 300, 1⟩, ⟨3, 365, 1⟩, ⟨3, 598, 1⟩, ⟨3, 703, 1⟩, ⟨3, 663, 1⟩, ⟨3, 628, 1⟩,
-  ⟨3, 627, 1⟩, ⟨3, 363, 1⟩, ⟨4, 315, 1⟩, ⟨4, 229, 1⟩, ⟨4, 410, 6⟩, ⟨4, 545, 8⟩, ⟨4, 470, 1⟩, ⟨5, 659, 1⟩,
-  ⟨6, 700, 1⟩, ⟨7, 221, 1⟩, ⟨7, 220, 1⟩, ⟨7, 229, 1⟩, ⟨7, 150, 1⟩, ⟨7, 615, 1⟩, ⟨8, 535, 1⟩, ⟨8, 100, 1⟩,
-  ⟨8, 478, 1⟩, ⟨8, 268, 1⟩, ⟨8, 267, 1⟩, ⟨8, 224, 1⟩, ⟨8, 634, 1⟩, ⟨8, 547, 1⟩, ⟨8, 712, 1⟩, ⟨11, 229, 1⟩,
-  ⟨12, 397, 1⟩, ⟨12, 179, 1⟩, ⟨15, 616, 6⟩, ⟨16, 624, 3⟩, ⟨16, 414, 3⟩, ⟨18, 672, 9⟩, ⟨21, 435, 3⟩, ⟨21, 58, 3⟩,
-  ⟨21, 79, 3⟩, ⟨23, 656, 3⟩, ⟨25, 383, 3⟩, ⟨25, 385, 3⟩, ⟨25, 384, 3⟩, ⟨26, 483, 1⟩, ⟨27, 55, 4⟩, ⟨27, 608, 1⟩,
-  ⟨28, 652, 4⟩, ⟨29, 652, 4⟩, ⟨29, 702, 4⟩, ⟨30, 158, 4⟩, ⟨30, 617, 1⟩, ⟨30, 477, 4⟩, ⟨31, 122, 5⟩, ⟨32, 431, 5⟩,
-  ⟨32, 15, 5⟩, ⟨32, 155, 5⟩, ⟨32, 664, 5⟩, ⟨32, 111, 5⟩, ⟨32, 110, 5⟩, ⟨32, 226, 5⟩, ⟨33, 126, 5⟩, ⟨33, 83, 5⟩,
-  ⟨34, 492, 5⟩, ⟨34, 215, 5⟩, ⟨34, 121, 5⟩, ⟨34, 494, 5⟩, ⟨35, 670, 5⟩, ⟨35, 467, 5⟩, ⟨35, 293, 5⟩, ⟨35, 30, 5⟩,
-  ⟨35, 124, 5⟩, ⟨36, 610, 5⟩, ⟨36, 312, 5⟩, ⟨37, 44, 5⟩, ⟨38, 493, 6⟩, ⟨38, 119, 5⟩, ⟨38, 622, 5⟩, ⟨38, 125, 5⟩,
-  ⟨38, 303, 5⟩, ⟨38, 558, 9⟩, ⟨38, 556, 9⟩, ⟨38, 557, 9⟩, ⟨39, 28, 5⟩, ⟨39, 120, 5⟩, ⟨39, 612, 5⟩, ⟨39, 322, 5⟩,
-  ⟨39, 301, 5⟩, ⟨39, 584, 5⟩, ⟨39, 585, 5⟩, ⟨39, 123, 5⟩, ⟨39, 299, 5⟩, ⟨39, 298, 5⟩, ⟨39, 127, 5⟩, ⟨39, 406, 5⟩,
-  ⟨39, 636, 5⟩, ⟨39, 290, 5⟩, ⟨39, 42, 5⟩, ⟨39, 419, 5⟩, ⟨39, 128, 5⟩, ⟨39, 26, 5⟩, ⟨39, 620, 5⟩, ⟨39, 159, 5⟩,
-  ⟨39, 112, 5⟩, ⟨39, 432, 5⟩, ⟨42, 445, 1⟩, ⟨42, 451, 1⟩, ⟨42, 450, 1⟩, ⟨42, 452, 1⟩, ⟨42, 482, 1⟩, ⟨43, 447, 1⟩,
-  ⟨43, 698, 1⟩, ⟨43, 204, 1⟩, ⟨43, 450, 1⟩, ⟨43, 651, 1⟩, ⟨43, 451, 1⟩, ⟨43, 453, 8⟩, ⟨43, 448, 1⟩, ⟨43, 449, 1⟩,
-  ⟨44, 705, 5⟩, ⟨44, 704, 7⟩, ⟨44, 697, 1⟩, ⟨44, 452, 1⟩, ⟨44, 650, 1⟩, ⟨44, 444, 5⟩, ⟨45, 443, 5⟩, ⟨46, 446, 5⟩,
-  ⟨47, 203, 7⟩, ⟨47, 286, 5⟩, ⟨47, 339, 5⟩, ⟨47, 655, 5⟩, ⟨47, 643, 5⟩, ⟨49, 358, 6⟩, ⟨49, 85, 6⟩, ⟨49, 261, 6⟩,
-  ⟨49, 263, 6⟩, ⟨49, 101, 6⟩, ⟨49, 256, 6⟩, ⟨49, 323, 6⟩, ⟨49, 219, 6⟩, ⟨50, 249, 6⟩, ⟨50, 258, 6⟩, ⟨50, 251, 6⟩,
-  ⟨50, 241, 6⟩, ⟨51, 259, 6⟩, ⟨51, 35, 6⟩, ⟨51, 710, 6⟩, ⟨51, 264, 6⟩, ⟨51, 309, 6⟩, ⟨52, 247, 6⟩, ⟨52, 245, 6⟩,
-  ⟨52, 669, 6⟩, ⟨52, 106, 6⟩, ⟨53, 253, 6⟩, ⟨53, 455, 6⟩, ⟨53, 255, 6⟩, ⟨53, 243, 6⟩, ⟨53, 614, 6⟩, ⟨54, 262, 6⟩,
-  ⟨55, 250, 6⟩, ⟨55, 248, 6⟩, ⟨55, 257, 6⟩, ⟨55, 246, 6⟩, ⟨55, 434, 6⟩, ⟨56, 254, 6⟩, ⟨57, 242, 6⟩, ⟨57, 260, 6⟩,
-  ⟨57, 252, 6⟩, ⟨57, 412, 6⟩, ⟨57, 424, 6⟩, ⟨58, 279, 6⟩, ⟨58, 238, 6⟩, ⟨58, 667, 6⟩, ⟨58, 240, 6⟩, ⟨58, 182, 6⟩,
-  ⟨58, 237, 6⟩, ⟨58, 244, 6⟩, ⟨59, 673, 7⟩, ⟨60, 95, 6⟩, ⟨60, 102, 2⟩, ⟨60, 319, 2⟩, ⟨60, 359, 1⟩, ⟨61, 380, 9⟩,
-  ⟨61, 668, 9⟩, ⟨61, 280, 9⟩, ⟨62, 96, 6⟩, ⟨62, 278, 8⟩, ⟨62, 633, 1⟩, ⟨63, 183, 9⟩, ⟨63, 386, 9⟩, ⟨63, 327, 1⟩,
-  ⟨64, 569, 9⟩, ⟨64, 302, 9⟩, ⟨64, 65, 6⟩, ⟨64, 234, 6⟩, ⟨64, 281, 6⟩, ⟨65, 596, 6⟩, ⟨65, 561, 6⟩, ⟨65, 597, 6⟩,
-  ⟨65, 654, 6⟩, ⟨65, 466, 6⟩, ⟨65, 60, 6⟩, ⟨66, 18, 6⟩, ⟨66, 269, 6⟩, ⟨66, 565, 6⟩, ⟨66, 353, 6⟩, ⟨66, 34, 6⟩,
-  ⟨66, 36, 6⟩, ⟨66, 1, 6⟩, ⟨67, 591, 6⟩, ⟨67, 595, 6⟩, ⟨67, 594, 6⟩, ⟨67, 619, 6⟩, ⟨68, 666, 6⟩, ⟨68, 27, 6⟩,
-  ⟨68, 17, 6⟩, ⟨69, 136, 6⟩, ⟨69, 352, 6⟩, ⟨69, 708, 6⟩, ⟨70, 1, 6⟩, ⟨70, 23, 6⟩, ⟨70, 317, 6⟩, ⟨70, 653, 6⟩,
-  ⟨70, 6, 6⟩, ⟨70, 12, 6⟩, ⟨70, 707, 6⟩, ⟨70, 13, 6⟩, ⟨70, 34, 6⟩, ⟨70, 19, 6⟩, ⟨70, 22, 6⟩, ⟨70, 21, 6⟩,
-  ⟨70, 491, 6⟩, ⟨70, 95, 6⟩, ⟨70, 353, 6⟩, ⟨71, 7, 6⟩, ⟨71, 61, 6⟩, ⟨72, 171, 6⟩, ⟨72, 344, 6⟩, ⟨72, 551, 6⟩,
-  ⟨73, 536, 6⟩, ⟨73, 43, 6⟩, ⟨73, 353, 6⟩, ⟨73, 20, 6⟩, ⟨73, 31, 6⟩, ⟨73, 1, 6⟩, ⟨74, 590, 6⟩, ⟨74, 382, 6⟩,
-  ⟨74, 616, 6⟩, ⟨74, 593, 6⟩, ⟨74, 599, 6⟩, ⟨75, 59, 6⟩, ⟨75, 592, 6⟩, ⟨75, 366, 6⟩, ⟨75, 32, 6⟩, ⟨75, 706, 6⟩,
-  ⟨76, 41, 6⟩, ⟨76, 43, 6⟩, ⟨76, 552, 6⟩, ⟨76, 366, 6⟩, ⟨76, 314, 6⟩, ⟨76, 321, 6⟩, ⟨76, 178, 6⟩, ⟨76, 64, 6⟩,
-  ⟨76, 45, 6⟩, ⟨76, 524, 6⟩, ⟨76, 565, 6⟩, ⟨76, 613, 6⟩, ⟨76, 33, 6⟩, ⟨76, 29, 6⟩, ⟨76, 462, 8⟩, ⟨76, 109, 6⟩,
-  ⟨76, 404, 6⟩, ⟨76, 56, 6⟩, ⟨76, 165, 6⟩, ⟨76, 108, 6⟩, ⟨76, 416, 6⟩, ⟨77, 685, 7⟩, ⟨77, 510, 7⟩, ⟨77, 480, 7⟩,
-  ⟨77, 502, 7⟩, ⟨77, 600, 7⟩, ⟨77, 684, 7⟩, ⟨77, 683, 7⟩, ⟨77, 500, 7⟩, ⟨77, 515, 7⟩, ⟨77, 507, 7⟩, ⟨77, 504, 7⟩,
-  ⟨77, 501, 7⟩, ⟨79, 582, 7⟩, ⟨79, 190, 7⟩, ⟨79, 189, 7⟩, ⟨79, 475, 7⟩, ⟨79, 193, 7⟩, ⟨79, 187, 7⟩, ⟨79, 316, 7⟩,
-  ⟨79, 185, 8⟩, ⟨79, 192, 8⟩, ⟨80, 534, 1⟩, ⟨80, 553, 7⟩, ⟨80, 508, 8⟩, ⟨81, 534, 1⟩, ⟨81, 631, 7⟩, ⟨81, 630, 8⟩,
-  ⟨81, 130, 7⟩, ⟨81, 635, 7⟩, ⟨82, 503, 7⟩, ⟨82, 498, 8⟩, ⟨83, 316, 7⟩, ⟨83, 24, 1⟩, ⟨83, 25, 8⟩, ⟨84, 513, 8⟩,
-  ⟨84, 516, 8⟩, ⟨84, 514, 7⟩, ⟨84, 497, 8⟩, ⟨84, 506, 8⟩, ⟨84, 468, 8⟩, ⟨84, 512, 1⟩, ⟨84, 133, 7⟩, ⟨85, 163, 8⟩,
-  ⟨85, 9, 8⟩, ⟨85, 284, 7⟩, ⟨85, 283, 7⟩, ⟨85, 162, 7⟩, ⟨85, 157, 7⟩, ⟨85, 134, 7⟩, ⟨85, 438, 7⟩, ⟨85, 117, 7⟩,
-  ⟨86, 86, 8⟩, ⟨86, 588, 7⟩, ⟨86, 137, 7⟩, ⟨87, 564, 8⟩, ⟨87, 458, 8⟩, ⟨87, 194, 8⟩, ⟨87, 153, 8⟩, ⟨87, 511, 1⟩,
-  ⟨87, 562, 8⟩, ⟨87, 505, 7⟩, ⟨88, 472, 8⟩, ⟨88, 413, 7⟩, ⟨88, 202, 8⟩, ⟨88, 607, 7⟩, ⟨90, 425, 8⟩, ⟨90, 711, 8⟩,
-  ⟨90, 509, 7⟩, ⟨90, 582, 7⟩, ⟨90, 517, 7⟩, ⟨91, 508, 8⟩, ⟨91, 496, 8⟩, ⟨91, 164, 7⟩, ⟨91, 699, 7⟩, ⟨91, 318, 1⟩,
-  ⟨92, 518, 1⟩, ⟨92, 682, 8⟩, ⟨92, 37, 8⟩, ⟨92, 16, 8⟩, ⟨92, 289, 8⟩, ⟨92, 532, 7⟩, ⟨93, 14, 8⟩, ⟨94, 428, 8⟩,
-  ⟨95, 696, 8⟩, ⟨95, 460, 8⟩, ⟨96, 578, 8⟩, ⟨97, 427, 8⟩, ⟨98, 105, 8⟩, ⟨98, 103, 8⟩, ⟨98, 694, 8⟩, ⟨99, 78, 8⟩,
-  ⟨99, 76, 8⟩, ⟨100, 426, 8⟩, ⟨101, 459, 8⟩, ⟨101, 457, 8⟩, ⟨101, 589, 8⟩, ⟨103, 570, 7⟩, ⟨103, 580, 7⟩,
-  ⟨104, 571, 7⟩, ⟨104, 579, 7⟩, ⟨104, 310, 7⟩, ⟨104, 216, 7⟩, ⟨104, 97, 7⟩, ⟨104, 688, 3⟩, ⟨104, 687, 3⟩,
-  ⟨104, 282, 3⟩, ⟨105, 61, 6⟩, ⟨105, 574, 7⟩, ⟨105, 577, 7⟩, ⟨105, 217, 7⟩, ⟨106, 572, 7⟩, ⟨107, 61, 6⟩,
-  ⟨107, 575, 7⟩, ⟨107, 576, 7⟩, ⟨108, 581, 7⟩, ⟨108, 573, 7⟩, ⟨108, 662, 7⟩, ⟨109, 461, 8⟩, ⟨109, 91, 8⟩,
-  ⟨109, 356, 8⟩, ⟨109, 364, 8⟩, ⟨109, 93, 8⟩, ⟨109, 549, 8⟩, ⟨110, 621, 8⟩, ⟨111, 87, 8⟩, ⟨111, 89, 8⟩,
-  ⟨111, 407, 8⟩, ⟨112, 285, 8⟩, ⟨112, 411, 8⟩, ⟨112, 320, 8⟩, ⟨112, 90, 8⟩, ⟨113, 156, 8⟩, ⟨113, 139, 8⟩,
-  ⟨113, 88, 8⟩, ⟨113, 104, 8⟩, ⟨114, 639, 8⟩, ⟨114, 138, 8⟩, ⟨114, 357, 8⟩, ⟨114, 94, 8⟩, ⟨114, 550, 8⟩,
-  ⟨115, 91, 8⟩, ⟨115, 586, 8⟩, ⟨116, 567, 8⟩, ⟨116, 92, 8⟩, ⟨116, 160, 8⟩, ⟨116, 693, 8⟩, ⟨117, 277, 8⟩,
-  ⟨117, 197, 8⟩, ⟨117, 152, 8⟩, ⟨117, 527, 8⟩, ⟨117, 529, 8⟩, ⟨117, 151, 8⟩, ⟨117, 205, 8⟩, ⟨118, 531, 8⟩,
-  ⟨118, 530, 8⟩, ⟨118, 368, 1⟩, ⟨118, 274, 8⟩, ⟨118, 330, 8⟩, ⟨118, 149, 8⟩, ⟨118, 674, 8⟩, ⟨118, 408, 10⟩,
-  ⟨119, 98, 8⟩, ⟨119, 199, 8⟩, ⟨119, 198, 8⟩, ⟨119, 271, 8⟩, ⟨119, 618, 8⟩, ⟨120, 272, 8⟩, ⟨120, 587, 8⟩,
-  ⟨120, 525, 8⟩, ⟨120, 77, 8⟩, ⟨120, 148, 8⟩, ⟨120, 147, 8⟩, ⟨120, 586, 8⟩, ⟨120, 348, 8⟩, ⟨120, 346, 8⟩,
-  ⟨120, 349, 8⟩, ⟨120, 350, 8⟩, ⟨120, 351, 8⟩, ⟨121, 213, 8⟩, ⟨121, 399, 8⟩, ⟨121, 398, 8⟩, ⟨122, 206, 8⟩,
-  ⟨122, 292, 8⟩, ⟨122, 641, 8⟩, ⟨122, 207, 8⟩, ⟨122, 543, 8⟩, ⟨122, 544, 8⟩, ⟨123, 275, 8⟩, ⟨123, 709, 8⟩,
-  ⟨123, 98, 8⟩, ⟨123, 530, 8⟩, ⟨123, 276, 8⟩, ⟨123, 347, 8⟩, ⟨123, 587, 8⟩, ⟨123, 271, 8⟩, ⟨123, 543, 8⟩,
-  ⟨123, 206, 8⟩, ⟨124, 372, 8⟩, ⟨124, 401, 8⟩, ⟨124, 304, 8⟩, ⟨124, 374, 8⟩, ⟨124, 273, 8⟩, ⟨124, 373, 8⟩,
-  ⟨125, 439, 8⟩, ⟨125, 4, 8⟩, ⟨125, 0, 8⟩, ⟨125, 374, 8⟩, ⟨125, 409, 8⟩, ⟨125, 375, 8⟩, ⟨126, 638, 8⟩, ⟨126, 3, 8⟩,
-  ⟨126, 609, 8⟩, ⟨126, 11, 8⟩, ⟨126, 361, 8⟩, ⟨127, 371, 8⟩, ⟨127, 168, 8⟩, ⟨127, 2, 8⟩, ⟨127, 305, 8⟩,
-  ⟨127, 554, 9⟩, ⟨127, 559, 9⟩, ⟨127, 81, 8⟩, ⟨128, 8, 8⟩, ⟨128, 80, 8⟩, ⟨128, 306, 8⟩, ⟨129, 288, 8⟩, ⟨129, 374, 8⟩,
-  ⟨129, 80, 8⟩, ⟨129, 375, 8⟩, ⟨130, 266, 8⟩, ⟨130, 265, 8⟩, ⟨131, 632, 7⟩, ⟨131, 311, 8⟩, ⟨131, 444, 5⟩,
-  ⟨131, 167, 8⟩, ⟨131, 376, 5⟩, ⟨134, 437, 10⟩, ⟨138, 538, 10⟩, ⟨138, 453, 8⟩, ⟨139, 342, 9⟩, ⟨139, 340, 6⟩,
-  ⟨139, 343, 6⟩, ⟨139, 456, 6⟩, ⟨139, 212, 9⟩, ⟨139, 341, 9⟩, ⟨140, 115, 6⟩, ⟨140, 114, 6⟩, ⟨140, 555, 9⟩,
-  ⟨140, 558, 9⟩, ⟨140, 113, 9⟩, ⟨141, 227, 9⟩, ⟨141, 115, 6⟩, ⟨141, 537, 6⟩, ⟨142, 606, 6⟩, ⟨142, 82, 6⟩,
-  ⟨142, 225, 6⟩, ⟨143, 606, 6⟩, ⟨143, 601, 9⟩, ⟨144, 548, 6⟩, ⟨144, 280, 9⟩, ⟨144, 604, 9⟩, ⟨144, 602, 9⟩,
-  ⟨144, 603, 9⟩, ⟨144, 605, 9⟩, ⟨145, 177, 6⟩, ⟨146, 661, 8⟩, ⟨146, 521, 8⟩, ⟨146, 522, 8⟩, ⟨146, 520, 8⟩,
-  ⟨146, 640, 9⟩, ⟨148, 677, 9⟩, ⟨148, 695, 8⟩, ⟨149, 676, 9⟩, ⟨149, 208, 8⟩, ⟨149, 642, 9⟩, ⟨149, 388, 8⟩,
-  ⟨149, 402, 8⟩, ⟨150, 336, 9⟩, ⟨150, 394, 8⟩, ⟨150, 396, 8⟩, ⟨150, 393, 8⟩, ⟨150, 313, 8⟩, ⟨151, 332, 9⟩,
-  ⟨151, 396, 8⟩, ⟨151, 10, 9⟩, ⟨151, 695, 8⟩, ⟨152, 335, 9⟩, ⟨152, 393, 8⟩, ⟨152, 270, 8⟩, ⟨153, 338, 9⟩,
-  ⟨153, 389, 8⟩, ⟨153, 391, 8⟩, ⟨153, 395, 8⟩, ⟨154, 334, 9⟩, ⟨154, 379, 9⟩, ⟨155, 331, 9⟩, ⟨155, 392, 8⟩,
-  ⟨155, 390, 8⟩, ⟨155, 489, 8⟩, ⟨155, 539, 8⟩, ⟨155, 519, 8⟩, ⟨156, 337, 9⟩, ⟨156, 377, 9⟩, ⟨156, 378, 9⟩,
-  ⟨157, 337, 9⟩, ⟨157, 47, 8⟩, ⟨157, 387, 8⟩, ⟨158, 333, 9⟩, ⟨158, 214, 9⟩, ⟨158, 402, 8⟩, ⟨158, 519, 8⟩,
-  ⟨158, 417, 8⟩, ⟨158, 403, 9⟩, ⟨159, 326, 9⟩, ⟨161, 146, 9⟩, ⟨161, 145, 9⟩, ⟨161, 144, 9⟩, ⟨161, 637, 9⟩,
-  ⟨161, 71, 9⟩, ⟨162, 144, 9⟩, ⟨162, 146, 9⟩, ⟨162, 145, 9⟩, ⟨162, 623, 9⟩, ⟨162, 118, 9⟩, ⟨162, 533, 8⟩,
-  ⟨162, 210, 9⟩, ⟨163, 143, 9⟩, ⟨163, 623, 9⟩, ⟨163, 611, 6⟩, ⟨163, 526, 8⟩, ⟨163, 142, 9⟩, ⟨163, 70, 9⟩,
-  ⟨163, 563, 8⟩, ⟨163, 72, 9⟩, ⟨163, 74, 9⟩, ⟨163, 118, 9⟩, ⟨163, 211, 9⟩, ⟨163, 528, 9⟩, ⟨164, 49, 9⟩,
-  ⟨164, 689, 9⟩, ⟨164, 465, 9⟩, ⟨165, 231, 9⟩, ⟨165, 52, 9⟩, ⟨165, 232, 9⟩, ⟨165, 230, 9⟩, ⟨166, 69, 9⟩,
-  ⟨166, 66, 8⟩, ⟨166, 169, 9⟩, ⟨166, 222, 9⟩, ⟨166, 68, 9⟩, ⟨166, 67, 9⟩, ⟨167, 38, 9⟩, ⟨167, 51, 9⟩, ⟨167, 367, 9⟩,
-  ⟨167, 418, 9⟩, ⟨167, 50, 9⟩, ⟨168, 53, 9⟩, ⟨168, 54, 9⟩, ⟨169, 441, 9⟩, ⟨169, 649, 9⟩, ⟨169, 223, 9⟩,
-  ⟨169, 568, 8⟩, ⟨170, 473, 9⟩, ⟨171, 665, 9⟩, ⟨172, 239, 9⟩, ⟨173, 325, 9⟩, ⟨173, 442, 9⟩, ⟨175, 629, 9⟩,
-  ⟨176, 415, 9⟩, ⟨177, 307, 9⟩, ⟨177, 484, 9⟩, ⟨178, 381, 9⟩, ⟨178, 176, 9⟩, ⟨178, 40, 9⟩, ⟨179, 680, 10⟩,
-  ⟨179, 429, 10⟩, ⟨179, 196, 10⟩, ⟨180, 681, 10⟩, ⟨180, 369, 10⟩, ⟨181, 184, 10⟩, ⟨181, 626, 10⟩, ⟨181, 625, 10⟩,
-  ⟨181, 499, 10⟩, ⟨182, 421, 10⟩, ⟨182, 422, 10⟩, ⟨182, 218, 10⟩, ⟨182, 420, 10⟩, ⟨182, 423, 10⟩, ⟨183, 131, 10⟩,
-  ⟨183, 135, 10⟩, ⟨183, 671, 10⟩, ⟨184, 370, 10⟩, ⟨184, 657, 10⟩, ⟨185, 287, 10⟩, ⟨186, 48, 10⟩, ⟨186, 345, 10⟩,
-  ⟨186, 201, 10⟩, ⟨188, 430, 2⟩, ⟨188, 154, 2⟩, ⟨188, 180, 2⟩, ⟨188, 324, 2⟩, ⟨188, 541, 2⟩, ⟨189, 566, 10⟩,
-  ⟨189, 57, 10⟩, ⟨189, 360, 10⟩, ⟨190, 291, 10⟩, ⟨190, 479, 10⟩, ⟨190, 481, 10⟩, ⟨190, 329, 10⟩, ⟨191, 469, 9⟩,
-  ⟨191, 328, 10⟩, ⟨191, 195, 10⟩, ⟨192, 132, 10⟩, ⟨193, 75, 10⟩, ⟨194, 355, 10⟩, ⟨194, 464, 10⟩, ⟨194, 487, 10⟩,
-  ⟨195, 295, 10⟩, ⟨195, 355, 10⟩, ⟨195, 464, 10⟩, ⟨195, 485, 10⟩, ⟨195, 433, 10⟩, ⟨195, 487, 10⟩, ⟨195, 294, 10⟩,
-  ⟨195, 296, 10⟩, ⟨196, 355, 10⟩, ⟨196, 583, 10⟩, ⟨196, 140, 10⟩, ⟨197, 405, 10⟩, ⟨197, 188, 10⟩, ⟨197, 474, 10⟩,
-  ⟨197, 495, 10⟩, ⟨197, 440, 10⟩, ⟨197, 355, 10⟩, ⟨198, 486, 1⟩, ⟨198, 141, 10⟩, ⟨198, 175, 10⟩, ⟨198, 436, 10⟩,
-  ⟨198, 107, 10⟩, ⟨198, 463, 10⟩, ⟨198, 63, 10⟩, ⟨198, 161, 10⟩, ⟨198, 129, 10⟩, ⟨199, 542, 10⟩, ⟨199, 233, 10⟩,
-  ⟨199, 464, 10⟩, ⟨199, 476, 10⟩, ⟨199, 658, 10⟩, ⟨199, 354, 10⟩, ⟨200, 181, 10⟩, ⟨200, 660, 10⟩, ⟨200, 172, 10⟩,
-  ⟨200, 355, 10⟩, ⟨200, 170, 9⟩, ⟨200, 174, 10⟩, ⟨201, 355, 10⟩, ⟨201, 464, 10⟩, ⟨201, 488, 10⟩, ⟨201, 523, 10⟩,
-  ⟨201, 487, 10⟩, ⟨202, 295, 10⟩, ⟨202, 487, 10⟩, ⟨202, 490, 8⟩, ⟨202, 186, 10⟩, ⟨202, 191, 10⟩, ⟨202, 308, 1⟩,
-  ⟨202, 294, 10⟩, ⟨202, 296, 10⟩, ⟨202, 297, 10⟩, ⟨203, 62, 8⟩, ⟨203, 209, 9⟩, ⟨204, 200, 10⟩, ⟨204, 546, 10⟩,
-  ⟨205, 400, 10⟩, ⟨205, 583, 10⟩, ⟨205, 99, 10⟩, ⟨206, 236, 9⟩, ⟨207, 454, 10⟩, ⟨208, 540, 10⟩, ⟨208, 539, 8⟩,
-  ⟨209, 228, 9⟩, ⟨209, 73, 9⟩, ⟨209, 84, 9⟩, ⟨210, 173, 10⟩, ⟨210, 487, 10⟩, ⟨210, 39, 10⟩, ⟨212, 560, 1⟩
+  ⟨1, 476, 1⟩, ⟨2, 5, 6⟩, ⟨2, 237, 1⟩, ⟨2, 118, 1⟩, ⟨2, 168, 1⟩, ⟨2, 231, 1⟩, ⟨2, 29, 6⟩, ⟨3, 46, 1⟩, ⟨3, 320, 1⟩,
+  ⟨3, 709, 1⟩, ⟨3, 414, 6⟩, ⟨3, 302, 1⟩, ⟨3, 369, 1⟩, ⟨3, 604, 1⟩, ⟨3, 711, 1⟩, ⟨3, 671, 1⟩, ⟨3, 634, 1⟩,
+  ⟨3, 633, 1⟩, ⟨3, 367, 1⟩, ⟨4, 317, 1⟩, ⟨4, 231, 1⟩, ⟨4, 414, 6⟩, ⟨4, 550, 8⟩, ⟨4, 475, 1⟩, ⟨5, 667, 1⟩,
+  ⟨6, 708, 1⟩, ⟨7, 223, 1⟩, ⟨7, 222, 1⟩, ⟨7, 231, 1⟩, ⟨7, 152, 1⟩, ⟨7, 621, 1⟩, ⟨8, 540, 1⟩, ⟨8, 102, 1⟩,
+  ⟨8, 483, 1⟩, ⟨8, 270, 1⟩, ⟨8, 269, 1⟩, ⟨8, 226, 1⟩, ⟨8, 642, 1⟩, ⟨8, 552, 1⟩, ⟨8, 720, 1⟩, ⟨11, 231, 1⟩,
+  ⟨12, 401, 1⟩, ⟨12, 181, 1⟩, ⟨15, 622, 6⟩, ⟨16, 630, 3⟩, ⟨16, 418, 3⟩, ⟨18, 680, 9⟩, ⟨21, 440, 3⟩, ⟨21, 58, 3⟩,
+  ⟨21, 81, 3⟩, ⟨23, 664, 3⟩, ⟨25, 387, 3⟩, ⟨25, 389, 3⟩, ⟨25, 388, 3⟩, ⟨26, 488, 1⟩, ⟨27, 55, 4⟩, ⟨27, 614, 1⟩,
+  ⟨28, 660, 4⟩, ⟨29, 660, 4⟩, ⟨29, 710, 4⟩, ⟨30, 160, 4⟩, ⟨30, 623, 1⟩, ⟨30, 482, 4⟩, ⟨31, 124, 5⟩, ⟨32, 436, 5⟩,
+  ⟨32, 15, 5⟩, ⟨32, 157, 5⟩, ⟨32, 672, 5⟩, ⟨32, 113, 5⟩, ⟨32, 112, 5⟩, ⟨32, 228, 5⟩, ⟨33, 128, 5⟩, ⟨33, 85, 5⟩,
+  ⟨34, 497, 5⟩, ⟨34, 217, 5⟩, ⟨34, 123, 5⟩, ⟨34, 499, 5⟩, ⟨35, 678, 5⟩, ⟨35, 472, 5⟩, ⟨35, 295, 5⟩, ⟨35, 30, 5⟩,
+  ⟨35, 126, 5⟩, ⟨36, 616, 5⟩, ⟨36, 314, 5⟩, ⟨37, 44, 5⟩, ⟨38, 498, 6⟩, ⟨38, 121, 5⟩, ⟨38, 628, 5⟩, ⟨38, 127, 5⟩,
+  ⟨38, 305, 5⟩, ⟨38, 564, 9⟩, ⟨38, 562, 9⟩, ⟨38, 563, 9⟩, ⟨39, 28, 5⟩, ⟨39, 122, 5⟩, ⟨39, 618, 5⟩, ⟨39, 324, 5⟩,
+  ⟨39, 303, 5⟩, ⟨39, 590, 5⟩, ⟨39, 591, 5⟩, ⟨39, 125, 5⟩, ⟨39, 301, 5⟩, ⟨39, 300, 5⟩, ⟨39, 129, 5⟩, ⟨39, 410, 5⟩,
+  ⟨39, 644, 5⟩, ⟨39, 292, 5⟩, ⟨39, 42, 5⟩, ⟨39, 423, 5⟩, ⟨39, 130, 5⟩, ⟨39, 26, 5⟩, ⟨39, 626, 5⟩, ⟨39, 161, 5⟩,
+  ⟨39, 114, 5⟩, ⟨39, 437, 5⟩, ⟨42, 450, 1⟩, ⟨42, 456, 1⟩, ⟨42, 455, 1⟩, ⟨42, 457, 1⟩, ⟨42, 487, 1⟩, ⟨43, 452, 1⟩,
+  ⟨43, 706, 1⟩, ⟨43, 206, 1⟩, ⟨43, 455, 1⟩, ⟨43, 659, 1⟩, ⟨43, 456, 1⟩, ⟨43, 458, 8⟩, ⟨43, 453, 1⟩, ⟨43, 454, 1⟩,
+  ⟨44, 713, 5⟩, ⟨44, 712, 7⟩, ⟨44, 705, 1⟩, ⟨44, 457, 1⟩, ⟨44, 658, 1⟩, ⟨44, 449, 5⟩, ⟨45, 448, 5⟩, ⟨46, 451, 5⟩,
+  ⟨47, 205, 7⟩, ⟨47, 288, 5⟩, ⟨47, 343, 5⟩, ⟨47, 663, 5⟩, ⟨47, 651, 5⟩, ⟨49, 362, 6⟩, ⟨49, 87, 6⟩, ⟨49, 263, 6⟩,
+  ⟨49, 265, 6⟩, ⟨49, 103, 6⟩, ⟨49, 258, 6⟩, ⟨49, 325, 6⟩, ⟨49, 221, 6⟩, ⟨50, 251, 6⟩, ⟨50, 260, 6⟩, ⟨50, 253, 6⟩,
+  ⟨50, 243, 6⟩, ⟨51, 261, 6⟩, ⟨51, 35, 6⟩, ⟨51, 718, 6⟩, ⟨51, 266, 6⟩, ⟨51, 311, 6⟩, ⟨52, 249, 6⟩, ⟨52, 247, 6⟩,
+  ⟨52, 677, 6⟩, ⟨52, 108, 6⟩, ⟨53, 255, 6⟩, ⟨53, 460, 6⟩, ⟨53, 257, 6⟩, ⟨53, 245, 6⟩, ⟨53, 620, 6⟩, ⟨54, 264, 6⟩,
+  ⟨55, 252, 6⟩, ⟨55, 250, 6⟩, ⟨55, 259, 6⟩, ⟨55, 248, 6⟩, ⟨55, 439, 6⟩, ⟨56, 256, 6⟩, ⟨57, 244, 6⟩, ⟨57, 262, 6⟩,
+  ⟨57, 254, 6⟩, ⟨57, 416, 6⟩, ⟨57, 428, 6⟩, ⟨58, 281, 6⟩, ⟨58, 240, 6⟩, ⟨58, 675, 6⟩, ⟨58, 242, 6⟩, ⟨58, 184, 6⟩,
+  ⟨58, 239, 6⟩, ⟨58, 246, 6⟩, ⟨59, 681, 7⟩, ⟨60, 97, 6⟩, ⟨60, 104, 2⟩, ⟨60, 321, 2⟩, ⟨60, 363, 1⟩, ⟨61, 384, 9⟩,
+  ⟨61, 676, 9⟩, ⟨61, 282, 9⟩, ⟨62, 98, 6⟩, ⟨62, 280, 8⟩, ⟨62, 641, 1⟩, ⟨63, 185, 9⟩, ⟨63, 390, 9⟩, ⟨63, 331, 1⟩,
+  ⟨64, 575, 9⟩, ⟨64, 304, 9⟩, ⟨64, 67, 6⟩, ⟨64, 236, 6⟩, ⟨64, 283, 6⟩, ⟨65, 602, 6⟩, ⟨65, 567, 6⟩, ⟨65, 603, 6⟩,
+  ⟨65, 662, 6⟩, ⟨65, 471, 6⟩, ⟨65, 60, 6⟩, ⟨66, 18, 6⟩, ⟨66, 271, 6⟩, ⟨66, 571, 6⟩, ⟨66, 357, 6⟩, ⟨66, 34, 6⟩,
+  ⟨66, 36, 6⟩, ⟨66, 1, 6⟩, ⟨67, 597, 6⟩, ⟨67, 601, 6⟩, ⟨67, 600, 6⟩, ⟨67, 625, 6⟩, ⟨68, 674, 6⟩, ⟨68, 27, 6⟩,
+  ⟨68, 17, 6⟩, ⟨69, 138, 6⟩, ⟨69, 356, 6⟩, ⟨69, 716, 6⟩, ⟨70, 1, 6⟩, ⟨70, 23, 6⟩, ⟨70, 319, 6⟩, ⟨70, 661, 6⟩,
+  ⟨70, 6, 6⟩, ⟨70, 12, 6⟩, ⟨70, 715, 6⟩, ⟨70, 13, 6⟩, ⟨70, 34, 6⟩, ⟨70, 19, 6⟩, ⟨70, 22, 6⟩, ⟨70, 21, 6⟩,
+  ⟨70, 496, 6⟩, ⟨70, 97, 6⟩, ⟨70, 357, 6⟩, ⟨71, 7, 6⟩, ⟨71, 61, 6⟩, ⟨71, 63, 6⟩, ⟨71, 62, 6⟩, ⟨72, 173, 6⟩,
+  ⟨72, 348, 6⟩, ⟨72, 556, 6⟩, ⟨73, 541, 6⟩, ⟨73, 43, 6⟩, ⟨73, 357, 6⟩, ⟨73, 20, 6⟩, ⟨73, 31, 6⟩, ⟨73, 1, 6⟩,
+  ⟨74, 596, 6⟩, ⟨74, 386, 6⟩, ⟨74, 622, 6⟩, ⟨74, 599, 6⟩, ⟨74, 605, 6⟩, ⟨75, 59, 6⟩, ⟨75, 598, 6⟩, ⟨75, 370, 6⟩,
+  ⟨75, 32, 6⟩, ⟨75, 714, 6⟩, ⟨76, 41, 6⟩, ⟨76, 43, 6⟩, ⟨76, 558, 6⟩, ⟨76, 370, 6⟩, ⟨76, 316, 6⟩, ⟨76, 323, 6⟩,
+  ⟨76, 180, 6⟩, ⟨76, 66, 6⟩, ⟨76, 45, 6⟩, ⟨76, 529, 6⟩, ⟨76, 571, 6⟩, ⟨76, 619, 6⟩, ⟨76, 33, 6⟩, ⟨76, 29, 6⟩,
+  ⟨76, 467, 8⟩, ⟨76, 111, 6⟩, ⟨76, 408, 6⟩, ⟨76, 56, 6⟩, ⟨76, 167, 6⟩, ⟨76, 110, 6⟩, ⟨76, 420, 6⟩, ⟨77, 693, 7⟩,
+  ⟨77, 515, 7⟩, ⟨77, 485, 7⟩, ⟨77, 507, 7⟩, ⟨77, 606, 7⟩, ⟨77, 692, 7⟩, ⟨77, 691, 7⟩, ⟨77, 505, 7⟩, ⟨77, 520, 7⟩,
+  ⟨77, 512, 7⟩, ⟨77, 509, 7⟩, ⟨77, 506, 7⟩, ⟨79, 588, 7⟩, ⟨79, 192, 7⟩, ⟨79, 191, 7⟩, ⟨79, 480, 7⟩, ⟨79, 195, 7⟩,
+  ⟨79, 189, 7⟩, ⟨79, 318, 7⟩, ⟨79, 187, 8⟩, ⟨79, 194, 8⟩, ⟨80, 539, 1⟩, ⟨80, 559, 7⟩, ⟨80, 513, 8⟩, ⟨81, 539, 1⟩,
+  ⟨81, 639, 7⟩, ⟨81, 637, 8⟩, ⟨81, 132, 7⟩, ⟨81, 643, 7⟩, ⟨81, 638, 7⟩, ⟨81, 636, 7⟩, ⟨82, 508, 7⟩, ⟨82, 503, 8⟩,
+  ⟨83, 318, 7⟩, ⟨83, 24, 1⟩, ⟨83, 25, 8⟩, ⟨84, 518, 8⟩, ⟨84, 521, 8⟩, ⟨84, 519, 7⟩, ⟨84, 502, 8⟩, ⟨84, 511, 8⟩,
+  ⟨84, 473, 8⟩, ⟨84, 517, 1⟩, ⟨84, 135, 7⟩, ⟨85, 165, 8⟩, ⟨85, 9, 8⟩, ⟨85, 286, 7⟩, ⟨85, 285, 7⟩, ⟨85, 164, 7⟩,
+  ⟨85, 159, 7⟩, ⟨85, 136, 7⟩, ⟨85, 443, 7⟩, ⟨85, 119, 7⟩, ⟨86, 88, 8⟩, ⟨86, 594, 7⟩, ⟨86, 139, 7⟩, ⟨87, 570, 8⟩,
+  ⟨87, 463, 8⟩, ⟨87, 196, 8⟩, ⟨87, 155, 8⟩, ⟨87, 516, 1⟩, ⟨87, 568, 8⟩, ⟨87, 510, 7⟩, ⟨87, 557, 7⟩, ⟨87, 429, 7⟩,
+  ⟨88, 477, 8⟩, ⟨88, 417, 7⟩, ⟨88, 204, 8⟩, ⟨88, 613, 7⟩, ⟨90, 430, 8⟩, ⟨90, 719, 8⟩, ⟨90, 514, 7⟩, ⟨90, 588, 7⟩,
+  ⟨90, 522, 7⟩, ⟨91, 513, 8⟩, ⟨91, 501, 8⟩, ⟨91, 166, 7⟩, ⟨91, 707, 7⟩, ⟨91, 320, 1⟩, ⟨92, 523, 1⟩, ⟨92, 690, 8⟩,
+  ⟨92, 37, 8⟩, ⟨92, 16, 8⟩, ⟨92, 291, 8⟩, ⟨92, 537, 7⟩, ⟨93, 14, 8⟩, ⟨94, 433, 8⟩, ⟨95, 704, 8⟩, ⟨95, 465, 8⟩,
+  ⟨96, 584, 8⟩, ⟨97, 432, 8⟩, ⟨98, 107, 8⟩, ⟨98, 105, 8⟩, ⟨98, 702, 8⟩, ⟨99, 80, 8⟩, ⟨99, 78, 8⟩, ⟨100, 431, 8⟩,
+  ⟨101, 464, 8⟩, ⟨101, 462, 8⟩, ⟨101, 595, 8⟩, ⟨103, 576, 7⟩, ⟨103, 586, 7⟩, ⟨104, 577, 7⟩, ⟨104, 585, 7⟩,
+  ⟨104, 312, 7⟩, ⟨104, 218, 7⟩, ⟨104, 99, 7⟩, ⟨104, 696, 3⟩, ⟨104, 695, 3⟩, ⟨104, 284, 3⟩, ⟨105, 61, 6⟩,
+  ⟨105, 580, 7⟩, ⟨105, 583, 7⟩, ⟨105, 219, 7⟩, ⟨106, 578, 7⟩, ⟨107, 61, 6⟩, ⟨107, 581, 7⟩, ⟨107, 582, 7⟩,
+  ⟨108, 587, 7⟩, ⟨108, 579, 7⟩, ⟨108, 670, 7⟩, ⟨109, 466, 8⟩, ⟨109, 93, 8⟩, ⟨109, 360, 8⟩, ⟨109, 368, 8⟩,
+  ⟨109, 95, 8⟩, ⟨109, 554, 8⟩, ⟨110, 627, 8⟩, ⟨111, 89, 8⟩, ⟨111, 91, 8⟩, ⟨111, 411, 8⟩, ⟨112, 287, 8⟩,
+  ⟨112, 415, 8⟩, ⟨112, 322, 8⟩, ⟨112, 92, 8⟩, ⟨113, 158, 8⟩, ⟨113, 141, 8⟩, ⟨113, 90, 8⟩, ⟨113, 106, 8⟩,
+  ⟨114, 647, 8⟩, ⟨114, 140, 8⟩, ⟨114, 361, 8⟩, ⟨114, 96, 8⟩, ⟨114, 555, 8⟩, ⟨115, 93, 8⟩, ⟨115, 592, 8⟩,
+  ⟨116, 573, 8⟩, ⟨116, 94, 8⟩, ⟨116, 162, 8⟩, ⟨116, 701, 8⟩, ⟨117, 279, 8⟩, ⟨117, 199, 8⟩, ⟨117, 154, 8⟩,
+  ⟨117, 532, 8⟩, ⟨117, 534, 8⟩, ⟨117, 153, 8⟩, ⟨117, 207, 8⟩, ⟨118, 536, 8⟩, ⟨118, 535, 8⟩, ⟨118, 372, 1⟩,
+  ⟨118, 276, 8⟩, ⟨118, 334, 8⟩, ⟨118, 151, 8⟩, ⟨118, 682, 8⟩, ⟨118, 412, 10⟩, ⟨119, 100, 8⟩, ⟨119, 201, 8⟩,
+  ⟨119, 200, 8⟩, ⟨119, 273, 8⟩, ⟨119, 624, 8⟩, ⟨120, 274, 8⟩, ⟨120, 593, 8⟩, ⟨120, 530, 8⟩, ⟨120, 79, 8⟩,
+  ⟨120, 150, 8⟩, ⟨120, 149, 8⟩, ⟨120, 592, 8⟩, ⟨120, 352, 8⟩, ⟨120, 350, 8⟩, ⟨120, 353, 8⟩, ⟨120, 354, 8⟩,
+  ⟨120, 355, 8⟩, ⟨121, 215, 8⟩, ⟨121, 403, 8⟩, ⟨121, 402, 8⟩, ⟨122, 208, 8⟩, ⟨122, 294, 8⟩, ⟨122, 649, 8⟩,
+  ⟨122, 209, 8⟩, ⟨122, 548, 8⟩, ⟨122, 549, 8⟩, ⟨123, 277, 8⟩, ⟨123, 717, 8⟩, ⟨123, 100, 8⟩, ⟨123, 535, 8⟩,
+  ⟨123, 278, 8⟩, ⟨123, 351, 8⟩, ⟨123, 593, 8⟩, ⟨123, 273, 8⟩, ⟨123, 548, 8⟩, ⟨123, 208, 8⟩, ⟨124, 376, 8⟩,
+  ⟨124, 405, 8⟩, ⟨124, 306, 8⟩, ⟨124, 378, 8⟩, ⟨124, 275, 8⟩, ⟨124, 377, 8⟩, ⟨125, 444, 8⟩, ⟨125, 4, 8⟩, ⟨125, 0, 8⟩,
+  ⟨125, 378, 8⟩, ⟨125, 413, 8⟩, ⟨125, 379, 8⟩, ⟨126, 646, 8⟩, ⟨126, 3, 8⟩, ⟨126, 615, 8⟩, ⟨126, 11, 8⟩,
+  ⟨126, 365, 8⟩, ⟨127, 375, 8⟩, ⟨127, 170, 8⟩, ⟨127, 2, 8⟩, ⟨127, 307, 8⟩, ⟨127, 560, 9⟩, ⟨127, 565, 9⟩,
+  ⟨127, 83, 8⟩, ⟨128, 8, 8⟩, ⟨128, 82, 8⟩, ⟨128, 308, 8⟩, ⟨129, 290, 8⟩, ⟨129, 378, 8⟩, ⟨129, 82, 8⟩, ⟨129, 379, 8⟩,
+  ⟨130, 268, 8⟩, ⟨130, 267, 8⟩, ⟨131, 640, 7⟩, ⟨131, 313, 8⟩, ⟨131, 449, 5⟩, ⟨131, 169, 8⟩, ⟨131, 380, 5⟩,
+  ⟨134, 442, 10⟩, ⟨138, 543, 10⟩, ⟨138, 458, 8⟩, ⟨139, 346, 9⟩, ⟨139, 344, 6⟩, ⟨139, 347, 6⟩, ⟨139, 461, 6⟩,
+  ⟨139, 214, 9⟩, ⟨139, 345, 9⟩, ⟨140, 117, 6⟩, ⟨140, 116, 6⟩, ⟨140, 561, 9⟩, ⟨140, 564, 9⟩, ⟨140, 115, 9⟩,
+  ⟨141, 229, 9⟩, ⟨141, 117, 6⟩, ⟨141, 542, 6⟩, ⟨142, 612, 6⟩, ⟨142, 84, 6⟩, ⟨142, 227, 6⟩, ⟨143, 612, 6⟩,
+  ⟨143, 607, 9⟩, ⟨144, 553, 6⟩, ⟨144, 282, 9⟩, ⟨144, 610, 9⟩, ⟨144, 608, 9⟩, ⟨144, 609, 9⟩, ⟨144, 611, 9⟩,
+  ⟨145, 179, 6⟩, ⟨146, 669, 8⟩, ⟨146, 526, 8⟩, ⟨146, 527, 8⟩, ⟨146, 525, 8⟩, ⟨146, 648, 9⟩, ⟨148, 685, 9⟩,
+  ⟨148, 703, 8⟩, ⟨149, 684, 9⟩, ⟨149, 210, 8⟩, ⟨149, 650, 9⟩, ⟨149, 392, 8⟩, ⟨149, 406, 8⟩, ⟨150, 340, 9⟩,
+  ⟨150, 398, 8⟩, ⟨150, 400, 8⟩, ⟨150, 397, 8⟩, ⟨150, 315, 8⟩, ⟨151, 336, 9⟩, ⟨151, 400, 8⟩, ⟨151, 10, 9⟩,
+  ⟨151, 703, 8⟩, ⟨152, 339, 9⟩, ⟨152, 397, 8⟩, ⟨152, 272, 8⟩, ⟨153, 342, 9⟩, ⟨153, 393, 8⟩, ⟨153, 395, 8⟩,
+  ⟨153, 399, 8⟩, ⟨154, 338, 9⟩, ⟨154, 383, 9⟩, ⟨155, 335, 9⟩, ⟨155, 396, 8⟩, ⟨155, 394, 8⟩, ⟨155, 494, 8⟩,
+  ⟨155, 544, 8⟩, ⟨155, 524, 8⟩, ⟨156, 341, 9⟩, ⟨156, 381, 9⟩, ⟨156, 382, 9⟩, ⟨157, 341, 9⟩, ⟨157, 47, 8⟩,
+  ⟨157, 391, 8⟩, ⟨158, 337, 9⟩, ⟨158, 216, 9⟩, ⟨158, 406, 8⟩, ⟨158, 524, 8⟩, ⟨158, 421, 8⟩, ⟨158, 407, 9⟩,
+  ⟨159, 330, 9⟩, ⟨159, 329, 9⟩, ⟨159, 328, 9⟩, ⟨161, 148, 9⟩, ⟨161, 147, 9⟩, ⟨161, 146, 9⟩, ⟨161, 645, 9⟩,
+  ⟨161, 73, 9⟩, ⟨162, 146, 9⟩, ⟨162, 148, 9⟩, ⟨162, 147, 9⟩, ⟨162, 629, 9⟩, ⟨162, 120, 9⟩, ⟨162, 538, 8⟩,
+  ⟨162, 212, 9⟩, ⟨163, 145, 9⟩, ⟨163, 629, 9⟩, ⟨163, 617, 6⟩, ⟨163, 531, 8⟩, ⟨163, 144, 9⟩, ⟨163, 72, 9⟩,
+  ⟨163, 569, 8⟩, ⟨163, 74, 9⟩, ⟨163, 76, 9⟩, ⟨163, 120, 9⟩, ⟨163, 213, 9⟩, ⟨163, 533, 9⟩, ⟨164, 49, 9⟩,
+  ⟨164, 697, 9⟩, ⟨164, 470, 9⟩, ⟨165, 233, 9⟩, ⟨165, 52, 9⟩, ⟨165, 234, 9⟩, ⟨165, 232, 9⟩, ⟨166, 71, 9⟩,
+  ⟨166, 68, 8⟩, ⟨166, 171, 9⟩, ⟨166, 224, 9⟩, ⟨166, 70, 9⟩, ⟨166, 69, 9⟩, ⟨167, 38, 9⟩, ⟨167, 51, 9⟩, ⟨167, 371, 9⟩,
+  ⟨167, 422, 9⟩, ⟨167, 50, 9⟩, ⟨168, 53, 9⟩, ⟨168, 54, 9⟩, ⟨169, 446, 9⟩, ⟨169, 657, 9⟩, ⟨169, 225, 9⟩,
+  ⟨169, 574, 8⟩, ⟨170, 478, 9⟩, ⟨171, 673, 9⟩, ⟨172, 241, 9⟩, ⟨173, 327, 9⟩, ⟨173, 447, 9⟩, ⟨175, 635, 9⟩,
+  ⟨176, 419, 9⟩, ⟨177, 309, 9⟩, ⟨177, 489, 9⟩, ⟨178, 385, 9⟩, ⟨178, 178, 9⟩, ⟨178, 40, 9⟩, ⟨179, 688, 10⟩,
+  ⟨179, 434, 10⟩, ⟨179, 198, 10⟩, ⟨180, 689, 10⟩, ⟨180, 373, 10⟩, ⟨181, 186, 10⟩, ⟨181, 632, 10⟩, ⟨181, 631, 10⟩,
+  ⟨181, 504, 10⟩, ⟨182, 425, 10⟩, ⟨182, 426, 10⟩, ⟨182, 220, 10⟩, ⟨182, 424, 10⟩, ⟨182, 427, 10⟩, ⟨183, 133, 10⟩,
+  ⟨183, 137, 10⟩, ⟨183, 679, 10⟩, ⟨184, 374, 10⟩, ⟨184, 665, 10⟩, ⟨185, 289, 10⟩, ⟨186, 48, 10⟩, ⟨186, 349, 10⟩,
+  ⟨186, 203, 10⟩, ⟨188, 435, 2⟩, ⟨188, 156, 2⟩, ⟨188, 182, 2⟩, ⟨188, 326, 2⟩, ⟨188, 546, 2⟩, ⟨189, 572, 10⟩,
+  ⟨189, 57, 10⟩, ⟨189, 364, 10⟩, ⟨190, 293, 10⟩, ⟨190, 484, 10⟩, ⟨190, 486, 10⟩, ⟨190, 333, 10⟩, ⟨191, 474, 9⟩,
+  ⟨191, 332, 10⟩, ⟨191, 197, 10⟩, ⟨192, 134, 10⟩, ⟨193, 77, 10⟩, ⟨194, 359, 10⟩, ⟨194, 469, 10⟩, ⟨194, 492, 10⟩,
+  ⟨195, 297, 10⟩, ⟨195, 359, 10⟩, ⟨195, 469, 10⟩, ⟨195, 490, 10⟩, ⟨195, 438, 10⟩, ⟨195, 492, 10⟩, ⟨195, 296, 10⟩,
+  ⟨195, 298, 10⟩, ⟨196, 359, 10⟩, ⟨196, 589, 10⟩, ⟨196, 142, 10⟩, ⟨197, 409, 10⟩, ⟨197, 190, 10⟩, ⟨197, 479, 10⟩,
+  ⟨197, 500, 10⟩, ⟨197, 445, 10⟩, ⟨197, 359, 10⟩, ⟨198, 491, 1⟩, ⟨198, 143, 10⟩, ⟨198, 177, 10⟩, ⟨198, 441, 10⟩,
+  ⟨198, 109, 10⟩, ⟨198, 468, 10⟩, ⟨198, 65, 10⟩, ⟨198, 163, 10⟩, ⟨198, 131, 10⟩, ⟨199, 547, 10⟩, ⟨199, 235, 10⟩,
+  ⟨199, 469, 10⟩, ⟨199, 481, 10⟩, ⟨199, 666, 10⟩, ⟨199, 358, 10⟩, ⟨200, 183, 10⟩, ⟨200, 668, 10⟩, ⟨200, 174, 10⟩,
+  ⟨200, 359, 10⟩, ⟨200, 172, 9⟩, ⟨200, 176, 10⟩, ⟨201, 359, 10⟩, ⟨201, 469, 10⟩, ⟨201, 493, 10⟩, ⟨201, 528, 10⟩,
+  ⟨201, 492, 10⟩, ⟨202, 297, 10⟩, ⟨202, 492, 10⟩, ⟨202, 495, 8⟩, ⟨202, 188, 10⟩, ⟨202, 193, 10⟩, ⟨202, 310, 1⟩,
+  ⟨202, 296, 10⟩, ⟨202, 298, 10⟩, ⟨202, 299, 10⟩, ⟨203, 64, 8⟩, ⟨203, 211, 9⟩, ⟨204, 202, 10⟩, ⟨204, 551, 10⟩,
+  ⟨205, 404, 10⟩, ⟨205, 589, 10⟩, ⟨205, 101, 10⟩, ⟨206, 238, 9⟩, ⟨207, 459, 10⟩, ⟨208, 545, 10⟩, ⟨208, 544, 8⟩,
+  ⟨209, 230, 9⟩, ⟨209, 75, 9⟩, ⟨209, 86, 9⟩, ⟨210, 175, 10⟩, ⟨210, 492, 10⟩, ⟨210, 39, 10⟩, ⟨212, 566, 1⟩
 ]
 
 def early (u : Use) : Bool := Nat.blt (levelOf u.floor) u.level
@@ -1196,11 +1462,11 @@ set_option maxRecDepth 100000 in
 /-- The declared exceptions do not cover the tower: these ⟨floor, work⟩ stand early and undeclared. -/
 theorem the_exceptions_do_not_cover_the_tower :
     (uses.filter (fun u => early u && !excused u)).map (fun u => (u.floor, u.work)) = [
-      (4, 545), (15, 616), (38, 493), (38, 558), (38, 556), (38, 557), (43, 453), (62, 278), (76, 462), (87, 194),
-      (87, 153), (87, 562), (88, 472), (88, 202), (90, 425), (90, 711), (91, 496), (92, 682), (92, 37), (92, 16),
-      (92, 289), (93, 14), (94, 428), (95, 696), (95, 460), (96, 578), (97, 427), (98, 105), (98, 103), (98, 694),
-      (99, 78), (99, 76), (100, 426), (101, 459), (101, 457), (101, 589), (118, 408), (127, 554), (127, 559),
-      (134, 437), (138, 538)
+      (4, 550), (15, 622), (38, 498), (38, 564), (38, 562), (38, 563), (43, 458), (62, 280), (76, 467), (87, 196),
+      (87, 155), (87, 568), (88, 477), (88, 204), (90, 430), (90, 719), (91, 501), (92, 690), (92, 37), (92, 16),
+      (92, 291), (93, 14), (94, 433), (95, 704), (95, 465), (96, 584), (97, 432), (98, 107), (98, 105), (98, 702),
+      (99, 80), (99, 78), (100, 431), (101, 464), (101, 462), (101, 595), (118, 412), (127, 560), (127, 565),
+      (134, 442), (138, 543)
     ] := by decide +kernel
 
 /-- Exceptions that excuse no work standing in the tower today: W04_GPU_SCATTER_IN_SPHERE_FIELD. -/
@@ -1334,6 +1600,301 @@ set_option maxRecDepth 100000 in
 /-- With the 1 late and 5 unplaced works given, it closes. -/
 theorem the_works_tree_closes_over_its_givens : Closed worksGivens worksTree := by decide +kernel
 
+set_option maxRecDepth 100000 in
+/-- And on nothing less: those 6 works are exactly what the tree uses before it has them. -/
+theorem the_anomalies_of_the_works_tree_are_its_givens :
+    (anomalies worksTree).all worksGivens.contains = true ∧ worksGivens.all (anomalies worksTree).contains = true := by
+  decide +kernel
+
+/-! ## The grammar of the timeline: what each work has earned
+
+`commons/modular/grammar.json` (Palle, 2026-11-09: "make a grammar that can work throughout the whole spine")
+names the operations, each with a signature. A CARD (`commons/modular/terms.json`) is the step that introduces an
+operation, with a formula; `tools/artifact_timeline.py` places it before the first numbered work made of the
+form. The rule (Palle, 2026-11-08: each floor only what it has earned): a work may use an operation only after
+the card that introduces it. Read through the functions of `tools/grammar.py`, so a term has one reading.
+1101 numbered works, 81 with a form; 43 cards, 42 placed (not placed: pallet_sorted).
+The terms file as a whole: 275 terms, 428 `from` edges, none to a name that is no term; made from nothing: point, mesh_color, collider, grabbable, fractal_studio_stage.
+
+THE OPERATIONS
+    0  genesis      () -> point
+    1  extension    form -> body
+    2  distance     (point, point) -> line
+    3  association  (form, name) -> named object
+    4  config       (form, values) -> one of its kind
+    5  trail        (moving point, time) -> path
+    6  closure      (edges or faces) -> inside
+    7  times        (form, n, placement) -> copies
+    8  step         (body, physics) -> moving body
+    9  hand         body -> held body
+   10  transform    (body, at|rot|scale) -> moved body
+   11  drive        (form, f(t)) -> motion
+   12  tie          (body, body) -> joint
+   13  assemblage   (part kinds ...) -> one thing
+   14  decide       (input, input ...) -> output
+   15  array        (form, n, dims) -> addressed copies
+   16  sort         (parts, measure) -> reading
+   17  sample       (form, distribution) -> drawn value
+   18  field        (space -> value) -> field
+   19  rule         (cells, neighbours -> next) -> states
+   20  recurse      (form, production, depth) -> self-similar form
+   21  rewrite      (axiom, productions, n) -> sentence -> form
+   22  boolean      (solid, solid) -> union | difference | intersection
+   23  connect      (nodes, edges) -> graph
+   24  reflect      (system) -> a rule about its rules
+
+THE CARDS, in the order they are met: the number of the work each stands before, the floor, the operation,
+the formula as written
+    0  #0006  floor   1  genesis     point
+    1  #0010  floor   2  extension   extension(point) = black point
+    2  #0026  floor   3  distance    line = distance(point, point)
+    3  #0033  floor   3  association measuring stick = association(config(line))
+    4  #0034  floor   3  extension   extension(line) = plank
+    5  #0056  floor   4  trail       trace = trail(point, time)
+    6  #0066  floor   5  closure     triangle = closure(line × 3)
+    7  #0066  floor   5  times       quad = triangle × 2
+    8  #0082  floor   6  closure     box = closure(quad × 6)
+    9  #0091  floor   7  extension   extension(box) = cube
+   10  #0096  floor   7  step        step(cube, physics) = falling cube
+   11  #0096  floor   7  hand        hand(cube) = pick-up cube
+   12  #0155  floor  13  transform   transform(cube, at) = moved cube
+   13  #0156  floor  13  drive       drive(point, sin t) = movement
+   14  #0180  floor  14  tie         tie(cube, sphere) = pendulum
+   15  #0181  floor  14  assemblage  assemblage(sphere, plank) = elevated plank
+   16  #0184  floor  15  assemblage  assemblage(deck, truck × 2, wheel × 4) = skateboard
+   17  #0230  floor  25  step        domino = step(plank on edge, a push)
+   18  #0245  floor  25  decide      decide(input, input) = and
+   19  #0248  floor  26  array       array(cube, n) = cube row
+   20  #0257  floor  26  array       array(cube row, n, 3d) = lattice
+   21  #0271  floor  31  config      rainbow row = config(cube row, i → hue)
+   22  #0308  floor  39  times       pattern = times(motif, a symmetry group)
+   23  #0384  floor  48  distance    arrow = distance(point → point)
+   24  #0449  floor  59  step        catenary = step(chain, gravity) until it rests
+   25  #0477  floor  65  drive       wave = drive(ball × 15, sin(x − t))
+   26  #0569  floor  77  sample      random sizes = sample(box × 6, size)
+   27  #0658  floor  92  field       noise = field(sample, near values close)
+   28  #0684  floor 103  field       shader = field(pixel, light, view, t)
+   29  #0705  floor 109  rule        life = rule(cell, neighbours → next)
+   30  #0742  floor 117  recurse     sierpinski = recurse(triangle, 3 halves)
+   31  #0784  floor 124  rewrite     koch = rewrite(F → F+F−−F+F)
+   32  #0820  floor 132  sample      percolation = sample(tile × 64, keep 0.6)
+   33  #0834  floor 139  tie         soft cube = tie(ball × 27, springs)
+   34  #0866  floor 148  field       metaballs = field(point, point, …)
+   35  #0907  floor 161  boolean     union = boolean(box, sphere)
+   36  #0926  floor 164  drive       flock = drive(ball × 27, neighbours)
+   37  #0952  floor 171  connect     graph = connect(point × 7, edges)
+   38  #0966  floor 179  decide      net = decide(inputs, weights ← error)
+   39  #0989  floor 187  reflect     reflect(parallel axiom) = another geometry
+   40  #1033  floor 195  assemblage  QFE = F − λ·E(S) + φ·dE(S,t)
+   41  #1091  floor 208  connect     rhizome = connect(point × 24, nearest earlier)
+
+THE AXIS LEVELS
+  0 body:1, 1 body:2, 2 body:3, 3 chance:1, 4 chance:2, 5 chance:3, 6 direction:1, 7 drive:1, 8 drive:2, 9 drive:3, 10 form:1, 11 form:2, 12 form:3, 13 form:4, 14 form:5, 15 joint:1, 16 joint:2, 17 light:1, 18 many:1, 19 many:2, 20 many:3, 21 name:1, 22 parts:1, 23 parts:2, 24 parts:3, 25 path:1, 26 place:1, 27 react:1, 28 react:2, 29 react:3, 30 relation:1, 31 relation:2, 32 rest:1, 33 rule:1, 34 rule:2, 35 rule:3, 36 rule:4, 37 start:1, 38 value:1, 39 value:2
+-/
+
+/-- The numbered works that have a card before them or a form of their own (74 of 1101). `floor` is the
+    work's number on the timeline, `intro` the operations its cards introduce, `uses` the operations its
+    form uses. -/
+def earnedWalk : List Hall := [
+  ⟨6, [0], [0]⟩,  -- point_absent, floor 1; card: point
+  ⟨7, [], [0]⟩,  -- point_visible, floor 1
+  ⟨8, [], [0]⟩,  -- point_solid, floor 1
+  ⟨9, [], [0]⟩,  -- point_pedestal, floor 1
+  ⟨10, [1], [0, 1]⟩,  -- point_held, floor 2; card: black_point
+  ⟨26, [2], [0, 2]⟩,  -- line, floor 3; card: line
+  ⟨33, [3, 4], [0, 2, 3, 4]⟩,  -- mod_measuring_stick, floor 3; card: measuring_stick
+  ⟨34, [1], [0, 1, 2]⟩,  -- timber_plank_4m, floor 3; card: plank
+  ⟨48, [], [0, 1, 2]⟩,  -- timber_plank_1m, floor 3
+  ⟨56, [5], []⟩,  -- bubble_brush, floor 4; card: trace
+  ⟨66, [6, 7], [0, 2, 3, 4, 6, 7]⟩,  -- mod_wooden_board, floor 5; card: triangle, quad
+  ⟨67, [], [0, 2, 3, 4, 6, 7]⟩,  -- mod_warning_triangle, floor 5
+  ⟨78, [], [0, 2, 3, 4, 6, 7]⟩,  -- mod_gem, floor 6
+  ⟨79, [], [0, 2, 3, 6, 7]⟩,  -- mod_walk_ramp, floor 6
+  ⟨81, [], [0, 2, 3, 4, 6, 7]⟩,  -- mod_door_stop, floor 6
+  ⟨82, [6], []⟩,  -- void_polyhedra_closure, floor 6; card: box
+  ⟨91, [1], [0, 1, 2, 6, 7]⟩,  -- mod_brick, floor 7; card: cube
+  ⟨92, [], [0, 1, 2, 3, 6, 7]⟩,  -- mod_cardboard_box, floor 7
+  ⟨93, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_dice, floor 7
+  ⟨94, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_domino_tile, floor 7
+  ⟨95, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_cinder_block, floor 7
+  ⟨96, [8, 9], []⟩,  -- cube_sorting_line, floor 7; card: falling_cube, pick_up_cube
+  ⟨100, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_wooden_block, floor 7
+  ⟨101, [], [0, 1, 2, 3, 6, 7]⟩,  -- mod_wooden_box, floor 7
+  ⟨103, [], [0, 1, 2, 6, 7]⟩,  -- void_primitive_cube, floor 7
+  ⟨105, [], [0, 2, 6, 7]⟩,  -- pyramid, floor 7
+  ⟨112, [], [0, 3, 4]⟩,  -- mod_beach_ball, floor 8
+  ⟨128, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_fire_extinguisher, floor 9
+  ⟨129, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_oil_drum, floor 9
+  ⟨131, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_tin_can, floor 9
+  ⟨134, [], [0, 2, 3, 4]⟩,  -- mod_marble_chute, floor 10
+  ⟨135, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_tyre, floor 10
+  ⟨139, [], [0, 1, 2, 3, 4, 6, 7]⟩,  -- mod_bowling_pin, floor 10
+  ⟨155, [10], []⟩,  -- invariant_tape, floor 13; card: moved_cube
+  ⟨156, [11], []⟩,  -- y_translation_cube, floor 13; card: sine_movement
+  ⟨180, [12], [0, 1, 2, 6, 7, 8, 12]⟩,  -- physics_play_pendulum, floor 14; card: pendulum
+  ⟨181, [13], [0, 1, 2, 6, 13]⟩,  -- physics_play_plank_ball, floor 14; card: elevated_plank
+  ⟨184, [13], [0, 1, 2, 3, 6, 7, 12]⟩,  -- mod_skateboard, floor 15; card: skateboard_3
+  ⟨185, [], [0, 1, 2, 3, 6, 7]⟩,  -- mod_wheel, floor 15
+  ⟨202, [], [0, 2, 3, 4, 6, 7]⟩,  -- mod_hinge, floor 16
+  ⟨230, [8], []⟩,  -- physics_play_dominoes, floor 25; card: domino
+  ⟨245, [14], [0, 1, 2, 6, 7, 8, 14]⟩,  -- matter_spring_and, floor 25; card: and_gate
+  ⟨248, [15], [0, 1, 2, 6, 7, 15]⟩,  -- row_3_x, floor 26; card: cube_row
+  ⟨257, [15], [0, 1, 2, 6, 7, 15]⟩,  -- grid_3d_4x4x4, floor 26; card: lattice
+  ⟨271, [4], []⟩,  -- chroma_stack, floor 31; card: rainbow_row
+  ⟨308, [7], []⟩,  -- void_pattern_floor, floor 39; card: reflection_tiling
+  ⟨384, [2], []⟩,  -- force_point_direction, floor 48; card: arrow
+  ⟨391, [], [0, 1, 2, 6, 7, 15]⟩,  -- launch_arc, floor 49
+  ⟨449, [8], []⟩,  -- descent_landscape_lab, floor 59; card: catenary
+  ⟨477, [11], []⟩,  -- pickup_cube_rotating, floor 65; card: standing_wave
+  ⟨569, [17], []⟩,  -- film_prng_register, floor 77; card: random_sizes
+  ⟨658, [18], []⟩,  -- randompoint, floor 92; card: noise_heights
+  ⟨679, [], [0, 11, 15, 17, 18]⟩,  -- noise_space, floor 100
+  ⟨684, [18], []⟩,  -- shader_01_shaping, floor 103; card: glow_cube
+  ⟨705, [19], []⟩,  -- ca_rule_explorer, floor 109; card: lingering_cells
+  ⟨742, [20], []⟩,  -- example_8_3_recursion_circles_vr, floor 117; card: sierpinski
+  ⟨760, [], [0, 2, 6, 7, 20]⟩,  -- cantor_set, floor 119
+  ⟨783, [], [0, 2, 21]⟩,  -- koch_curve, floor 123
+  ⟨784, [21], []⟩,  -- lsystem_editor, floor 124; card: koch_curve
+  ⟨820, [17], []⟩,  -- GeneticProgramming, floor 132; card: percolation
+  ⟨834, [12], []⟩,  -- jelly_cube, floor 139; card: soft_cube
+  ⟨866, [18], []⟩,  -- void_iso_workshop_console, floor 148; card: metaballs
+  ⟨870, [], [0, 18]⟩,  -- metaball_world, floor 149
+  ⟨901, [], [0, 18]⟩,  -- metaballs, floor 158
+  ⟨907, [22], []⟩,  -- csg_union_demo, floor 161; card: bool_union
+  ⟨926, [11], []⟩,  -- physarum_trace_gallery, floor 164; card: boids
+  ⟨952, [23], []⟩,  -- two_travelers, floor 171; card: graph
+  ⟨966, [14], []⟩,  -- void_ml_evolved_creatures, floor 179; card: neural_net
+  ⟨989, [24], []⟩,  -- angle_sum_triangle, floor 187; card: euclid_vs_sphere
+  ⟨991, [], [0, 2, 3, 7]⟩,  -- parallel_lines, floor 187
+  ⟨1033, [13], []⟩,  -- grab_sphere_lambda, floor 195; card: lambda_route
+  ⟨1043, [], [0, 1, 2, 6, 7, 15, 20, 23]⟩,  -- entropy_fan, floor 197
+  ⟨1046, [], [0, 1, 2, 6, 7, 15, 17]⟩,  -- random_cubes, floor 197
+  ⟨1091, [23], []⟩  -- rhizome_grower, floor 208; card: rhizome
+]
+
+set_option maxRecDepth 100000 in
+/-- The first work that takes what it has not earned: #783 koch_curve (floor 123) uses `rewrite`. -/
+theorem the_timeline_first_takes_unearned : firstGap [] earnedWalk = some (783, 21) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- The whole list of operations used before their card: `rewrite`. -/
+theorem all_the_timeline_takes_unearned : distinctFrom [] (anomalies earnedWalk) = [21] := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Given that one, every work uses only what a card before it has introduced. -/
+theorem the_rest_of_the_timeline_is_earned : Closed [21] earnedWalk := by decide +kernel
+
+/-- One hall per placed card: the axis levels it raises. To raise a level it uses the level below. -/
+def axesWalk : List Hall := [
+  ⟨6, [37], []⟩,  -- point
+  ⟨10, [0], []⟩,  -- black_point
+  ⟨26, [10], []⟩,  -- line
+  ⟨33, [21, 38], []⟩,  -- measuring_stick
+  ⟨34, [0], []⟩,  -- plank
+  ⟨56, [25], []⟩,  -- trace
+  ⟨66, [11], [10]⟩,  -- triangle
+  ⟨66, [11], [10]⟩,  -- quad
+  ⟨82, [12], [11]⟩,  -- box
+  ⟨91, [0], []⟩,  -- cube
+  ⟨96, [1], [0]⟩,  -- falling_cube
+  ⟨96, [2], [1]⟩,  -- pick_up_cube
+  ⟨155, [26], []⟩,  -- moved_cube
+  ⟨156, [7], []⟩,  -- sine_movement
+  ⟨180, [15], []⟩,  -- pendulum
+  ⟨181, [22], []⟩,  -- elevated_plank
+  ⟨184, [23], [22]⟩,  -- skateboard_3
+  ⟨230, [27], []⟩,  -- domino
+  ⟨245, [28], [27]⟩,  -- and_gate
+  ⟨248, [18], []⟩,  -- cube_row
+  ⟨257, [19], [18]⟩,  -- lattice
+  ⟨271, [39], [38]⟩,  -- rainbow_row
+  ⟨308, [20], [19]⟩,  -- reflection_tiling
+  ⟨384, [6], []⟩,  -- arrow
+  ⟨449, [32], []⟩,  -- catenary
+  ⟨477, [8], [7]⟩,  -- standing_wave
+  ⟨569, [3], []⟩,  -- random_sizes
+  ⟨658, [4], [3]⟩,  -- noise_heights
+  ⟨684, [17], []⟩,  -- glow_cube
+  ⟨705, [33], []⟩,  -- lingering_cells
+  ⟨742, [34], [33]⟩,  -- sierpinski
+  ⟨784, [35], [34]⟩,  -- koch_curve
+  ⟨820, [5], [4]⟩,  -- percolation
+  ⟨834, [16], [15]⟩,  -- soft_cube
+  ⟨866, [13], [12]⟩,  -- metaballs
+  ⟨907, [14], [13]⟩,  -- bool_union
+  ⟨926, [9], [8]⟩,  -- boids
+  ⟨952, [30], []⟩,  -- graph
+  ⟨966, [29], [28]⟩,  -- neural_net
+  ⟨989, [36], [35]⟩,  -- euclid_vs_sphere
+  ⟨1033, [24], [23]⟩,  -- lambda_route
+  ⟨1091, [31], [30]⟩  -- rhizome
+]
+
+set_option maxRecDepth 100000 in
+/-- No axis skips a level. -/
+theorem the_axes_rise_one_level_at_a_time : Closed [] axesWalk := by decide +kernel
+
+/-- One hall per placed card, in the order met: the card, and the cards it is made from (its nearest carded
+    parts through `from`). -/
+def cardTree : List Hall := [
+  ⟨6, [0], []⟩,  -- point
+  ⟨10, [1], [0]⟩,  -- extension(point) = black point
+  ⟨26, [2], [0]⟩,  -- line = distance(point, point)
+  ⟨33, [3], [2]⟩,  -- measuring stick = association(config(line))
+  ⟨34, [4], [2]⟩,  -- extension(line) = plank
+  ⟨56, [5], [0]⟩,  -- trace = trail(point, time)
+  ⟨66, [6], [2]⟩,  -- triangle = closure(line × 3)
+  ⟨66, [7], [6]⟩,  -- quad = triangle × 2
+  ⟨82, [8], [7]⟩,  -- box = closure(quad × 6)
+  ⟨91, [9], [7]⟩,  -- extension(box) = cube
+  ⟨96, [10], [9]⟩,  -- step(cube, physics) = falling cube
+  ⟨96, [11], [9]⟩,  -- hand(cube) = pick-up cube
+  ⟨155, [12], [9]⟩,  -- transform(cube, at) = moved cube
+  ⟨156, [13], [0]⟩,  -- drive(point, sin t) = movement
+  ⟨180, [14], [9, 0]⟩,  -- tie(cube, sphere) = pendulum
+  ⟨181, [15], [0, 4]⟩,  -- assemblage(sphere, plank) = elevated plank
+  ⟨184, [16], [7, 4]⟩,  -- assemblage(deck, truck × 2, wheel × 4) = skateboard
+  ⟨230, [17], [4]⟩,  -- domino = step(plank on edge, a push)
+  ⟨245, [18], [4, 9, 0]⟩,  -- decide(input, input) = and
+  ⟨248, [19], [9]⟩,  -- array(cube, n) = cube row
+  ⟨257, [20], [8, 19]⟩,  -- array(cube row, n, 3d) = lattice
+  ⟨271, [21], [19]⟩,  -- rainbow row = config(cube row, i → hue)
+  ⟨308, [22], [7]⟩,  -- pattern = times(motif, a symmetry group)
+  ⟨384, [23], [2]⟩,  -- arrow = distance(point → point)
+  ⟨449, [24], [14, 0]⟩,  -- catenary = step(chain, gravity) until it rests
+  ⟨477, [25], [0, 13]⟩,  -- wave = drive(ball × 15, sin(x − t))
+  ⟨569, [26], [8, 0, 9]⟩,  -- random sizes = sample(box × 6, size)
+  ⟨658, [27], [0, 13]⟩,  -- noise = field(sample, near values close)
+  ⟨684, [28], [9]⟩,  -- shader = field(pixel, light, view, t)
+  ⟨705, [29], [0, 9]⟩,  -- life = rule(cell, neighbours → next)
+  ⟨742, [30], [6]⟩,  -- sierpinski = recurse(triangle, 3 halves)
+  ⟨784, [31], [2]⟩,  -- koch = rewrite(F → F+F−−F+F)
+  ⟨820, [32], [8, 26]⟩,  -- percolation = sample(tile × 64, keep 0.6)
+  ⟨834, [33], [0, 14, 20]⟩,  -- soft cube = tie(ball × 27, springs)
+  ⟨866, [34], [0]⟩,  -- metaballs = field(point, point, …)
+  ⟨907, [35], [8, 34]⟩,  -- union = boolean(box, sphere)
+  ⟨926, [36], [0, 27]⟩,  -- flock = drive(ball × 27, neighbours)
+  ⟨952, [37], [0, 2]⟩,  -- graph = connect(point × 7, edges)
+  ⟨966, [38], [37]⟩,  -- net = decide(inputs, weights ← error)
+  ⟨989, [39], [6, 0, 2]⟩,  -- reflect(parallel axiom) = another geometry
+  ⟨1033, [40], [19, 0, 9]⟩,  -- QFE = F − λ·E(S) + φ·dE(S,t)
+  ⟨1091, [41], [37]⟩  -- rhizome = connect(point × 24, nearest earlier)
+]
+
+set_option maxRecDepth 100000 in
+/-- Every card is made of cards met before it. The tree of cards runs on nothing: it has no anomaly. -/
+theorem every_card_is_made_of_cards_before_it : Closed [] cardTree := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- One card is made of no card: `point`. (Palle, 2026-11-08: "The point is genesis.") -/
+theorem the_card_tree_has_one_root :
+    (cardTree.filter (fun h => h.uses.isEmpty)).map (·.intro) = [[0]] := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- And every card descends from it. -/
+theorem every_card_descends_from_the_point :
+    cardTree.all (fun h => h.intro.all (descendants [0] cardTree).contains) = true := by decide +kernel
+
 /-! ## What each statement rests on -/
 
 #print axioms a_first_use_forces_a_given
@@ -1344,32 +1905,54 @@ theorem the_works_tree_closes_over_its_givens : Closed worksGivens worksTree := 
 #print axioms one_home_of_allDifferent
 #print axioms a_closing_track_keeps_the_one_home
 #print axioms fewer_uses_never_break_a_walk
+#print axioms closed_iff_anomalies_given
+#print axioms a_world_closes_over_its_anomalies
+#print axioms no_world_runs_without_an_anomaly
+#print axioms walks_can_follow_each_other
+#print axioms closed_walks_in_any_order
 #print axioms tower_closes_over_its_givens
 #print axioms tower_does_not_close_over_nothing
 #print axioms every_name_has_one_home
 #print axioms in_the_tower_everything_is_introduced_before_it_is_used
 #print axioms in_the_tower_a_track_that_keeps_its_sources_closes
 #print axioms in_the_tower_no_closing_track_skips_a_home
+#print axioms the_anomalies_of_the_tower_are_its_givens
+#print axioms the_tower_runs_exactly_on_its_givens
+#print axioms the_tower_runs_on_nothing_less
 #print axioms the_tower_closes_with_the_study_folders
 #print axioms trackA_first_gap_by_hand
+#print axioms trackA_lacks_by_hand
 #print axioms trackA_closes_with_folders
 #print axioms trackB_first_gap_by_hand
+#print axioms trackB_lacks_by_hand
 #print axioms trackB_first_gap_with_folders
+#print axioms trackB_lacks_with_folders
 #print axioms trackB_repaired_closes_with_folders
 #print axioms trackC_first_gap_by_hand
+#print axioms trackC_lacks_by_hand
 #print axioms trackC_first_gap_with_folders
+#print axioms trackC_lacks_with_folders
 #print axioms trackC_repaired_closes_with_folders
 #print axioms alone_by_hand_stand_alone
 #print axioms every_track_closes_by_hand
 #print axioms no_hall_can_be_left_out_by_hand
 #print axioms every_hall_is_counted_by_hand
+#print axioms each_track_closes_by_hand
+#print axioms any_tracks_in_any_order_close_by_hand
+#print axioms the_alone_halls_close_walked_upward_by_hand
 #print axioms alone_with_folders_stand_alone
 #print axioms every_track_closes_with_folders
 #print axioms no_hall_can_be_left_out_with_folders
 #print axioms every_hall_is_counted_with_folders
+#print axioms each_track_closes_with_folders
+#print axioms any_tracks_in_any_order_close_with_folders
+#print axioms the_alone_halls_close_walked_upward_with_folders
+#print axioms the_tower_walked_upward_breaks
 #print axioms every_station_stands_where_its_file_is_printed
 #print axioms the_station_walk_first_gap_by_hand
-#print axioms the_station_walk_closes_with_folders
+#print axioms the_station_walk_lacks_by_hand
+#print axioms the_station_walk_first_gap_with_folders
+#print axioms the_station_walk_lacks_with_folders
 #print axioms the_completed_station_walk_closes_by_hand
 #print axioms the_levels_rise_to_floor_211
 #print axioms the_appended_halls_fall_back
@@ -1383,5 +1966,13 @@ theorem the_works_tree_closes_over_its_givens : Closed worksGivens worksTree := 
 #print axioms the_level_walk_first_breaks
 #print axioms the_works_tree_first_breaks
 #print axioms the_works_tree_closes_over_its_givens
+#print axioms the_anomalies_of_the_works_tree_are_its_givens
+#print axioms the_timeline_first_takes_unearned
+#print axioms all_the_timeline_takes_unearned
+#print axioms the_rest_of_the_timeline_is_earned
+#print axioms the_axes_rise_one_level_at_a_time
+#print axioms every_card_is_made_of_cards_before_it
+#print axioms the_card_tree_has_one_root
+#print axioms every_card_descends_from_the_point
 
 end AdaTree
