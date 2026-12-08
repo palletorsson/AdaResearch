@@ -1,19 +1,30 @@
 """Writes formal/AdaKnowledgeTree.lean from the hall tutorials as they are printed today.
 
-    python formal/build_knowledge_tree.py            write the Lean file and print the counts
-    lean formal/AdaKnowledgeTree.lean                the kernel checks every statement in it
+    python formal/build_knowledge_tree.py                    write the Lean file and print the counts
+    python formal/build_knowledge_tree.py --track=<Map|n>    also print what one hall needs first
+    lean formal/AdaKnowledgeTree.lean                        the kernel checks every statement in it
 
 The reading (Palle, 2026-12-08): Ada Research as a dependent knowledge tree. A thing must be introduced and
 placed before it is used. A world that runs at all already uses things nothing in it introduced; those are
 named here as GIVENS, each with its kind, and Lean is asked whether the tree closes over exactly them.
 
-What is read: every `<!-- student-code:NAME -->` block of commons/maps/<Map>/tutorial.md, the 214 floors of
-commons/void/rooms.json in tower order, the two shared-code pages of doc/book/course, and the three tracks of
-doc/book/course/UNIVERSITY_SYLLABI.md.
-  a hall INTRODUCES  each file it prints (by file name) and each `class_name` those files declare
-  a hall USES        each file its printed scripts preload / load / extend by path, and each class they `extends`
-What is not read: a class used as a type or with `.new()`, the version of a file (a name printed again counts as
-the same thing), and whether anybody understood anything. It is a tree of names.
+What is read
+  commons/void/rooms.json                 the 214 halls in tower order, and the works placed on each floor
+  commons/maps/<Map>/tutorial.md          every `<!-- student-code:NAME -->` block; every sentence
+                                          "Carried unchanged from [Hall](../Hall/tutorial.md): `a.gd`, `b.gd`";
+                                          every study folder doc/book/studies/<slug>/ the text names
+  doc/book/course/*shared-code.md         files handed to a hall whose text links the page
+  doc/book/course/UNIVERSITY_SYLLABI.md   the three university tracks
+  commons/data/ontological_introduction_table.json + tools/build_runner_manifest.py   (when present) the concepts
+  commons/void/capacity-artifacts.json    (when present) the authored tree of works
+
+  a hall HOLDS   each file it prints and each `class_name` those files declare; each file a linked shared-code
+                 page hands it; each file it says it carries
+  a hall USES    each file it says it carries, AS HELD BY THE HALL IT NAMES; and what its printed scripts
+                 preload / load / extend that it does not hold
+So a name is a name in a hall: `point_body.gd` as printed on floor 3 and as printed on floor 187 are two
+things, and a carry says which one. What is not read: a class used as a type or with `.new()`, and whether
+anybody understood anything.
 
 This script computes what it expects and writes it into the theorems; Lean then computes it again from the data.
 If the two disagree the Lean file does not check.
@@ -32,6 +43,9 @@ PAGE = re.compile(r'##\s+([\w\.]+\.(?:gd|gdshader))[\s\S]*?```[A-Za-z]*\n([\s\S]
 LOADS = re.compile(r'(?:preload|load)\(\s*"([^"]+)"\s*\)|^\s*extends\s+"([^"]+)"', re.M)
 EXTENDS = re.compile(r'^\s*extends\s+([A-Za-z_]\w*)\s*$', re.M)
 CLASS = re.compile(r'^\s*class_name\s+([A-Za-z_]\w*)', re.M)
+CARRY = re.compile(r'[Cc]arried\s+(?:unchanged\s+)?from\s+\[[^\]]*\]\((?:\.\./)+([A-Za-z0-9_]+)/tutorial\.md[^)]*\)'
+                   r'\s*:\s*((?:`[^`]+`(?:\s*,\s*|\s+and\s+)?)+)')
+STUDY = re.compile(r'doc/book/studies/[\w\-]+/')
 
 
 def read(path):
@@ -39,31 +53,37 @@ def read(path):
 
 
 def hall_record(name, pages):
+    """What one tutorial prints, is handed, says it carries, and loads from outside itself."""
     text = read('commons/maps/%s/tutorial.md' % name)
     files = {m.group(1).strip(): m.group(2) for m in TAG.finditer(text) if '.' in m.group(1) and '..' not in m.group(1)}
-    intro, uses = [], []
+    prints, classes, loads = [], {}, []
     for file_name, code in files.items():
         base = os.path.basename(file_name)
-        if base not in intro:
-            intro.append(base)
-        if not file_name.endswith('.gd'):
-            continue
-        for cls in CLASS.findall(code):
-            if cls not in intro:
-                intro.append(cls)
+        if base not in prints:
+            prints.append(base)
+        if file_name.endswith('.gd'):
+            classes[base] = CLASS.findall(code)
     for file_name, code in files.items():
         if not file_name.endswith('.gd'):
             continue
         for a, b in LOADS.findall(code):
             path = a or b
             sym = path if path.startswith(('res://', 'uid://', 'user://')) else os.path.basename(path)
-            if sym not in uses:
-                uses.append(sym)
+            if sym not in loads:
+                loads.append(sym)
         for cls in EXTENDS.findall(code):
-            if cls not in uses:
-                uses.append(cls)
-    handed = [u for u in uses if u not in intro and any(page in text and u in files_of for page, files_of in pages.items())]
-    return intro + handed, [u for u in uses if u not in intro and u not in handed], handed
+            if cls not in loads:
+                loads.append(cls)
+    carries = []
+    for m in CARRY.finditer(text):
+        for carried in re.findall(r'`([^`]+)`', m.group(2)):
+            pair = (os.path.basename(carried), m.group(1))
+            if pair not in carries and pair[0] not in prints:
+                carries.append(pair)
+    own = set(prints) | {c for cs in classes.values() for c in cs} | {n for n, _ in carries}
+    handed = [u for u in loads if u not in own and any(page in text and u in files_of for page, files_of in pages.items())]
+    return {'prints': prints, 'classes': classes, 'loads': loads, 'carries': carries, 'handed': handed,
+            'folders': sorted(set(STUDY.findall(text)))}
 
 
 def first_gap(held, walk):
@@ -76,6 +96,141 @@ def first_gap(held, walk):
     return None
 
 
+def write_checked(path, text):
+    """Write, then read back. On this machine a plain open(path, 'w') is sometimes refused (EINVAL) while
+    another process holds the file; then write in place and cut the old tail off, retrying the cut."""
+    import time
+    data = text.encode('utf-8')
+    try:
+        with open(path, 'wb') as handle:
+            handle.write(data)
+    except OSError:
+        with open(path, 'r+b') as handle:
+            handle.write(data)
+            for attempt in range(20):
+                try:
+                    handle.truncate(len(data))
+                    break
+                except OSError:
+                    time.sleep(0.5)
+    if path.read_bytes() != data:
+        raise SystemExit('%s was not written whole: another process holds it. Close what has it open and run again.' % path)
+
+
+def lean_list(values):
+    return '[' + ', '.join(str(v) for v in values) + ']'
+
+
+def wrapped(items, width=118, indent='  '):
+    """A long list literal over several lines."""
+    out, line = [], indent
+    for i, item in enumerate(items):
+        piece = item + (', ' if i < len(items) - 1 else '')
+        if len(line) + len(piece) > width and line.strip():
+            out.append(line.rstrip())
+            line = indent
+        line += piece
+    if line.strip():
+        out.append(line.rstrip())
+    return out
+
+
+def track_of(target, walk_of):
+    """The floors one hall needs, itself last: the halls its uses name, and theirs. Every name is held by one
+    hall only, so this is the shortest walk that closes, not merely one that cannot be shortened."""
+    keep, todo = {target}, [target]
+    while todo:
+        for u in walk_of[todo.pop()][2]:
+            src = int(u.rsplit('@', 1)[1]) if '@' in u and u.rsplit('@', 1)[1].isdigit() else None
+            if src is not None and src not in keep:
+                keep.add(src)
+                todo.append(src)
+    return sorted(keep)
+
+
+def concept_layer(floors, names):
+    """The introduction table and the tower's uses, counted today by the audit's OWN rule (its functions are
+    imported, not copied). None when the audit tool or the table is not in this checkout: both are untracked."""
+    table_path = ROOT / 'commons/data/ontological_introduction_table.json'
+    tool_path = ROOT / 'tools/build_runner_manifest.py'
+    if not table_path.is_file() or not tool_path.is_file():
+        return None
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import build_runner_manifest as audit
+    table = json.loads(read('commons/data/ontological_introduction_table.json'))
+    spine = json.loads(read('commons/void/layout.json')).get('spine', [])
+    catalog = json.loads(read('commons/void/catalog.json')).get('artifacts', {})
+    timeline = json.loads(read('commons/data/artifact_timeline.json'))
+    furniture = set(audit.GENERIC_FURNITURE)
+    for e in timeline.get('environment', []):
+        key = audit.base_token(e.get('key', ''))
+        if key and key not in ('qfep_formula_3d', 'lambda_slider'):
+            furniture.add(key)
+    chapter = {}
+    for ci, ch in enumerate(spine, start=1):
+        for fi in ch['floors']:
+            chapter.setdefault(int(fi), ci)
+    levels = [audit.CAP_BY_ID[audit.capability_for_floor(chapter.get(fi, len(spine) + 1), fi)]['tier'] for fi in range(len(floors))]
+    rules, waivers = table['introduction_rules'], table['declared_waivers']
+    uses, unseen = [], 0
+    for fi, floor in enumerate(floors):
+        seen = set()
+        for row in floor.get('artifacts', []):
+            token = audit.base_token(row.get('artifact', ''))
+            if not token or token in seen:
+                continue
+            seen.add(token)
+            if token in furniture:
+                continue
+            level, kind = audit.native_tier_for_artifact(token, catalog.get(token))
+            if level is None:
+                unseen += 1
+                continue
+            hit = audit.match_waiver(waivers, fi, token, 'structural') if level > levels[fi] else None
+            uses.append({'floor': fi, 'work': token, 'level': level, 'kind': kind, 'waiver': hit['id'] if hit else None})
+    drift = None
+    manifest_path = ROOT / 'commons/data/runner_capability_manifest.json'
+    if manifest_path.is_file():
+        manifest = json.loads(read('commons/data/runner_capability_manifest.json'))
+        then = {(mf['floor'], s['artifact']) for mf in manifest['floors'] for s in mf['anomalies']['structural_leaks']}
+        now = {(u['floor'], u['work']) for u in uses if u['level'] > levels[u['floor']]}
+        drift = (str(manifest.get('generated_at', ''))[:10], sorted(now - then), sorted(then - now))
+    return {'rules': rules, 'waivers': waivers, 'levels': levels, 'uses': uses, 'unseen': unseen, 'drift': drift}
+
+
+def works_layer(names):
+    """commons/void/capacity-artifacts.json: authored works with the hall each is inserted in, and the
+    develop / combine edges between them. An edge A -> B says B is developed from A, so B uses A."""
+    path = ROOT / 'commons/void/capacity-artifacts.json'
+    if not path.is_file():
+        return None
+    data = json.loads(read('commons/void/capacity-artifacts.json'))
+    floor_of = {}
+    for node in data['nodes']:
+        hall = (node.get('insertion') or {}).get('map')
+        if hall in names:
+            floor_of[node['id']] = names.index(hall)
+    leans = {}
+    for edge in data['edges']:
+        if edge['kind'] in ('develop', 'combine') and edge['target'] in floor_of:
+            leans.setdefault(edge['target'], [])
+            if edge['source'] not in leans[edge['target']]:
+                leans[edge['target']].append(edge['source'])
+    floors_used = sorted(set(floor_of.values()))
+    halls = []
+    for fi in floors_used:
+        intro = [n for n, f in floor_of.items() if f == fi]
+        uses = []
+        for n in intro:
+            for src in leans.get(n, []):
+                if src not in intro and src not in uses:
+                    uses.append(src)
+        halls.append((fi, intro, uses))
+    return {'halls': halls, 'floor_of': floor_of, 'nodes': len(data['nodes']), 'updated': data.get('updated', ''),
+            'edges': sum(1 for e in data['edges'] if e['kind'] in ('develop', 'combine')),
+            'sideways': sum(1 for e in data['edges'] if e['kind'] == 'associate')}
+
+
 def main():
     floors = json.loads(read('commons/void/rooms.json'))['floors']
     names = [f['map'] for f in floors]
@@ -83,18 +238,50 @@ def main():
     for page in sorted(os.listdir(ROOT / 'doc/book/course')):
         if page.endswith('shared-code.md'):
             pages[page] = {m.group(1) for m in PAGE.finditer(read('doc/book/course/' + page))}
-    halls = []
-    handed_count = 0
-    for floor, name in enumerate(names):
-        intro, uses, handed = hall_record(name, pages)
-        handed_count += len(handed)
+    records = [hall_record(name, pages) for name in names]
+    printed_anywhere = set()
+    for rec in records:
+        printed_anywhere.update(rec['prints'])
+        for cs in rec['classes'].values():
+            printed_anywhere.update(cs)
+
+    def classes_held(floor, file_name, depth=0):
+        rec = records[floor]
+        if file_name in rec['classes']:
+            return rec['classes'][file_name]
+        for carried, src in rec['carries']:
+            if carried == file_name and src in names and depth < 40:
+                return classes_held(names.index(src), file_name, depth + 1)
+        return []
+
+    # every hall as (floor, the names it holds, the names it uses from outside itself); a name is `file@floor`
+    halls, supplied, plain_uses = [], [], []
+    statements = handed_count = 0
+    for floor, rec in enumerate(records):
+        held_files = rec['prints'] + [n for n, _ in rec['carries']] + rec['handed']
+        held_classes = [c for cs in rec['classes'].values() for c in cs]
+        for carried, _ in rec['carries']:
+            held_classes += classes_held(floor, carried)
+        intro = []
+        for n in held_files + held_classes:
+            if '%s@%d' % (n, floor) not in intro:
+                intro.append('%s@%d' % (n, floor))
+        uses = []
+        for carried, src in rec['carries']:
+            statements += 1
+            sym = '%s@%d' % (carried, names.index(src)) if src in names else '%s@%s' % (carried, src)
+            uses.append(sym)
+            if any((ROOT / folder / carried).is_file() for folder in rec['folders']):
+                supplied.append((floor, sym))
+        handed_count += len(rec['handed'])
+        for u in rec['loads']:
+            if u in held_files or u in held_classes:
+                continue
+            if u not in uses:
+                uses.append(u)
+            if u not in plain_uses:
+                plain_uses.append(u)
         halls.append((floor, intro, uses))
-    introduced = set(s for _, intro, _ in halls for s in intro)
-    used = []
-    for _, _, uses in halls:
-        for u in uses:
-            if u not in used:
-                used.append(u)
 
     shared = {name: page for page, files_of in pages.items() for name in files_of}
     repo_classes = set()
@@ -108,10 +295,11 @@ def main():
                         continue
                     repo_classes.update(CLASS.findall(head))
 
-    # the givens: used somewhere, introduced by no hall
+    # the givens: loaded somewhere, printed by no hall. A name some hall prints, loaded elsewhere with no
+    # carry statement, is NOT given: it stays a gap, and the tower then does not close.
     givens = {}
-    for u in used:
-        if u in introduced:
+    for u in plain_uses:
+        if u in printed_anywhere:
             continue
         if u.startswith(('res://', 'uid://', 'user://')):
             kind = 'repository'
@@ -122,13 +310,26 @@ def main():
         else:
             kind = 'outside'
         givens[u] = kind
+    given_list = list(givens)
 
-    # a late introduction: used on a floor above the floor that first prints it
-    symbols = sorted(set(introduced) | set(used))
+    symbols = sorted({s for _, intro, uses in halls for s in intro + uses})
     ident = {s: i for i, s in enumerate(symbols)}
-    given_list = [s for s in used if s in givens]
+    supplied_set = set(supplied)
+    light = [(f, intro, [u for u in uses if (f, u) not in supplied_set]) for f, intro, uses in halls]
     tower_gap = first_gap(given_list, halls)
     bare_gap = first_gap([], halls)
+    homes = {}
+    for f, intro, _ in halls:
+        for s in intro:
+            homes.setdefault(s, []).append(f)
+    one_home = all(len(v) == 1 for v in homes.values())
+
+    def spell(sym):
+        """`point_body.gd@187` -> `point_body.gd` as held on floor 187 (Euclid_Parallel)"""
+        if '@' in sym and sym.rsplit('@', 1)[1].isdigit():
+            n, f = sym.rsplit('@', 1)
+            return '`%s` as held on floor %s (%s)' % (n, f, names[int(f)])
+        return '`%s`' % sym
 
     syllabus = read('doc/book/course/UNIVERSITY_SYLLABI.md')
     tracks = {}
@@ -144,35 +345,38 @@ def main():
                     order.append(names.index(m))
         tracks[key] = order
 
-    def lean_list(values):
-        return '[' + ', '.join(str(v) for v in values) + ']'
-
     def lean_opt(gap):
         return 'none' if gap is None else 'some (%d, %d)' % (gap[0], ident[gap[1]])
 
+    rests = []          # every statement, for the list of what each rests on
+    report = []         # lines printed after the file is written
     lines = []
     w = lines.append
     w('/-!')
     w('# Ada Research as a dependent knowledge tree')
     w('')
-    w('Written by `formal/build_knowledge_tree.py` from the hall tutorials as printed; do not edit by hand.')
+    w('Written by `formal/build_knowledge_tree.py` from the repository as it stands; do not edit by hand.')
     w('Check it: `lean formal/AdaKnowledgeTree.lean` (Lean 4 core only, no Mathlib).')
     w('')
     w('The principle (Palle, 2026-12-08): a thing is introduced and placed before it is used. A world that runs')
-    w('at all already uses things nothing in it introduced. Those are the GIVENS below. Lean is asked three things:')
-    w('does the tower close over its givens, does it close over nothing, and does each university track close')
-    w('when a student takes only that track.')
+    w('at all already uses things nothing in it introduced. Those are the GIVENS below.')
     w('')
-    w('A hall INTRODUCES the files its tutorial prints and the `class_name` they declare, and it is handed the')
-    w('files of a shared-code page its text links (%d uses are met that way). A hall USES the files' % handed_count)
-    w('its printed scripts preload, load or extend by path, and the classes they `extends`. Names only: a file')
-    w('printed again under the same name is the same thing here, and a class used as a type is not read.')
+    w('1. THE TOWER. A hall holds the files its tutorial prints, the `class_name` they declare, the files a linked')
+    w('   shared-code page hands it (%d), and the files it says it carries. It uses each carried file as held by' % handed_count)
+    w('   the hall its text names ("Carried unchanged from [Hall]: `file`", %d such statements), and whatever its' % statements)
+    w('   printed scripts preload, load or extend that it does not hold. A name is a name in a hall.')
+    w('2. THE TRACKS. The three university tracks, and for every hall the shortest walk that leads to it, each')
+    w('   twice: by hand (the student wrote every carried file) and with the study folders (a carried file may')
+    w('   be taken from a folder under `doc/book/studies/` when the hall\'s own text names one that holds it).')
+    w('3. THE CONCEPTS. The introduction table, its declared exceptions, and the works that stand early.')
+    w('4. THE AUTHORED TREE OF WORKS, checked against its own insertion floors.')
+    w('')
     w('%d halls, %d names, %d of them given.' % (len(halls), len(symbols), len(given_list)))
     w('-/')
     w('')
     w('namespace AdaTree')
     w('')
-    w('/-- One hall: its floor, the names it introduces, the names its printed code uses from outside itself. -/')
+    w('/-- One hall: its floor, the names it holds, the names it uses from outside itself. -/')
     w('structure Hall where')
     w('  floor  : Nat')
     w('  intro  : List Nat')
@@ -206,7 +410,8 @@ def main():
     w('    have none_missing := List.find?_eq_none.mp found f used')
     w('    simp [notOwn] at none_missing')
     w('')
-    w('/-! ## The names')
+    rests.append('a_first_use_forces_a_given')
+    w('/-! ## The givens')
     w('')
     for kind, title in (('engine', 'ENGINE: classes the first line of a script extends; no hall can print them'),
                         ('repository', 'REPOSITORY: reached in the project, printed in no tutorial'),
@@ -221,96 +426,482 @@ def main():
         w('')
     w('-/')
     w('')
-    w('/-- The givens: every name some hall uses and no hall introduces. -/')
+    w('/-- The givens: every name some hall loads and no hall prints. -/')
     w('def givens : List Nat := ' + lean_list(ident[s] for s in given_list))
     w('')
     for floor, intro, uses in halls:
         w('def f%03d : Hall := ⟨%d, %s, %s⟩  -- %s' % (floor, floor, lean_list(ident[s] for s in intro), lean_list(ident[s] for s in uses), names[floor]))
     w('')
     w('/-- The tower: all %d halls from the roof down. -/' % len(halls))
-    w('def tower : List Hall := [' + ', '.join('f%03d' % f for f, _, _ in halls) + ']')
+    w('def tower : List Hall := [')
+    lines.extend(wrapped(['f%03d' % f for f, _, _ in halls]))
+    w(']')
     w('')
     w('/-! ## The tower -/')
     w('')
     w('set_option maxRecDepth 100000 in')
     if tower_gap is None:
-        w('/-- Over its givens the tower closes: on every floor, everything used was introduced above it or is given. -/')
-        w('theorem tower_closes_over_its_givens : Closed givens tower := by decide')
+        w('/-- Over its givens the tower closes: every carry names a hall above it that holds the file, and no hall')
+        w('    loads a file another hall prints without saying where it comes from. -/')
+        w('theorem tower_closes_over_its_givens : Closed givens tower := by decide +kernel')
+        rests.append('tower_closes_over_its_givens')
     else:
-        w('/-- Over its givens the tower does NOT close: floor %d (%s) uses `%s` before any floor introduces it. -/' % (tower_gap[0], names[tower_gap[0]], tower_gap[1]))
-        w('theorem tower_first_late_introduction : firstGap givens tower = %s := by decide' % lean_opt(tower_gap))
+        w('/-- Over its givens the tower does NOT close: floor %d (%s) uses %s,' % (tower_gap[0], names[tower_gap[0]], spell(tower_gap[1])))
+        w('    and nothing above it holds that. -/')
+        w('theorem tower_first_unmet_use : firstGap givens tower = %s := by decide +kernel' % lean_opt(tower_gap))
+        rests.append('tower_first_unmet_use')
     w('')
     w('set_option maxRecDepth 100000 in')
-    w('/-- Over nothing the tower fails on floor %d (%s), at `%s`. The world was already running. -/' % (bare_gap[0], names[bare_gap[0]], bare_gap[1]))
-    w('theorem tower_does_not_close_over_nothing : firstGap [] tower = %s := by decide' % lean_opt(bare_gap))
+    w('/-- Over nothing the tower fails on floor %d (%s), at %s. The world was already running. -/' % (bare_gap[0], names[bare_gap[0]], spell(bare_gap[1])))
+    w('theorem tower_does_not_close_over_nothing : firstGap [] tower = %s := by decide +kernel' % lean_opt(bare_gap))
     w('')
-    w('/-! ## The tracks: a student who takes only these halls, in this order -/')
+    rests.append('tower_does_not_close_over_nothing')
+    w('def allDifferent : List Nat → Bool')
+    w('  | [] => true')
+    w('  | a :: rest => !rest.contains a && allDifferent rest')
+    w('')
+    if one_home:
+        w('set_option maxRecDepth 100000 in')
+        w('/-- Every name is held by one hall only. So when a walk needs a name there is one hall that can give it,')
+        w('    and a track that cannot be shortened by one hall is the shortest there is. -/')
+        w('theorem every_name_has_one_home :')
+        w('    allDifferent (tower.foldr (fun h acc => h.intro ++ acc) []) = true := by decide +kernel')
+        w('')
+        rests.append('every_name_has_one_home')
+    w('/-- ⟨floor, name⟩: a carried file of which the hall\'s own text names a copy in a study folder. -/')
+    w('def supplied : List (Nat × Nat) := [')
+    lines.extend(wrapped(['(%d, %d)' % (f, ident[s]) for f, s in supplied]))
+    w(']')
+    w('')
+    w('/-- The same hall for a student who takes the supplied copies: those uses fall away. -/')
+    w('def lighten (h : Hall) : Hall :=')
+    w('  ⟨h.floor, h.intro, h.uses.filter (fun u => !supplied.contains (h.floor, u))⟩')
+    w('')
+    w('def withFolders (walk : List Hall) : List Hall := walk.map lighten')
+    w('')
+
+    # ---------------------------------------------------------------- the university tracks
+    w('/-! ## The university tracks: a student who takes only these halls, in this order -/')
     w('')
     results = {}
     for key, order in tracks.items():
-        walk = [halls[i] for i in order]
-        gap = first_gap(given_list, walk)
-        results[key] = gap
-        w('def %s : List Hall := [' % (key[0].lower() + key[1:]) + ', '.join('f%03d' % i for i in order) + ']')
+        low = key[0].lower() + key[1:]
+        w('def %s : List Hall := [' % low + ', '.join('f%03d' % i for i in order) + ']')
         w('')
-        w('set_option maxRecDepth 100000 in')
-        if gap is None:
-            w('theorem %s_closes : Closed givens %s := by decide' % (key[0].lower() + key[1:], key[0].lower() + key[1:]))
-        else:
-            first_intro = next((f for f, intro, _ in halls if gap[1] in intro), None)
-            w('/-- %s does not close: floor %d (%s) uses `%s`, introduced on floor %s (%s), which the track skips. -/' % (
-                key, gap[0], names[gap[0]], gap[1], first_intro, names[first_intro] if first_intro is not None else '?'))
-            w('theorem %s_first_gap : firstGap givens %s = %s := by decide' % (key[0].lower() + key[1:], key[0].lower() + key[1:], lean_opt(gap)))
-            # the smallest repair: add, before the gap, the floors that first introduce what is missing, until it closes
-            repaired = list(order)
-            added = []
-            for _ in range(12):
-                g = first_gap(given_list, [halls[i] for i in repaired])
+        for mode, source, wrap, tail in (('by hand', halls, '%s', '_by_hand'), ('with the study folders', light, '(withFolders %s)', '_with_folders')):
+            gap = first_gap(given_list, [source[i] for i in order])
+            results[key + ' ' + mode] = gap
+            w('set_option maxRecDepth 100000 in')
+            if gap is None:
+                w('theorem %s_closes%s : Closed givens %s := by decide +kernel' % (low, tail, wrap % low))
+                rests.append('%s_closes%s' % (low, tail))
+            else:
+                src = int(gap[1].rsplit('@', 1)[1]) if '@' in gap[1] and gap[1].rsplit('@', 1)[1].isdigit() else None
+                w('/-- %s, %s, does not close: floor %d (%s) uses %s%s. -/' % (
+                    key, mode, gap[0], names[gap[0]], spell(gap[1]), ', which the track skips' if src is not None else ''))
+                w('theorem %s_first_gap%s : firstGap givens %s = %s := by decide +kernel' % (low, tail, wrap % low, lean_opt(gap)))
+                rests.append('%s_first_gap%s' % (low, tail))
+            w('')
+        if results[key + ' with the study folders'] is not None:
+            # the repair: before each gap, the hall the missing name is held by, until the track closes
+            repaired, added = list(order), []
+            for _ in range(40):
+                g = first_gap(given_list, [light[i] for i in repaired])
                 if g is None:
                     break
-                src = next((f for f, intro, _ in halls if g[1] in intro), None)
+                src = int(g[1].rsplit('@', 1)[1]) if '@' in g[1] and g[1].rsplit('@', 1)[1].isdigit() else None
                 if src is None or src in repaired:
                     break
                 repaired.insert(repaired.index(g[0]), src)
                 added.append(src)
-            if first_gap(given_list, [halls[i] for i in repaired]) is None and added:
-                w('')
-                w('/-- With floor%s %s taken before it, %s closes. -/' % ('s' if len(added) > 1 else '', ', '.join('%d (%s)' % (a, names[a]) for a in sorted(added)), key))
-                w('def %sRepaired : List Hall := [' % (key[0].lower() + key[1:]) + ', '.join('f%03d' % i for i in repaired) + ']')
+            if first_gap(given_list, [light[i] for i in repaired]) is None and added:
+                w('/-- With floor%s %s taken before, %s closes with the study folders. -/' % (
+                    's' if len(added) > 1 else '', ', '.join('%d (%s)' % (a, names[a]) for a in sorted(added)), key))
+                w('def %sRepaired : List Hall := [' % low + ', '.join('f%03d' % i for i in repaired) + ']')
                 w('')
                 w('set_option maxRecDepth 100000 in')
-                w('theorem %s_repaired_closes : Closed givens %sRepaired := by decide' % (key[0].lower() + key[1:], key[0].lower() + key[1:]))
+                w('theorem %s_repaired_closes_with_folders : Closed givens (withFolders %sRepaired) := by decide +kernel' % (low, low))
+                w('')
+                rests.append('%s_repaired_closes_with_folders' % low)
                 results[key + ' repaired with'] = sorted(added)
+
+    # ---------------------------------------------------------------- a track for every hall
+    all_tracks = {}
+    w('/-! ## A track for every hall')
+    w('')
+    w('For one hall: the halls to take first, itself last. Lean checks that each track closes and that no hall')
+    w('in it can be left out.%s' % (' Since every name has one home, that makes it the shortest.' if one_home else ''))
+    w('-/')
+    w('')
+    w('/-- The halls on these floors, in tower order. -/')
+    w('def walkOf (floors : List Nat) : List Hall := tower.filter (fun h => floors.contains h.floor)')
+    w('')
+    for mode, source, tag, wrap in (('by hand', halls, 'ByHand', 'walkOf %s'), ('with the study folders', light, 'WithFolders', 'withFolders (walkOf %s)')):
+        walk_of = {f: (f, intro, uses) for f, intro, uses in source}
+        found = {f: track_of(f, walk_of) for f in walk_of}
+        all_tracks[mode] = found
+        alone = [f for f, t in found.items() if t == [f]]
+        leaning = [(f, t) for f, t in found.items() if t != [f]]
+        longest = max(leaning, key=lambda ft: len(ft[1])) if leaning else None
+        w('/-- %s: halls that need no other hall first (%d). -/' % (mode.capitalize(), len(alone)))
+        w('def alone%s : List Nat := [' % tag)
+        lines.extend(wrapped([str(f) for f in alone]))
+        w(']')
         w('')
+        w('/-- %s: every other hall (%d), with the floors to take, itself last.%s -/' % (
+            mode.capitalize(), len(leaning), '' if not longest else ' The longest is floor %d (%s): %d halls.' % (longest[0], names[longest[0]], len(longest[1]))))
+        w('def tracks%s : List (Nat × List Nat) := [' % tag)
+        for i, (f, t) in enumerate(leaning):
+            w('  (%d, %s)%s  -- %s' % (f, lean_list(t), ',' if i < len(leaning) - 1 else '', names[f]))
+        w(']')
+        w('')
+        low = 'by_hand' if tag == 'ByHand' else 'with_folders'
+        w('set_option maxRecDepth 100000 in')
+        w('theorem alone_%s_stand_alone :' % low)
+        w('    alone%s.all (fun f => (firstGap givens (%s)).isNone) = true := by decide +kernel' % (tag, wrap % '[f]'))
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        w('theorem every_track_closes_%s :' % low)
+        w('    tracks%s.all (fun t => (firstGap givens (%s)).isNone) = true := by decide +kernel' % (tag, wrap % 't.2'))
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        w('/-- Take any one hall out of a track, other than the hall it leads to, and it no longer closes. -/')
+        w('theorem no_hall_can_be_left_out_%s :' % low)
+        w('    tracks%s.all (fun t => t.2.all (fun g =>' % tag)
+        w('      g == t.1 || (firstGap givens (%s)).isSome)) = true := by decide +kernel' % (wrap % '(t.2.erase g)'))
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        w('theorem every_hall_is_counted_%s :' % low)
+        w('    tower.all (fun h => alone%s.contains h.floor || tracks%s.any (fun t => t.1 == h.floor)) = true := by' % (tag, tag))
+        w('  decide +kernel')
+        w('')
+        rests += ['alone_%s_stand_alone' % low, 'every_track_closes_%s' % low, 'no_hall_can_be_left_out_%s' % low, 'every_hall_is_counted_%s' % low]
+        sizes = {}
+        for _, t in leaning:
+            sizes[len(t)] = sizes.get(len(t), 0) + 1
+        report.append('tracks %s: %d halls stand alone, %d lean on others; lengths %s' % (
+            mode, len(alone), len(leaning), ', '.join('%d halls x%d' % kv for kv in sorted(sizes.items()))))
+        if longest:
+            report.append('  longest: floor %d %s <- %s' % (longest[0], names[longest[0]], ', '.join('F%03d' % f for f in longest[1][:-1])))
+
+    # ---------------------------------------------------------------- concepts: the gate and its exceptions
+    layer = concept_layer(floors, names)
+    if layer is None:
+        report.append('concepts: skipped (commons/data/ontological_introduction_table.json or tools/build_runner_manifest.py is not here)')
+    else:
+        rules, waivers, levels, uses = layer['rules'], layer['waivers'], layer['levels'], layer['uses']
+        concept_id = {r['id']: i for i, r in enumerate(rules)}
+        works = sorted({u['work'] for u in uses} | {a for wv in waivers for a in wv.get('artifacts', []) if a != '*'})
+        work_id = {t: i for i, t in enumerate(works)}
+        forward = [u for u in uses if u['level'] > levels[u['floor']]]
+        excused = [u for u in forward if u['waiver']]
+        bare = [u for u in forward if not u['waiver']]
+        structural = [wv for wv in waivers if wv.get('match_kind') == 'structural']
+        spent = {wv['id']: sum(1 for u in excused if u['waiver'] == wv['id']) for wv in structural}
+        idle = [wv['id'] for wv in structural if spent[wv['id']] == 0]
+        level_of_concept = {r['id']: r['capability_tier'] for r in rules}
+        off_concept = [u for u in excused if level_of_concept[next(wv for wv in waivers if wv['id'] == u['waiver'])['concept_id']] != u['level']]
+        rise_end = next((i + 1 for i in range(len(levels) - 1) if levels[i] > levels[i + 1]), len(levels))
+        level_halls = []
+        seen_levels = set()
+        for fi in range(len(floors)):
+            intro = [] if levels[fi] in seen_levels else [levels[fi]]
+            seen_levels.add(levels[fi])
+            level_halls.append((fi, intro, sorted({u['level'] for u in uses if u['floor'] == fi})))
+        level_gap = first_gap([], level_halls)
+
+        w('/-! ## The concepts: the introduction table and its declared exceptions')
+        w('')
+        w('`commons/data/ontological_introduction_table.json` names %d concepts, each with the floor that introduces it,' % len(rules))
+        w('and %d declared exceptions ("waivers"), each with a concept, a span of floors, the works it names and a' % len(waivers))
+        w('reason. Its principle: a concept used above the floor that introduces it is stripped, moved, or declared.')
+        w('')
+        w('An exception is not a given. A given holds on every floor. An exception holds for named works on named')
+        w('floors and carries its reason, so it has to be checked against the floor file, not only against the table.')
+        w('')
+        w('The uses below are counted TODAY, from `commons/void/rooms.json`, by the rule the audit itself applies')
+        w('(`tools/build_runner_manifest.py`, imported by the generator): a work has the level of its catalog kind,')
+        w('a floor has the level of its chapter, and a work stands early when its level is above its floor\'s.')
+        w('That is a rule of levels (ten of them), coarser than the table\'s %d concepts. And it only sees a work' % len(rules))
+        w('whose kind has a level: %d placed works have one, %d have none and are not judged here at all.' % (len(uses), layer['unseen']))
+        w('-/')
+        w('')
+        w('/-- One introduction: the concept (its row in the table), its floor, its level, its chapter. -/')
+        w('structure Intro where')
+        w('  concept : Nat')
+        w('  floor   : Nat')
+        w('  level   : Nat')
+        w('  chapter : Nat')
+        w('')
+        w('def intros : List Intro := [')
+        for i, r in enumerate(rules):
+            w('  ⟨%d, %d, %d, %d⟩%s  -- %s, %s' % (i, r['introduced_floor'], r['capability_tier'], r['chapter_index'],
+                                                 ',' if i < len(rules) - 1 else '', r['id'], r['introduced_map']))
+        w(']')
+        w('')
+        w('/-- Further down the table is further down the tower, and never a lower level or an earlier chapter. -/')
+        w('def risesFrom (prev : Intro) : List Intro → Bool')
+        w('  | [] => true')
+        w('  | b :: rest =>')
+        w('    Nat.blt prev.floor b.floor && Nat.ble prev.level b.level && Nat.ble prev.chapter b.chapter && risesFrom b rest')
+        w('')
+        w('def rises : List Intro → Bool')
+        w('  | [] => true')
+        w('  | a :: rest => risesFrom a rest')
+        w('')
+        w('theorem the_gate_rises : rises intros = true := by decide +kernel')
+        w('')
+        w('/-- The level of each floor, from its chapter, roof first. -/')
+        w('def levels : List Nat := [')
+        lines.extend(wrapped([str(v) for v in levels]))
+        w(']')
+        w('')
+        w('def pick {α : Type} : List α → Nat → Option α')
+        w('  | [], _ => none')
+        w('  | a :: _, 0 => some a')
+        w('  | _ :: rest, n + 1 => pick rest n')
+        w('')
+        w('def levelOf (floor : Nat) : Nat := (pick levels floor).getD 0')
+        w('')
+        w('def neverFallsFrom (prev : Nat) : List Nat → Bool')
+        w('  | [] => true')
+        w('  | b :: rest => Nat.ble prev b && neverFallsFrom b rest')
+        w('')
+        w('def nowhereFalls : List Nat → Bool')
+        w('  | [] => true')
+        w('  | a :: rest => neverFallsFrom a rest')
+        w('')
+        if rise_end == len(levels):
+            w('theorem the_levels_never_fall : nowhereFalls levels = true := by decide +kernel')
+            rests.append('the_levels_never_fall')
+        else:
+            w('/-- From the roof to floor %d the level never falls. Floor %d (%s) is level %d and stands under' % (rise_end - 1, rise_end, names[rise_end], levels[rise_end]))
+            w('    floor %d (%s), level %d: the halls appended at the foot of the tower are out of order, and the' % (rise_end - 1, names[rise_end - 1], levels[rise_end - 1]))
+            w('    tower runs with that. -/')
+            w('theorem the_levels_rise_to_floor_%d : nowhereFalls (levels.take %d) = true := by decide +kernel' % (rise_end - 1, rise_end))
+            w('')
+            w('theorem the_appended_halls_fall_back :')
+            w('    levelOf %d = %d ∧ levelOf %d = %d ∧ nowhereFalls levels = false := by decide +kernel' % (rise_end - 1, levels[rise_end - 1], rise_end, levels[rise_end]))
+            rests += ['the_levels_rise_to_floor_%d' % (rise_end - 1), 'the_appended_halls_fall_back']
+        w('')
+        w('/-- A declared exception: the concept it excuses, the floors it holds on, the works it names. -/')
+        w('structure Waiver where')
+        w('  concept    : Nat')
+        w('  lo         : Nat')
+        w('  hi         : Nat')
+        w('  works      : List Nat')
+        w('  structural : Bool   -- the audit applies only these to placed works; the others are rules of colour and stillness')
+        w('')
+        w('/-- A placed work: its floor, the work, the level of its kind. -/')
+        w('structure Use where')
+        w('  floor : Nat')
+        w('  work  : Nat')
+        w('  level : Nat')
+        w('')
+        w('def introFloor (concept : Nat) : Nat := ((intros.find? (fun i => i.concept == concept)).map (·.floor)).getD 0')
+        w('')
+        w('/-- An exception is sound when it ends before its concept is introduced. -/')
+        w('def Waiver.sound (x : Waiver) : Bool := Nat.blt x.hi (introFloor x.concept)')
+        w('')
+        w('def Waiver.covers (x : Waiver) (u : Use) : Bool :=')
+        w('  x.structural && Nat.ble x.lo u.floor && Nat.ble u.floor x.hi && x.works.contains u.work')
+        w('')
+        w('/-! ### The law, before any data -/')
+        w('')
+        w('/-- A sound exception is only ever spent above the introduction: it cannot excuse a use that needed')
+        w('    no excuse. -/')
+        w('theorem a_sound_exception_is_spent_before_the_introduction (x : Waiver) (u : Use)')
+        w('    (sound : x.sound = true) (covers : x.covers u = true) : u.floor < introFloor x.concept := by')
+        w('  simp [Waiver.sound, Waiver.covers, Nat.blt_eq, Nat.ble_eq] at sound covers')
+        w('  omega')
+        w('')
+        w('def waivers : List Waiver := [')
+        for i, wv in enumerate(waivers):
+            lo, hi = wv['scope_floors']
+            w('  ⟨%d, %d, %d, %s, %s⟩%s  -- %s' % (concept_id[wv['concept_id']], lo, hi,
+                                                 lean_list(work_id[a] for a in wv.get('artifacts', []) if a != '*'),
+                                                 'true' if wv.get('match_kind') == 'structural' else 'false',
+                                                 ',' if i < len(waivers) - 1 else '', wv['id']))
+        w(']')
+        w('')
+        w('theorem every_exception_ends_before_its_concept_begins : waivers.all Waiver.sound = true := by decide +kernel')
+        w('')
+        w('/-- Every placed work whose kind has a level: ⟨floor, work, level⟩. -/')
+        w('def uses : List Use := [')
+        lines.extend(wrapped(['⟨%d, %d, %d⟩' % (u['floor'], work_id[u['work']], u['level']) for u in uses]))
+        w(']')
+        w('')
+        w('def early (u : Use) : Bool := Nat.blt (levelOf u.floor) u.level')
+        w('def excused (u : Use) : Bool := waivers.any (fun x => x.covers u)')
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        w('theorem works_that_stand_early : (uses.filter early).length = %d := by decide +kernel' % len(forward))
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        w('theorem early_and_excused : (uses.filter (fun u => early u && excused u)).length = %d := by decide +kernel' % len(excused))
+        w('')
+        w('/-! The %d early works no declared exception covers, by floor:' % len(bare))
+        w('')
+        for u in bare:
+            w('  floor %3d  %-36s %-34s kind %s, level %d on a level %d floor' % (
+                u['floor'], names[u['floor']], u['work'], u['kind'], u['level'], levels[u['floor']]))
+        w('-/')
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        w('/-- The declared exceptions do not cover the tower: these ⟨floor, work⟩ stand early and undeclared. -/')
+        w('theorem the_exceptions_do_not_cover_the_tower :')
+        w('    (uses.filter (fun u => early u && !excused u)).map (fun u => (u.floor, u.work)) = [')
+        lines.extend(wrapped(['(%d, %d)' % (u['floor'], work_id[u['work']]) for u in bare], indent='      '))
+        w('    ] := by decide +kernel')
+        w('')
+        rests += ['the_gate_rises', 'a_sound_exception_is_spent_before_the_introduction',
+                  'every_exception_ends_before_its_concept_begins', 'works_that_stand_early', 'early_and_excused',
+                  'the_exceptions_do_not_cover_the_tower']
+        if idle:
+            idle_index = [i for i, wv in enumerate(waivers) if wv['id'] in idle]
+            w('/-- Exceptions that excuse no work standing in the tower today: %s. -/' % ', '.join(idle))
+            w('theorem exceptions_spent_on_nothing :')
+            w('    %s.all (fun i => match pick waivers i with' % lean_list(idle_index))
+            w('      | some x => !(uses.any (fun u => early u && x.covers u))')
+            w('      | none => false) = true := by decide +kernel')
+            w('')
+            rests.append('exceptions_spent_on_nothing')
+        w('/-- The same walk as for the names, with levels in place of names: a floor introduces its level when it')
+        w('    is the first of that level, and uses the levels of the works on it. Over nothing it breaks on')
+        w('    floor %d (%s), which holds a work of level %d. Exceptions cannot mend a walk: they are not givens. -/' % (
+            level_gap[0], names[level_gap[0]], level_gap[1]))
+        w('def levelWalk : List Hall := [')
+        lines.extend(wrapped(['⟨%d, %s, %s⟩' % (f, lean_list(i), lean_list(u)) for f, i, u in level_halls]))
+        w(']')
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        w('theorem the_level_walk_first_breaks : firstGap [] levelWalk = some (%d, %d) := by decide +kernel' % level_gap)
+        w('')
+        rests.append('the_level_walk_first_breaks')
+        report.append('concepts: %d introductions, %d exceptions (%d structural); works with a level %d, without %d' % (
+            len(rules), len(waivers), len(structural), len(uses), layer['unseen']))
+        report.append('  early works %d: excused %d, undeclared %d; exceptions spent on nothing: %s' % (
+            len(forward), len(excused), len(bare), ', '.join(idle) or 'none'))
+        report.append('  excused by an exception of another level than the work: %d %s' % (
+            len(off_concept), [(u['floor'], u['work'], u['waiver']) for u in off_concept][:6]))
+        report.append('  levels rise to floor %d of %d; level walk first breaks on floor %d at level %d' % (
+            rise_end - 1, len(levels) - 1, level_gap[0], level_gap[1]))
+        by_kind = {}
+        for u in bare:
+            by_kind[u['kind']] = by_kind.get(u['kind'], 0) + 1
+        report.append('  undeclared by kind: %s' % ', '.join('%s %d' % kv for kv in sorted(by_kind.items(), key=lambda kv: -kv[1])))
+        if layer['drift']:
+            date, new, gone = layer['drift']
+            report.append('  against the manifest of %s: new %s, gone %s' % (date, new or 'none', gone or 'none'))
+
+    # ---------------------------------------------------------------- the authored works tree
+    tree = works_layer(names)
+    if tree is None:
+        report.append('works tree: skipped (commons/void/capacity-artifacts.json is not here)')
+    else:
+        t_halls, floor_of = tree['halls'], tree['floor_of']
+        t_names = sorted(set(floor_of) | {u for _, _, us in t_halls for u in us})
+        t_id = {n: i for i, n in enumerate(t_names)}
+        bare_gap_t = first_gap([], t_halls)
+        late, unplaced = [], []
+        held = set()
+        for fi, intro, us in t_halls:
+            held |= set(intro)
+            for u in us:
+                if u in held or u in late or u in unplaced:
+                    continue
+                (late if u in floor_of else unplaced).append(u)
+        t_givens = late + unplaced
+        w('/-! ## The authored tree of works')
+        w('')
+        w('`commons/void/capacity-artifacts.json` (updated %s): %d works, of which %d are inserted in a hall of' % (tree['updated'], tree['nodes'], len(floor_of)))
+        w('today\'s tower (%d halls, floors %d to %d), and %d develop / combine edges. Its own rule: an edge is an' % (
+            len(t_halls), t_halls[0][0], t_halls[-1][0], tree['edges']))
+        w('editorial choice, not proof of code inheritance. Here a hall introduces the works inserted in it and uses')
+        w('the works its own are developed from or combined out of; the %d associate edges run sideways and are' % tree['sideways'])
+        w('not read. The tree is checked against its own insertion floors, not against where works stand today.')
+        w('')
+        if late:
+            w('LATE: used on a floor above the one that inserts it')
+            for n in late:
+                user = next(f for f, intro, us in t_halls if n in us)
+                w('  %4d  %s   (inserted on floor %d, %s; used on floor %d, %s)' % (t_id[n], n, floor_of[n], names[floor_of[n]], user, names[user]))
+            w('')
+        if unplaced:
+            w('UNPLACED: a source of an edge that is inserted in no hall')
+            for n in unplaced:
+                user = next(f for f, intro, us in t_halls if n in us)
+                w('  %4d  %s   (first used on floor %d, %s)' % (t_id[n], n, user, names[user]))
+            w('')
+        w('-/')
+        w('')
+        w('def worksTree : List Hall := [')
+        for i, (fi, intro, us) in enumerate(t_halls):
+            w('  ⟨%d, %s,' % (fi, lean_list(t_id[n] for n in intro)))
+            w('     %s⟩%s  -- %s' % (lean_list(t_id[n] for n in us), ',' if i < len(t_halls) - 1 else '', names[fi]))
+        w(']')
+        w('')
+        w('def worksGivens : List Nat := %s' % lean_list(t_id[n] for n in t_givens))
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        if bare_gap_t is None:
+            w('theorem the_works_tree_closes_over_nothing : Closed [] worksTree := by decide +kernel')
+            rests.append('the_works_tree_closes_over_nothing')
+        else:
+            w('/-- Over nothing the works tree first breaks on floor %d (%s), at `%s`. -/' % (bare_gap_t[0], names[bare_gap_t[0]], bare_gap_t[1]))
+            w('theorem the_works_tree_first_breaks : firstGap [] worksTree = some (%d, %d) := by decide +kernel' % (bare_gap_t[0], t_id[bare_gap_t[1]]))
+            w('')
+            w('set_option maxRecDepth 100000 in')
+            w('/-- With the %d late and %d unplaced works given, it closes. -/' % (len(late), len(unplaced)))
+            w('theorem the_works_tree_closes_over_its_givens : Closed worksGivens worksTree := by decide +kernel')
+            rests += ['the_works_tree_first_breaks', 'the_works_tree_closes_over_its_givens']
+        w('')
+        report.append('works tree: %d halls, %d works inserted, %d develop/combine edges; late %s; unplaced %s' % (
+            len(t_halls), len(floor_of), tree['edges'], late or 'none', unplaced or 'none'))
+
     w('/-! ## What each statement rests on -/')
     w('')
-    w('#print axioms a_first_use_forces_a_given')
-    w('#print axioms tower_does_not_close_over_nothing')
-    w('#print axioms %s' % ('tower_closes_over_its_givens' if tower_gap is None else 'tower_first_late_introduction'))
-    for key, value in results.items():
-        if ' ' in key:
-            continue
-        low = key[0].lower() + key[1:]
-        w('#print axioms %s' % (low + '_closes' if value is None else low + '_first_gap'))
-        if key + ' repaired with' in results:
-            w('#print axioms %s_repaired_closes' % low)
+    for name in rests:
+        w('#print axioms %s' % name)
     w('')
     w('end AdaTree')
-    OUT.write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
+    write_checked(OUT, '\n'.join(lines) + '\n')
 
     kinds = {}
     for s in given_list:
         kinds.setdefault(givens[s], []).append(s)
-    print('halls', len(halls), '| names', len(symbols), '| introduced', len(introduced), '| given', len(given_list))
+    print('halls', len(halls), '| names', len(symbols), '| given', len(given_list), '| carry statements', statements,
+          '| with a supplied copy', len(supplied), '| handed by a shared page', handed_count)
     for kind, members in kinds.items():
         print('  given,', kind, len(members), members[:14])
     print('tower over its givens:', 'closes' if tower_gap is None else 'first gap floor %d %s uses %s' % (tower_gap[0], names[tower_gap[0]], tower_gap[1]))
     print('tower over nothing: first gap floor %d %s uses %s' % (bare_gap[0], names[bare_gap[0]], bare_gap[1]))
+    print('every name has one home:', one_home)
     for key, value in results.items():
         if isinstance(value, list):
             print(' ', key, [(a, names[a]) for a in value])
         else:
-            print(' ', key, 'closes' if value is None else 'first gap floor %d %s uses %s' % (value[0], names[value[0]], value[1]))
+            print(' ', key + ':', 'closes' if value is None else 'first gap floor %d %s uses %s' % (value[0], names[value[0]], value[1]))
+    for line in report:
+        print(line)
+    for arg in sys.argv[1:]:
+        if not arg.startswith('--track='):
+            continue
+        want = arg.split('=', 1)[1]
+        floor = int(want) if want.isdigit() else (names.index(want) if want in names else None)
+        if floor is None or not 0 <= floor < len(names):
+            print('no hall', want)
+            continue
+        for mode, source in (('by hand', halls), ('with the study folders', light)):
+            track = all_tracks[mode][floor]
+            print('track to floor %d %s, %s:%s' % (floor, names[floor], mode, ' no hall needed first' if track == [floor] else ''))
+            for f in track[:-1]:
+                gives = []
+                for later in track:
+                    carried = [u.rsplit('@', 1)[0] for u in source[later][2] if u.endswith('@%d' % f)]
+                    if carried:
+                        gives.append('%s to floor %d' % (', '.join(carried), later))
+                print('  floor %3d  %-36s gives %s' % (f, names[f], '; '.join(gives)))
 
 
 if __name__ == '__main__':
