@@ -76,6 +76,14 @@ extends Node3D
 ## the ink under in the probe's views (CI, square on and 55 degrees off); round 1 had neither - a 3 mm pull and the
 ## stickers' own order, which sorts by distance - and its lines lay over the stickers seen 55 degrees off.
 ##
+## A GLOBE (stickers.ts Board.globe: a board whose paper wraps a sphere of radius h / PI; the sticker_globe artifact) is
+## drawn by a layer whose host says `globe` = true and whose `surface` is that sphere: each record, stored on the paper
+## as on any board (at = [x, y, 0], n = +Z, up in the paper's plane), is carried onto the sphere by the contract's map
+## (drawn_as with the board: StickerData.globe_pose - its centre, out for n, north turned as the sticker is turned for
+## up) and then printed on the sphere like any sticker on a curve: its true size, the stack counted over the surface.
+## The same board under a sticker_board (a layer that does not say `globe`) is its flat paper, the sphere's map. A pen's
+## lines are not drawn on the sphere (they are on the flat paper only, as on the web).
+##
 ## The host sets `host` (and `surface`) before adding the layer; the layer redraws itself whenever the placements or
 ## designs change. It has no _process of its own: a floor's residency pauses and hides it with its floor at no cost.
 ## STAGED (a cardboard construction's walls, sticker_construction.gd sets `staged` before the layer enters the tree): the
@@ -180,6 +188,7 @@ static var stage_marks: Array = []         # [process frame, usec, kind] of each
 
 var host: Dictionary = {}
 var surface: Dictionary = {} # {shape: "sphere", r} or {shape: "cylinder", r, h}: the host's analytic body; {} = body()
+var globe := false           # the host stands a globe board as its sphere (set with `surface`): records go through the map
 var data: Node = null
 var drawn := 0               # stickers drawn (state on)
 var residue := 0             # peeled stickers drawn as residue
@@ -214,6 +223,14 @@ func depth() -> float:
 	if data == null or str(host.get("kind", "")) != "board" or not data.has_method("board_depth"):
 		return 0.0
 	return float(data.board_depth(str(host.get("id", ""))))
+
+## The globe board this layer wraps on its sphere, as the server reads it; {} for every other layer (one that does not
+## say `globe`, or whose board is not a globe: it is drawn as flat paper).
+func globe_spec() -> Dictionary:
+	if not globe or data == null or str(host.get("kind", "")) != "board":
+		return {}
+	var spec: Dictionary = data.board_spec(str(host.get("id", "")))
+	return spec if StickerData.is_globe(spec) else {}
 
 ## Whether a record (as drawn: drawn_as) HANGS in front of a board's paper rather than lying on it.
 static func hangs(s: Dictionary, h: Dictionary, board_depth: float) -> bool:
@@ -308,7 +325,7 @@ func _plan() -> void:
 		_stage.append(["stickers", null])
 	var faces_changed := false
 	var versions := {"front": [], "back": []}   # Arrays: a packed array held in a Dictionary is a value (an append lands on a copy)
-	if str(host.get("kind", "")) == "board" and data.has_method("strokes_on"):
+	if str(host.get("kind", "")) == "board" and data.has_method("strokes_on") and globe_spec().is_empty():
 		for s in data.strokes_on(str(host.get("id", ""))):
 			var face := str(s.get("face", "front"))
 			if face != "front" and not (face == "back" and sided):
@@ -390,7 +407,7 @@ static func _stage_roll() -> void:
 
 ## What this host's stickers are drawn from, as one string: when it is the one drawn, nothing is drawn again.
 func _stickers_sig() -> String:
-	return "%d|%s|%s|%s|%s" % [int(data.revisions.get("designs", -1)), JSON.stringify(body()), depth(), sided, JSON.stringify(data.stickers_on(host_key()))]
+	return "%d|%s|%s|%s|%s|%s" % [int(data.revisions.get("designs", -1)), JSON.stringify(body()), depth(), sided, JSON.stringify(data.stickers_on(host_key())), float(globe_spec().get("h", 0.0))]
 
 func _draw_stickers() -> void:
 	var surf := body()
@@ -400,11 +417,13 @@ func _draw_stickers() -> void:
 	if sig == _sig:
 		return
 	_sig = sig
-	var on_board := str(host.get("kind", "")) == "board"
+	var wrapped := globe_spec()
+	# a globe's stickers lie on its sphere: they stack over that surface, as on the bench's, not by a paper's heights
+	var on_board := str(host.get("kind", "")) == "board" and wrapped.is_empty()
 	var on: Array = []
 	var off: Array = []
 	for s0 in list:
-		var s := drawn_as(s0, host, deep, sided)
+		var s := drawn_as(s0, host, deep, sided, wrapped)
 		if str(s.get("state", "on")) == "on":
 			on.append(s)
 		else:
@@ -573,12 +592,18 @@ func _fill_laid(node_name: String, mat: Material, entries: Array) -> bool:
 ## holds no other. three.js does not do the first: its board host is the face plane only, so an older record on the
 ## back gets no decal there and its 3D view lists it as unseated, a translucent quad at its own pose. On a TWO-SIDED
 ## board (`sided`: a cardboard wall) a record whose normal points back is on the back face (n = -Z, at.z = -CARDBOARD).
-## Elsewhere the record itself.
-static func drawn_as(s: Dictionary, h: Dictionary, board_depth := 0.0, two_sided := false) -> Dictionary:
+## Elsewhere the record itself. With `wrapped` (a GLOBE board's record, from a layer that stands it as its sphere:
+## globe_spec) the settled record is then carried from the paper onto the sphere, in the sphere's frame.
+static func drawn_as(s: Dictionary, h: Dictionary, board_depth := 0.0, two_sided := false, wrapped: Dictionary = {}) -> Dictionary:
 	if str(h.get("kind", "")) != "board":
 		return s
 	var c := s.duplicate()
 	StickerData.settle(c, null, board_depth, two_sided)
+	if not wrapped.is_empty():
+		var on := StickerData.globe_pose(wrapped, c.get("at"), c.get("up"))
+		c["at"] = on.at
+		c["n"] = on.n
+		c["up"] = on.up
 	return c
 
 ## A flat sticker's quad in its host frame: basis columns right * w, up * h, n; origin at + n * lift.
@@ -1102,8 +1127,9 @@ func world_positions() -> Dictionary:
 	var out: Dictionary = {}
 	var surf := body()
 	var deep := depth()
+	var wrapped := globe_spec()
 	for s0 in data.stickers_on(host_key()):
-		var s := drawn_as(s0, host, deep, sided)
+		var s := drawn_as(s0, host, deep, sided, wrapped)
 		var id := str(s.get("id", ""))
 		if hangs(s, host, deep):
 			out[id] = global_transform * centre_of(s, {}, float(lifts.get(id, maxf(0.0, LIFT - float(StickerData.a3(s.get("at"))[2])))))
@@ -1119,7 +1145,7 @@ func world_positions() -> Dictionary:
 ## count] per stroke) and z (stroke_z of its face).
 func _draw_strokes() -> void:
 	var faces := {"front": [], "back": []}
-	if str(host.get("kind", "")) == "board" and data.has_method("strokes_on"):
+	if str(host.get("kind", "")) == "board" and data.has_method("strokes_on") and globe_spec().is_empty():
 		for s in data.strokes_on(str(host.get("id", ""))):
 			var face := str(s.get("face", "front"))
 			if faces.has(face) and (face == "front" or sided):

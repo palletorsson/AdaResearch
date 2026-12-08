@@ -416,6 +416,11 @@ func _touch_aim() -> Dictionary:
 	if not bool(found.ok) or str((found.get("host", {}) as Dictionary).get("kind", "")) != "board":
 		st.reason = "THE PEN WRITES ON A BOARD OR A CARDBOARD WALL"
 		return st
+	# a board standing as a globe's sphere (sticker_globe): a line is stored on the flat paper and no medium draws it on
+	# the sphere yet, so the pen does not write there (a hit on the sphere is not a point of the board's face)
+	if found.get("node") is Node and bool((found.node as Node).get_meta("sticker_globe", false)):
+		st.reason = "THE PEN DOES NOT WRITE ON THE GLOBE YET"
+		return st
 	var frame: Transform3D = found.frame
 	var at_l := frame.affine_inverse() * Vector3(hit.position)
 	var n_l := (frame.basis.transposed() * Vector3(hit.normal)).normalized()
@@ -453,6 +458,8 @@ func _touch_tip() -> Dictionary:
 		var found := StickerWorld.host_at(col)
 		if not bool(found.ok) or str((found.get("host", {}) as Dictionary).get("kind", "")) != "board":
 			continue
+		if found.get("node") is Node and bool((found.node as Node).get_meta("sticker_globe", false)):
+			continue   # a globe's sphere is not a face to write on (see _aim above)
 		var frame: Transform3D = found.frame
 		var tl := frame.affine_inverse() * t
 		var bid := str(found.host.get("id", ""))

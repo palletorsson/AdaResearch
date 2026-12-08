@@ -43,6 +43,30 @@
       "size": [3.2, 1.4, 0.8],
       "tags": ["annotation", "stickers", "primitives", "bench"]
     },
+    "sticker_globe": {
+      "lookup_name": "sticker_globe",
+      "name": "Sticker globe / the research, on a globe",
+      "scene": "res://commons/artifacts/sticker_globe/sticker_globe.tscn",
+      "category": "annotation",
+      "map_ready": true,
+      "include_in_map_data": true,
+      "default_params": {
+        "board": "globe"
+      },
+      "parameters": {
+        "board": "Which board of commons/data/stickers/boards.json (default globe). It must be a globe (globe: true): its paper, twice as wide as high, wraps a sphere of radius h / pi",
+        "clear": "How far the sphere's lowest point stands over the floor, metres (default 0.3)"
+      },
+      "description": "A board whose paper wraps a sphere (Palle 2026-12-07: a very large sphere to mind-map the whole research on): the same globe the encyclopedia's /stickers page stands in three.js, drawn from the same files. The 12 x 6 m paper is a sphere 3.82 m across, on a low ring. A sticker is stored on the paper exactly as on any board (at = [x, y, 0], n = +Z); the paper is the sphere's map (x longitude, y latitude) and only the drawing reads it (stickers.ts globePose, ported in sticker_data.gd), so the same board under a sticker_board is its flat map. The map places a thing's centre and its turn; the thing keeps its true size. The sphere is a StaticBody3D whose frame is the sphere's (north +Y, the paper's middle +Z), carrying meta sticker_host {kind: board, id}, sticker_surface {shape: sphere, r} and sticker_globe; its StickerLayer prints the stickers on the curve, its Threads run the short way over the sphere, and its Tape draws the pieces of the tape wall with the board's id (commons/data/tape_wall/walls.json, read only: strips in each roll's colour at their true size, their words in the game's own font; torn ends, the hand lettering, symbols, marks and prints are the web's). A hold of the sticker pad on bare paper takes hold of the sphere and it turns under the aim, so every part can be brought down to the eyes; how it is turned is a view, not a record. The sticker pen does not write on it. Origin on the floor under the sphere's centre.",
+      "footprint": [3.82, 4.12, 3.82],
+      "size": [3.82, 4.12, 3.82],
+      "interactions": [
+        "Sticker pad (inventory, worn): tap the sphere to stick the selected sticker there (stored on the paper, the sphere's map)",
+        "Hold on a sticker to peel it; drag from a sticker to another to tie them with a thread over the sphere",
+        "Hold on bare paper: the globe is held there and turns under the aim until the trigger is let go"
+      ],
+      "tags": ["annotation", "stickers", "globe", "sphere", "mind map", "threads", "tape"]
+    },
     "sticker_pad": {
       "lookup_name": "sticker_pad",
       "name": "Sticker pad (worn inventory tool)",

@@ -24,6 +24,12 @@ extends Node3D
 ##           ANOTHER sticker of that board: TIE the two with a thread (a `tie` op, its word TIE_WORD - a question the
 ##           web answers with a word op). While dragging, a line runs from the first sticker's pin to the aim. Let go
 ##           anywhere else and nothing is tied (within the hold's time it is a tap, as before)
+##   globe   a GLOBE (the sticker_globe artifact: a board whose paper wraps a sphere, its body carrying meta
+##           sticker_globe) takes a sticker anywhere on its sphere: the op carries the pose on the PAPER (the sphere's
+##           map, StickerData.globe_chart: at = [x, y, 0], n = +Z, up from the paper's north), as the truth holds every
+##           board sticker, and the ghost shows it on the sphere (globe_pose). A HOLD on bare paper of a globe takes
+##           hold of the sphere there: while the trigger is down the point under the aim follows the aim, so the globe
+##           turns in its ring like a ball in the hand, and letting go leaves it so (a view, not a record)
 ##   tap at nothing: the next design of the sheet
 ##   turn    VR: the right wrist's twist (twice the roll, 15 degree steps, as the prism turns a prefab); desktop: Q / E
 ##           (Shift: a quarter turn), counted from the CONTRACT's zero - stickers.ts's one meaning of a turn (refUp:
@@ -88,6 +94,7 @@ var _press_t := 0.0
 var _press_aim: Dictionary = {}
 var _press_dir := Vector3.ZERO      # the aim's direction when the trigger went down
 var _dragging := false              # the press began on a board's sticker and the aim has turned away: a tie in the making
+var _turning: Node = null           # the globe held by a hold on its bare paper (it turns under the aim until the release)
 var _consumed := false
 var _model: Node3D = null
 var _ghost: MeshInstance3D = null
@@ -164,6 +171,10 @@ func release_worn() -> void:
 	if not _pressed:
 		return
 	_pressed = false
+	if _turning != null:
+		if is_instance_valid(_turning):
+			_turning.call("turn_release")
+		_turning = null
 	if _consumed:
 		return
 	_consumed = true
@@ -221,6 +232,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if worn_on is XRController3D:
 		turn = _wrist_yaw(worn_on)
+	if _pressed and _turning != null and is_instance_valid(_turning):
+		_turning.call("turn_to", worn_on.global_position, -worn_on.global_basis.z.normalized())
 	aim = _aim_state()
 	_draw(aim)
 	if _pressed:
@@ -246,7 +259,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## What the aim meets: {origin, dir, end, hit, ok, reason, host, frame, surface, pose, at, n, up, size, size_w, design,
 ## target}. `pose` is the sticker's {at, n, up} in the host's frame exactly as the op will carry it and the truth will
-## hold it (StickerData.server_pose: rounded, settled, a non-free design snapped); at / n / up are the same as vectors,
+## hold it (StickerData.server_pose: rounded, settled, a non-free design snapped); `shown` is that pose where it is
+## DRAWN in the host's frame (the same but on a globe, where the pose is the paper's and `shown` the sphere's); at / n /
+## up are `shown` as vectors, `globe` the globe board's record when the host stands as its sphere ({} otherwise),
 ## size is in the host's units; `surface` is the host body's analytic shape when the layer knows it (the bench's
 ## sphere and cylinder, the box of a board's or a bench primitive's collider: sticker_layer.gd surface_of); `target`
 ## is the sticker on that host under the aim (the top one), {} when none.
@@ -277,20 +292,23 @@ func _aim_state() -> Dictionary:
 	# the surface's normal in the host frame: a normal goes by the basis's transpose (right for a scaled frame too)
 	var n_l := (frame.basis.transposed() * nw).normalized()
 	var host: Dictionary = found.host
+	var node: Variant = found.get("node")
+	var wrapped := _globe_of(node, host)
 	# a paper board has no back to stick on (stickers.ts settle: n = +Z): the Face body's box answers from behind too.
 	# A cardboard wall (two-sided) takes a sticker on its back as on its front (settle: n = -Z, at.z = -CARDBOARD); its
 	# cut edges take none on either board
 	var sided: bool = str(host.get("kind", "")) == "board" and data.has_method("board_sided") and bool(data.board_sided(str(host.get("id", ""))))
-	if str(host.get("kind", "")) == "board" and n_l.z < 0.99 and not (sided and n_l.z <= -0.99):
+	if str(host.get("kind", "")) == "board" and wrapped.is_empty() and n_l.z < 0.99 and not (sided and n_l.z <= -0.99):
 		st.reason = "THE BACK OF THE BOARD" if n_l.z < 0.0 and not sided else "THE EDGE OF THE BOARD"
 		return st
 	st.host = host
 	st.sided = sided
 	st.frame = frame
-	var node: Variant = found.get("node")
+	st.node = node
+	st.globe = wrapped
 	st.surface = StickerLayer.surface_of(node, host)
 	var inv := frame.affine_inverse()
-	st.target = _sticker_under(host, at_l, st.surface, n_l, [inv * origin, inv.basis * dir])
+	st.target = _sticker_under(host, at_l, st.surface, n_l, [inv * origin, inv.basis * dir], wrapped)
 	var d: Dictionary = data.design(str(st.design))
 	if d.is_empty():
 		st.reason = "NO STICKER ON THIS SHEET"
@@ -300,10 +318,21 @@ func _aim_state() -> Dictionary:
 	# than 45 degrees) against the normal the truth will hold - three.js's newPose, so a first stick reads the same
 	# turn in every medium; then the pose the server will store (on a board n = +Z and at.z = 0, a non-free design
 	# snapped to the quarter turns of the host frame: stickers.ts turnOf / allowedUp)
-	var n_kept: Array = StickerData.server_pose(host, at_l, n_l, StickerData.ref_up(n_l), null, 0.0, sided).n
-	var up_l: Array = StickerData.up_at_turn(n_kept, StickerData.allowed_turn(d, turn))
-	var pose: Dictionary = StickerData.server_pose(host, at_l, n_l, up_l, d, 0.0, sided)
-	var b := StickerData.basis(StickerData.v3(pose.n), StickerData.v3(pose.up))
+	var pose: Dictionary
+	var shown: Dictionary
+	if not wrapped.is_empty():
+		# a globe: the op carries the point of the PAPER under the hit (the sphere's map), facing out of the paper, its
+		# turn counted from the paper's north; the ghost shows that pose carried back onto the sphere
+		var chart: Array = StickerData.globe_chart(wrapped, at_l)
+		var paper_n: Array = [0.0, 0.0, 1.0]
+		pose = StickerData.server_pose(host, [chart[0], chart[1], 0.0], paper_n, StickerData.up_at_turn(paper_n, StickerData.allowed_turn(d, turn)), d, 0.0, false)
+		shown = StickerData.globe_pose(wrapped, pose.at, pose.up)
+	else:
+		var n_kept: Array = StickerData.server_pose(host, at_l, n_l, StickerData.ref_up(n_l), null, 0.0, sided).n
+		var up_l: Array = StickerData.up_at_turn(n_kept, StickerData.allowed_turn(d, turn))
+		pose = StickerData.server_pose(host, at_l, n_l, up_l, d, 0.0, sided)
+		shown = pose
+	var b := StickerData.basis(StickerData.v3(shown.n), StickerData.v3(shown.up))
 	# a host frame may be scaled (a scaled work): sizes are in its units, as paper on it would be
 	var along_right: Vector3 = frame.basis * Vector3(b.right)
 	var along_up: Vector3 = frame.basis * Vector3(b.up)
@@ -311,7 +340,8 @@ func _aim_state() -> Dictionary:
 	st.size_w = _size_for(d)
 	st.size = st.size_w / maxf(scale_here, 1e-6)
 	st.pose = pose
-	st.at = StickerData.v3(pose.at)
+	st.shown = shown
+	st.at = StickerData.v3(shown.at)
 	st.n = b.n
 	st.up = b.up
 	st.ok = true
@@ -350,7 +380,7 @@ func _size_for(d: Dictionary) -> float:
 ## found along the aim's RAY (`ray`: [origin, direction] in the host frame), the first one the ray meets, and it comes
 ## before any sticker on the paper behind it. (Read at the paper's point as if it lay there, a hold peeled whichever
 ## sticker's footprint the paper point fell in: from the side, a sticker other than the one aimed at.)
-func _sticker_under(host: Dictionary, at_l: Vector3, surface: Dictionary = {}, n_l := Vector3.ZERO, ray: Array = []) -> Dictionary:
+func _sticker_under(host: Dictionary, at_l: Vector3, surface: Dictionary = {}, n_l := Vector3.ZERO, ray: Array = [], wrapped: Dictionary = {}) -> Dictionary:
 	var best := {}
 	var best_z := -INF
 	var deep := 0.0
@@ -362,7 +392,7 @@ func _sticker_under(host: Dictionary, at_l: Vector3, surface: Dictionary = {}, n
 	var hung_t := INF
 	for s0 in data.stickers_on(StickerData.host_key(host)):
 		# where it is drawn: a board sticker on the face, at its depth, or on a cardboard wall's back (n = -Z)
-		var s := StickerLayer.drawn_as(s0, host, deep, sided)
+		var s := StickerLayer.drawn_as(s0, host, deep, sided, wrapped)
 		if str(s.get("state", "on")) != "on":
 			continue
 		# on a wall a sticker is under the aim only on the face the aim hit: one on the other face lies 5 mm away
@@ -430,6 +460,13 @@ func _tap(st: Dictionary) -> void:
 
 func _hold(st: Dictionary) -> void:
 	if (st.get("target", {}) as Dictionary).is_empty():
+		# bare paper of a globe: take hold of the sphere there; it turns under the aim until the trigger is let go
+		var ball := _turner_of(st.get("node"))
+		if ball != null and not (st.get("globe", {}) as Dictionary).is_empty() and not (st.get("hit", {}) as Dictionary).is_empty():
+			_turning = ball
+			ball.call("turn_grab", Vector3(st.hit.position))
+			_pulse(0.06, 0.2)
+			return
 		_refuse("HOLD PEELS A STICKER: NONE UNDER THE AIM")
 		return
 	_peel(str(st.target.id))
@@ -466,7 +503,27 @@ func _pulse(amplitude: float, seconds: float) -> void:
 	if worn_on != null and worn_on.has_method("trigger_haptic_pulse"):
 		worn_on.trigger_haptic_pulse("haptic", 0.0, amplitude, seconds, 0.0)
 
+## The globe board a hit node stands as its sphere: the board's record when the node says so (meta sticker_globe, set
+## by the sticker_globe artifact) and the board is a globe; {} for every other host.
+func _globe_of(node: Variant, host: Dictionary) -> Dictionary:
+	if not node is Node or str(host.get("kind", "")) != "board" or not bool((node as Node).get_meta("sticker_globe", false)):
+		return {}
+	var spec: Dictionary = data.board_spec(str(host.get("id", "")))
+	return spec if StickerData.is_globe(spec) else {}
+
+## The node that turns a globe (the artifact: turn_grab / turn_to / turn_release), from its body; null when none does.
+func _turner_of(node: Variant) -> Node:
+	var n: Node = node if node is Node else null
+	while n != null:
+		if n.has_method("turn_grab") and n.has_method("turn_to") and n.has_method("turn_release"):
+			return n
+		n = n.get_parent()
+	return null
+
 func _cancel() -> void:
+	if _turning != null and is_instance_valid(_turning):
+		_turning.call("turn_release")
+	_turning = null
 	_pressed = false
 	_consumed = false
 	_dragging = false
@@ -505,7 +562,7 @@ func _draw(st: Dictionary) -> void:
 		var lift: float = GHOST_LIFT / maxf(float(st.size_w) / maxf(float(st.size), 1e-6), 1e-6)
 		pose = frame * Transform3D(Basis(b.right * e.x, b.up * e.y, b.n), Vector3(st.at) + b.n * lift)
 		ghost_at = pose
-		var rec := {"at": st.pose.at, "n": st.pose.n, "up": st.pose.up, "size": float(st.size)}
+		var rec := {"at": st.shown.at, "n": st.shown.n, "up": st.shown.up, "size": float(st.size)}
 		# on a body the layer knows (the sphere, the cylinder, a box, the board) the ghost is printed on it as the
 		# sticker will be - laid on a curve, cut at a face's edge (8 x 8 cells are enough at the ghost's 8 mm) - in the
 		# host frame; elsewhere it is the quad
@@ -528,7 +585,7 @@ func _draw(st: Dictionary) -> void:
 			ghost_mesh = _ghost_arc
 			ghost_at = frame
 		_ghost_mat.albedo_color = TINT_OK
-		_label.text = title + ("\nTAP: STICK  /  HOLD: PEEL" if not (st.target as Dictionary).is_empty() else "\nTAP: STICK")
+		_label.text = title + ("\nTAP: STICK  /  HOLD: PEEL" if not (st.target as Dictionary).is_empty() else ("\nTAP: STICK  /  HOLD: TURN THE GLOBE" if not (st.get("globe", {}) as Dictionary).is_empty() else "\nTAP: STICK"))
 		_label.modulate = Color("1d1d1f")
 		_line_mat.albedo_color = Color(LINE_OK, .55)
 	else:
@@ -571,6 +628,12 @@ func _draw(st: Dictionary) -> void:
 	var to: Vector3 = st.end
 	if worn_on is Camera3D:   # from the eye a line is a dot: start it a little ahead
 		from += Vector3(st.dir) * minf(.25, from.distance_to(to) * .5)
+	if _pressed and _turning != null:
+		# the globe held: no ghost; the line runs to the paper and the words say what letting go does
+		_ghost.hide()
+		_label.text = "TURNING THE GLOBE\nLET GO: IT STAYS"
+		_label.modulate = Color("1d1d1f")
+		_line_mat.albedo_color = Color(LINE_OK, 0.8)
 	if _pressed and _dragging:
 		# a drag: no ghost; the line runs from the pin of the sticker it began on to the aim, and says what letting go does
 		var a: Dictionary = _press_aim.get("target", {})

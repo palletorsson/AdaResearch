@@ -1444,9 +1444,12 @@ static func clean_depth(raw: Dictionary) -> float:
 static func two_sided(b: Variant) -> bool:
 	return b is Dictionary and (b as Dictionary).get("stock") is String and b.stock == "cardboard"
 
-## stickers.ts cleanBoard: {id, title, w, h, paper, note?, stock?, depth?, hang?} or {} when the record has no valid id
-## or no w and h. A board of stock cardboard (the only stock) is a wall: flat, no depth, no hang. A board hangs only with
-## a depth (hang === true and depth > 0).
+## stickers.ts cleanBoard: {id, title, w, h, paper, note?, stock?, globe?, depth?, hang?} or {} when the record has no
+## valid id or no w and h. A board of stock cardboard (the only stock) is a wall: flat, no depth, no hang. A GLOBE
+## (globe === true, Palle 2026-12-07) is a board whose paper wraps a sphere of radius h / PI: flat too, and twice as
+## wide as high whatever was sent. Its stickers are stored as on any board; only what draws the sphere reads the map
+## (globe_pose below; the sticker_globe artifact stands the sphere, a sticker_board draws the same board as its flat
+## paper). A board hangs only with a depth (hang === true and depth > 0).
 static func clean_board(raw: Variant) -> Dictionary:
 	if not raw is Dictionary:
 		return {}
@@ -1468,12 +1471,124 @@ static func clean_board(raw: Variant) -> Dictionary:
 	if o.get("stock") is String and o.stock == "cardboard":
 		b["stock"] = "cardboard"
 		return b
+	if o.get("globe") is bool and bool(o.globe):
+		b["globe"] = true
+		b["w"] = r4(2.0 * float(b.h))
+		return b
 	var depth := float(num(o.get("depth"), 0.0, MAX_DEPTH, 0.0))
 	if depth > 0.0:
 		b["depth"] = r4(depth)
 	if o.get("hang") is bool and bool(o.hang) and depth > 0.0:
 		b["hang"] = true
 	return b
+
+# ==== a globe's map: the paper to the sphere and back (stickers.ts isGlobe ... globeArc), in doubles ====
+# The sphere's frame: its centre at the origin, +Y through the north pole, the paper's middle (x = 0, y = 0) at +Z, east
+# there along +X - a board's own frame, bent round. x across the paper is longitude (the whole width once round), y is
+# latitude (the top edge the north pole). What the map places is a thing's centre and which way is up; the thing keeps
+# its true size on the sphere.
+
+static func is_globe(b: Variant) -> bool:
+	return b is Dictionary and (b as Dictionary).get("globe") is bool and bool(b.globe)
+
+static func globe_radius(b: Dictionary) -> float:
+	return float(b.get("h", 1.0)) / PI
+
+## The axes at the point [x, y] of a globe's paper, in the sphere's frame: {east (the paper's +x), north (its +y), out
+## (its +z)}, each [x, y, z].
+static func globe_axes(b: Dictionary, x: float, y: float) -> Dictionary:
+	var r := globe_radius(b)
+	var lon := x / r
+	var lat := js_clamp(y / r, -PI / 2.0, PI / 2.0)
+	var cl := cos(lat)
+	var sl := sin(lat)
+	var co := cos(lon)
+	var so := sin(lon)
+	return {"east": [co, 0.0, -so], "north": [-sl * so, cl, -sl * co], "out": [cl * so, sl, cl * co]}
+
+## Where the point [x, y] of the paper is on the sphere, `lift` metres off its surface.
+static func globe_point(b: Dictionary, x: float, y: float, lift := 0.0) -> Array:
+	var o: Array = globe_axes(b, x, y).out
+	var r := globe_radius(b) + lift
+	return [o[0] * r, o[1] * r, o[2] * r]
+
+## A pose on the paper as it stands on the sphere: {at, n, up}, its centre, the way it faces (out) and its up (the
+## paper's up carried onto the sphere: north, turned as the sticker is turned). at.z, a height off the paper, is kept.
+static func globe_pose(b: Dictionary, at: Variant, up: Variant) -> Dictionary:
+	var p := a3(at)
+	var u := a3(up)
+	var a := globe_axes(b, p[0], p[1])
+	var r: float = globe_radius(b) + float(p[2])
+	var e: Array = a.east
+	var n: Array = a.north
+	var o: Array = a.out
+	return {"at": [o[0] * r, o[1] * r, o[2] * r], "n": o,
+		"up": norm3([e[0] * u[0] + n[0] * u[1], e[1] * u[0] + n[1] * u[1], e[2] * u[0] + n[2] * u[1]])}
+
+## A point in the sphere's frame (on it, above it or inside it: only its direction is read) as a point [x, y] of the
+## paper, rounded to 4 places. The seam is the paper's two side edges, behind the sphere (-Z).
+static func globe_chart(b: Dictionary, p: Variant) -> Array:
+	var r := globe_radius(b)
+	var o := norm3(a3(p))
+	return [r4(atan2(float(o[0]), float(o[2])) * r), r4(asin(js_clamp(float(o[1]), -1.0, 1.0)) * r)]
+
+## The shortest way over the sphere between two points [x, y] of the paper, `lift` off the surface: steps + 1 points in
+## the sphere's frame, the first over p and the last over q. Two points opposite each other have no shortest way; the
+## one drawn then goes over the north pole.
+static func globe_arc(b: Dictionary, p: Array, q: Array, lift := 0.0, steps := 24) -> Array:
+	var a: Array = globe_axes(b, float(p[0]), float(p[1])).out
+	var c: Array = globe_axes(b, float(q[0]), float(q[1])).out
+	var r := globe_radius(b) + lift
+	var d := js_clamp(dot3(a, c), -1.0, 1.0)
+	var angle := acos(d)
+	var n := maxi(1, steps)
+	var t: Array = [c[0] - a[0] * d, c[1] - a[1] * d, c[2] - a[2] * d]
+	if hypot3(t[0], t[1], t[2]) < 1e-6:
+		t = [-a[0] * a[1], 1.0 - a[1] * a[1], -a[2] * a[1]] if absf(a[1]) < 0.999 else [1.0, 0.0, 0.0]
+	t = norm3(t)
+	var out: Array = []
+	for i in n + 1:
+		var u := angle * float(i) / float(n)
+		var cu := cos(u)
+		var su := sin(u)
+		out.append([(a[0] * cu + t[0] * su) * r, (a[1] * cu + t[1] * su) * r, (a[2] * cu + t[2] * su) * r])
+	return out
+
+# ---- tape on a globe (ada_encyclopedia/src/lib/globe-tape.ts): a tape wall with the globe's id is the same paper ----
+# A wall is x right and y DOWN from its top-left corner; the paper is x right and y UP from its middle. A piece's centre
+# and turn are placed by the map; from there the tape runs along a great circle and its width stands at right angles
+# to that circle everywhere, so a strip is as wide at its ends as at its middle.
+
+## A point [x, y] of a tape wall (w, h) as a point of the globe's paper.
+static func wall_to_chart(wall: Dictionary, q: Array) -> Array:
+	return [float(q[0]) - float(wall.get("w", 0.0)) / 2.0, float(wall.get("h", 0.0)) / 2.0 - float(q[1])]
+
+## A piece's frame on the sphere, three unit vectors at right angles: {c (out of the sphere at its centre), t (along the
+## tape, the piece's +x), s (across it, the piece's +y: down the wall when the piece is not turned)}.
+static func tape_frame(b: Dictionary, wall: Dictionary, at: Array, turn: float) -> Dictionary:
+	var ch := wall_to_chart(wall, at)
+	var a := globe_axes(b, ch[0], ch[1])
+	var r := turn * PI / 180.0
+	var co := cos(r)
+	var si := sin(r)
+	var e: Array = a.east
+	var n: Array = a.north
+	return {"c": a.out, "t": [e[0] * co - n[0] * si, e[1] * co - n[1] * si, e[2] * co - n[2] * si],
+		"s": [-e[0] * si - n[0] * co, -e[1] * si - n[1] * co, -e[2] * si - n[2] * co]}
+
+## The point of a piece u metres along it and v across it (its own frame, from its centre), on the sphere and `lift` off
+## it: u along the great circle through the centre, then v at right angles to that circle.
+static func tape_point(b: Dictionary, f: Dictionary, u: float, v: float, lift := 0.0) -> Array:
+	var r := globe_radius(b)
+	var ca := cos(u / r)
+	var sa := sin(u / r)
+	var cb := cos(v / r)
+	var sb := sin(v / r)
+	var c: Array = f.c
+	var t: Array = f.t
+	var s: Array = f.s
+	var k := r + lift
+	return [((c[0] * ca + t[0] * sa) * cb + s[0] * sb) * k, ((c[1] * ca + t[1] * sa) * cb + s[1] * sb) * k, ((c[2] * ca + t[2] * sa) * cb + s[2] * sb) * k]
 
 # ==== threads drawn alike in every medium (stickers.ts pinOf, threadCurve, cordOf, drawnThreads), in doubles ====
 
