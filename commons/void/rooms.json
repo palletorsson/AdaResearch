@@ -51757,9 +51757,11 @@
             -5.2
           ],
           "facing": 0,
-          "height": 0,
+          "height": 1.01,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f2_color_space_navigator_18_31",
@@ -51908,6 +51910,25 @@
             "wind": 4,
             "editor_label": "Cyan + magenta / overlapping screens",
             "tower_services": false
+          }
+        },
+        {
+          "id": "stage-plinth-subpixel",
+          "artifact": "station_plinth",
+          "station": "NW",
+          "position": [
+            -12.4,
+            -5.2
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "presentation": "museum",
+            "base_meters": 0.5,
+            "top_height": 0.9,
+            "top_style": "flat",
+            "editor_label": "Subpixel display / plinth"
           }
         }
       ],
@@ -53822,7 +53843,7 @@
             -8.3
           ],
           "facing": 180,
-          "height": 0,
+          "height": 0.9,
           "scale": 1,
           "config": {
             "plinth": "0.90",
@@ -53831,7 +53852,8 @@
                 "move"
               ],
               "note": "Tiling curation row 32 (doc/book/iterations/2026-11-05-tiling-curation (claude-tiling, 5 Nov; floor numbers +1 since the Drink Me insert)): [-16, -11] -> (-16, -8.3)."
-            }
+            },
+            "support": false
           }
         },
         {
@@ -53855,7 +53877,7 @@
           "station": "NE",
           "position": [
             16,
-            -10
+            -7.9
           ],
           "facing": 180,
           "height": 0,
@@ -53904,6 +53926,25 @@
               ],
               "note": "Tiling curation row 27 (doc/book/iterations/2026-11-05-tiling-curation (claude-tiling, 5 Nov; floor numbers +1 since the Drink Me insert)): [0, -13] -> (17.6, 0) facing 90."
             }
+          }
+        },
+        {
+          "id": "stage-plinth-kaleidoscope",
+          "artifact": "station_plinth",
+          "station": "NW",
+          "position": [
+            -16,
+            -8.3
+          ],
+          "facing": 180,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "presentation": "museum",
+            "base_meters": 0.5,
+            "top_height": 0.9,
+            "top_style": "flat",
+            "editor_label": "Kaleidoscope / plinth (its row asked for 0.90)"
           }
         }
       ],
@@ -63094,10 +63135,12 @@
             8
           ],
           "station": "SW",
-          "facing": 0,
-          "height": 0.4,
+          "facing": 180,
+          "height": 1.0,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f2_samplevialrack_20_14",
@@ -63202,7 +63245,7 @@
           ],
           "station": "NE",
           "facing": 0,
-          "height": 0,
+          "height": 0.9,
           "scale": 1,
           "config": {
             "fit": {
@@ -63210,7 +63253,8 @@
                 "move"
               ],
               "note": "fit pass: drawn outside the building, box centre (12.0, 0.1, -10.0); moved 1.5 m"
-            }
+            },
+            "support": false
           }
         },
         {
@@ -63349,9 +63393,11 @@
           ],
           "station": "NE",
           "facing": 0,
-          "height": 0.325,
+          "height": 1.2,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f2_petri_dish_worms_20_23",
@@ -63362,9 +63408,11 @@
           ],
           "station": "SE",
           "facing": 0,
-          "height": 0,
+          "height": 0.95,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f2_chladni_plate_3_24",
@@ -63507,9 +63555,77 @@
               "note": "fit pass: drawn outside the building, box centre (16.0, 0.1, 10.0); moved 1.5 m"
             }
           }
+        },
+        {
+          "id": "stage-plinth-air-music",
+          "artifact": "station_plinth",
+          "station": "SW",
+          "position": [
+            -16,
+            8
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "presentation": "museum",
+            "base_meters": 0.45,
+            "top_height": 0.71,
+            "top_style": "flat",
+            "editor_label": "Air music case / plinth"
+          }
+        },
+        {
+          "id": "stage-plinth-radio-rack",
+          "artifact": "station_plinth",
+          "station": "NE",
+          "position": [
+            6,
+            -4.97
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "presentation": "museum",
+            "base_meters": 0.7,
+            "top_height": 0.88,
+            "top_style": "flat",
+            "editor_label": "Soundscape radio / plinth"
+          }
+        },
+        {
+          "id": "stage-plinth-oscilloscope",
+          "artifact": "station_plinth",
+          "station": "NE",
+          "position": [
+            12,
+            -8.5
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "presentation": "museum",
+            "base_meters": 0.7,
+            "top_height": 0.9,
+            "top_style": "flat",
+            "editor_label": "Oscilloscope / plinth"
+          }
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "stage-bench-worms",
+          "kind": "workbench",
+          "position": [
+            16.0,
+            0.24
+          ],
+          "facing": 90,
+          "scale": 1
+        }
+      ],
       "impact_cells": [],
       "route": [],
       "supply_leads": false
@@ -66716,9 +66832,11 @@
             -5.5
           ],
           "facing": 180,
-          "height": 0.6,
+          "height": 1.15,
           "scale": 0.4,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f1_sculpt_one_2_19",
@@ -67044,7 +67162,7 @@
             6
           ],
           "facing": 180,
-          "height": 0,
+          "height": 1.0,
           "scale": 1,
           "config": {
             "pheromone_axioms": "194:1.0"
@@ -67059,7 +67177,7 @@
             5
           ],
           "facing": 180,
-          "height": 0,
+          "height": 1.0,
           "scale": 1,
           "config": {
             "queer_energy": "194:1.0"
@@ -78485,9 +78603,11 @@
             4
           ],
           "facing": 0,
-          "height": 0,
+          "height": 1.0,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f1_grab_long_stick_6_11",
@@ -78498,9 +78618,11 @@
             4
           ],
           "facing": 180,
-          "height": 0,
+          "height": 1.0,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f1_cloth_straps_7_13",
@@ -78713,7 +78835,28 @@
           }
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "stage-bench-stick-east",
+          "kind": "workbench",
+          "position": [
+            17.82,
+            4.0
+          ],
+          "facing": 0,
+          "scale": 1
+        },
+        {
+          "id": "stage-bench-stick-west",
+          "kind": "workbench",
+          "position": [
+            -17.82,
+            4.0
+          ],
+          "facing": 0,
+          "scale": 1
+        }
+      ],
       "impact_cells": [],
       "route": [
         {
@@ -78777,9 +78920,11 @@
             7.2
           ],
           "facing": 180,
-          "height": 0,
+          "height": 1.0,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f2_softbody_gallery_part2_17_8",
@@ -78829,7 +78974,18 @@
           "config": {}
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "stage-bench-stick",
+          "kind": "workbench",
+          "position": [
+            16.82,
+            7.2
+          ],
+          "facing": 0,
+          "scale": 1
+        }
+      ],
       "impact_cells": [],
       "route": [
         {
@@ -78907,9 +79063,11 @@
             5
           ],
           "facing": 90,
-          "height": 0,
+          "height": 1.0,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f3_grab_long_stick_20_6",
@@ -78920,9 +79078,11 @@
             5
           ],
           "facing": 270,
-          "height": 0,
+          "height": 1.0,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f3_softbody_gallery_part2_9_10",
@@ -78968,7 +79128,28 @@
           "config": {}
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "stage-bench-stick-east",
+          "kind": "workbench",
+          "position": [
+            17.0,
+            5.18
+          ],
+          "facing": 270,
+          "scale": 1
+        },
+        {
+          "id": "stage-bench-stick-west",
+          "kind": "workbench",
+          "position": [
+            -17.0,
+            4.82
+          ],
+          "facing": 90,
+          "scale": 1
+        }
+      ],
       "impact_cells": [],
       "route": [
         {
@@ -85894,10 +86075,12 @@
             0,
             -2
           ],
-          "facing": 180,
-          "height": 0,
+          "facing": 0,
+          "height": 0.418,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "argument",
@@ -86051,6 +86234,25 @@
           "config": {
             "mode": "russell_paradox",
             "seed": 186
+          }
+        },
+        {
+          "id": "stage-plinth-hilbert-hotel",
+          "artifact": "station_plinth",
+          "station": "NE",
+          "position": [
+            0,
+            -2.425
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "presentation": "museum",
+            "base_meters": 0.9,
+            "top_height": 0.4,
+            "top_style": "flat",
+            "editor_label": "Hilbert's Hotel / low plinth, so INFINITY stands above it"
           }
         }
       ],
@@ -88829,7 +89031,7 @@
             5
           ],
           "facing": 0,
-          "height": 0.1,
+          "height": 1.1,
           "scale": 1,
           "config": {
             "sign_study": "on",
@@ -88845,7 +89047,7 @@
             1.2
           ],
           "facing": 0,
-          "height": 0.3,
+          "height": 0.8,
           "scale": 1,
           "config": {
             "wiring_study": "on"
@@ -89042,7 +89244,7 @@
             4.6
           ],
           "facing": 0,
-          "height": 0,
+          "height": 1.0,
           "scale": 1,
           "config": {}
         },
@@ -89055,9 +89257,11 @@
             4.6
           ],
           "facing": 0,
-          "height": 0,
+          "height": 0.9,
           "scale": 1,
-          "config": {}
+          "config": {
+            "support": false
+          }
         },
         {
           "id": "f5_grasp_cabinet_3_8",
@@ -89197,6 +89401,25 @@
             "tall": 1.2,
             "fit_width": 4,
             "editor_label": "STILL in standing red letters | what would be something else; on the east wing, south of STEADY"
+          }
+        },
+        {
+          "id": "stage-plinth-entropy-meter",
+          "artifact": "station_plinth",
+          "station": "SW",
+          "position": [
+            -3.2,
+            4.6
+          ],
+          "facing": 0,
+          "height": 0,
+          "scale": 1,
+          "config": {
+            "presentation": "museum",
+            "base_meters": 0.5,
+            "top_height": 0.9,
+            "top_style": "flat",
+            "editor_label": "Entropy meter / plinth"
           }
         }
       ],
