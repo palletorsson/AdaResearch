@@ -9,21 +9,21 @@
     "learner"
   ],
   "live": {
-    "sequences": 25,
-    "halls": 206
+    "sequences": 26,
+    "halls": 212
   },
   "totals": {
     "rungs": {
-      "focused": 69,
+      "contracted": 122,
       "runs": 5,
-      "written": 122,
-      "none": 10
+      "written": 59,
+      "focused": 26
     },
     "lineage": {
-      "aligned": 74,
-      "needs_revision": 121,
-      "missing": 10,
-      "unrecorded": 1
+      "aligned": 84,
+      "needs_revision": 112,
+      "unrecorded": 7,
+      "missing": 9
     },
     "curriculum_nodes": {
       "proposed": 70,
@@ -38,19 +38,19 @@
       "source-conflict": 1,
       "source-check": 1
     },
-    "saved_focus": 13,
+    "saved_focus": 19,
     "plan": {
-      "present": false,
+      "present": true,
       "concrete_contracts": 30,
       "unresolved_contracts": 177
     },
     "memory": {
-      "source": "doc/book/memory/history/revision-00000056-340ebe8fcc7249819a646c00b4d3c0a8.json",
-      "revision": 56,
-      "updated_at": "2026-10-04T18:29:06.293092Z",
+      "source": "doc/book/memory/state.json",
+      "revision": 88,
+      "updated_at": "2026-11-26T06:36:34.857667Z",
       "findings": {
         "accepted": 27,
-        "proposed": 9
+        "proposed": 31
       }
     },
     "installed_studies": 19,
@@ -58,17 +58,29 @@
   },
   "drift": {
     "live_not_in_lineage": [
-      "Pattern_Temple"
+      "Logic_Event",
+      "Noise_Box",
+      "Noise_Cellular",
+      "Pattern_Temple",
+      "Random_Entropies",
+      "Trans_Carousel",
+      "Trans_Playground"
     ],
     "lineage_not_live": [
       "VFM_02_Operations",
       "Vectors_Act2_VectorArithmetic"
     ],
     "live_not_in_curriculum": [
+      "Logic_Event",
+      "Noise_Box",
+      "Noise_Cellular",
       "Pattern_Temple",
       "Primitives_Columns",
       "Primitives_Godot",
-      "Primitives_Profiles"
+      "Primitives_Profiles",
+      "Random_Entropies",
+      "Trans_Carousel",
+      "Trans_Playground"
     ],
     "curriculum_not_live": [
       "VFM_02_Operations",
@@ -85,14 +97,35 @@
       "Primitives_Polythedra",
       "Point_Animatedcube",
       "Primitives_Ignorance",
-      "Primitives_Godot",
       "Primitives_Columns",
       "Primitives_Profiles",
       "Primitives_Portals",
       "Primitives_Melencolia",
+      "Trans_Pre",
       "Trans_Introduction",
+      "Trans_Translation",
       "Trans_Rotation",
+      "Trans_Scale",
+      "Trans_Body",
+      "Trans_Pit",
+      "Array",
+      "Tutorial_3D",
+      "Tutorial_Tiling_Floor",
+      "Tutorial_Tiling_Walls",
+      "Tutorial_Disco",
+      "Color_Context_Placed",
+      "Color_Flashlight",
+      "Color_Nails",
+      "Color_Rainbow",
+      "Color_Pillar",
+      "Color_Grid_Pallet",
+      "Color_Paint",
+      "Color_Walls",
+      "Pattern_Disco",
+      "Pattern_Foundry",
       "Tutorial_Pattern",
+      "Array_Patterns",
+      "Symmetry_Seventeen",
       "Change_Intro",
       "Flow_Field",
       "Vectors_Act1_WhatAVectorIs",
@@ -107,8 +140,11 @@
       "VFM_08_Arena",
       "Vectors_Act5_ForceAsPlace",
       "FormFinding_Descent",
+      "FormFinding_Catenary",
       "FormFinding_Relaxation",
       "FormFinding_Equilibrium",
+      "FormFinding_Annealing",
+      "FormFinding_Forge",
       "WaveFunctions_Intro",
       "WaveFunctions_Pendulum",
       "WaveFunctions_Sine_Space",
@@ -122,9 +158,29 @@
       "WaveFunctions_TrigWalkingPath",
       "WaveFunctions_Synthesis_Lab",
       "Random_Definition",
+      "Random_Entropy",
+      "Random_Remove",
+      "Randomness_10_PRINT_Algorithm",
+      "Random_Cubes",
+      "Random_Rotate_Random_XYZ",
+      "Random_Walk",
+      "Random_Gaussian",
+      "Random_Mushrooms",
+      "Random_Space_Geometry",
+      "Randomness_Examples_of_Randomness",
+      "Random_Pheromone",
+      "Random_Space",
+      "Random_Game",
+      "Random_Noise_Types",
+      "Noise_Columns",
       "Noise_One",
+      "Noise_Voxel",
       "Noise_6_Wall",
+      "Noise_Inside_Noise",
+      "Noise_Space_10",
       "Noise_Perlin_Simplex",
+      "Lab_Path",
+      "Shader_05_Patterns",
       "Shader_12_PinkExtravaganza",
       "CA_Introduction",
       "CA_ElementaryRules",
@@ -142,7 +198,66 @@
       "Fractal_GoldenSpiral",
       "Fractal_Synthesis",
       "LSystems_Grammar_Lab",
+      "LSystems_Growth",
+      "LSystems_Grammars_And_Curves",
+      "LSystems_Architecture",
+      "LSystems_Competition",
+      "LSystems_Living",
+      "Assemblage_Same_Desire",
+      "PG_Genetic_Evolution",
+      "PG_Space_Colonization",
+      "PG_Branching_Growth",
+      "PG_Percolation_Network",
+      "PG_Caves_Mazes",
+      "PG_Sculpted_Forms",
+      "PG_Mirrored_Patterns",
+      "SoftBodies_Soft_Body_Deformation",
+      "SoftBodies_Cloth_Physics",
+      "SoftBodies_Carusell",
+      "SoftBodies_Obsticals",
+      "SoftBodies_Obsticals_Part2",
+      "SoftBodies_Playground_of_Joy",
+      "SoftBodies_Affect_Theory_Visualization",
+      "ProceduralGeneration_Reaction_Diffusion_Systems",
+      "Topology_Entropy_Morphogenesis",
+      "ISO_Introduction",
+      "ISO_LookupTable",
+      "ISO_ShapesGallery",
+      "ISO_TorusGyroid",
+      "ISO_Sculpting",
+      "ISO_FlatTerrain",
+      "ISO_PortalLandscape",
+      "ISO_Caves",
+      "ISO_CaveGeneration",
+      "ISO_AnimatedNoise",
+      "ISO_Metaballs",
+      "ISO_ImplicitModeling",
+      "Boolean_Verbs",
       "Boolean_Gallery",
+      "Boolean_Works",
+      "SwarmIntelligence_PhysarumColony",
+      "SwarmIntelligence_FlowFields",
+      "SwarmIntelligence_Boids_Algorithm",
+      "SwarmIntelligence_Agent_Based_Modeling_ABM",
+      "SwarmIntelligence_Ant_Colony_Optimization",
+      "SwarmIntelligence_Particle_Swarm_Optimization",
+      "SwarmIntelligence_Swarm_Intelligence_Algorithms",
+      "GT_Foundations",
+      "GT_Layout",
+      "GT_Pathfinding",
+      "GT_Network_Analysis",
+      "GT_Connectivity",
+      "GT_Spanning_Trees",
+      "GT_Flow",
+      "GT_Matching",
+      "ML_Evolution",
+      "ML_Gradient_Landscape",
+      "ML_Classification",
+      "ML_Neural_Networks",
+      "ML_Perception",
+      "ML_Sequence_Memory",
+      "ML_Generative",
+      "ML_Synthesis",
       "Euclid_Parallel",
       "NonEuclidean_Spaces",
       "Russell_Paradox",
@@ -150,12 +265,27 @@
       "Escher_Impossible",
       "Brouwer_Intuitionism",
       "Florensky_Paraconsistent",
-      "Crisis_Synthesis"
+      "Crisis_Synthesis",
+      "QFEP_Introduction",
+      "QFEP_F_Term",
+      "QFEP_E_Term",
+      "QFEP_Lambda_Spectrum",
+      "QFEP_Phi_Term",
+      "QFEP_Edge_Of_Chaos",
+      "QFEP_Sandbox",
+      "QFEP_Synthesis",
+      "CriticalAlgorithms_Algorithmic_Bias_Visualization",
+      "CriticalAlgorithms_Applied_Ethics",
+      "SpeculativeComputation_Paraconsistent_Engineering",
+      "SpeculativeComputation_Situated_Computation",
+      "SpeculativeComputation_Collective_Knowledge",
+      "SpeculativeComputation_Rhizome_Network",
+      "AdvancedLaboratory_Lab_Equipment_Simulation",
+      "PostCrisis_Synthesis"
     ],
     "lineage_fingerprint_variants": {
-      "none": 76,
-      "raw": 18,
-      "crlf": 101
+      "none": 195,
+      "raw": 1
     },
     "protected_sources_changed": [
       "commons/maps/Point_Zero/tutorial.md",
@@ -165,11 +295,13 @@
       "commons/maps/Point_One/final.md",
       "commons/maps/Point_Coordinates/tutorial.md",
       "commons/maps/Point_Coordinates/final.md",
+      "commons/maps/Point_Coordinates/map_data.json",
       "commons/maps/Point_Lines/tutorial.md",
       "commons/maps/Point_Lines/final.md",
       "commons/maps/Point_Lines/map_data.json",
       "commons/maps/Point_Trace/tutorial.md",
       "commons/maps/Point_Trace/final.md",
+      "commons/maps/Point_Trace/map_data.json",
       "commons/maps/Point_Line_Grid/tutorial.md",
       "commons/maps/Point_Line_Grid/final.md",
       "commons/maps/Point_Line_Grid/map_data.json",
@@ -178,8 +310,10 @@
       "commons/maps/Point_Triangle_Context/map_data.json",
       "commons/maps/Primitives_Polythedra/tutorial.md",
       "commons/maps/Primitives_Polythedra/final.md",
+      "commons/maps/Primitives_Polythedra/map_data.json",
       "commons/maps/Point_Animatedcube/tutorial.md",
       "commons/maps/Point_Animatedcube/final.md",
+      "commons/maps/Point_Animatedcube/map_data.json",
       "commons/maps/Primitives_Ignorance/tutorial.md",
       "commons/maps/Primitives_Ignorance/final.md",
       "commons/maps/Primitives_Ignorance/map_data.json",
@@ -193,44 +327,76 @@
       "commons/maps/Primitives_Portals/final.md",
       "commons/maps/Primitives_Melencolia/tutorial.md",
       "commons/maps/Primitives_Melencolia/final.md",
+      "commons/maps/Primitives_Melencolia/map_data.json",
+      "commons/maps/Trans_Pre/tutorial.md",
       "commons/maps/Trans_Pre/final.md",
+      "commons/maps/Trans_Pre/map_data.json",
       "commons/maps/Trans_Introduction/tutorial.md",
       "commons/maps/Trans_Introduction/final.md",
+      "commons/maps/Trans_Introduction/map_data.json",
+      "commons/maps/Trans_Translation/tutorial.md",
       "commons/maps/Trans_Translation/final.md",
+      "commons/maps/Trans_Translation/map_data.json",
       "commons/maps/Trans_Rotation/tutorial.md",
       "commons/maps/Trans_Rotation/final.md",
+      "commons/maps/Trans_Scale/tutorial.md",
       "commons/maps/Trans_Scale/final.md",
+      "commons/maps/Trans_Scale/map_data.json",
+      "commons/maps/Trans_Body/tutorial.md",
       "commons/maps/Trans_Body/final.md",
+      "commons/maps/Trans_Pit/tutorial.md",
       "commons/maps/Trans_Pit/final.md",
+      "commons/maps/sequences/transformation.json",
       "commons/maps/Array/final.md",
+      "commons/maps/Tutorial_3D/tutorial.md",
       "commons/maps/Tutorial_3D/final.md",
+      "commons/maps/Tutorial_Tiling_Floor/tutorial.md",
       "commons/maps/Tutorial_Tiling_Floor/final.md",
+      "commons/maps/Tutorial_Tiling_Walls/tutorial.md",
       "commons/maps/Tutorial_Tiling_Walls/final.md",
+      "commons/maps/Tutorial_Disco/tutorial.md",
       "commons/maps/Tutorial_Disco/final.md",
+      "commons/maps/sequences/array_tutorial.json",
+      "commons/maps/Color_Context_Placed/tutorial.md",
       "commons/maps/Color_Context_Placed/final.md",
       "commons/maps/Color_Context_Placed/map_data.json",
+      "commons/maps/Color_Flashlight/tutorial.md",
       "commons/maps/Color_Flashlight/final.md",
       "commons/maps/Color_Flashlight/map_data.json",
+      "commons/maps/Color_Nails/tutorial.md",
       "commons/maps/Color_Nails/final.md",
       "commons/maps/Color_Nails/map_data.json",
+      "commons/maps/Color_Rainbow/tutorial.md",
       "commons/maps/Color_Rainbow/final.md",
       "commons/maps/Color_Rainbow/map_data.json",
+      "commons/maps/Color_Pillar/tutorial.md",
       "commons/maps/Color_Pillar/final.md",
       "commons/maps/Color_Pillar/map_data.json",
+      "commons/maps/Color_Grid_Pallet/tutorial.md",
       "commons/maps/Color_Grid_Pallet/final.md",
       "commons/maps/Color_Grid_Pallet/map_data.json",
+      "commons/maps/Color_Paint/tutorial.md",
       "commons/maps/Color_Paint/final.md",
       "commons/maps/Color_Paint/map_data.json",
+      "commons/maps/Color_Walls/tutorial.md",
       "commons/maps/Color_Walls/final.md",
       "commons/maps/Color_Walls/map_data.json",
       "commons/maps/Pattern_Disco/final.md",
       "commons/maps/Pattern_Foundry/final.md",
+      "commons/maps/Pattern_Foundry/map_data.json",
       "commons/maps/Tutorial_Pattern/tutorial.md",
       "commons/maps/Tutorial_Pattern/final.md",
+      "commons/maps/Tutorial_Pattern/map_data.json",
+      "commons/maps/Array_Patterns/tutorial.md",
+      "commons/maps/Array_Patterns/final.md",
+      "commons/maps/Array_Patterns/map_data.json",
+      "commons/maps/Symmetry_Seventeen/tutorial.md",
       "commons/maps/Symmetry_Seventeen/final.md",
+      "commons/maps/Symmetry_Seventeen/map_data.json",
       "commons/maps/Ribbon_Patterns_01/final.md",
       "commons/maps/Ribbon_Patterns_02/final.md",
       "commons/maps/Ribbon_Patterns_03/final.md",
+      "commons/maps/Ribbon_Patterns_03/map_data.json",
       "commons/maps/sequences/tiling.json",
       "commons/maps/Change_Intro/tutorial.md",
       "commons/maps/Change_Intro/final.md",
@@ -263,6 +429,7 @@
       "commons/maps/VFM_07_Gravity/final.md",
       "commons/maps/VFM_07_Gravity/map_data.json",
       "commons/maps/VFM_09_Legs/tutorial.md",
+      "commons/maps/VFM_09_Legs/final.md",
       "commons/maps/VFM_09_Legs/map_data.json",
       "commons/maps/VFM_08_Arena/tutorial.md",
       "commons/maps/VFM_08_Arena/map_data.json",
@@ -272,10 +439,13 @@
       "commons/maps/sequences/forces.json",
       "commons/maps/FormFinding_Descent/tutorial.md",
       "commons/maps/FormFinding_Descent/final.md",
+      "commons/maps/FormFinding_Catenary/tutorial.md",
       "commons/maps/FormFinding_Relaxation/tutorial.md",
       "commons/maps/FormFinding_Relaxation/final.md",
       "commons/maps/FormFinding_Equilibrium/tutorial.md",
+      "commons/maps/FormFinding_Annealing/tutorial.md",
       "commons/maps/FormFinding_Annealing/final.md",
+      "commons/maps/FormFinding_Forge/tutorial.md",
       "commons/maps/FormFinding_Forge/final.md",
       "commons/maps/WaveFunctions_Intro/tutorial.md",
       "commons/maps/WaveFunctions_Intro/final.md",
@@ -294,43 +464,98 @@
       "commons/maps/WaveFunctions_3D_Wave_Propagation/map_data.json",
       "commons/maps/WaveFunctions_Effect_Sound/tutorial.md",
       "commons/maps/WaveFunctions_Effect_Sound/final.md",
+      "commons/maps/WaveFunctions_Effect_Sound/map_data.json",
       "commons/maps/Wavefunctions_Bernini/tutorial.md",
       "commons/maps/Wavefunctions_Bernini/final.md",
+      "commons/maps/Wavefunctions_Bernini/map_data.json",
       "commons/maps/WaveFunctions_John_Cage/tutorial.md",
       "commons/maps/WaveFunctions_John_Cage/final.md",
+      "commons/maps/WaveFunctions_John_Cage/map_data.json",
       "commons/maps/WaveFunctions_AirMusic/tutorial.md",
       "commons/maps/WaveFunctions_AirMusic/final.md",
+      "commons/maps/WaveFunctions_AirMusic/map_data.json",
       "commons/maps/Wavefunctions_Sky_Stairs/tutorial.md",
       "commons/maps/Wavefunctions_Sky_Stairs/final.md",
+      "commons/maps/Wavefunctions_Sky_Stairs/map_data.json",
       "commons/maps/WaveFunctions_TrigWalkingPath/tutorial.md",
       "commons/maps/WaveFunctions_TrigWalkingPath/final.md",
+      "commons/maps/WaveFunctions_TrigWalkingPath/map_data.json",
       "commons/maps/WaveFunctions_Synthesis_Lab/tutorial.md",
       "commons/maps/WaveFunctions_Synthesis_Lab/final.md",
+      "commons/maps/WaveFunctions_Synthesis_Lab/map_data.json",
       "commons/maps/sequences/wavefunctions.json",
       "commons/maps/Random_Definition/tutorial.md",
       "commons/maps/Random_Definition/final.md",
+      "commons/maps/Random_Definition/map_data.json",
+      "commons/maps/Random_Entropy/tutorial.md",
       "commons/maps/Random_Entropy/final.md",
+      "commons/maps/Random_Entropy/map_data.json",
+      "commons/maps/Random_Remove/tutorial.md",
+      "commons/maps/Random_Remove/final.md",
+      "commons/maps/Random_Remove/map_data.json",
+      "commons/maps/Randomness_10_PRINT_Algorithm/tutorial.md",
+      "commons/maps/Randomness_10_PRINT_Algorithm/final.md",
+      "commons/maps/Randomness_10_PRINT_Algorithm/map_data.json",
+      "commons/maps/Random_Cubes/tutorial.md",
+      "commons/maps/Random_Cubes/final.md",
+      "commons/maps/Random_Rotate_Random_XYZ/tutorial.md",
       "commons/maps/Random_Rotate_Random_XYZ/final.md",
+      "commons/maps/Random_Walk/tutorial.md",
+      "commons/maps/Random_Walk/final.md",
+      "commons/maps/Random_Gaussian/tutorial.md",
       "commons/maps/Random_Gaussian/final.md",
+      "commons/maps/Random_Mushrooms/tutorial.md",
+      "commons/maps/Random_Mushrooms/final.md",
+      "commons/maps/Random_Space_Geometry/tutorial.md",
+      "commons/maps/Random_Space_Geometry/final.md",
+      "commons/maps/Random_Space_Geometry/map_data.json",
+      "commons/maps/Randomness_Examples_of_Randomness/tutorial.md",
+      "commons/maps/Randomness_Examples_of_Randomness/final.md",
+      "commons/maps/Randomness_Examples_of_Randomness/map_data.json",
+      "commons/maps/Random_Pheromone/tutorial.md",
+      "commons/maps/Random_Pheromone/final.md",
+      "commons/maps/Random_Space/tutorial.md",
       "commons/maps/Random_Space/final.md",
+      "commons/maps/Random_Space/map_data.json",
+      "commons/maps/Random_Game/tutorial.md",
       "commons/maps/Random_Game/final.md",
+      "commons/maps/Random_Game/map_data.json",
+      "commons/maps/sequences/randomness.json",
+      "commons/maps/Random_Noise_Types/tutorial.md",
       "commons/maps/Random_Noise_Types/final.md",
+      "commons/maps/Random_Noise_Types/map_data.json",
+      "commons/maps/Noise_Columns/tutorial.md",
       "commons/maps/Noise_Columns/final.md",
       "commons/maps/Noise_One/tutorial.md",
       "commons/maps/Noise_One/final.md",
+      "commons/maps/Noise_Voxel/tutorial.md",
       "commons/maps/Noise_Voxel/final.md",
       "commons/maps/Noise_6_Wall/tutorial.md",
       "commons/maps/Noise_6_Wall/final.md",
+      "commons/maps/Noise_Inside_Noise/tutorial.md",
       "commons/maps/Noise_Inside_Noise/final.md",
+      "commons/maps/Noise_Space_10/tutorial.md",
       "commons/maps/Noise_Space_10/final.md",
       "commons/maps/Noise_Perlin_Simplex/tutorial.md",
       "commons/maps/Noise_Perlin_Simplex/final.md",
+      "commons/maps/Lab_Path/tutorial.md",
       "commons/maps/Lab_Path/final.md",
+      "commons/maps/sequences/noise.json",
+      "commons/maps/Shader_01_Shaping/final.md",
+      "commons/maps/Shader_01_Shaping/map_data.json",
+      "commons/maps/Shader_05_Patterns/tutorial.md",
       "commons/maps/Shader_05_Patterns/final.md",
+      "commons/maps/Shader_05_Patterns/map_data.json",
+      "commons/maps/Shader_11_QueerRubber/final.md",
+      "commons/maps/Shader_11_QueerRubber/map_data.json",
       "commons/maps/Shader_09_FBM/final.md",
+      "commons/maps/Shader_09_FBM/map_data.json",
       "commons/maps/Shader_12_PinkExtravaganza/tutorial.md",
       "commons/maps/Shader_12_PinkExtravaganza/final.md",
+      "commons/maps/Shader_12_PinkExtravaganza/map_data.json",
       "commons/maps/Shader_10_ReactionDiffusion/final.md",
+      "commons/maps/Shader_10_ReactionDiffusion/map_data.json",
+      "commons/maps/sequences/shaders.json",
       "commons/maps/CA_Introduction/tutorial.md",
       "commons/maps/CA_Introduction/final.md",
       "commons/maps/CA_Introduction/map_data.json",
@@ -339,16 +564,23 @@
       "commons/maps/CA_ElementaryRules/map_data.json",
       "commons/maps/CA_GameOfLife/tutorial.md",
       "commons/maps/CA_GameOfLife/final.md",
+      "commons/maps/CA_GameOfLife/map_data.json",
       "commons/maps/CA_BeyondBinary/tutorial.md",
       "commons/maps/CA_BeyondBinary/final.md",
+      "commons/maps/CA_BeyondBinary/map_data.json",
       "commons/maps/CA_ExpandingSpace/tutorial.md",
       "commons/maps/CA_ExpandingSpace/final.md",
+      "commons/maps/CA_ExpandingSpace/map_data.json",
       "commons/maps/CA_SoftRules/tutorial.md",
       "commons/maps/CA_SoftRules/final.md",
+      "commons/maps/CA_SoftRules/map_data.json",
       "commons/maps/CA_AgentsCircuits/tutorial.md",
       "commons/maps/CA_AgentsCircuits/final.md",
+      "commons/maps/CA_AgentsCircuits/map_data.json",
       "commons/maps/CA_EdgeOfChaos/tutorial.md",
       "commons/maps/CA_EdgeOfChaos/final.md",
+      "commons/maps/CA_EdgeOfChaos/map_data.json",
+      "commons/maps/sequences/cellularautomata.json",
       "commons/maps/Fractal_Recursion/tutorial.md",
       "commons/maps/Fractal_Recursion/final.md",
       "commons/maps/Fractal_RecursiveTrees/tutorial.md",
@@ -367,31 +599,166 @@
       "commons/maps/Fractal_Synthesis/map_data.json",
       "commons/maps/LSystems_Grammar_Lab/tutorial.md",
       "commons/maps/LSystems_Grammar_Lab/final.md",
+      "commons/maps/LSystems_Grammar_Lab/map_data.json",
+      "commons/maps/LSystems_Growth/tutorial.md",
       "commons/maps/LSystems_Growth/final.md",
+      "commons/maps/LSystems_Growth/map_data.json",
+      "commons/maps/LSystems_Grammars_And_Curves/tutorial.md",
       "commons/maps/LSystems_Grammars_And_Curves/final.md",
+      "commons/maps/LSystems_Architecture/tutorial.md",
       "commons/maps/LSystems_Architecture/final.md",
+      "commons/maps/LSystems_Architecture/map_data.json",
+      "commons/maps/LSystems_Competition/tutorial.md",
+      "commons/maps/LSystems_Competition/final.md",
+      "commons/maps/LSystems_Living/tutorial.md",
       "commons/maps/LSystems_Living/final.md",
       "commons/maps/LSystems_Shape_Grammars/final.md",
+      "commons/maps/Assemblage_Same_Desire/tutorial.md",
+      "commons/maps/Assemblage_Same_Desire/final.md",
+      "commons/maps/PG_Genetic_Evolution/tutorial.md",
+      "commons/maps/PG_Genetic_Evolution/final.md",
+      "commons/maps/PG_Space_Colonization/tutorial.md",
       "commons/maps/PG_Space_Colonization/final.md",
+      "commons/maps/PG_Branching_Growth/tutorial.md",
+      "commons/maps/PG_Branching_Growth/final.md",
+      "commons/maps/PG_Branching_Growth/map_data.json",
+      "commons/maps/PG_Percolation_Network/tutorial.md",
+      "commons/maps/PG_Percolation_Network/final.md",
+      "commons/maps/PG_Percolation_Network/map_data.json",
+      "commons/maps/PG_Caves_Mazes/tutorial.md",
+      "commons/maps/PG_Caves_Mazes/final.md",
+      "commons/maps/PG_Caves_Mazes/map_data.json",
+      "commons/maps/PG_Sculpted_Forms/tutorial.md",
+      "commons/maps/PG_Sculpted_Forms/final.md",
+      "commons/maps/PG_Sculpted_Forms/map_data.json",
+      "commons/maps/PG_Mirrored_Patterns/tutorial.md",
+      "commons/maps/PG_Mirrored_Patterns/final.md",
+      "commons/maps/PG_Mirrored_Patterns/map_data.json",
+      "commons/maps/SoftBodies_Soft_Body_Deformation/tutorial.md",
+      "commons/maps/SoftBodies_Soft_Body_Deformation/final.md",
+      "commons/maps/SoftBodies_Soft_Body_Deformation/map_data.json",
+      "commons/maps/SoftBodies_Cloth_Physics/tutorial.md",
       "commons/maps/SoftBodies_Cloth_Physics/final.md",
+      "commons/maps/SoftBodies_Cloth_Physics/map_data.json",
+      "commons/maps/SoftBodies_Carusell/tutorial.md",
+      "commons/maps/SoftBodies_Carusell/final.md",
+      "commons/maps/SoftBodies_Carusell/map_data.json",
+      "commons/maps/SoftBodies_Obsticals/tutorial.md",
+      "commons/maps/SoftBodies_Obsticals/final.md",
+      "commons/maps/SoftBodies_Obsticals/map_data.json",
+      "commons/maps/SoftBodies_Obsticals_Part2/tutorial.md",
+      "commons/maps/SoftBodies_Obsticals_Part2/final.md",
+      "commons/maps/SoftBodies_Obsticals_Part2/map_data.json",
+      "commons/maps/SoftBodies_Playground_of_Joy/tutorial.md",
+      "commons/maps/SoftBodies_Playground_of_Joy/final.md",
+      "commons/maps/SoftBodies_Playground_of_Joy/map_data.json",
+      "commons/maps/SoftBodies_Affect_Theory_Visualization/tutorial.md",
+      "commons/maps/SoftBodies_Affect_Theory_Visualization/final.md",
+      "commons/maps/SoftBodies_Affect_Theory_Visualization/map_data.json",
+      "commons/maps/ProceduralGeneration_Reaction_Diffusion_Systems/tutorial.md",
+      "commons/maps/ProceduralGeneration_Reaction_Diffusion_Systems/final.md",
+      "commons/maps/ProceduralGeneration_Reaction_Diffusion_Systems/map_data.json",
+      "commons/maps/Topology_Entropy_Morphogenesis/tutorial.md",
       "commons/maps/Topology_Entropy_Morphogenesis/final.md",
+      "commons/maps/Topology_Entropy_Morphogenesis/map_data.json",
+      "commons/maps/sequences/softbodies.json",
+      "commons/maps/ISO_Introduction/tutorial.md",
+      "commons/maps/ISO_LookupTable/tutorial.md",
       "commons/maps/ISO_LookupTable/final.md",
+      "commons/maps/ISO_ShapesGallery/tutorial.md",
+      "commons/maps/ISO_TorusGyroid/tutorial.md",
+      "commons/maps/ISO_Sculpting/tutorial.md",
+      "commons/maps/ISO_FlatTerrain/tutorial.md",
+      "commons/maps/ISO_PortalLandscape/tutorial.md",
+      "commons/maps/ISO_Caves/tutorial.md",
+      "commons/maps/ISO_CaveGeneration/tutorial.md",
+      "commons/maps/ISO_AnimatedNoise/tutorial.md",
+      "commons/maps/ISO_Metaballs/tutorial.md",
+      "commons/maps/ISO_ImplicitModeling/tutorial.md",
+      "commons/maps/Boolean_Verbs/tutorial.md",
       "commons/maps/Boolean_Verbs/final.md",
       "commons/maps/Boolean_Gallery/tutorial.md",
       "commons/maps/Boolean_Gallery/final.md",
+      "commons/maps/Boolean_Works/tutorial.md",
       "commons/maps/Boolean_Works/final.md",
       "commons/maps/sequences/boolean_surfaces.json",
+      "commons/maps/SwarmIntelligence_PhysarumColony/tutorial.md",
+      "commons/maps/SwarmIntelligence_PhysarumColony/final.md",
+      "commons/maps/SwarmIntelligence_PhysarumColony/map_data.json",
+      "commons/maps/SwarmIntelligence_FlowFields/tutorial.md",
+      "commons/maps/SwarmIntelligence_FlowFields/final.md",
+      "commons/maps/SwarmIntelligence_FlowFields/map_data.json",
+      "commons/maps/SwarmIntelligence_Boids_Algorithm/tutorial.md",
       "commons/maps/SwarmIntelligence_Boids_Algorithm/final.md",
+      "commons/maps/SwarmIntelligence_Boids_Algorithm/map_data.json",
+      "commons/maps/SwarmIntelligence_Agent_Based_Modeling_ABM/tutorial.md",
+      "commons/maps/SwarmIntelligence_Agent_Based_Modeling_ABM/final.md",
+      "commons/maps/SwarmIntelligence_Agent_Based_Modeling_ABM/map_data.json",
+      "commons/maps/SwarmIntelligence_Ant_Colony_Optimization/tutorial.md",
+      "commons/maps/SwarmIntelligence_Ant_Colony_Optimization/final.md",
+      "commons/maps/SwarmIntelligence_Ant_Colony_Optimization/map_data.json",
+      "commons/maps/SwarmIntelligence_Particle_Swarm_Optimization/tutorial.md",
+      "commons/maps/SwarmIntelligence_Particle_Swarm_Optimization/final.md",
+      "commons/maps/SwarmIntelligence_Particle_Swarm_Optimization/map_data.json",
+      "commons/maps/SwarmIntelligence_Swarm_Intelligence_Algorithms/tutorial.md",
+      "commons/maps/SwarmIntelligence_Swarm_Intelligence_Algorithms/final.md",
+      "commons/maps/SwarmIntelligence_Swarm_Intelligence_Algorithms/map_data.json",
+      "commons/maps/sequences/swarmintelligence.json",
+      "commons/maps/ML_Evolution/tutorial.md",
       "commons/maps/ML_Evolution/final.md",
+      "commons/maps/ML_Gradient_Landscape/tutorial.md",
+      "commons/maps/ML_Gradient_Landscape/final.md",
+      "commons/maps/ML_Classification/tutorial.md",
+      "commons/maps/ML_Classification/final.md",
+      "commons/maps/ML_Neural_Networks/tutorial.md",
+      "commons/maps/ML_Neural_Networks/final.md",
+      "commons/maps/ML_Perception/tutorial.md",
+      "commons/maps/ML_Perception/final.md",
+      "commons/maps/ML_Perception/map_data.json",
+      "commons/maps/ML_Sequence_Memory/tutorial.md",
+      "commons/maps/ML_Sequence_Memory/final.md",
+      "commons/maps/ML_Generative/tutorial.md",
+      "commons/maps/ML_Generative/final.md",
+      "commons/maps/ML_Synthesis/tutorial.md",
+      "commons/maps/ML_Synthesis/final.md",
+      "commons/maps/sequences/machinelearning.json",
+      "commons/maps/GT_Foundations/tutorial.md",
+      "commons/maps/GT_Foundations/final.md",
+      "commons/maps/GT_Foundations/map_data.json",
+      "commons/maps/GT_Layout/tutorial.md",
+      "commons/maps/GT_Layout/final.md",
+      "commons/maps/GT_Layout/map_data.json",
+      "commons/maps/GT_Pathfinding/tutorial.md",
+      "commons/maps/GT_Pathfinding/final.md",
+      "commons/maps/GT_Pathfinding/map_data.json",
+      "commons/maps/GT_Network_Analysis/tutorial.md",
+      "commons/maps/GT_Network_Analysis/final.md",
+      "commons/maps/GT_Network_Analysis/map_data.json",
+      "commons/maps/GT_Connectivity/tutorial.md",
+      "commons/maps/GT_Connectivity/final.md",
+      "commons/maps/GT_Connectivity/map_data.json",
+      "commons/maps/GT_Spanning_Trees/tutorial.md",
+      "commons/maps/GT_Spanning_Trees/final.md",
+      "commons/maps/GT_Spanning_Trees/map_data.json",
+      "commons/maps/GT_Flow/tutorial.md",
+      "commons/maps/GT_Flow/final.md",
+      "commons/maps/GT_Flow/map_data.json",
+      "commons/maps/GT_Matching/tutorial.md",
       "commons/maps/GT_Matching/final.md",
+      "commons/maps/GT_Matching/map_data.json",
+      "commons/maps/sequences/graphtheory.json",
       "commons/maps/Euclid_Parallel/tutorial.md",
+      "commons/maps/Euclid_Parallel/final.md",
       "commons/maps/NonEuclidean_Spaces/tutorial.md",
       "commons/maps/NonEuclidean_Spaces/final.md",
+      "commons/maps/NonEuclidean_Spaces/map_data.json",
       "commons/maps/Russell_Paradox/tutorial.md",
       "commons/maps/Russell_Paradox/final.md",
       "commons/maps/Godel_Incompleteness/tutorial.md",
+      "commons/maps/Godel_Incompleteness/final.md",
       "commons/maps/Escher_Impossible/tutorial.md",
       "commons/maps/Escher_Impossible/final.md",
+      "commons/maps/Escher_Impossible/map_data.json",
       "commons/maps/Brouwer_Intuitionism/tutorial.md",
       "commons/maps/Brouwer_Intuitionism/final.md",
       "commons/maps/Florensky_Paraconsistent/tutorial.md",
@@ -399,25 +766,49 @@
       "commons/maps/Crisis_Synthesis/tutorial.md",
       "commons/maps/Crisis_Synthesis/final.md",
       "commons/maps/sequences/foundationscrisis.json",
-      "commons/maps/AdvancedLaboratory_Lab_Equipment_Simulation/final.md"
+      "commons/maps/QFEP_Introduction/tutorial.md",
+      "commons/maps/QFEP_Introduction/final.md",
+      "commons/maps/QFEP_F_Term/tutorial.md",
+      "commons/maps/QFEP_F_Term/final.md",
+      "commons/maps/QFEP_E_Term/tutorial.md",
+      "commons/maps/QFEP_E_Term/final.md",
+      "commons/maps/QFEP_Lambda_Spectrum/tutorial.md",
+      "commons/maps/QFEP_Lambda_Spectrum/final.md",
+      "commons/maps/QFEP_Phi_Term/tutorial.md",
+      "commons/maps/QFEP_Phi_Term/final.md",
+      "commons/maps/QFEP_Edge_Of_Chaos/tutorial.md",
+      "commons/maps/QFEP_Edge_Of_Chaos/final.md",
+      "commons/maps/QFEP_Edge_Of_Chaos/map_data.json",
+      "commons/maps/QFEP_Sandbox/tutorial.md",
+      "commons/maps/QFEP_Sandbox/final.md",
+      "commons/maps/QFEP_Synthesis/tutorial.md",
+      "commons/maps/QFEP_Synthesis/final.md",
+      "commons/maps/CriticalAlgorithms_Algorithmic_Bias_Visualization/tutorial.md",
+      "commons/maps/CriticalAlgorithms_Algorithmic_Bias_Visualization/map_data.json",
+      "commons/maps/CriticalAlgorithms_Applied_Ethics/tutorial.md",
+      "commons/maps/SpeculativeComputation_Paraconsistent_Engineering/tutorial.md",
+      "commons/maps/SpeculativeComputation_Situated_Computation/tutorial.md",
+      "commons/maps/SpeculativeComputation_Situated_Computation/map_data.json",
+      "commons/maps/SpeculativeComputation_Collective_Knowledge/tutorial.md",
+      "commons/maps/SpeculativeComputation_Rhizome_Network/tutorial.md",
+      "commons/maps/SpeculativeComputation_Rhizome_Network/final.md",
+      "commons/maps/AdvancedLaboratory_Lab_Equipment_Simulation/tutorial.md",
+      "commons/maps/AdvancedLaboratory_Lab_Equipment_Simulation/final.md",
+      "commons/maps/AdvancedLaboratory_Lab_Equipment_Simulation/map_data.json",
+      "commons/maps/PostCrisis_Synthesis/tutorial.md",
+      "commons/maps/PostCrisis_Synthesis/final.md",
+      "commons/maps/curriculum_spine.json"
     ],
     "protected_sources_absent": [],
     "protected_fingerprint_variants": {
-      "none": 242,
-      "raw": 77,
-      "crlf": 318
+      "none": 510,
+      "raw": 127
     },
     "plan_validation_errors_as_recorded": [
       "Protected source changed without a matching recorded revision: commons/maps/Point_Triangle_Context/map_data.json"
     ]
   },
-  "missing_authoritative_files": [
-    "doc/book/course/execution-plan/plan.json",
-    "doc/book/memory/state.json",
-    "doc/book/course/storyboards/early.json",
-    "doc/book/course/storyboards/growth.json",
-    "doc/book/course/storyboards/later.json"
-  ],
+  "missing_authoritative_files": [],
   "sequences": [
     {
       "id": "primitives",
@@ -425,11 +816,12 @@
       "title": "Primitives: Points Build Worlds",
       "halls": 15,
       "rungs": {
-        "focused": 10,
+        "contracted": 10,
         "runs": 5
       },
       "lineage": {
-        "aligned": 15
+        "aligned": 13,
+        "needs_revision": 2
       },
       "curriculum_nodes": 13,
       "memory_findings": {
@@ -447,7 +839,6 @@
         "Primitives_Polythedra",
         "Point_Animatedcube",
         "Primitives_Ignorance",
-        "Primitives_Godot",
         "Primitives_Columns",
         "Primitives_Profiles",
         "Primitives_Portals",
@@ -458,21 +849,44 @@
       "id": "transformation",
       "order": 2,
       "title": "Transformation: What Stays the Same When Everything Changes",
-      "halls": 7,
+      "halls": 9,
       "rungs": {
-        "focused": 3,
-        "written": 4
+        "contracted": 7,
+        "written": 2
       },
       "lineage": {
-        "aligned": 3,
-        "needs_revision": 4
+        "aligned": 6,
+        "unrecorded": 2,
+        "needs_revision": 1
       },
       "curriculum_nodes": 4,
-      "memory_findings": {},
+      "memory_findings": {
+        "proposed": 1
+      },
       "drifted_tutorials": [
+        "Trans_Pre",
         "Trans_Introduction",
-        "Trans_Rotation"
+        "Trans_Translation",
+        "Trans_Rotation",
+        "Trans_Scale",
+        "Trans_Body",
+        "Trans_Pit"
       ]
+    },
+    {
+      "id": "logic",
+      "order": 2.5,
+      "title": "Logic: Conditions Become Events",
+      "halls": 1,
+      "rungs": {
+        "written": 1
+      },
+      "lineage": {
+        "unrecorded": 1
+      },
+      "curriculum_nodes": 0,
+      "memory_findings": {},
+      "drifted_tutorials": []
     },
     {
       "id": "array_tutorial",
@@ -480,18 +894,23 @@
       "title": "Arrays and Regularity",
       "halls": 5,
       "rungs": {
-        "none": 1,
-        "written": 4
+        "contracted": 5
       },
       "lineage": {
-        "missing": 1,
-        "needs_revision": 4
+        "aligned": 5
       },
       "curriculum_nodes": 3,
       "memory_findings": {
-        "accepted": 1
+        "accepted": 1,
+        "proposed": 1
       },
-      "drifted_tutorials": []
+      "drifted_tutorials": [
+        "Array",
+        "Tutorial_3D",
+        "Tutorial_Tiling_Floor",
+        "Tutorial_Tiling_Walls",
+        "Tutorial_Disco"
+      ]
     },
     {
       "id": "color",
@@ -499,16 +918,26 @@
       "title": "Color and Composition",
       "halls": 8,
       "rungs": {
-        "written": 5,
-        "focused": 3
+        "contracted": 8
       },
       "lineage": {
-        "needs_revision": 5,
-        "aligned": 3
+        "aligned": 7,
+        "needs_revision": 1
       },
       "curriculum_nodes": 4,
-      "memory_findings": {},
-      "drifted_tutorials": []
+      "memory_findings": {
+        "proposed": 1
+      },
+      "drifted_tutorials": [
+        "Color_Context_Placed",
+        "Color_Flashlight",
+        "Color_Nails",
+        "Color_Rainbow",
+        "Color_Pillar",
+        "Color_Grid_Pallet",
+        "Color_Paint",
+        "Color_Walls"
+      ]
     },
     {
       "id": "tiling",
@@ -516,9 +945,7 @@
       "title": "Patterns: Dress the Architecture",
       "halls": 9,
       "rungs": {
-        "focused": 4,
-        "written": 1,
-        "none": 4
+        "contracted": 9
       },
       "lineage": {
         "aligned": 4,
@@ -527,9 +954,15 @@
         "missing": 3
       },
       "curriculum_nodes": 2,
-      "memory_findings": {},
+      "memory_findings": {
+        "proposed": 1
+      },
       "drifted_tutorials": [
-        "Tutorial_Pattern"
+        "Pattern_Disco",
+        "Pattern_Foundry",
+        "Tutorial_Pattern",
+        "Array_Patterns",
+        "Symmetry_Seventeen"
       ]
     },
     {
@@ -556,8 +989,7 @@
       "title": "Vectors & Forces: From Direction to Dynamics",
       "halls": 11,
       "rungs": {
-        "written": 6,
-        "focused": 5
+        "contracted": 11
       },
       "lineage": {
         "needs_revision": 6,
@@ -596,8 +1028,11 @@
       "memory_findings": {},
       "drifted_tutorials": [
         "FormFinding_Descent",
+        "FormFinding_Catenary",
         "FormFinding_Relaxation",
-        "FormFinding_Equilibrium"
+        "FormFinding_Equilibrium",
+        "FormFinding_Annealing",
+        "FormFinding_Forge"
       ]
     },
     {
@@ -606,8 +1041,7 @@
       "title": "Wavefunctions: What Returns",
       "halls": 12,
       "rungs": {
-        "focused": 4,
-        "written": 8
+        "contracted": 12
       },
       "lineage": {
         "aligned": 4,
@@ -634,40 +1068,63 @@
       "id": "randomness",
       "order": 10,
       "title": "Randomness: What Can Chance Change?",
-      "halls": 14,
+      "halls": 15,
       "rungs": {
-        "focused": 6,
-        "written": 8
+        "focused": 5,
+        "written": 6,
+        "contracted": 4
       },
       "lineage": {
         "aligned": 6,
+        "unrecorded": 1,
         "needs_revision": 8
       },
       "curriculum_nodes": 2,
       "memory_findings": {},
       "drifted_tutorials": [
-        "Random_Definition"
+        "Random_Definition",
+        "Random_Entropy",
+        "Random_Remove",
+        "Randomness_10_PRINT_Algorithm",
+        "Random_Cubes",
+        "Random_Rotate_Random_XYZ",
+        "Random_Walk",
+        "Random_Gaussian",
+        "Random_Mushrooms",
+        "Random_Space_Geometry",
+        "Randomness_Examples_of_Randomness",
+        "Random_Pheromone",
+        "Random_Space",
+        "Random_Game"
       ]
     },
     {
       "id": "noise",
       "order": 11,
       "title": "Noise: Fields and Possible Bodies",
-      "halls": 9,
+      "halls": 11,
       "rungs": {
-        "written": 7,
-        "focused": 2
+        "contracted": 2,
+        "written": 8,
+        "focused": 1
       },
       "lineage": {
         "needs_revision": 7,
-        "aligned": 2
+        "aligned": 2,
+        "unrecorded": 2
       },
       "curriculum_nodes": 2,
       "memory_findings": {},
       "drifted_tutorials": [
+        "Random_Noise_Types",
+        "Noise_Columns",
         "Noise_One",
+        "Noise_Voxel",
         "Noise_6_Wall",
-        "Noise_Perlin_Simplex"
+        "Noise_Inside_Noise",
+        "Noise_Space_10",
+        "Noise_Perlin_Simplex",
+        "Lab_Path"
       ]
     },
     {
@@ -676,8 +1133,7 @@
       "title": "Shaders: What a Surface Answers To",
       "halls": 6,
       "rungs": {
-        "none": 3,
-        "written": 3
+        "written": 6
       },
       "lineage": {
         "missing": 4,
@@ -688,16 +1144,17 @@
         "accepted": 1
       },
       "drifted_tutorials": [
+        "Shader_05_Patterns",
         "Shader_12_PinkExtravaganza"
       ]
     },
     {
       "id": "cellularautomata",
       "order": 13,
-      "title": "Cellular Automata: Local Rules, Global Patterns",
+      "title": "Cellular Automata: What a Neighbour Can Change",
       "halls": 8,
       "rungs": {
-        "written": 8
+        "contracted": 8
       },
       "lineage": {
         "needs_revision": 8
@@ -721,8 +1178,7 @@
       "title": "Fractals: Rules, Scale and Room to Move",
       "halls": 7,
       "rungs": {
-        "written": 6,
-        "focused": 1
+        "contracted": 7
       },
       "lineage": {
         "needs_revision": 6,
@@ -746,9 +1202,7 @@
       "title": "L-Systems: Rules Grow Structure",
       "halls": 8,
       "rungs": {
-        "written": 5,
-        "focused": 2,
-        "none": 1
+        "contracted": 8
       },
       "lineage": {
         "needs_revision": 5,
@@ -758,7 +1212,13 @@
       "curriculum_nodes": 3,
       "memory_findings": {},
       "drifted_tutorials": [
-        "LSystems_Grammar_Lab"
+        "LSystems_Grammar_Lab",
+        "LSystems_Growth",
+        "LSystems_Grammars_And_Curves",
+        "LSystems_Architecture",
+        "LSystems_Competition",
+        "LSystems_Living",
+        "Assemblage_Same_Desire"
       ]
     },
     {
@@ -767,14 +1227,22 @@
       "title": "Procedural Generation: Rules Build Worlds",
       "halls": 7,
       "rungs": {
-        "written": 7
+        "contracted": 7
       },
       "lineage": {
         "needs_revision": 7
       },
       "curriculum_nodes": 2,
       "memory_findings": {},
-      "drifted_tutorials": []
+      "drifted_tutorials": [
+        "PG_Genetic_Evolution",
+        "PG_Space_Colonization",
+        "PG_Branching_Growth",
+        "PG_Percolation_Network",
+        "PG_Caves_Mazes",
+        "PG_Sculpted_Forms",
+        "PG_Mirrored_Patterns"
+      ]
     },
     {
       "id": "softbodies",
@@ -782,8 +1250,7 @@
       "title": "Soft Bodies & Morphogenesis: Matter That Finds Its Shape",
       "halls": 9,
       "rungs": {
-        "written": 4,
-        "focused": 5
+        "contracted": 9
       },
       "lineage": {
         "needs_revision": 4,
@@ -791,7 +1258,17 @@
       },
       "curriculum_nodes": 2,
       "memory_findings": {},
-      "drifted_tutorials": []
+      "drifted_tutorials": [
+        "SoftBodies_Soft_Body_Deformation",
+        "SoftBodies_Cloth_Physics",
+        "SoftBodies_Carusell",
+        "SoftBodies_Obsticals",
+        "SoftBodies_Obsticals_Part2",
+        "SoftBodies_Playground_of_Joy",
+        "SoftBodies_Affect_Theory_Visualization",
+        "ProceduralGeneration_Reaction_Diffusion_Systems",
+        "Topology_Entropy_Morphogenesis"
+      ]
     },
     {
       "id": "isosurfaces",
@@ -800,8 +1277,7 @@
       "halls": 13,
       "rungs": {
         "focused": 7,
-        "written": 5,
-        "none": 1
+        "written": 6
       },
       "lineage": {
         "aligned": 7,
@@ -810,7 +1286,20 @@
       },
       "curriculum_nodes": 2,
       "memory_findings": {},
-      "drifted_tutorials": []
+      "drifted_tutorials": [
+        "ISO_Introduction",
+        "ISO_LookupTable",
+        "ISO_ShapesGallery",
+        "ISO_TorusGyroid",
+        "ISO_Sculpting",
+        "ISO_FlatTerrain",
+        "ISO_PortalLandscape",
+        "ISO_Caves",
+        "ISO_CaveGeneration",
+        "ISO_AnimatedNoise",
+        "ISO_Metaballs",
+        "ISO_ImplicitModeling"
+      ]
     },
     {
       "id": "boolean_surfaces",
@@ -828,7 +1317,9 @@
       "curriculum_nodes": 1,
       "memory_findings": {},
       "drifted_tutorials": [
-        "Boolean_Gallery"
+        "Boolean_Verbs",
+        "Boolean_Gallery",
+        "Boolean_Works"
       ]
     },
     {
@@ -837,8 +1328,7 @@
       "title": "Swarm Intelligence: Where Coordination Lives",
       "halls": 7,
       "rungs": {
-        "written": 5,
-        "focused": 2
+        "contracted": 7
       },
       "lineage": {
         "needs_revision": 5,
@@ -846,11 +1336,44 @@
       },
       "curriculum_nodes": 2,
       "memory_findings": {},
-      "drifted_tutorials": []
+      "drifted_tutorials": [
+        "SwarmIntelligence_PhysarumColony",
+        "SwarmIntelligence_FlowFields",
+        "SwarmIntelligence_Boids_Algorithm",
+        "SwarmIntelligence_Agent_Based_Modeling_ABM",
+        "SwarmIntelligence_Ant_Colony_Optimization",
+        "SwarmIntelligence_Particle_Swarm_Optimization",
+        "SwarmIntelligence_Swarm_Intelligence_Algorithms"
+      ]
+    },
+    {
+      "id": "graphtheory",
+      "order": 21,
+      "title": "Graph Theory: What Connections Permit",
+      "halls": 8,
+      "rungs": {
+        "contracted": 8
+      },
+      "lineage": {
+        "needs_revision": 6,
+        "aligned": 2
+      },
+      "curriculum_nodes": 2,
+      "memory_findings": {},
+      "drifted_tutorials": [
+        "GT_Foundations",
+        "GT_Layout",
+        "GT_Pathfinding",
+        "GT_Network_Analysis",
+        "GT_Connectivity",
+        "GT_Spanning_Trees",
+        "GT_Flow",
+        "GT_Matching"
+      ]
     },
     {
       "id": "machinelearning",
-      "order": 21,
+      "order": 22,
       "title": "Machine Learning: What Changes, and Why?",
       "halls": 8,
       "rungs": {
@@ -862,25 +1385,19 @@
         "aligned": 2
       },
       "curriculum_nodes": 3,
-      "memory_findings": {},
-      "drifted_tutorials": []
-    },
-    {
-      "id": "graphtheory",
-      "order": 22,
-      "title": "Graph Theory: What Connections Permit",
-      "halls": 8,
-      "rungs": {
-        "written": 6,
-        "focused": 2
+      "memory_findings": {
+        "proposed": 1
       },
-      "lineage": {
-        "needs_revision": 6,
-        "aligned": 2
-      },
-      "curriculum_nodes": 2,
-      "memory_findings": {},
-      "drifted_tutorials": []
+      "drifted_tutorials": [
+        "ML_Evolution",
+        "ML_Gradient_Landscape",
+        "ML_Classification",
+        "ML_Neural_Networks",
+        "ML_Perception",
+        "ML_Sequence_Memory",
+        "ML_Generative",
+        "ML_Synthesis"
+      ]
     },
     {
       "id": "foundationscrisis",
@@ -923,7 +1440,16 @@
       },
       "curriculum_nodes": 2,
       "memory_findings": {},
-      "drifted_tutorials": []
+      "drifted_tutorials": [
+        "QFEP_Introduction",
+        "QFEP_F_Term",
+        "QFEP_E_Term",
+        "QFEP_Lambda_Spectrum",
+        "QFEP_Phi_Term",
+        "QFEP_Edge_Of_Chaos",
+        "QFEP_Sandbox",
+        "QFEP_Synthesis"
+      ]
     },
     {
       "id": "postfoundationscrisis",
@@ -940,7 +1466,16 @@
       },
       "curriculum_nodes": 2,
       "memory_findings": {},
-      "drifted_tutorials": []
+      "drifted_tutorials": [
+        "CriticalAlgorithms_Algorithmic_Bias_Visualization",
+        "CriticalAlgorithms_Applied_Ethics",
+        "SpeculativeComputation_Paraconsistent_Engineering",
+        "SpeculativeComputation_Situated_Computation",
+        "SpeculativeComputation_Collective_Knowledge",
+        "SpeculativeComputation_Rhizome_Network",
+        "AdvancedLaboratory_Lab_Equipment_Simulation",
+        "PostCrisis_Synthesis"
+      ]
     }
   ],
   "halls": [
@@ -954,7 +1489,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -965,9 +1500,10 @@
       ],
       "installed_studies": [],
       "memory_findings": {
-        "accepted": 1
+        "accepted": 1,
+        "proposed": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Point_One",
@@ -979,7 +1515,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": {
         "id": "point-one",
         "evidence": "current",
@@ -1006,7 +1542,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": {
         "id": "point-coordinates",
         "evidence": "current",
@@ -1033,7 +1569,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": {
         "id": "point-lines",
         "evidence": "current",
@@ -1060,7 +1596,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": {
         "id": "point-trace",
         "evidence": "current",
@@ -1089,7 +1625,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": {
         "id": "point-grid",
         "evidence": "current",
@@ -1119,7 +1655,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1130,7 +1666,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Primitives_Polythedra",
@@ -1142,7 +1678,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1153,19 +1689,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Point_Animatedcube",
       "sequence": "primitives",
       "index": 9,
       "tutorial_present": true,
-      "lineage_status": "aligned",
+      "lineage_status": "needs_revision",
       "lineage_drifted": true,
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1181,7 +1717,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Primitives_Ignorance",
@@ -1193,7 +1729,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1204,7 +1740,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Primitives_Godot",
@@ -1212,16 +1748,16 @@
       "index": 11,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": true,
-      "lineage_fingerprint": "none",
+      "lineage_drifted": false,
+      "lineage_fingerprint": "raw",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Primitives_Columns",
@@ -1233,29 +1769,29 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Primitives_Profiles",
       "sequence": "primitives",
       "index": 13,
       "tutorial_present": true,
-      "lineage_status": "aligned",
+      "lineage_status": "needs_revision",
       "lineage_drifted": true,
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Primitives_Portals",
@@ -1267,7 +1803,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1278,7 +1814,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Primitives_Melencolia",
@@ -1290,7 +1826,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1301,7 +1837,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Trans_Pre",
@@ -1309,11 +1845,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1324,7 +1860,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Trans_Introduction",
@@ -1334,9 +1870,9 @@
       "lineage_status": "aligned",
       "lineage_drifted": true,
       "lineage_fingerprint": "none",
-      "saved_focus": false,
+      "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1347,19 +1883,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Trans_Translation",
       "sequence": "transformation",
       "index": 3,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1370,19 +1906,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Trans_Rotation",
       "sequence": "transformation",
       "index": 4,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
+      "lineage_status": "aligned",
       "lineage_drifted": true,
       "lineage_fingerprint": "none",
-      "saved_focus": false,
+      "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1395,19 +1931,36 @@
         "hinge_release"
       ],
       "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "Trans_Carousel",
+      "sequence": "transformation",
+      "index": 5,
+      "tutorial_present": true,
+      "lineage_status": null,
+      "lineage_drifted": false,
+      "lineage_fingerprint": null,
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": false,
+      "ghost_state": null,
+      "curriculum_nodes": [],
+      "installed_studies": [],
+      "memory_findings": {},
       "rung": "written"
     },
     {
       "map": "Trans_Scale",
       "sequence": "transformation",
-      "index": 5,
+      "index": 6,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1420,19 +1973,19 @@
         "reference_passage"
       ],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Trans_Body",
       "sequence": "transformation",
-      "index": 6,
+      "index": 7,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1443,19 +1996,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Trans_Pit",
       "sequence": "transformation",
-      "index": 7,
+      "index": 8,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1464,6 +2017,40 @@
           "kind": "compare"
         }
       ],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "Trans_Playground",
+      "sequence": "transformation",
+      "index": 9,
+      "tutorial_present": true,
+      "lineage_status": null,
+      "lineage_drifted": false,
+      "lineage_fingerprint": null,
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": false,
+      "ghost_state": null,
+      "curriculum_nodes": [],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "written"
+    },
+    {
+      "map": "Logic_Event",
+      "sequence": "logic",
+      "index": 1,
+      "tutorial_present": true,
+      "lineage_status": null,
+      "lineage_drifted": false,
+      "lineage_fingerprint": null,
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": false,
+      "ghost_state": null,
+      "curriculum_nodes": [],
       "installed_studies": [],
       "memory_findings": {},
       "rung": "written"
@@ -1472,13 +2059,13 @@
       "map": "Array",
       "sequence": "array_tutorial",
       "index": 1,
-      "tutorial_present": false,
-      "lineage_status": "missing",
-      "lineage_drifted": false,
-      "lineage_fingerprint": null,
+      "tutorial_present": true,
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1488,20 +2075,22 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "none"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "Tutorial_3D",
       "sequence": "array_tutorial",
       "index": 2,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1515,19 +2104,19 @@
         "reference_suspension"
       ],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Tutorial_Tiling_Floor",
       "sequence": "array_tutorial",
       "index": 3,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1538,19 +2127,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Tutorial_Tiling_Walls",
       "sequence": "array_tutorial",
       "index": 4,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1561,19 +2150,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Tutorial_Disco",
       "sequence": "array_tutorial",
       "index": 5,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1584,19 +2173,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Color_Context_Placed",
       "sequence": "color",
       "index": 1,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1611,7 +2200,7 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Color_Flashlight",
@@ -1619,11 +2208,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1638,19 +2227,19 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Color_Nails",
       "sequence": "color",
       "index": 3,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1663,7 +2252,7 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Color_Rainbow",
@@ -1671,11 +2260,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1688,19 +2277,19 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Color_Pillar",
       "sequence": "color",
       "index": 5,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1713,19 +2302,19 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Color_Grid_Pallet",
       "sequence": "color",
       "index": 6,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1738,19 +2327,19 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Color_Paint",
       "sequence": "color",
       "index": 7,
       "tutorial_present": true,
-      "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_status": "needs_revision",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1763,19 +2352,19 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Color_Walls",
       "sequence": "color",
       "index": 8,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1791,7 +2380,7 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Pattern_Disco",
@@ -1799,11 +2388,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1816,7 +2405,7 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Pattern_Foundry",
@@ -1824,11 +2413,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1841,7 +2430,7 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Tutorial_Pattern",
@@ -1853,7 +2442,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1866,7 +2455,7 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Array_Patterns",
@@ -1874,11 +2463,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1891,7 +2480,7 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Symmetry_Seventeen",
@@ -1899,11 +2488,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1916,36 +2505,36 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Pattern_Temple",
       "sequence": "tiling",
       "index": 6,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": null,
       "lineage_drifted": false,
       "lineage_fingerprint": null,
-      "saved_focus": false,
+      "saved_focus": true,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "none"
+      "rung": "contracted"
     },
     {
       "map": "Ribbon_Patterns_01",
       "sequence": "tiling",
       "index": 7,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": "missing",
       "lineage_drifted": false,
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1958,19 +2547,19 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "none"
+      "rung": "contracted"
     },
     {
       "map": "Ribbon_Patterns_02",
       "sequence": "tiling",
       "index": 8,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": "missing",
       "lineage_drifted": false,
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -1983,19 +2572,19 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "none"
+      "rung": "contracted"
     },
     {
       "map": "Ribbon_Patterns_03",
       "sequence": "tiling",
       "index": 9,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": "missing",
       "lineage_drifted": false,
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2008,7 +2597,7 @@
       "memory_findings": {
         "accepted": 1
       },
-      "rung": "none"
+      "rung": "contracted"
     },
     {
       "map": "Change_Intro",
@@ -2020,7 +2609,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2045,7 +2634,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2056,7 +2645,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {
-        "proposed": 1,
+        "proposed": 2,
         "accepted": 1
       },
       "rung": "written"
@@ -2071,7 +2660,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2084,7 +2673,7 @@
       "memory_findings": {
         "proposed": 1
       },
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "VFM_05_Launch",
@@ -2096,7 +2685,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2109,7 +2698,7 @@
       "memory_findings": {
         "proposed": 1
       },
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "VFM_03_Motion",
@@ -2121,7 +2710,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2131,8 +2720,10 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "Vectors_Act3_FieldsAndMotion",
@@ -2144,7 +2735,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2154,8 +2745,10 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "Vectors_Act4a_KineticForces",
@@ -2167,7 +2760,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2177,8 +2770,10 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "Vectors_Act4b_Oscillation",
@@ -2190,7 +2785,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2200,8 +2795,10 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "Change_Choreography",
@@ -2213,7 +2810,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2225,8 +2822,10 @@
       "installed_studies": [
         "paired_time"
       ],
-      "memory_findings": {},
-      "rung": "focused"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "VFM_07_Gravity",
@@ -2238,7 +2837,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2248,8 +2847,10 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "VFM_09_Legs",
@@ -2261,7 +2862,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2271,8 +2872,10 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "focused"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "VFM_08_Arena",
@@ -2284,7 +2887,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2294,8 +2897,10 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "focused"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "Vectors_Act5_ForceAsPlace",
@@ -2307,7 +2912,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2317,8 +2922,10 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
-      "rung": "focused"
+      "memory_findings": {
+        "proposed": 1
+      },
+      "rung": "contracted"
     },
     {
       "map": "FormFinding_Descent",
@@ -2330,7 +2937,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2349,11 +2956,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2376,7 +2983,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2399,7 +3006,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2418,11 +3025,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2441,11 +3048,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2468,7 +3075,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2479,7 +3086,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_Pendulum",
@@ -2491,7 +3098,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2502,7 +3109,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_Sine_Space",
@@ -2514,7 +3121,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2525,7 +3132,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_Unit_Circle",
@@ -2537,7 +3144,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2548,7 +3155,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_3D_Wave_Propagation",
@@ -2560,7 +3167,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2571,7 +3178,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_Effect_Sound",
@@ -2583,7 +3190,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2594,7 +3201,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Wavefunctions_Bernini",
@@ -2606,7 +3213,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2617,7 +3224,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_John_Cage",
@@ -2629,7 +3236,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2640,7 +3247,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_AirMusic",
@@ -2652,7 +3259,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2663,7 +3270,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Wavefunctions_Sky_Stairs",
@@ -2675,7 +3282,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2686,7 +3293,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_TrigWalkingPath",
@@ -2698,7 +3305,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2709,7 +3316,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "WaveFunctions_Synthesis_Lab",
@@ -2721,7 +3328,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2732,7 +3339,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Random_Definition",
@@ -2744,7 +3351,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2758,16 +3365,33 @@
       "rung": "focused"
     },
     {
-      "map": "Random_Entropy",
+      "map": "Random_Entropies",
       "sequence": "randomness",
       "index": 2,
       "tutorial_present": true,
-      "lineage_status": "aligned",
+      "lineage_status": null,
       "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
+      "ghost_state": null,
+      "curriculum_nodes": [],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "written"
+    },
+    {
+      "map": "Random_Entropy",
+      "sequence": "randomness",
+      "index": 3,
+      "tutorial_present": true,
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2785,14 +3409,14 @@
     {
       "map": "Random_Remove",
       "sequence": "randomness",
-      "index": 3,
+      "index": 4,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2808,14 +3432,14 @@
     {
       "map": "Randomness_10_PRINT_Algorithm",
       "sequence": "randomness",
-      "index": 4,
+      "index": 5,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2831,14 +3455,14 @@
     {
       "map": "Random_Cubes",
       "sequence": "randomness",
-      "index": 5,
+      "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2854,14 +3478,14 @@
     {
       "map": "Random_Rotate_Random_XYZ",
       "sequence": "randomness",
-      "index": 6,
+      "index": 7,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2877,14 +3501,14 @@
     {
       "map": "Random_Walk",
       "sequence": "randomness",
-      "index": 7,
+      "index": 8,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2900,14 +3524,14 @@
     {
       "map": "Random_Gaussian",
       "sequence": "randomness",
-      "index": 8,
+      "index": 9,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2923,14 +3547,14 @@
     {
       "map": "Random_Mushrooms",
       "sequence": "randomness",
-      "index": 9,
+      "index": 10,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2946,14 +3570,14 @@
     {
       "map": "Random_Space_Geometry",
       "sequence": "randomness",
-      "index": 10,
+      "index": 11,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2969,14 +3593,14 @@
     {
       "map": "Randomness_Examples_of_Randomness",
       "sequence": "randomness",
-      "index": 11,
+      "index": 12,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -2987,19 +3611,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Random_Pheromone",
       "sequence": "randomness",
-      "index": 12,
+      "index": 13,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3010,19 +3634,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Random_Space",
       "sequence": "randomness",
-      "index": 13,
+      "index": 14,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3033,19 +3657,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Random_Game",
       "sequence": "randomness",
-      "index": 14,
+      "index": 15,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3056,7 +3680,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Random_Noise_Types",
@@ -3064,11 +3688,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3079,7 +3703,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Noise_Columns",
@@ -3087,11 +3711,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3102,7 +3726,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "Noise_One",
@@ -3114,7 +3738,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3124,7 +3748,9 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
+      "memory_findings": {
+        "proposed": 1
+      },
       "rung": "written"
     },
     {
@@ -3133,11 +3759,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3160,7 +3786,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3179,11 +3805,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3197,16 +3823,50 @@
       "rung": "written"
     },
     {
-      "map": "Noise_Space_10",
+      "map": "Noise_Cellular",
       "sequence": "noise",
       "index": 7,
       "tutorial_present": true,
-      "lineage_status": "needs_revision",
+      "lineage_status": null,
       "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
+      "ghost_state": null,
+      "curriculum_nodes": [],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "written"
+    },
+    {
+      "map": "Noise_Box",
+      "sequence": "noise",
+      "index": 8,
+      "tutorial_present": true,
+      "lineage_status": null,
+      "lineage_drifted": false,
+      "lineage_fingerprint": null,
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": false,
+      "ghost_state": null,
+      "curriculum_nodes": [],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "written"
+    },
+    {
+      "map": "Noise_Space_10",
+      "sequence": "noise",
+      "index": 9,
+      "tutorial_present": true,
+      "lineage_status": "needs_revision",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3222,14 +3882,14 @@
     {
       "map": "Noise_Perlin_Simplex",
       "sequence": "noise",
-      "index": 8,
+      "index": 10,
       "tutorial_present": true,
       "lineage_status": "aligned",
       "lineage_drifted": true,
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3245,14 +3905,14 @@
     {
       "map": "Lab_Path",
       "sequence": "noise",
-      "index": 9,
+      "index": 11,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3269,13 +3929,13 @@
       "map": "Shader_01_Shaping",
       "sequence": "shaders",
       "index": 1,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": "missing",
       "lineage_drifted": false,
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3286,7 +3946,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "none"
+      "rung": "written"
     },
     {
       "map": "Shader_05_Patterns",
@@ -3294,11 +3954,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3317,13 +3977,13 @@
       "map": "Shader_11_QueerRubber",
       "sequence": "shaders",
       "index": 3,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": "missing",
       "lineage_drifted": false,
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3334,7 +3994,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "none"
+      "rung": "written"
     },
     {
       "map": "Shader_09_FBM",
@@ -3346,7 +4006,7 @@
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3369,7 +4029,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3388,13 +4048,13 @@
       "map": "Shader_10_ReactionDiffusion",
       "sequence": "shaders",
       "index": 6,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": "missing",
       "lineage_drifted": false,
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3405,7 +4065,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "none"
+      "rung": "written"
     },
     {
       "map": "CA_Introduction",
@@ -3417,7 +4077,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3428,7 +4088,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "CA_ElementaryRules",
@@ -3440,7 +4100,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3451,7 +4111,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "CA_GameOfLife",
@@ -3463,7 +4123,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3474,7 +4134,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "CA_BeyondBinary",
@@ -3486,7 +4146,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3497,7 +4157,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "CA_ExpandingSpace",
@@ -3509,7 +4169,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3520,7 +4180,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "CA_SoftRules",
@@ -3532,7 +4192,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3543,7 +4203,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "CA_AgentsCircuits",
@@ -3555,7 +4215,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3566,7 +4226,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "CA_EdgeOfChaos",
@@ -3578,7 +4238,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3589,7 +4249,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Fractal_Recursion",
@@ -3601,7 +4261,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3612,7 +4272,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Fractal_RecursiveTrees",
@@ -3624,7 +4284,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3635,7 +4295,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Fractal_CantorSet",
@@ -3647,7 +4307,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3658,7 +4318,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Fractal_KochSierpinski",
@@ -3670,7 +4330,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3681,7 +4341,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Fractal_MengerSponge",
@@ -3693,7 +4353,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3704,7 +4364,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Fractal_GoldenSpiral",
@@ -3716,7 +4376,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3727,7 +4387,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Fractal_Synthesis",
@@ -3739,7 +4399,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3750,7 +4410,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "LSystems_Grammar_Lab",
@@ -3762,7 +4422,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3773,7 +4433,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "LSystems_Growth",
@@ -3781,11 +4441,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3796,7 +4456,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "LSystems_Grammars_And_Curves",
@@ -3804,11 +4464,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3826,7 +4486,7 @@
         "tube_painting"
       ],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "LSystems_Architecture",
@@ -3834,11 +4494,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3849,7 +4509,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "LSystems_Competition",
@@ -3857,11 +4517,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3872,7 +4532,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "LSystems_Living",
@@ -3880,11 +4540,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3895,19 +4555,19 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "LSystems_Shape_Grammars",
       "sequence": "lsystems",
       "index": 7,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": "missing",
       "lineage_drifted": false,
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3918,7 +4578,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "none"
+      "rung": "contracted"
     },
     {
       "map": "Assemblage_Same_Desire",
@@ -3926,11 +4586,11 @@
       "index": 8,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3941,7 +4601,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "PG_Genetic_Evolution",
@@ -3949,11 +4609,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3964,7 +4624,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "PG_Space_Colonization",
@@ -3972,11 +4632,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -3987,7 +4647,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "PG_Branching_Growth",
@@ -3995,11 +4655,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4010,7 +4670,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "PG_Percolation_Network",
@@ -4018,11 +4678,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4033,7 +4693,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "PG_Caves_Mazes",
@@ -4041,11 +4701,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4056,7 +4716,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "PG_Sculpted_Forms",
@@ -4064,11 +4724,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4079,7 +4739,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "PG_Mirrored_Patterns",
@@ -4087,11 +4747,11 @@
       "index": 7,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4102,7 +4762,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "SoftBodies_Soft_Body_Deformation",
@@ -4110,11 +4770,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4125,7 +4785,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "SoftBodies_Cloth_Physics",
@@ -4133,11 +4793,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4150,7 +4810,7 @@
         "tension_membrane"
       ],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "SoftBodies_Carusell",
@@ -4158,11 +4818,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4173,7 +4833,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "SoftBodies_Obsticals",
@@ -4181,11 +4841,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4196,7 +4856,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "SoftBodies_Obsticals_Part2",
@@ -4204,11 +4864,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4219,7 +4879,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "SoftBodies_Playground_of_Joy",
@@ -4227,11 +4887,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4242,7 +4902,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "SoftBodies_Affect_Theory_Visualization",
@@ -4250,11 +4910,11 @@
       "index": 7,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4265,7 +4925,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "ProceduralGeneration_Reaction_Diffusion_Systems",
@@ -4273,11 +4933,11 @@
       "index": 8,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4288,7 +4948,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "Topology_Entropy_Morphogenesis",
@@ -4296,11 +4956,11 @@
       "index": 9,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4311,7 +4971,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "ISO_Introduction",
@@ -4319,11 +4979,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4333,7 +4993,9 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
+      "memory_findings": {
+        "proposed": 1
+      },
       "rung": "focused"
     },
     {
@@ -4342,11 +5004,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4365,11 +5027,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4388,11 +5050,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4411,11 +5073,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4434,11 +5096,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4457,11 +5119,11 @@
       "index": 7,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4480,11 +5142,11 @@
       "index": 8,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4503,11 +5165,11 @@
       "index": 9,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4526,11 +5188,11 @@
       "index": 10,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4549,11 +5211,11 @@
       "index": 11,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4572,11 +5234,11 @@
       "index": 12,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "raw",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4593,13 +5255,13 @@
       "map": "ISO_RhizomeBody",
       "sequence": "isosurfaces",
       "index": 13,
-      "tutorial_present": false,
+      "tutorial_present": true,
       "lineage_status": "missing",
       "lineage_drifted": false,
       "lineage_fingerprint": null,
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4610,7 +5272,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "none"
+      "rung": "written"
     },
     {
       "map": "Boolean_Verbs",
@@ -4618,11 +5280,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4645,7 +5307,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4664,11 +5326,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4690,11 +5352,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4705,7 +5367,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "SwarmIntelligence_FlowFields",
@@ -4713,11 +5375,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4728,7 +5390,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "SwarmIntelligence_Boids_Algorithm",
@@ -4736,11 +5398,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4751,7 +5413,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "focused"
+      "rung": "contracted"
     },
     {
       "map": "SwarmIntelligence_Agent_Based_Modeling_ABM",
@@ -4759,11 +5421,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4774,7 +5436,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "SwarmIntelligence_Ant_Colony_Optimization",
@@ -4782,11 +5444,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4797,7 +5459,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "SwarmIntelligence_Particle_Swarm_Optimization",
@@ -4805,11 +5467,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4820,7 +5482,7 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
     },
     {
       "map": "SwarmIntelligence_Swarm_Intelligence_Algorithms",
@@ -4828,11 +5490,11 @@
       "index": 7,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": true,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4843,7 +5505,193 @@
       ],
       "installed_studies": [],
       "memory_findings": {},
-      "rung": "written"
+      "rung": "contracted"
+    },
+    {
+      "map": "GT_Foundations",
+      "sequence": "graphtheory",
+      "index": 1,
+      "tutorial_present": true,
+      "lineage_status": "needs_revision",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": true,
+      "ghost_state": null,
+      "curriculum_nodes": [
+        {
+          "id": "graph",
+          "status": "proposed",
+          "kind": "build"
+        }
+      ],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "GT_Layout",
+      "sequence": "graphtheory",
+      "index": 2,
+      "tutorial_present": true,
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": true,
+      "ghost_state": null,
+      "curriculum_nodes": [
+        {
+          "id": "graph",
+          "status": "proposed",
+          "kind": "build"
+        }
+      ],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "GT_Pathfinding",
+      "sequence": "graphtheory",
+      "index": 3,
+      "tutorial_present": true,
+      "lineage_status": "needs_revision",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": true,
+      "ghost_state": null,
+      "curriculum_nodes": [
+        {
+          "id": "path",
+          "status": "proposed",
+          "kind": "build"
+        }
+      ],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "GT_Network_Analysis",
+      "sequence": "graphtheory",
+      "index": 4,
+      "tutorial_present": true,
+      "lineage_status": "aligned",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": true,
+      "ghost_state": null,
+      "curriculum_nodes": [
+        {
+          "id": "path",
+          "status": "proposed",
+          "kind": "build"
+        }
+      ],
+      "installed_studies": [
+        "evidence_network"
+      ],
+      "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "GT_Connectivity",
+      "sequence": "graphtheory",
+      "index": 5,
+      "tutorial_present": true,
+      "lineage_status": "needs_revision",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": true,
+      "ghost_state": null,
+      "curriculum_nodes": [
+        {
+          "id": "path",
+          "status": "proposed",
+          "kind": "build"
+        }
+      ],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "GT_Spanning_Trees",
+      "sequence": "graphtheory",
+      "index": 6,
+      "tutorial_present": true,
+      "lineage_status": "needs_revision",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": true,
+      "ghost_state": null,
+      "curriculum_nodes": [
+        {
+          "id": "path",
+          "status": "proposed",
+          "kind": "build"
+        }
+      ],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "GT_Flow",
+      "sequence": "graphtheory",
+      "index": 7,
+      "tutorial_present": true,
+      "lineage_status": "needs_revision",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": true,
+      "ghost_state": null,
+      "curriculum_nodes": [
+        {
+          "id": "path",
+          "status": "proposed",
+          "kind": "build"
+        }
+      ],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "contracted"
+    },
+    {
+      "map": "GT_Matching",
+      "sequence": "graphtheory",
+      "index": 8,
+      "tutorial_present": true,
+      "lineage_status": "needs_revision",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
+      "saved_focus": false,
+      "plan_choice": null,
+      "contracted": true,
+      "ghost_state": null,
+      "curriculum_nodes": [
+        {
+          "id": "path",
+          "status": "proposed",
+          "kind": "build"
+        }
+      ],
+      "installed_studies": [],
+      "memory_findings": {},
+      "rung": "contracted"
     },
     {
       "map": "ML_Evolution",
@@ -4851,11 +5699,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4874,11 +5722,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4897,11 +5745,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4920,11 +5768,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4943,11 +5791,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4966,11 +5814,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -4989,11 +5837,11 @@
       "index": 7,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5012,203 +5860,17 @@
       "index": 8,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
           "id": "learned_memory",
           "status": "proposed",
           "kind": "compare"
-        }
-      ],
-      "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
-    },
-    {
-      "map": "GT_Foundations",
-      "sequence": "graphtheory",
-      "index": 1,
-      "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
-      "plan_choice": null,
-      "contracted": null,
-      "ghost_state": null,
-      "curriculum_nodes": [
-        {
-          "id": "graph",
-          "status": "proposed",
-          "kind": "build"
-        }
-      ],
-      "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
-    },
-    {
-      "map": "GT_Layout",
-      "sequence": "graphtheory",
-      "index": 2,
-      "tutorial_present": true,
-      "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
-      "plan_choice": null,
-      "contracted": null,
-      "ghost_state": null,
-      "curriculum_nodes": [
-        {
-          "id": "graph",
-          "status": "proposed",
-          "kind": "build"
-        }
-      ],
-      "installed_studies": [],
-      "memory_findings": {},
-      "rung": "focused"
-    },
-    {
-      "map": "GT_Pathfinding",
-      "sequence": "graphtheory",
-      "index": 3,
-      "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
-      "plan_choice": null,
-      "contracted": null,
-      "ghost_state": null,
-      "curriculum_nodes": [
-        {
-          "id": "path",
-          "status": "proposed",
-          "kind": "build"
-        }
-      ],
-      "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
-    },
-    {
-      "map": "GT_Network_Analysis",
-      "sequence": "graphtheory",
-      "index": 4,
-      "tutorial_present": true,
-      "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
-      "plan_choice": null,
-      "contracted": null,
-      "ghost_state": null,
-      "curriculum_nodes": [
-        {
-          "id": "path",
-          "status": "proposed",
-          "kind": "build"
-        }
-      ],
-      "installed_studies": [
-        "evidence_network"
-      ],
-      "memory_findings": {},
-      "rung": "focused"
-    },
-    {
-      "map": "GT_Connectivity",
-      "sequence": "graphtheory",
-      "index": 5,
-      "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
-      "plan_choice": null,
-      "contracted": null,
-      "ghost_state": null,
-      "curriculum_nodes": [
-        {
-          "id": "path",
-          "status": "proposed",
-          "kind": "build"
-        }
-      ],
-      "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
-    },
-    {
-      "map": "GT_Spanning_Trees",
-      "sequence": "graphtheory",
-      "index": 6,
-      "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
-      "plan_choice": null,
-      "contracted": null,
-      "ghost_state": null,
-      "curriculum_nodes": [
-        {
-          "id": "path",
-          "status": "proposed",
-          "kind": "build"
-        }
-      ],
-      "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
-    },
-    {
-      "map": "GT_Flow",
-      "sequence": "graphtheory",
-      "index": 7,
-      "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
-      "plan_choice": null,
-      "contracted": null,
-      "ghost_state": null,
-      "curriculum_nodes": [
-        {
-          "id": "path",
-          "status": "proposed",
-          "kind": "build"
-        }
-      ],
-      "installed_studies": [],
-      "memory_findings": {},
-      "rung": "written"
-    },
-    {
-      "map": "GT_Matching",
-      "sequence": "graphtheory",
-      "index": 8,
-      "tutorial_present": true,
-      "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
-      "saved_focus": false,
-      "plan_choice": null,
-      "contracted": null,
-      "ghost_state": null,
-      "curriculum_nodes": [
-        {
-          "id": "path",
-          "status": "proposed",
-          "kind": "build"
         }
       ],
       "installed_studies": [],
@@ -5225,7 +5887,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5248,7 +5910,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5271,7 +5933,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5294,7 +5956,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5317,7 +5979,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5340,7 +6002,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5363,7 +6025,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5386,7 +6048,7 @@
       "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5407,11 +6069,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5421,7 +6083,9 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
+      "memory_findings": {
+        "proposed": 1
+      },
       "rung": "written"
     },
     {
@@ -5430,11 +6094,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5453,11 +6117,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5476,11 +6140,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5499,11 +6163,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5522,11 +6186,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5545,11 +6209,11 @@
       "index": 7,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5568,11 +6232,11 @@
       "index": 8,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5591,11 +6255,11 @@
       "index": 1,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5614,11 +6278,11 @@
       "index": 2,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5637,11 +6301,11 @@
       "index": 3,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5660,11 +6324,11 @@
       "index": 4,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5685,11 +6349,11 @@
       "index": 5,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5708,11 +6372,11 @@
       "index": 6,
       "tutorial_present": true,
       "lineage_status": "aligned",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5731,11 +6395,11 @@
       "index": 7,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5754,11 +6418,11 @@
       "index": 8,
       "tutorial_present": true,
       "lineage_status": "needs_revision",
-      "lineage_drifted": false,
-      "lineage_fingerprint": "crlf",
+      "lineage_drifted": true,
+      "lineage_fingerprint": "none",
       "saved_focus": false,
       "plan_choice": null,
-      "contracted": null,
+      "contracted": false,
       "ghost_state": null,
       "curriculum_nodes": [
         {
@@ -5768,7 +6432,9 @@
         }
       ],
       "installed_studies": [],
-      "memory_findings": {},
+      "memory_findings": {
+        "proposed": 1
+      },
       "rung": "written"
     }
   ]
