@@ -266,6 +266,18 @@ theorem a_closing_track_keeps_the_one_home (base : List Nat) (walk : List Hall) 
   have same := oneHome g home gInWalk homeInWalk u gHolds holds
   rw [← same]; exact gKept
 
+/-- Fewer uses never break a walk: take uses away from its halls, leave what they hold, and it still closes. -/
+theorem fewer_uses_never_break_a_walk (walk : List Hall) (lighter : Hall → Hall)
+    (sameIntro : ∀ h, (lighter h).intro = h.intro) (fewer : ∀ h u, u ∈ (lighter h).uses → u ∈ h.uses) :
+    ∀ base : List Nat, Closed base walk → Closed base (walk.map lighter) := by
+  induction walk with
+  | nil => intro base closed; exact closed
+  | cons a rest ih =>
+    intro base closed
+    rw [List.map_cons, closed_cons, sameIntro]
+    rw [closed_cons] at closed
+    exact ⟨fun u used => closed.1 u (fewer a u used), ih (a.intro ++ base) closed.2⟩
+
 /-! ## The givens
 
 ENGINE: classes the first line of a script extends; no hall can print them
@@ -589,6 +601,11 @@ def lighten (h : Hall) : Hall :=
 
 def withFolders (walk : List Hall) : List Hall := walk.map lighten
 
+/-- Nothing to compute: taking supplied copies only takes uses away, and fewer uses never break a walk. -/
+theorem the_tower_closes_with_the_study_folders : Closed givens (withFolders tower) :=
+  fewer_uses_never_break_a_walk tower lighten (fun _ => rfl)
+    (fun _ _ inLight => (List.mem_filter.mp inLight).1) givens tower_closes_over_its_givens
+
 /-! ## The university tracks: a student who takes only these halls, in this order -/
 
 def trackA : List Hall := [f000, f002, f026, f048, f050, f052, f053, f067, f084, f085, f096, f101, f110, f111, f120, f124, f166, f182]
@@ -785,6 +802,81 @@ theorem no_hall_can_be_left_out_with_folders :
 set_option maxRecDepth 100000 in
 theorem every_hall_is_counted_with_folders :
     tower.all (fun h => aloneWithFolders.contains h.floor || tracksWithFolders.any (fun t => t.1 == h.floor)) = true := by
+  decide +kernel
+
+/-! ## The stations
+
+A tutorial station (`tutorial_plinth` in `commons/void/rooms.json`) stands on a floor and names one file on
+its plaque. 22 stations stand on 14 floors today. Read as introductions: does each stand where its file
+is printed, and does a visitor who takes only the floors with a station, from the roof down, meet
+everything before it is used?
+
+Against Track A of the syllabus: no station on floor 2 (Point_Coordinates), floor 52 (Vectors_Act4a_KineticForces), floor 53 (Vectors_Act4b_Oscillation), floor 85 (Random_Gaussian), floor 101 (Noise_Perlin_Simplex); a station outside the track on floor 3 (Point_Lines).
+-/
+
+/-- ⟨floor, name⟩: every station, with the file its plaque names as held on its own floor. -/
+def stations : List (Nat × Nat) := [
+  (0, 160),  -- tutorial-f000-counter, counter.gd
+  (3, 282),  -- tutorial-f003-lines, line.gd
+  (26, 263),  -- tutorial-f026-row, lesson.gd
+  (26, 263),  -- tutorial-f026-grid, lesson.gd
+  (48, 2),  -- tutorial-f048-direction, 01_vectors.gd
+  (48, 2),  -- tutorial-f048-addition, 01_vectors.gd
+  (48, 2),  -- tutorial-f048-projection, 01_vectors.gd
+  (50, 7),  -- tutorial-f050-mass, 03_mass.gd
+  (50, 7),  -- tutorial-f050-trolley, 03_mass.gd
+  (67, 9),  -- tutorial-f067-tray, 03_sine_surface.gd
+  (67, 9),  -- tutorial-f067-corridor, 03_sine_surface.gd
+  (84, 23),  -- tutorial-f084-terrarium, 07_a_point_keeps_steps.gd
+  (96, 605),  -- tutorial-f096-six-steps, six_terms.gd
+  (96, 605),  -- tutorial-f096-room, six_terms.gd
+  (110, 701),  -- tutorial-f110-ca, volume.gd
+  (111, 239),  -- tutorial-f111-history, history.gd
+  (120, 245),  -- tutorial-f120-koch, koch.gd
+  (120, 245),  -- tutorial-f120-wall, koch.gd
+  (124, 216),  -- tutorial-f124-grammar, grammar.gd
+  (124, 590),  -- tutorial-f124-flora, sentence.gd
+  (166, 205),  -- tutorial-f166-lens, flock.gd
+  (182, 671)  -- tutorial-f182-network, tiny_network.gd
+]
+
+/-- Names a hall holds without printing them: carried, or handed by a shared-code page. -/
+def heldNotPrinted : List Nat := [
+  488, 320, 493, 321, 674, 322, 675, 190, 325, 191, 333, 192, 284, 139, 408, 287, 188, 163, 106, 107, 108, 109, 110,
+  111, 112, 113, 114, 115, 116, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 211, 647, 452, 453, 454, 455, 457,
+  522, 526, 458, 523, 527, 349, 386, 592, 459, 524, 528, 350, 387, 593, 384, 213, 462, 296, 78, 463, 297, 79, 464,
+  298, 80, 465, 299, 81, 466, 300, 82, 467, 301, 342, 170, 688, 236, 709, 558, 83, 302, 468, 84, 303, 469, 85, 304,
+  470, 86, 305, 471, 75, 87, 306, 472, 88, 307, 473, 89, 308, 474, 90, 309, 475, 91, 310, 476, 559, 67, 130, 649, 92,
+  311, 477, 68, 131, 650, 93, 312, 478, 560, 69, 132, 651, 94, 313, 479, 143, 561, 70, 133, 652, 95, 314, 480, 71,
+  134, 653, 96, 315, 481, 72, 135, 654, 97, 316, 482, 354, 73, 136, 655, 101, 362, 519, 355, 98, 317, 483, 520, 102,
+  356, 238, 534
+]
+
+set_option maxRecDepth 100000 in
+/-- Every station stands on the floor whose tutorial prints the file it names: it is an introduction,
+    not a second showing of something carried in. -/
+theorem every_station_stands_where_its_file_is_printed :
+    stations.all (fun s => (walkOf [s.1]).any (fun h => h.intro.contains s.2) && !heldNotPrinted.contains s.2)
+      = true := by decide +kernel
+
+/-- The floors that have a station, roof first. -/
+def stationFloors : List Nat := [0, 3, 26, 48, 50, 67, 84, 96, 110, 111, 120, 124, 166, 182]
+
+set_option maxRecDepth 100000 in
+/-- The station walk, by hand, does not close: floor 182 (ML_Neural_Networks) uses `point_body.gd` as held on floor 181 (ML_Classification). -/
+theorem the_station_walk_first_gap_by_hand : firstGap givens (walkOf stationFloors) = some (182, 454) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- The station walk, with the study folders, closes. -/
+theorem the_station_walk_closes_with_folders : Closed givens (withFolders (walkOf stationFloors)) := by decide +kernel
+
+/-- The station floors together with every floor their tracks need: 178 (GT_Matching), 179 (ML_Evolution), 180 (ML_Gradient_Landscape), 181 (ML_Classification) added.
+    By `in_the_tower_no_closing_track_skips_a_home` no walk through all the stations that closes by hand
+    is shorter. -/
+def stationFloorsCompleted : List Nat := [0, 3, 26, 48, 50, 67, 84, 96, 110, 111, 120, 124, 166, 178, 179, 180, 181, 182]
+
+set_option maxRecDepth 100000 in
+theorem the_completed_station_walk_closes_by_hand : Closed givens (walkOf stationFloorsCompleted) := by
   decide +kernel
 
 /-! ## The concepts: the introduction table and its declared exceptions
@@ -1251,12 +1343,14 @@ theorem the_works_tree_closes_over_its_givens : Closed worksGivens worksTree := 
 #print axioms a_track_that_keeps_its_sources_closes
 #print axioms one_home_of_allDifferent
 #print axioms a_closing_track_keeps_the_one_home
+#print axioms fewer_uses_never_break_a_walk
 #print axioms tower_closes_over_its_givens
 #print axioms tower_does_not_close_over_nothing
 #print axioms every_name_has_one_home
 #print axioms in_the_tower_everything_is_introduced_before_it_is_used
 #print axioms in_the_tower_a_track_that_keeps_its_sources_closes
 #print axioms in_the_tower_no_closing_track_skips_a_home
+#print axioms the_tower_closes_with_the_study_folders
 #print axioms trackA_first_gap_by_hand
 #print axioms trackA_closes_with_folders
 #print axioms trackB_first_gap_by_hand
@@ -1273,6 +1367,10 @@ theorem the_works_tree_closes_over_its_givens : Closed worksGivens worksTree := 
 #print axioms every_track_closes_with_folders
 #print axioms no_hall_can_be_left_out_with_folders
 #print axioms every_hall_is_counted_with_folders
+#print axioms every_station_stands_where_its_file_is_printed
+#print axioms the_station_walk_first_gap_by_hand
+#print axioms the_station_walk_closes_with_folders
+#print axioms the_completed_station_walk_closes_by_hand
 #print axioms the_levels_rise_to_floor_211
 #print axioms the_appended_halls_fall_back
 #print axioms the_gate_rises

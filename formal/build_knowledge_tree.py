@@ -256,6 +256,18 @@ theorem a_closing_track_keeps_the_one_home (base : List Nat) (walk : List Hall) 
   obtain ⟨gInWalk, gKept⟩ := List.mem_filter.mp gInTrack
   have same := oneHome g home gInWalk homeInWalk u gHolds holds
   rw [← same]; exact gKept
+
+/-- Fewer uses never break a walk: take uses away from its halls, leave what they hold, and it still closes. -/
+theorem fewer_uses_never_break_a_walk (walk : List Hall) (lighter : Hall → Hall)
+    (sameIntro : ∀ h, (lighter h).intro = h.intro) (fewer : ∀ h u, u ∈ (lighter h).uses → u ∈ h.uses) :
+    ∀ base : List Nat, Closed base walk → Closed base (walk.map lighter) := by
+  induction walk with
+  | nil => intro base closed; exact closed
+  | cons a rest ih =>
+    intro base closed
+    rw [List.map_cons, closed_cons, sameIntro]
+    rw [closed_cons] at closed
+    exact ⟨fun u used => closed.1 u (fewer a u used), ih (a.intro ++ base) closed.2⟩
 '''
 
 
@@ -628,7 +640,8 @@ def main():
     lines.extend(LAWS.strip('\n').split('\n'))
     w('')
     rests += ['closed_iff_introduced_before_used', 'more_givens_never_break_a_walk', 'a_closed_walk_holds_what_it_uses',
-              'a_track_that_keeps_its_sources_closes', 'one_home_of_allDifferent', 'a_closing_track_keeps_the_one_home']
+              'a_track_that_keeps_its_sources_closes', 'one_home_of_allDifferent', 'a_closing_track_keeps_the_one_home',
+              'fewer_uses_never_break_a_walk']
     w('/-! ## The givens')
     w('')
     for kind, title in (('engine', 'ENGINE: classes the first line of a script extends; no hall can print them'),
@@ -724,6 +737,13 @@ def main():
     w('')
     w('def withFolders (walk : List Hall) : List Hall := walk.map lighten')
     w('')
+    if tower_gap is None:
+        w('/-- Nothing to compute: taking supplied copies only takes uses away, and fewer uses never break a walk. -/')
+        w('theorem the_tower_closes_with_the_study_folders : Closed givens (withFolders tower) :=')
+        w('  fewer_uses_never_break_a_walk tower lighten (fun _ => rfl)')
+        w('    (fun _ _ inLight => (List.mem_filter.mp inLight).1) givens tower_closes_over_its_givens')
+        w('')
+        rests.append('the_tower_closes_with_the_study_folders')
 
     # ---------------------------------------------------------------- the university tracks
     w('/-! ## The university tracks: a student who takes only these halls, in this order -/')
@@ -828,6 +848,109 @@ def main():
             mode, len(alone), len(leaning), ', '.join('%d halls x%d' % kv for kv in sorted(sizes.items()))))
         if longest:
             report.append('  longest: floor %d %s <- %s' % (longest[0], names[longest[0]], ', '.join('F%03d' % f for f in longest[1][:-1])))
+
+    # ---------------------------------------------------------------- the stations
+    station_rows = []
+    for fi, floor in enumerate(floors):
+        for row in floor.get('artifacts', []):
+            if str(row.get('artifact', '')) == 'tutorial_plinth':
+                cfg = row.get('config') or {}
+                station_rows.append((fi, str(row.get('id', '')), str(cfg.get('code_file', ''))))
+    if not station_rows:
+        report.append('stations: none placed')
+    else:
+        held_not_printed = []
+        for fi, rec in enumerate(records):
+            for n in [c for c, _ in rec['carries']] + rec['handed']:
+                held_not_printed.append('%s@%d' % (n, fi))
+        good = [(fi, rid, code) for fi, rid, code in station_rows if '%s@%d' % (code, fi) in ident]
+        stray = [(fi, rid, code) for fi, rid, code in station_rows if '%s@%d' % (code, fi) not in ident]
+        on_carried = [(fi, rid, code) for fi, rid, code in good if '%s@%d' % (code, fi) in held_not_printed]
+        station_floors = sorted({fi for fi, _, _ in station_rows})
+        hand_gap = first_gap(given_list, [halls[i] for i in station_floors])
+        folder_gap = first_gap(given_list, [light[i] for i in station_floors])
+        completed = sorted({f for s in station_floors for f in all_tracks['by hand'][s]})
+        added = [f for f in completed if f not in station_floors]
+        track_a = tracks.get('TrackA', [])
+        w('/-! ## The stations')
+        w('')
+        w('A tutorial station (`tutorial_plinth` in `commons/void/rooms.json`) stands on a floor and names one file on')
+        w('its plaque. %d stations stand on %d floors today. Read as introductions: does each stand where its file' % (len(station_rows), len(station_floors)))
+        w('is printed, and does a visitor who takes only the floors with a station, from the roof down, meet')
+        w('everything before it is used?')
+        if stray:
+            w('')
+            w('NOT IN THE LIST BELOW: a station whose plaque names a file its hall does not hold')
+            for fi, rid, code in stray:
+                w('  floor %3d  %-30s %s' % (fi, rid, code or '(no file named)'))
+        if track_a:
+            w('')
+            w('Against Track A of the syllabus: no station on %s; a station outside the track on %s.' % (
+                ', '.join('floor %d (%s)' % (f, names[f]) for f in track_a if f not in station_floors) or 'none of its floors',
+                ', '.join('floor %d (%s)' % (f, names[f]) for f in station_floors if f not in track_a) or 'no floor'))
+        w('-/')
+        w('')
+        w('/-- ⟨floor, name⟩: every station, with the file its plaque names as held on its own floor. -/')
+        w('def stations : List (Nat × Nat) := [')
+        for i, (fi, rid, code) in enumerate(good):
+            w('  (%d, %d)%s  -- %s, %s' % (fi, ident['%s@%d' % (code, fi)], ',' if i < len(good) - 1 else '', rid, code))
+        w(']')
+        w('')
+        w('/-- Names a hall holds without printing them: carried, or handed by a shared-code page. -/')
+        w('def heldNotPrinted : List Nat := [')
+        lines.extend(wrapped([str(ident[x]) for x in held_not_printed if x in ident]))
+        w(']')
+        w('')
+        w('set_option maxRecDepth 100000 in')
+        if not on_carried:
+            w('/-- Every station stands on the floor whose tutorial prints the file it names: it is an introduction,')
+            w('    not a second showing of something carried in. -/')
+            w('theorem every_station_stands_where_its_file_is_printed :')
+            w('    stations.all (fun s => (walkOf [s.1]).any (fun h => h.intro.contains s.2) && !heldNotPrinted.contains s.2)')
+            w('      = true := by decide +kernel')
+            rests.append('every_station_stands_where_its_file_is_printed')
+        else:
+            w('/-- Every station names a file its hall holds; %d of them name a file the hall carries in. -/' % len(on_carried))
+            w('theorem every_station_names_a_file_its_hall_holds :')
+            w('    stations.all (fun s => (walkOf [s.1]).any (fun h => h.intro.contains s.2)) = true := by decide +kernel')
+            rests.append('every_station_names_a_file_its_hall_holds')
+        w('')
+        w('/-- The floors that have a station, roof first. -/')
+        w('def stationFloors : List Nat := %s' % lean_list(station_floors))
+        w('')
+        for mode, gap, wrap, tail in (('by hand', hand_gap, 'walkOf stationFloors', 'by_hand'),
+                                      ('with the study folders', folder_gap, 'withFolders (walkOf stationFloors)', 'with_folders')):
+            w('set_option maxRecDepth 100000 in')
+            if gap is None:
+                w('/-- The station walk, %s, closes. -/' % mode)
+                w('theorem the_station_walk_closes_%s : Closed givens (%s) := by decide +kernel' % (tail, wrap))
+                rests.append('the_station_walk_closes_%s' % tail)
+            else:
+                w('/-- The station walk, %s, does not close: floor %d (%s) uses %s. -/' % (mode, gap[0], names[gap[0]], spell(gap[1])))
+                w('theorem the_station_walk_first_gap_%s : firstGap givens (%s) = %s := by decide +kernel' % (tail, wrap, lean_opt(gap)))
+                rests.append('the_station_walk_first_gap_%s' % tail)
+            w('')
+        if added:
+            w('/-- The station floors together with every floor their tracks need: %s added.' % ', '.join('%d (%s)' % (f, names[f]) for f in added))
+            w('    By `in_the_tower_no_closing_track_skips_a_home` no walk through all the stations that closes by hand')
+            w('    is shorter. -/')
+            w('def stationFloorsCompleted : List Nat := %s' % lean_list(completed))
+            w('')
+            w('set_option maxRecDepth 100000 in')
+            w('theorem the_completed_station_walk_closes_by_hand : Closed givens (walkOf stationFloorsCompleted) := by')
+            w('  decide +kernel')
+            w('')
+            rests.append('the_completed_station_walk_closes_by_hand')
+        report.append('stations: %d on %d floors; standing where the file is printed %d, on a carried file %d, naming a file the hall does not hold %d' % (
+            len(station_rows), len(station_floors), len(good) - len(on_carried), len(on_carried), len(stray)))
+        report.append('  station walk by hand: %s; with the study folders: %s' % (
+            'closes' if hand_gap is None else 'first gap floor %d %s uses %s' % (hand_gap[0], names[hand_gap[0]], hand_gap[1]),
+            'closes' if folder_gap is None else 'first gap floor %d %s uses %s' % (folder_gap[0], names[folder_gap[0]], folder_gap[1])))
+        report.append('  to close by hand it needs also: %s' % (', '.join('F%03d %s' % (f, names[f]) for f in added) or 'nothing'))
+        if track_a:
+            report.append('  Track A floors without a station: %s; station floors outside Track A: %s' % (
+                ', '.join('F%03d' % f for f in track_a if f not in station_floors) or 'none',
+                ', '.join('F%03d' % f for f in station_floors if f not in track_a) or 'none'))
 
     # ---------------------------------------------------------------- concepts: the gate and its exceptions
     layer = concept_layer(floors, names)
