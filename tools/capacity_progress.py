@@ -23,6 +23,12 @@ any file supports:
     runs        a current native ghost state exists for the hall
     learner     observed learner work (no file records this yet; always 0)
 
+Beside the rung, and never raising it, each hall carries `ghost_mentions`: the dated
+ghost-student folders (doc/book/iterations/*ghost*) whose text names the hall. That is a
+MENTION about the text of that day, not a run against today's tutorial; a file that names
+more than GHOST_WIDE halls (a copy of the museum plan) is left out, because it lists every
+dealt hall whether the ghost student opened it or not.
+
 The rung is a floor, not a grade. A hall can be `runs` with an empty contract; the
 raw flags say so. No percentage is printed: the ladder is not additive.
 
@@ -42,6 +48,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -71,6 +80,13 @@ AUTHORITATIVE = [PLAN, MEMORY_STATE, CARDS_STATE, CURRICULUM] + STORYBOARDS + LI
 GHOST_EVIDENCE = "doc/book/iterations/2026-10-06-trace-saved-to-grid/verification.json"
 #: ghost-state ids are slugs of the lesson, not always of the hall.
 GHOST_ALIASES = {"point-grid": "Point_Line_Grid"}
+
+#: Dated ghost-student work that has no index: folders named *ghost* under the iterations.
+GHOST_FOLDERS = "doc/book/iterations"
+GHOST_TEXT = {".md", ".json", ".html", ".txt", ".gd", ".py"}
+#: A file naming more halls than this is a list of the corpus (a museum plan copy), not a run.
+#: Measured 2026-12-08: the widest real ghost file names 25 halls, the plan copies 187 to 196.
+GHOST_WIDE = 60
 
 RUNGS = ["none", "written", "focused", "contracted", "runs", "learner"]
 
@@ -131,6 +147,50 @@ def ghost_states() -> dict[str, dict]:
     return out
 
 
+def ghost_mentions(names: list[str]) -> tuple[dict[str, list[str]], dict]:
+    """Which dated *ghost* folders name which hall. A mention, not a state."""
+    wanted = {n.encode("utf-8"): n for n in names}
+    word = re.compile(rb"[A-Za-z0-9_]+")
+    root = ROOT / GHOST_FOLDERS
+    folders = sorted(p for p in root.iterdir() if p.is_dir() and "ghost" in p.name) if root.exists() else []
+    out: dict[str, set] = {}
+    wide = []
+    for folder in folders:
+        for here, dirs, files in os.walk(folder):
+            dirs[:] = [d for d in dirs if not d.startswith("_tmp")]
+            for name in files:
+                p = Path(here) / name
+                if p.suffix.lower() not in GHOST_TEXT:
+                    continue
+                try:
+                    hit = set(word.findall(p.read_bytes())) & wanted.keys()
+                except OSError:
+                    continue
+                if len(hit) > GHOST_WIDE:
+                    wide.append(p.relative_to(ROOT).as_posix())
+                    continue
+                for h in hit:
+                    out.setdefault(wanted[h], set()).add(folder.name)
+    return ({k: sorted(v) for k, v in out.items()},
+            {"folders": [f.name for f in folders], "wide_files_left_out": sorted(wide)})
+
+
+def tutorial_commit_dates() -> dict[str, str] | None:
+    """Latest commit date (YYYY-MM-DD) of each hall's tutorial.md, in one git walk. None without git."""
+    try:
+        text = subprocess.run(["git", "log", "--format=@%cs", "--name-only", "--", "commons/maps/*/tutorial.md"],
+                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    out, day = {}, ""
+    for line in text.splitlines():
+        if line.startswith("@"):
+            day = line[1:]
+        elif line.endswith("/tutorial.md"):
+            out.setdefault(line.split("/")[2], day)
+    return out
+
+
 def build() -> dict:
     seqs = live_spine()
     live = [m for s in seqs for m in s["maps"]]
@@ -161,6 +221,8 @@ def build() -> dict:
     for st in studies:
         studies_by_map.setdefault(st["map"], []).append(st["id"])
     ghosts = ghost_states()
+    mentions, mention_scan = ghost_mentions(live)
+    committed = tutorial_commit_dates()
 
     halls = []
     for s in seqs:
@@ -197,6 +259,10 @@ def build() -> dict:
                 "plan_choice": (lesson or {}).get("status") if lesson else None,
                 "contracted": contracted,
                 "ghost_state": ghost,
+                "ghost_mentions": mentions.get(m, []),
+                "tutorial_committed_after_latest_mention": (
+                    None if committed is None or m not in mentions or m not in committed
+                    else committed[m] > max(mentions[m])[:10]),
                 "curriculum_nodes": node_by_hall.get(m, []),
                 "installed_studies": studies_by_map.get(m, []),
                 "memory_findings": dict(findings_by_scope.get(f"map:{m}", {})),
@@ -264,6 +330,17 @@ def build() -> dict:
                        "findings": dict(Counter(f["status"] for f in (memory or {}).get("findings", [])))},
             "installed_studies": len(studies),
             "ghost_states_current": sum(1 for g in ghosts.values() if g.get("evidence") == "current"),
+            "ghost_mentions": {
+                "what": "Halls named in the text of a dated ghost-student folder. A mention about the "
+                        "tutorial of that day; it raises no rung and is not a run against today's text.",
+                "halls_named": sum(1 for h in halls if h["ghost_mentions"]),
+                "halls_not_named": [h["map"] for h in halls if not h["ghost_mentions"]],
+                "tutorial_committed_after_latest_mention":
+                    sum(1 for h in halls if h["tutorial_committed_after_latest_mention"]),
+                "folders": mention_scan["folders"],
+                "wide_files_left_out": mention_scan["wide_files_left_out"],
+                "wide_means_more_than": GHOST_WIDE,
+            },
         },
         "drift": drift,
         "missing_authoritative_files": missing_authoritative,
@@ -327,6 +404,11 @@ def main() -> int:
     print(f"memory: {t['memory']['source']} rev {t['memory']['revision']} ({t['memory']['updated_at']}) "
           f"findings {t['memory']['findings']}")
     print(f"ghost states current: {t['ghost_states_current']}   installed studies: {t['installed_studies']}")
+    gm = t["ghost_mentions"]
+    print(f"ghost mentions (dated, no rung): {gm['halls_named']} of {report['live']['halls']} halls named in "
+          f"{len(gm['folders'])} ghost-student folders; {gm['tutorial_committed_after_latest_mention']} of them have "
+          f"a tutorial commit later than the latest mention; {len(gm['wide_files_left_out'])} corpus-wide files "
+          f"(naming > {gm['wide_means_more_than']} halls) left out")
     for key, value in report["drift"].items():
         if not value:
             continue
