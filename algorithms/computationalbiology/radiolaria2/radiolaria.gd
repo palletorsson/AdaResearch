@@ -343,10 +343,16 @@ func create_form_particles(form: Node3D) -> void:
 	particles.process_material = material
 	
 	# Create particle mesh
+	# A mote is under a millimetre across (2 cm sphere x scale 0.01-0.03). With SphereMesh's default 64 x 32
+	# segments each one was 4,224 triangles: 9 forms x 50 motes = 1.9 million triangles, drawn again in every
+	# shadow split of the sun. Measured 2026-12-09 in the tower: 8.9 of floor 144's 10.7 million primitives.
 	var sphere_mesh = SphereMesh.new()
 	sphere_mesh.radius = 0.01
 	sphere_mesh.height = 0.02
+	sphere_mesh.radial_segments = 6
+	sphere_mesh.rings = 3
 	particles.draw_pass_1 = sphere_mesh
+	particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	
 	# Create particle material
 	var particle_material = StandardMaterial3D.new()
