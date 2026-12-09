@@ -505,6 +505,15 @@
           ]
         },
         "kind": "hand"
+      },
+      "card": {
+        "formula": "hand trace = trail(hand, time)",
+        "motive": "a hand moves the point: the trace is something we cannot recreate yet",
+        "op": "trail",
+        "axes": [
+          "path:1"
+        ],
+        "said": "Palle, 2026-12-08: 'the body input is not an algorithm or a somewhat complex one, the trace introduces something we can not recreate jet'; 'hand get own card'"
       }
     },
     "walk_line": {

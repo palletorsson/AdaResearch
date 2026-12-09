@@ -6,6 +6,10 @@ extends Node
 ## either changes them once (physics: statics become rigids; random / noise:
 ## seeded displacement; logic: the gate names) or animates them every frame
 ## (sine, sine_field, hand, tween) or records what physics did (trace: a dotted path).
+## hand reads the visitor's hand (Palle, 2026-12-08: "real hand"): while a tracked controller is within
+## reach of the piece the sphere is where the hand is; when the hand has gone the sphere plays back what
+## the hand did, in the hand's own timing. Where no hand has been it walks the written curve of
+## _hand_path, which until that day was all this engine did: a sine with the hand's name on it.
 ## tween is the transform's time domain: what a transform states once (at, rot, scale) it plays
 ## over a period, from where the thing was made to where it is put, and back. flock moves its parts by
 ## separation, alignment and cohesion within a radius, steered back into a box (Reynolds' boids).
@@ -25,6 +29,24 @@ var _trace_count := 0
 var _driven: Array = []       # bodies a physics engine's "drive" moves: [body, home global transform]
 var _drive_t := 0.0
 var _drive_angle := 0.0
+# hand: the visitor's hand, and what it last did
+const HAND_MIDDLE := Vector3(0.0, 0.3, 0.0)   # the middle of the piece, in its own space
+const HAND_REACH := 0.7                       # a tracked hand this near the middle takes the sphere
+const HAND_LET_GO := 1.25                     # and keeps it out to this many reaches (no flicker at the edge)
+const HAND_SAMPLE := 0.05                     # seconds between kept samples: the hand's timing is kept
+const HAND_KEEP := 160                        # samples kept: the last 8 seconds
+const HAND_TAKE_MIN := 10                     # a pass under half a second does not replace the record
+const HAND_REST := 1.0                        # seconds the playback rests before it starts again
+const HAND_INK := Color(0.10, 0.27, 0.86)     # where a hand reached (the leaf's blue)
+const CURVE_INK := Color("7a4b8a")            # the written curve
+var _hand_dots: Array = []                    # the dots that show the path being played
+var _hand_rec := PackedVector3Array()         # what a hand last did, in the piece's own space
+var _hand_take := PackedVector3Array()        # what the hand is doing now
+var _hand_live := false
+var _hand_clock := 0.0
+var _hand_scan := 0.0
+var _hand_nodes: Array = []                   # the rig's controllers
+var _hand_shapes: Array = []                  # [shape, was it disabled] while a hand holds the sphere
 
 const ModBody := preload("res://commons/modular/mod_body.gd")
 const ModLabel := preload("res://commons/modular/mod_label.gd")
@@ -110,7 +132,7 @@ func _ready() -> void:
 			for n in _terms(root, "sphere_collider"):
 				_targets.append(n)
 				_homes.append(n.position)
-			_draw_path(_hand_path(), Color("7a4b8a"))
+			_hand_dots = _draw_path(_hand_path(), CURVE_INK)
 			set_process(true)
 		"sine":
 			for n in _terms(root, "sphere_collider"):
@@ -229,12 +251,7 @@ func _process(delta: float) -> void:
 					var h: Vector3 = _homes[i]
 					n.position = h + Vector3(0, amp * sin(h.x * 6.0 + TAU * _t / period) * cos(h.z * 6.0), 0)
 		"hand":
-			var path: PackedVector3Array = _hand_path()
-			var f: float = fmod(_t / 4.0, 1.0)
-			var idx: int = int(f * (path.size() - 1))
-			for n in _targets:
-				if is_instance_valid(n):
-					n.position = path[idx]
+			_hand(delta)
 		"trace":
 			if _trace_from != null and is_instance_valid(_trace_from) and _trace_count < 80:
 				var p: Vector3 = _trace_from.global_position
@@ -439,6 +456,117 @@ func _body_for(part: Node3D) -> PhysicsBody3D:
 	return anchor
 
 
+## hand: the sphere is where the visitor's hand is while a tracked hand is within reach of the piece,
+## and the dots follow it. When the hand has gone the sphere plays back what the hand did, sample for
+## sample, so a hand that held still is held still again. Where no hand has been (a still, a capture,
+## a desk) it walks the written curve.
+func _hand(delta: float) -> void:
+	var root: Node3D = get_parent() as Node3D
+	if root == null:
+		return
+	var hand: Node3D = _hand_near(root, delta)
+	if hand != null:
+		if not _hand_live:
+			_hand_live = true
+			_hand_take = PackedVector3Array()
+			_hand_clock = HAND_SAMPLE
+			_hand_solid(false)
+		_hand_clock += delta
+		if _hand_clock >= HAND_SAMPLE:
+			_hand_clock = 0.0
+			_hand_take.append(root.to_local(hand.global_position))
+			if _hand_take.size() > HAND_KEEP:
+				_hand_take = _hand_take.slice(_hand_take.size() - HAND_KEEP)
+			_lay_dots(_hand_take, HAND_INK)
+		for n in _targets:
+			if is_instance_valid(n):
+				(n as Node3D).global_position = hand.global_position
+		return
+	if _hand_live:
+		_hand_live = false
+		_hand_solid(true)
+		if _hand_take.size() >= HAND_TAKE_MIN:
+			_hand_rec = _hand_take
+		_t = 0.0
+		if _hand_rec.size() >= 2:
+			_lay_dots(_hand_rec, HAND_INK)
+		else:
+			_lay_dots(_hand_path(), CURVE_INK)
+	if _hand_rec.size() >= 2:
+		var at: float = fmod(_t, HAND_SAMPLE * (_hand_rec.size() - 1) + HAND_REST) / HAND_SAMPLE
+		var i: int = mini(int(at), _hand_rec.size() - 1)
+		var j: int = mini(i + 1, _hand_rec.size() - 1)
+		var here: Vector3 = root.to_global(_hand_rec[i].lerp(_hand_rec[j], clampf(at - float(i), 0.0, 1.0)))
+		for n in _targets:
+			if is_instance_valid(n):
+				(n as Node3D).global_position = here
+		return
+	var path: PackedVector3Array = _hand_path()
+	var f: float = fmod(_t / 4.0, 1.0)
+	var idx: int = int(f * (path.size() - 1))
+	for n in _targets:
+		if is_instance_valid(n):
+			n.position = path[idx]
+
+
+## The tracked hand nearest the middle of the piece, or null. The hands are looked for beside the head
+## and only in a headset rig (an XROrigin3D), every two seconds: never a walk of the whole scene. A
+## controller without tracking is not a hand: it lies at the rig's feet and would take the sphere there.
+func _hand_near(root: Node3D, delta: float) -> Node3D:
+	_hand_scan -= delta
+	if _hand_scan <= 0.0:
+		_hand_scan = 2.0
+		_hand_nodes = []
+		var cam: Camera3D = get_viewport().get_camera_3d()
+		var rig: Node = cam.get_parent() if cam != null else null
+		if rig is XROrigin3D:
+			_hand_nodes = rig.find_children("*", "XRController3D", true, false)
+	var best: Node3D = null
+	var nearest: float = HAND_REACH * (HAND_LET_GO if _hand_live else 1.0)
+	for c in _hand_nodes:
+		if not is_instance_valid(c) or not (c as XRController3D).get_has_tracking_data():
+			continue
+		var d: float = root.to_local((c as Node3D).global_position).distance_to(HAND_MIDDLE)
+		if d < nearest:
+			nearest = d
+			best = c
+	return best
+
+
+## While a hand holds the sphere it does not collide: the rig's hands slide along static bodies, and a
+## static body carried into the visitor would push them away from their own hand. Let go, each shape
+## is as it was.
+func _hand_solid(solid: bool) -> void:
+	if not solid:
+		_hand_shapes = []
+		for n in _targets:
+			if is_instance_valid(n):
+				for s in (n as Node).find_children("*", "CollisionShape3D", true, false):
+					_hand_shapes.append([s, (s as CollisionShape3D).disabled])
+					(s as CollisionShape3D).set_deferred("disabled", true)
+		return
+	for pair in _hand_shapes:
+		if is_instance_valid(pair[0]):
+			(pair[0] as CollisionShape3D).set_deferred("disabled", pair[1])
+	_hand_shapes = []
+
+
+## The dots along the path being played: the same dots, moved.
+func _lay_dots(path: PackedVector3Array, color: Color) -> void:
+	var n: int = _hand_dots.size()
+	for i in n:
+		var dot: MeshInstance3D = _hand_dots[i] as MeshInstance3D
+		if not is_instance_valid(dot):
+			continue
+		dot.visible = not path.is_empty()
+		if path.is_empty():
+			continue
+		dot.position = path[0 if n < 2 else int(round(float(i) * float(path.size() - 1) / float(n - 1)))]
+		var mat: StandardMaterial3D = dot.material_override as StandardMaterial3D
+		if mat != null:
+			mat.albedo_color = color
+
+
 func _hand_path() -> PackedVector3Array:
 	var pts := PackedVector3Array()
 	for i in range(41):
@@ -447,7 +575,8 @@ func _hand_path() -> PackedVector3Array:
 	return pts
 
 
-func _draw_path(path: PackedVector3Array, color: Color) -> void:
+func _draw_path(path: PackedVector3Array, color: Color) -> Array:
+	var dots: Array = []
 	for i in range(0, path.size(), 2):
 		var dot := MeshInstance3D.new()
 		var m := SphereMesh.new()
@@ -462,6 +591,8 @@ func _draw_path(path: PackedVector3Array, color: Color) -> void:
 		dot.set_meta("construction_mark", true)
 		dot.position = path[i]
 		get_parent().add_child.call_deferred(dot)
+		dots.append(dot)
+	return dots
 
 
 func _bodies(n: Node) -> Array:
