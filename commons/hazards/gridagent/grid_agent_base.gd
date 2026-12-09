@@ -21,6 +21,12 @@ class_name GridAgent
 @export var operation_interval: float = 2.0
 @export var wander_change_interval: float = 3.0
 @export var show_thoughts: bool = true
+## Without a grid nothing held the agent. It walks in six directions, up and down included, and has no
+## gravity: on a Void tower floor it drifted off the slab into the sky (floor 144, 2026-12-09). With no
+## grid it now walks level and turns back once it is home_radius from where it was placed. With a grid
+## nothing changes.
+@export var tether_without_grid: bool = true
+@export var home_radius: float = 2.0
 
 # Agent tier (set via metadata or directly)
 var current_tier: EvolutionTiers.Tier = EvolutionTiers.Tier.TIER_1_COPY
@@ -52,6 +58,8 @@ var thought_update_timer: float = 0.0
 var wander_direction: Vector3 = Vector3.ZERO
 var target_position: Vector3 = Vector3.ZERO
 var has_target: bool = false
+var _home: Vector3 = Vector3.ZERO
+var _home_set: bool = false
 
 # Components (created in _ready)
 var navigation_agent: NavigationAgent3D
@@ -145,6 +153,9 @@ func _update_visual_tier():
 		mat.emission = base_color * 0.5
 
 func _physics_process(delta):
+	if not _home_set:
+		_home = global_position
+		_home_set = true
 	# Update timers
 	operation_timer += delta
 	wander_timer += delta
@@ -174,10 +185,14 @@ func _process_wandering(_delta):
 	if wander_timer >= wander_change_interval:
 		wander_timer = 0.0
 		_choose_new_wander_direction()
+	if _tethered():
+		_keep_near_home()
 	
 	# Move in current direction
 	if wander_direction.length() > 0.1:
 		velocity = wander_direction.normalized() * movement_speed
+		if _tethered():
+			velocity.y = clampf((_home.y - global_position.y) * 4.0, -movement_speed, movement_speed)
 		move_and_slide()
 		
 		# Update grid position
@@ -609,7 +624,21 @@ func _choose_new_wander_direction():
 		Vector3(0, 1, 0), Vector3(0, -1, 0),
 		Vector3(0, 0, 1), Vector3(0, 0, -1)
 	]
+	if _tethered():
+		directions = [Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1)]
 	wander_direction = directions[randi() % directions.size()]
+
+func _tethered() -> bool:
+	return tether_without_grid and current_grid == null and _home_set
+
+func _keep_near_home() -> void:
+	# Past the radius and still heading out: turn back toward home, a little to one side, so the walk
+	# does not cross the same line every time.
+	var away := global_position - _home
+	away.y = 0.0
+	if away.length() > home_radius and away.dot(wander_direction) > 0.0:
+		wander_direction = (-away.normalized()).rotated(Vector3.UP, randf_range(-0.6, 0.6))
+		wander_timer = 0.0
 
 func _update_thought_label():
 	if not thought_label:
