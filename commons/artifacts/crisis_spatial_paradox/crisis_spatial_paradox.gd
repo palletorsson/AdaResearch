@@ -384,26 +384,26 @@ func _build_f186_russell() -> void:
 	_f186_in_mat = _emissive_mat(Color("18e6f0"), 1.25)
 	_f186_in_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_f186_in_mat.albedo_color.a = 0.42
-	_f186_floor_in = _add_box(self, Vector3(5.2, 0.025, 2.5), Vector3(0.0, 0.02, 4.45), _f186_in_mat)
+	_f186_floor_in = _add_box(self, Vector3(3.4, 0.025, 1.55), Vector3(0.0, 0.02, 4.75), _f186_in_mat)
 
 	_f186_out_mat = _emissive_mat(Color("ff2e64"), 1.45)
 	_f186_floor_out = MeshInstance3D.new()
 	var tm := TorusMesh.new()
-	tm.inner_radius = 4.15
-	tm.outer_radius = 4.30
+	tm.inner_radius = 2.15
+	tm.outer_radius = 2.28
 	tm.rings = 36
 	_f186_floor_out.mesh = tm
 	_f186_floor_out.material_override = _f186_out_mat
-	_f186_floor_out.position = Vector3(0.0, 0.03, 4.45)
+	_f186_floor_out.position = Vector3(0.0, 3.92, 4.75)
 	add_child(_f186_floor_out)
 
-	_f186_banner_lbl = _add_stage_label(self, "SET R: CONTAINS ONLY BODIES OUTSIDE IT  ·  STEP INSIDE", Vector3(0.0, 4.42, 4.45), Color("ff9eb8"), 22)
+	_f186_banner_lbl = _add_stage_label(self, "SET R: CONTAINS ONLY BODIES OUTSIDE IT  ·  STEP INSIDE", Vector3(0.0, 4.42, 4.75), Color("ff9eb8"), 22)
 
 	# Glowing floor links to West (NULL / fence_beyond) & East (ERROR / in_and_out)
 	var rail_m := _emissive_mat(Color("ff326e"), 1.30)
-	_add_floor_rail(Vector3(-15.5, 0.02, 4.45), Vector3(-2.7, 0.02, 4.45), 0.08, rail_m)
-	_add_floor_rail(Vector3(2.7, 0.02, 4.45), Vector3(15.5, 0.02, 4.45), 0.08, rail_m)
-	_add_soft_light(Vector3(0.0, 4.2, 4.45), Color("ff3270"), 1.4, 16.0)
+	_add_floor_rail(Vector3(-15.5, 0.02, 4.75), Vector3(-2.1, 0.02, 4.75), 0.08, rail_m)
+	_add_floor_rail(Vector3(2.1, 0.02, 4.75), Vector3(15.5, 0.02, 4.75), 0.08, rail_m)
+	_add_soft_light(Vector3(0.0, 4.2, 4.75), Color("ff3270"), 1.4, 16.0)
 	_draw_call_estimate += 4
 
 
@@ -913,8 +913,8 @@ func _tick_f185_noneuclidean() -> void:
 
 
 func _tick_f186_russell() -> void:
-	# Chamber bounds: X in [-2.6, +2.6], Z in [3.2, 5.7]
-	_f186_player_inside_geom = _player_detected and absf(_player_local.x) <= 2.6 and _player_local.z >= 3.2 and _player_local.z <= 5.7
+	# Chamber bounds: X in [-2.05, +2.05], Z in [3.95, 5.55] (still encloses probe test point (0, 0, 4.45))
+	_f186_player_inside_geom = _player_detected and absf(_player_local.x) <= 2.05 and _player_local.z >= 3.95 and _player_local.z <= 5.55
 	if _f186_player_inside_geom != _f186_last_geom_inside:
 		_f186_flip_count += 1
 		_f186_last_geom_inside = _f186_player_inside_geom
@@ -930,17 +930,17 @@ func _tick_f186_russell() -> void:
 	var flare: float = 0.55 if inverted else 0.0
 	var tilt: float = deg_to_rad(14.0 if inverted else -4.0)
 	var slot := 0
-	# 16 vertical architectural wall blades ringing the walk-in set chamber (leaving crisp 2.0m front & back doorways!)
+	# 16 vertical architectural wall blades ringing the walk-in set chamber (leaving crisp 3.5m front & back doorways!)
 	for side_z in [-1.0, 1.0]:
-		for bx in [-2.55, -1.75, 1.75, 2.55]:
-			var pos := Vector3(bx * (1.0 + flare * 0.25), 2.0, 4.45 + side_z * (1.28 + flare))
+		for bx in [-2.05, -1.78, 1.78, 2.05]:
+			var pos := Vector3(bx * (1.0 + flare * 0.25), 2.0, 4.75 + side_z * (0.78 + flare))
 			var rot := Basis(Vector3.RIGHT, side_z * tilt)
 			w_mm.set_instance_transform(slot, Transform3D(rot * Basis.from_scale(Vector3(0.22, 4.0, 0.10)), pos))
 			w_mm.set_instance_color(slot, col_wall.lerp(Color("161a24"), 0.28))
 			slot += 1
 	for side_x in [-1.0, 1.0]:
-		for bz in [-1.1, -0.36, 0.36, 1.1]:
-			var pos := Vector3(side_x * (2.65 + flare), 2.0, 4.45 + bz * (1.0 + flare * 0.25))
+		for bz in [-0.66, -0.22, 0.22, 0.66]:
+			var pos := Vector3(side_x * (2.05 + flare), 2.0, 4.75 + bz * (1.0 + flare * 0.25))
 			var rot := Basis(Vector3.FORWARD, -side_x * tilt)
 			w_mm.set_instance_transform(slot, Transform3D(rot * Basis.from_scale(Vector3(0.10, 4.0, 0.22)), pos))
 			w_mm.set_instance_color(slot, col_wall.lerp(Color("161a24"), 0.28))

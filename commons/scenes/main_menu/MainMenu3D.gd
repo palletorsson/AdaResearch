@@ -51,6 +51,7 @@ func _exit_tree() -> void:
 
 func _ready():
 	_configure_menu_rendering()
+	get_node("/root/SoundBank").signal_garden_mix()
 
 	for a in OS.get_cmdline_args():
 		if String(a) == "--em-autostart":
@@ -66,13 +67,19 @@ func _ready():
 	$Buttons/VoidButton.clicked.connect(_on_void_clicked)
 	$Buttons/VoidMovementButton.clicked.connect(_on_void_movement_clicked)
 	$Buttons/VoidTrialsButton.clicked.connect(func(): _open_void_floor(0))
+	$Buttons/ContinueButton.clicked.connect(_continue_tower)
+	visibility_changed.connect(_refresh_continue)
+	_refresh_continue()
 	if browse_button:
 		browse_button.clicked.connect(_on_browse_clicked)
 	settings_button.clicked.connect(_on_settings_clicked)
 	quit_button.clicked.connect(_on_quit_clicked)
 
-	# Setup About text
-	_setup_about_text()
+	# Workshop and museum entries are developer-only.
+	_apply_public_menu_layout()
+
+	# Setup About text (deferred 1 frame so CodeDisplay's Viewport2Din3D RichTextLabel is ready)
+	call_deferred("_setup_about_text")
 	
 	# Update Load Game button visibility based on save existence
 	_update_load_button()
@@ -82,6 +89,38 @@ func _ready():
 		mouse_pointer.name = "DesktopMenuPointer"
 		add_child(mouse_pointer)
 	_open_requested_void_floor.call_deferred()
+
+
+const _DEV_MENU_BUTTONS := [
+	"NewGameButton", # Legacy node name for Endless Museum
+	"LoadGameButton",
+	"BiomeLadderButton",
+	"HeadArenaButton",
+	"BrowseButton",
+	"ShadowGameButton",
+	"MuseumRunnerButton",
+	"VoidMovementButton",
+]
+
+
+func _apply_public_menu_layout() -> void:
+	var show_dev := OS.get_cmdline_args().has("--dev-menu") or OS.get_cmdline_user_args().has("--dev-menu")
+	$Buttons/SettingsButton.position.y = -0.22 if show_dev else 0.04
+	$Buttons/QuitButton.position.y = -0.48 if show_dev else -0.22
+	for btn_name in _DEV_MENU_BUTTONS:
+		var btn := $Buttons.get_node_or_null(btn_name)
+		if btn == null:
+			continue
+		btn.visible = show_dev
+		if btn is CollisionObject3D:
+			btn.collision_layer = 1048576 if show_dev else 0
+	# Give the longer public labels crisp horizontal padding inside the 1.0 m button frame
+	for btn_name in ["VoidTrialsButton", "NewGameButton"]:
+		var btn := $Buttons.get_node_or_null(btn_name)
+		if btn:
+			var lbl := btn.get_node_or_null("Label3D") as Label3D
+			if lbl:
+				lbl.font_size = 42
 
 ## A debug Quest update can open a requested map through the ordinary staged
 ## menu path. Consume once; subsequent launches retain the normal menu.
@@ -97,7 +136,8 @@ func _open_requested_void_floor() -> void:
 	if _entering_head_arena: return
 	if DirAccess.remove_absolute(ProjectSettings.globalize_path(REQUEST)) != OK: return
 	print("[void-launch] opening %s on floor %d" % [request.map, index])
-	_open_void_floor(index)
+	var at_drone_dock: bool = (request.map == "Point_Lines" and request.get("entry") == "drone_pilot") or (request.map == "Point_Zero" and request.get("entry") == "roof_drone")
+	_open_void_floor(index, at_drone_dock, false)
 
 func _configure_menu_rendering() -> void:
 	var root_viewport := get_viewport()
@@ -130,16 +170,49 @@ func _configure_embedded_viewport_quality(root: Node) -> void:
 		content_viewport.msaa_2d = Viewport.MSAA_2X if OS.has_feature("android") else Viewport.MSAA_4X
 
 func _setup_about_text():
-	var about_text = """[center][font_size=48][b]THRESHOLD PROTOCOL[/b][/font_size][/center]
+	# Font sizes tuned for high-DPI Viewport2Din3D (1800x2160 desktop / 1200x1440 Quest)
+	var scale_f := 1.24 if OS.has_feature("android") else 1.86
+	var fs_h := int(round(68 * scale_f))
+	var fs_k := int(round(36 * scale_f))
+	var fs_b := int(round(40 * scale_f))
+	var fs_eq := int(round(48 * scale_f))
+	var fs_op := int(round(35 * scale_f))
+	var fs_q := int(round(31 * scale_f))
+	var about_text := """[center][font_size=%d][b][color=#f7f2e6]ADA RESEARCH[/color][/b][/font_size]
+[font_size=%d][color=#f5ba44]THE VOID TOWER[/color][/font_size][/center]
 
-[font_size=36]The outside is no longer survivable; the lab and its simulations endure as a shrinking threshold, where the subject must reassemble [b]X[/b]—a queer energy principle—to make return possible.[/font_size]
+[font_size=%d][color=#e6e8f2]What becomes possible at the edges of algorithms? Walk the floors, handle the machines, and stay with a version long enough to see what it reveals.[/color][/font_size]
 
-[center][font_size=32][color=cyan][b]QFE = F − λE(S) + φΔE(S,t)[/b][/color][/font_size][/center]
+[center][font_size=%d][color=#7de4ff][b]QFE = F − λE(S) + ΦΔE[/b][/color][/font_size][/center]
 
-[center][font_size=28][color=gray][i]"We can only see a short distance ahead, but we can see plenty there that needs to be done."[/i]
-— Alan Turing[/color][/font_size][/center]
-"""
-	if about_display.has_method("set_tutorial_from_text"):
+[font_size=%d][color=#66e0fa][b]F[/b][/color]  Structure — hold a world together
+[color=#fa72db][b]λ[/b][/color]  Variation — explore within it
+[color=#ff9248][b]Q[/b][/color]  Contextual reorientation
+[color=#66f5b4][b]Φ[/b][/color]  Stabilisation — keep what is worth caring for[/font_size]
+
+[center][font_size=%d][color=#a8b0c4][i]"We can only see a short distance ahead,
+but we can see plenty there that needs to be done."[/i]
+— Alan Turing[/color][/font_size][/center]""" % [fs_h, fs_k, fs_b, fs_eq, fs_op, fs_q]
+	# Also refine AboutDisplay margins & background subtly for obsidian gallery polish
+	if about_display:
+		var vp2d := about_display.get_node_or_null("Viewport2Din3D")
+		if vp2d:
+			var sub := vp2d.get_node_or_null("Viewport")
+			if sub:
+				var mc := sub.find_child("MarginContainer", true, false)
+				if mc:
+					var pad := int(round(52 * scale_f))
+					mc.add_theme_constant_override("margin_left", pad)
+					mc.add_theme_constant_override("margin_right", pad)
+					mc.add_theme_constant_override("margin_top", int(round(32 * scale_f)))
+					mc.add_theme_constant_override("margin_bottom", int(round(28 * scale_f)))
+				var frame_r := sub.find_child("Frame", true, false) as ColorRect
+				if frame_r:
+					frame_r.color = Color(0.96, 0.73, 0.27, 0.55)
+				var bg_r := sub.find_child("Background", true, false) as ColorRect
+				if bg_r:
+					bg_r.color = Color(0.055, 0.039, 0.094, 1.0)
+	if about_display and about_display.has_method("set_tutorial_from_text"):
 		about_display.set_tutorial_from_text(about_text)
 
 func _update_load_button():
@@ -189,13 +262,38 @@ func _on_void_movement_clicked() -> void:
 	_entering_head_arena = true
 	preload("res://commons/hazards/biome_ladder/route.gd").load_scene(self, "res://commons/void/motion_room.tscn")
 
-func _open_void_floor(index: int) -> void:
+func _refresh_continue() -> void:
+	if not is_visible_in_tree(): return
+	var index := preload("res://commons/void/tower_checkpoint.gd").read_floor()
+	var button := $Buttons/ContinueButton
+	# Keep the first visible row below the animated title in either state.
+	$Buttons.position.y = -0.26 if index >= 0 else 0.0
+	button.visible = index >= 0
+	button.collision_layer = 1048576 if index >= 0 else 0
+	if index >= 0:
+		button.set_text("Continue · F%03d" % index)
+		button.label.font_size = 40
+
+func _continue_tower() -> void:
+	var index := preload("res://commons/void/tower_checkpoint.gd").read_floor()
+	if index >= 0: _open_void_floor(index)
+	else: _refresh_continue()
+
+func _open_void_floor(index: int, at_drone_dock := false, remember := true) -> void:
 	if _entering_head_arena: return
 	preload("res://commons/void/room_source.gd").use_main_tower = true
-	preload("res://commons/void/game.gd").requested_floor = index
+	var void_game := preload("res://commons/void/game.gd")
+	void_game.requested_floor = index
+	void_game.menu_play_requested = remember and not at_drone_dock
+	void_game.requested_drone_dock = at_drone_dock
 	_entering_head_arena = true
 	_close_void_trials()
 	preload("res://commons/hazards/biome_ladder/route.gd").load_scene(self, "res://commons/void/void.tscn")
+
+func _open_keeps_route() -> void:
+	if _entering_head_arena: return
+	preload("res://commons/void/game.gd").keeps_route_requested = true
+	_open_void_floor(0)
 
 func _open_void_trial(id: String) -> void:
 	if not preload("res://commons/void/room_source.gd").trials_available(): return
@@ -210,11 +308,11 @@ func _on_void_trials_clicked() -> void:
 	if has_node("VoidTrialPicker"): return
 	var picker := preload("res://commons/void/spine_picker.gd").new()
 	picker.name = "VoidTrialPicker"
-	picker.position = $Buttons.position
+	picker.position = Vector3($Buttons.position.x, 0, $Buttons.position.z)
 	add_child(picker)
 	$Buttons.hide()
 	for existing in $Buttons.get_children():
-		if existing is CollisionObject3D:
+		if existing is CollisionObject3D and existing.visible:
 			existing.set_meta("trial_menu_layer", existing.collision_layer)
 			existing.collision_layer = 0
 	picker.configure(self)
@@ -223,7 +321,7 @@ func _close_void_trials() -> void:
 	var picker := get_node_or_null("VoidTrialPicker")
 	if picker != null: picker.queue_free()
 	for button in $Buttons.get_children():
-		if button is CollisionObject3D and button.has_meta("trial_menu_layer"):
+		if button is CollisionObject3D and button.visible and button.has_meta("trial_menu_layer"):
 			button.collision_layer = int(button.get_meta("trial_menu_layer"))
 	$Buttons.show()
 

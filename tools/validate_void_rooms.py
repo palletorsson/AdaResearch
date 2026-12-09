@@ -73,11 +73,14 @@ def validate(data, frame_path=None):
     if len(data['floors']) != len(frame['levels']):
         return ['Floor record count must match layout levels']
     artifacts = available_artifacts()
+    # Authored Void-only floors can be registered in the spine without an old
+    # grid map (for example Trans_Carousel). They are not missing resources.
+    spine_maps = {f['map'] for f in json.loads((VOID / 'spine.json').read_text(encoding='utf-8')).get('floors', [])}
     shafts = [rect(s['x'], 0, frame['shaft_width'], frame['shaft_depth']) for s in frame['shafts']]
     columns = [rect(x,z,frame['column_width'],frame['column_width']) for x in frame['column_x'] for z in frame['column_z']]
     for index, floor in enumerate(data['floors']):
         prefix = f'Floor {index}'
-        if floor['map'] and not (ROOT / 'commons/maps' / floor['map'] / 'map_data.json').exists():
+        if floor['map'] and floor['map'] not in spine_maps and not (ROOT / 'commons/maps' / floor['map'] / 'map_data.json').exists():
             errors.append(f'{prefix}: unknown map')
         if floor['origin'] and index != 0:
             errors.append(f'{prefix}: world zero belongs on the roof')
@@ -93,7 +96,8 @@ def validate(data, frame_path=None):
         def placement(bounds, label, walkable_obstacle=True):
             if bounds[0] < -frame['width']/2 or bounds[2] > frame['width']/2 or bounds[1] < -frame['depth']/2 or bounds[3] > frame['depth']/2:
                 errors.append(f'{prefix}: {label} leaves the structural floor')
-            if any(overlaps(bounds,b) for b in shafts): errors.append(f'{prefix}: {label} overlaps a shaft')
+            if not floor.get('solid_slab', False) and any(overlaps(bounds,b) for b in shafts):
+                errors.append(f'{prefix}: {label} overlaps a shaft')
             if walkable_obstacle and any(overlaps(bounds,b) for b in protected): errors.append(f'{prefix}: {label} blocks a checkpoint, balcony approach or origin')
             if walkable_obstacle and any(overlaps(bounds,b) for b in cells): errors.append(f'{prefix}: {label} overlaps a catalyst cell')
         construction_ids = set()
@@ -102,7 +106,12 @@ def validate(data, frame_path=None):
             construction_ids.add(part['id'])
             if not all(math.isfinite(v) for v in part['position'] + part.get('travel', [])):
                 errors.append(f'{prefix}: invalid construction coordinates')
-            if part['position'][1] < 0 or part['position'][1] > frame['storey_height']-.4:
+            # A gantry's fixed posts/braces may anchor on the slab below. Moving
+            # decks and ordinary construction retain their own-storey limits.
+            below = 0
+            if part['kind'] in ('support', 'scaffold_brace') and index+1 < len(frame['levels']):
+                below = frame['levels'][index+1] - frame['levels'][index]
+            if part['position'][1] < below or part['position'][1] > frame['storey_height']-.4:
                 errors.append(f'{prefix}: construction height outside storey')
             if part['kind']=='platform':
                 travel=part.get('travel', [0,0,-8])
@@ -124,6 +133,9 @@ def validate(data, frame_path=None):
             if overrides or config.get('only_parts'):
                 manifests = json.loads((VOID / 'line_parts.json').read_text(encoding='utf-8'))
                 known = manifests.get(item['artifact'], manifests.get(item['artifact'].removeprefix('void_lines_'), {}))
+                recipe = config.get('playground_recipe')
+                if isinstance(recipe, dict) and isinstance(recipe.get('parts'), list):
+                    known = set(known) | {part['id'] for part in recipe['parts'] if isinstance(part, dict) and isinstance(part.get('id'), str)}
                 for name in config.get('only_parts', []):
                     if name not in known: errors.append(f'{prefix}: unknown copied part {name}')
                 for name, transform in overrides.items():
@@ -278,15 +290,27 @@ def arrival_findings(data, frame_path=None):
                     grow = scale / seen[7] if seen[7] else 1.0
                     box, bottom, top = turned(tuple(v * grow for v in seen[:4]), facing - seen[6]), seen[4], seen[5]
                 else:
-                    # the catalogue writes a footprint as [width, depth], [width, height, depth] or {width, depth}
-                    foot = (catalog['artifacts'].get(row.get('artifact')) or {}).get('footprint')
+                    # the catalogue writes a footprint as [width, depth], [width, height, depth] or {width, depth},
+                    # and measurements.aabb_size as [width, height, depth] (useful for low floor aprons like tutorial_plinth)
+                    art_meta = catalog['artifacts'].get(row.get('artifact')) or {}
+                    aabb = (art_meta.get('measurements') or {}).get('aabb_size')
+                    aabb_ok = isinstance(aabb, list) and len(aabb) == 3 and all(isinstance(v, (int, float)) and v > 0 for v in aabb)
+                    foot = art_meta.get('footprint')
+                    foot_h = None
                     if isinstance(foot, dict):
                         foot = [foot.get('width'), foot.get('depth')]
                     elif isinstance(foot, list) and len(foot) == 3:
+                        foot_h = foot[1] if isinstance(foot[1], (int, float)) and foot[1] > 0 else None
                         foot = [foot[0], foot[2]]
                     usable = isinstance(foot, list) and len(foot) == 2 and all(isinstance(v, (int, float)) for v in foot)
-                    w, d = (foot[0] * scale, foot[1] * scale) if usable else (1.3, 1.3)
-                    box, bottom, top = turned((-w/2, -d/2, w/2, d/2), facing), lift, lift + 1.0
+                    if usable:
+                        w, d = foot[0] * scale, foot[1] * scale
+                    elif aabb_ok:
+                        w, d = aabb[0] * scale, aabb[2] * scale
+                    else:
+                        w, d = 1.3, 1.3
+                    h = (aabb[1] * scale) if aabb_ok else ((foot_h * scale) if foot_h is not None else 1.0)
+                    box, bottom, top = turned((-w/2, -d/2, w/2, d/2), facing), lift, lift + h
                 if top < .35 or bottom > 2.0:
                     continue      # underfoot, or overhead
                 if not is_prop and max(box[2] - box[0], box[3] - box[1]) > 4.5:
