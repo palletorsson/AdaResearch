@@ -1,0 +1,70 @@
+{
+	"id": "leaf_fall",
+	"name": "Leaf Fall",
+	"description": "A tree beside a sheet of paper. A falling leaf draws its own fall as a line.",
+	"category": "forces",
+	"artifacts": {
+		"leaf_fall_drawing": {
+			"dna": {
+				"promoted": "2026-12-08",
+				"stage": "2 - variation",
+				"axes": {
+					"forces": [
+						"all",
+						"gravity",
+						"wind",
+						"lift"
+					],
+					"paper": [
+						"wall",
+						"floor",
+						"both"
+					]
+				},
+				"default": "forces=all, paper=wall. All three forces, drawn on the sheet behind the tree.",
+				"note": "`forces` takes Palle's sum apart term by term: gravity alone is a ruled line, gravity + small wind a bent one, gravity + lift a regular swing, all three a line that is never drawn twice. `paper` is where the fall is read: the wall (seen from the front), the floor (the same fall seen from above), or both. Derived from the code's @export_enum by tools/apply_dna_block.py.",
+				"framing": 0.5,
+				"framing_why": "The first sweep (framing 1.0) put the whole artifact in about a third of the 760 px tile, so the lines were one pixel wide and the forces axis read as local: 0.85% of frame, 12.4% in focus. The subject is a flat sheet 3.7 m wide and under 1 m deep, which a fit by diagonal overshoots.",
+				"fixture": {
+					"live": false
+				},
+				"fixture_why": "With live=true a leaf may be in mid fall at the moment of the still, so two captures of one value could differ by one half-drawn line. The seven lines drawn at _ready() are seeded (seed_value) and do not depend on the frame.",
+				"predicted_degeneracy": "PREDICTED BEFORE THE SWEEP, by area and not by raster. Closest pair on `forces` (paper=wall): gravity against wind. Both are fast falls, so both are drawn at the thin end of the brush rule (8 mm): seven lines of about 2.5 m are about 0.14 m2 of ink each, and the two sets barely overlap, so about 0.3 m2 changes in a frame of roughly 31 m2: about 1.0% of frame. lift against all is predicted at about 2.2% (slower falls, lines up to 28 mm). Closest pair on `paper`: wall against both, which differ by the whole floor sheet and should be well above either.",
+				"predicted_registered": "2026-12-08, before the first sweep",
+				"measured": "SWEPT TWICE 2026-12-08, 12 variants each, doc/reports/sweep_leaf_fall_drawing_bite.json. First sweep (framing 1.0, lines 8 to 28 mm): forces 0.85% of frame, 12.4% in focus, verdict local; the closest pair was gravity against wind, as predicted (about 1.0% predicted). Second sweep (framing 0.5, lines 10 to 36 mm): both axes bite. forces at paper=wall, whole frame: gravity-wind 2.54, gravity-lift 3.13, all-gravity 3.14, all-wind 3.55, wind-lift 3.60, all-lift 3.89. paper at forces=all: wall-both 7.61, floor-both 26.80, wall-floor 34.32. Subject 37.7% of frame. Third sweep after the fall became a live simulation and the inks were set to sRGB: the same numbers to 0.001, rejected 0.",
+				"hand": "config `hand` (hand_strength, default 1.0) and hand_reach 0.6 m. The movers are the XRController3D nodes beside the head (the camera's parent) and the camera itself at half share; never a search of the whole scene. A mover's velocity becomes air near it, kept 0.45 s. Three effects, all through the air: a falling leaf is pushed (that stretch of its line is blue), the hanging leaves lean and swing, and a push above 2.2 model units on a hanging leaf lets it go before its turn (up to three in the air). Not an axis: a still cannot show it. Bench, ada_run/leaf_fall/probe_hand.gd, four trees on one seed: a hand below the crown bends the falls (leaves 0, 1, 2 land at x 0.73, -1.37, 1.39 against 0.41, -1.26, 0.31 with no hand) and shakes none loose; a hand in the crown shakes ten loose in 13 s; with forces=gravity nothing sways and each leaf lands exactly under its start. Tower, tools/probes/leaf_hand_wind.gd on floor 55: crown lean 0.08 rad with the hand parked, 1.38 rad with it in the crown, 11 leaves shaken loose, their lines blue at the top."
+			},
+			"lookup_name": "leaf_fall_drawing",
+			"name": "Leaf Fall Drawing",
+			"description": "A tree stands beside a sheet of paper and lets one leaf go at a time. Gravity pulls it, a small wind pushes it, and the flat leaf slides on the air and is turned by its own slide. The path is drawn on the paper behind it, thick where the leaf was slow and thin where it ran on its edge. No line is drawn twice. A hand that moves near a falling leaf moves the air there, and the stretch of line it reached is drawn in blue. Palle, 2026-12-08: \"a tree with falling (gravity + small wind + leave lift power of redirection) leaf becoming lines on a papper\".",
+			"category": "forces",
+			"complexity": "intermediate",
+			"scene": "res://algorithms/forces/leaf_fall_drawing/leaf_fall_drawing.tscn",
+			"include_in_map_data": true,
+			"map_ready": true,
+			"interaction": "ambient",
+			"map_sequences": [
+				"forces"
+			],
+			"sequence": "forces",
+			"footprint": [
+				4,
+				3,
+				2
+			],
+			"tags": [
+				"forces",
+				"gravity",
+				"wind",
+				"drag",
+				"lift",
+				"flutter",
+				"leaf",
+				"tree",
+				"drawing",
+				"line",
+				"trace"
+			]
+		}
+	}
+}
