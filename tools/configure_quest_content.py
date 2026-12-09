@@ -10,6 +10,11 @@ from audit_quest_content import ROOT, runtime_trial_files
 OUT=ROOT/'ada_run/quest-content-2026-10-26'
 PRESET=ROOT/'export_presets.cfg'
 
+def retained_exclusions(old, runtime):
+    # Remove exact generated exclusions for promoted files; retain broad filters.
+    promoted = set(runtime) | {p+'.import' for p in runtime}
+    return set(old)-promoted
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply',action='store_true')
@@ -19,13 +24,16 @@ def main():
     original=PRESET.read_text(encoding='utf-8')
     end=original.index('[preset.1]')
     android,rest=original[:end],original[end:]
+    version_code=max(4,int(re.search(r'^version/code=(\d+)$',android,re.M).group(1)))
     old=re.search(r'^exclude_filter="(.*)"$',android,re.M).group(1).split(',')
     # Import sidecars are covered by excluding their source; exclude them too
     # so raw JSON/MD include filters cannot carry old authoring receipts.
-    deny=set(old)|set(deps['excluded'])|{
+    deny=retained_exclusions(old,deps['runtime'])|set(deps['excluded'])|{
         'ada_run/*','ada_run/**','**/evidence/*','**/evidence/**',
         '**/screenshots/*','**/screenshots/**',
         'addons/quest_game_export/*','addons/quest_game_export/**',
+        'formal/*','formal/**',
+        'commons/maps/*/images/*','commons/maps/*/images/**',
     }
     conflicts=[p for p in deps['runtime'] if any(fnmatch.fnmatchcase(p,g) for g in deny)]
     assert not conflicts,conflicts
@@ -35,8 +43,8 @@ def main():
     features=re.search(r'^custom_features="(.*)"$',android,re.M).group(1).split(',')
     features=sorted(set(filter(None,features))|{'quest_game'})
     android=re.sub(r'^custom_features=".*"$','custom_features="'+','.join(features)+'"',android,flags=re.M)
-    android=re.sub(r'^version/code=\d+$','version/code=4',android,flags=re.M)
-    report={'applied':args.apply,'version_code':4,'custom_feature':'quest_game',
+    android=re.sub(r'^version/code=\d+$','version/code='+str(version_code),android,flags=re.M)
+    report={'applied':args.apply,'version_code':version_code,'custom_feature':'quest_game',
             'runtime_trial_files_retained':deps['runtime'],
             'trial_files_excluded':deps['excluded'],
             'exclude_patterns':sorted(deny),'conflicts':conflicts,
@@ -52,7 +60,7 @@ def main():
             'scope':'Main gameplay dependencies only. Trial rooms, evidence and receipts are authoring content.'},indent=2)+'\n',encoding='utf-8')
     report['preset_sha256']=hashlib.sha256(PRESET.read_bytes()).hexdigest()
     (OUT/'policy.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({'applied':args.apply,'version_code':4,'retained':len(deps['runtime']),
+    print(json.dumps({'applied':args.apply,'version_code':version_code,'retained':len(deps['runtime']),
                       'excluded_trial_files':len(deps['excluded']),'conflicts':conflicts}))
 
 if __name__=='__main__':main()

@@ -19,7 +19,8 @@ def main():
     (OUT/'.gdignore').write_text('\n',encoding='utf-8')
     policy=json.loads((OUT/'policy.json').read_text(encoding='utf-8'))
     assert policy['applied'] and not policy['conflicts']
-    assert re.search(r'^version/code=4$',(ROOT/'export_presets.cfg').read_text(),re.M)
+    code=int(re.search(r'^version/code=(\d+)$',(ROOT/'export_presets.cfg').read_text(),re.M).group(1))
+    assert code>=4 and code==policy['version_code']
     for rel in ('addons/quest_game_export/plugin.cfg','addons/quest_game_export/plugin.gd',
                 'addons/quest_game_export/exporter.gd','addons/quest_game_export/runtime-trial-files.json',
                 'commons/void/room_source.gd','commons/void/trials/session.gd'):
@@ -66,7 +67,9 @@ func _ready() -> void:
 		"run_receipt_not_packaged":not FileAccess.file_exists("res://ada_run/receipt.json"),
 		"evidence_not_packaged":not FileAccess.file_exists("res://commons/void/trials/new_future_trial/evidence/checks.json"),
 		"export_plugin_not_packaged":not FileAccess.file_exists("res://addons/quest_game_export/runtime-trial-files.json"),
-		"export_plugin_code_not_packaged":not ResourceLoader.exists("res://addons/quest_game_export/plugin.gd")
+		"export_plugin_code_not_packaged":not ResourceLoader.exists("res://addons/quest_game_export/plugin.gd"),
+		"formal_not_packaged":not FileAccess.file_exists("res://formal/README.md"),
+		"map_images_not_packaged":not ResourceLoader.exists("res://commons/maps/Point_Trace/images/void_station.png") and not FileAccess.file_exists("res://commons/maps/Point_Trace/images/void_station.png")
 	}
 	var passed := true
 	for value in checks.values():passed=passed and bool(value)
@@ -84,6 +87,14 @@ func _ready() -> void:
     # never be handed to the PNG importer in this ignored evidence directory.
     (FIX/'commons/void/trials/new_future_trial/evidence/not-a-png.png').write_bytes(b'\xff\xd8\xff\xe0not-png')
     write('ada_run/receipt.json','{"private_test_receipt":true}')
+    write('formal/README.md','# Formal proofs (authoring only)\n')
+    img_dir = FIX/'commons/maps/Point_Trace/images'
+    img_dir.mkdir(parents=True, exist_ok=True)
+    # Minimal valid 1x1 transparent PNG so Godot's importer accepts it cleanly, then QuestGameContentBoundary omits it
+    (img_dir/'void_station.png').write_bytes(
+        b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89'
+        b'\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82'
+    )
     slot=acquire_native_slot('Quest content policy isolated PCK export and load',timeout=60)
     with (OUT/'policy-export.log').open('w',encoding='utf-8') as log:
         r=subprocess.run([GODOT,'--headless','--editor','--path',str(FIX),'--export-pack','PolicyCheck',str(OUT/'policy-test.pck')],stdout=log,stderr=subprocess.STDOUT,timeout=90,creationflags=subprocess.CREATE_NO_WINDOW)
