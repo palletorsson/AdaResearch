@@ -1,0 +1,208 @@
+{
+ "what": "Tallies and rosters read from Ada Research by formal/build_knowledge_tree.py. They are not theorems: no law holds one in place and nobody decided it. Each is a Lean statement over the data in formal/AdaKnowledgeTree.lean with the value the generator computed on the day below. Quote one only with the commit beside it. `python formal/build_knowledge_tree.py --counts` says which have moved.",
+ "read_on": "2026-12-08",
+ "head": "8673ad346",
+ "tree": "2245 files under commons/, formal/, doc/book/ and tools/ differ from that commit, so these counts belong to the working tree, not to the commit",
+ "counts": {
+  "works_that_stand_early": {
+   "says": "How many placed works stand on a floor before the concept of their kind is introduced.",
+   "lean": [
+    "theorem works_that_stand_early : (uses.filter early).length = 74 := by decide +kernel"
+   ]
+  },
+  "early_and_excused": {
+   "says": "How many of the works that stand early a declared exception excuses.",
+   "lean": [
+    "theorem early_and_excused : (uses.filter (fun u => early u && excused u)).length = 32 := by decide +kernel"
+   ]
+  },
+  "the_cards_unfolded": {
+   "says": "Each card unfolded: how many points it is, how many operations, how deep.",
+   "lean": [
+    "theorem the_cards_unfolded :",
+    "    theCards.map (fun c => (c.2.points, c.2.operations, c.2.depth)) = [",
+    "      (1, 1, 1),  -- point",
+    "      (1, 2, 2),  -- black_point",
+    "      (2, 3, 2),  -- line",
+    "      (2, 4, 3),  -- measuring_stick",
+    "      (2, 4, 3),  -- plank",
+    "      (1, 2, 2),  -- trace",
+    "      (1, 2, 2),  -- hand_trace",
+    "      (6, 10, 3),  -- triangle",
+    "      (12, 21, 4),  -- quad",
+    "      (12, 22, 5),  -- box",
+    "      (72, 127, 5),  -- cube",
+    "      (72, 128, 6),  -- falling_cube",
+    "      (72, 128, 6),  -- pick_up_cube",
+    "      (72, 128, 6),  -- moved_cube",
+    "      (1, 2, 2),  -- sine_movement",
+    "      (73, 129, 6),  -- pendulum",
+    "      (4, 7, 4),  -- elevated_plank",
+    "      (112, 198, 5),  -- skateboard_3",
+    "      (2, 5, 4),  -- domino",
+    "      (75, 133, 6),  -- and_gate",
+    "      (72, 128, 6),  -- cube_row",
+    "      (84, 151, 7),  -- lattice",
+    "      (72, 129, 7),  -- rainbow_row",
+    "      (12, 22, 5),  -- reflection_tiling",
+    "      (2, 4, 3),  -- arrow",
+    "      (75, 132, 7),  -- catenary",
+    "      (3, 5, 3),  -- standing_wave",
+    "      (85, 151, 6),  -- random_sizes",
+    "      (3, 5, 3),  -- noise_heights",
+    "      (72, 128, 6),  -- glow_cube",
+    "      (74, 130, 6),  -- lingering_cells",
+    "      (6, 11, 4),  -- sierpinski",
+    "      (2, 4, 3),  -- koch_curve",
+    "      (97, 174, 7),  -- percolation",
+    "      (159, 283, 8),  -- soft_cube",
+    "      (1, 2, 2),  -- metaballs",
+    "      (13, 25, 6),  -- bool_union",
+    "      (4, 7, 4),  -- boids",
+    "      (3, 5, 3),  -- graph",
+    "      (3, 6, 4),  -- neural_net",
+    "      (11, 18, 4),  -- euclid_vs_sphere",
+    "      (145, 257, 7),  -- lambda_route",
+    "      (6, 11, 4)   -- rhizome",
+    "    ] := by decide +kernel"
+   ]
+  },
+  "the_cards_that_are_lent_nothing": {
+   "says": "The cards that are points and operations and nothing else (28 of 43): nothing lent, at any depth.",
+   "lean": [
+    "theorem the_cards_that_are_lent_nothing :",
+    "    (theCards.filter (fun c => c.2.lentIn.isEmpty)).map (·.1) = [",
+    "      0, 1, 2, 3, 7, 8, 9, 10, 11, 13, 14, 20, 21, 22, 23, 24, 27, 29, 31, 32, 33, 35, 36, 38, 39, 40, 41, 42",
+    "    ] := by decide +kernel"
+   ]
+  },
+  "said_to_come_from_nothing": {
+   "says": "The terms said to be made from nothing: point, mesh_color, collider, grabbable, fractal_studio_stage.",
+   "lean": [
+    "theorem said_to_come_from_nothing :",
+    "    (things.filter (fun t => t.said.isEmpty)).map (·.n) = [0, 2, 3, 4, 259] := by decide +kernel"
+   ]
+  },
+  "said_and_run_across_the_terms": {
+   "says": "Of the 270 terms said to be made from something, 69 name all of it in their build and 159 name none of it. 34 builds name no term and no primitive.",
+   "lean": [
+    "theorem said_and_run_across_the_terms :",
+    "    ((things.filter (fun t => !t.said.isEmpty)).length, (things.filter Thing.runsAllItSays).length,",
+    "     (things.filter Thing.runsNoneItSays).length, (things.filter Thing.buildNamesNothing).length)",
+    "      = (270, 69, 159, 34) := by decide +kernel"
+   ]
+  },
+  "the_cards_that_run_all_they_are_said_to_be_made_from": {
+   "says": "14 of the 43 placed cards: black_point, line, trace, hand_trace, triangle, elevated_plank, pendulum, and_gate, falling_cube, cube_row, moved_cube, reflection_tiling, arrow, glow_cube.",
+   "lean": [
+    "theorem the_cards_that_run_all_they_are_said_to_be_made_from :",
+    "    (things.filter (fun t => cardPlaces.contains t.n && t.runsAllItSays)).map (·.n) = [",
+    "      1, 7, 12, 13, 21, 37, 62, 92, 100, 101, 109, 124, 129, 164",
+    "    ] := by decide +kernel"
+   ]
+  },
+  "the_cards_that_run_nothing_they_are_said_to_be_made_from": {
+   "says": "17 of the 43 placed cards: quad, cube, sine_movement, domino, box, rainbow_row, catenary, sierpinski, koch_curve, metaballs, bool_union, soft_cube, neural_net, rhizome, lambda_route, lingering_cells, measuring_stick.",
+   "lean": [
+    "theorem the_cards_that_run_nothing_they_are_said_to_be_made_from :",
+    "    (things.filter (fun t => cardPlaces.contains t.n && t.runsNoneItSays)).map (·.n) = [",
+    "      24, 32, 47, 88, 99, 118, 133, 145, 153, 154, 159, 171, 179, 184, 216, 217, 234",
+    "    ] := by decide +kernel"
+   ]
+  },
+  "all_the_chance_in_the_terms": {
+   "says": "All the chance the terms hold: 33 engines draw, from 17 different numbers (in the order met). The number 3 starts 10 of them.",
+   "lean": [
+    "theorem all_the_chance_in_the_terms :",
+    "    ((movers.filter (·.seed.isSome)).length, (movers.filter (fun m => m.seed == some 3)).length,",
+    "     distinctFrom [] (movers.filterMap (·.seed)))",
+    "      = (33, 10, [7, 3, 10, 2, 11, 5, 4, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) := by decide +kernel"
+   ]
+  },
+  "the_engines_given_no_number": {
+   "says": "How many engines of each kind, and how many of those are given no number: trace 2 of 2, hand 1 of 1, physics 17 of 19, logic 1 of 1. Every other engine is given at least one.",
+   "lean": [
+    "theorem the_engines_given_no_number :",
+    "    engineKinds.map (fun k => ((movers.filter (·.kind == k)).length, (movers.filter (fun m => m.kind == k && m.bare)).length))",
+    "      = [(2, 2), (1, 1), (19, 17), (1, 1), (1, 0), (3, 0), (15, 0), (4, 0), (3, 0), (1, 0), (7, 0), (3, 0), (3, 0)] := by decide +kernel"
+   ]
+  },
+  "the_first_number_given_to_an_engine": {
+   "says": "The first engine a build gives a number: term 47, `sine_movement`, kind sine, a period of 2 seconds. Before it 5 engines are given none: trace (12, trace), hand_trace (13, hand), physics_test (38, physics), balls_test_grid (45, physics), logic (46, logic). The first seed is at term 51, `random_cubes`.",
+   "lean": [
+    "theorem the_first_number_given_to_an_engine :",
+    "    ((movers.find? (fun m => !m.bare)).map (fun m => (m.n, m.kind, m.period)),",
+    "     (movers.find? (·.seed.isSome)).map (fun m => (m.n, m.kind)),",
+    "     (movers.filter (fun m => m.bare && decide (m.n < 47))).map (·.n))",
+    "      = (some (47, 3004, some 2000), some (51, 3006), [12, 13, 38, 45, 46]) := by decide +kernel"
+   ]
+  },
+  "what_the_engine_called_hand_drives": {
+   "says": "The engine called hand drives 1 term: `hand_trace` (hand_movement(sphere_path) = trace).",
+   "lean": [
+    "theorem what_the_engine_called_hand_drives :",
+    "    (things.filter (fun t => t.drives.contains 3001)).map (·.n) = [13] := by decide +kernel"
+   ]
+  },
+  "how_many_can_be_taken_and_how_many_are_moved": {
+   "says": "34 terms can be taken by a hand, 49 are moved by an engine.",
+   "lean": [
+    "theorem how_many_can_be_taken_and_how_many_are_moved : (taken.length, moved.length) = (34, 49) := by decide +kernel"
+   ]
+  },
+  "the_halls_that_descend_from_the_trace": {
+   "says": "In the tower a hand is read: floor 4, Point_Trace, is where the visitor's own hand draws (its works `hand_line`, `hand_telemetry_diptych`, `hand_canvas`, `mod_hand_trace`). And there the trace is built on. The halls that descend from floor 4, Point_Trace (they carry what it holds, or what a hall that carries it holds): F005 Point_Triangle_Context, F006 Primitives_Polythedra, F007 Point_Animatedcube, F008 Primitives_Ignorance, F012 Primitives_Melencolia. The same halls whose track by hand passes through it.",
+   "lean": [
+    "theorem the_halls_that_descend_from_the_trace :",
+    "    (tower.filter (fun h => h.uses.any (descendants ((tower.filter (fun h => h.floor == 4)).flatMap (·.intro)) tower).contains)).map (·.floor)",
+    "      = [5, 6, 7, 8, 12] := by decide +kernel"
+   ]
+  },
+  "where_the_motion_comes_from": {
+   "says": "Of the 63 engines: 8 moved by what is written, 33 moved by a seed, 21 moved by the fall, 1 moved by a body.",
+   "lean": [
+    "theorem where_the_motion_comes_from :",
+    "    [0, 1, 2, 3].map (fun s => (movers.filter (fun m => m.source == s)).length) = [8, 33, 21, 1] := by decide +kernel"
+   ]
+  },
+  "the_cards_each_source_moves": {
+   "says": "The placed cards each one moves, through every term a card's build names (in the statement by their place in the lesson order; here with the work each stands before, and its floor). What is written: sine_movement (#156, F013), standing_wave (#477, F065). A seed: random_sizes (#569, F077), noise_heights (#658, F092), percolation (#820, F132), boids (#926, F164), lambda_route (#1033, F195), lingering_cells (#705, F109). The fall: trace (#56, F004), pendulum (#180, F014), and_gate (#245, F025), falling_cube (#96, F007), catenary (#449, F059), soft_cube (#834, F139). A body: hand_trace (#56, F004).",
+   "lean": [
+    "theorem the_cards_each_source_moves :",
+    "    [writers, drawers, fallers, tracers].map (fun k => ((standingOn k).filter cardPlaces.contains).reverse)",
+    "      = [[47, 138], [141, 143, 170, 172, 216, 217], [12, 62, 92, 100, 133, 171], [13]] := by decide +kernel"
+   ]
+  },
+  "the_cards_where_something_falls": {
+   "says": "The cards in whose build something falls, by the work they stand before: trace #56, falling_cube #96, pendulum #180, and_gate #245, catenary #449, soft_cube #834. The card that says \"mass: it falls\" is `falling_cube`, before work #96.",
+   "lean": [
+    "theorem the_cards_where_something_falls :",
+    "    (bodyWalk.filter (fun h => h.uses.contains 1)).map (·.floor) = [56, 96, 180, 245, 449, 834] := by decide +kernel"
+   ]
+  },
+  "the_draws_before_the_chance_card": {
+   "says": "In the lesson order it is the other way round. Before the card that says chance (`random_sizes`, term 141) 4 engines already draw: random_cubes (51), noise_space (52), cone_field (81), ten_print (140). The card is said to be made from `box`, `random_cubes`.",
+   "lean": [
+    "theorem the_draws_before_the_chance_card :",
+    "    ((movers.filter (fun m => m.seed.isSome && decide (m.n < 141))).map (·.n),",
+    "     (things.filter (fun t => t.n == 141)).map (·.said))",
+    "      = ([51, 52, 81, 140], [[99, 51]]) := by decide +kernel"
+   ]
+  },
+  "where_each_word_is_first_found": {
+   "says": "Where each is first found: space on F000 Point_Zero, form on F001 Point_One, edge on F003 Point_Lines, body on F004 Point_Trace, topology on F005 Point_Triangle_Context, organization on F007 Point_Animatedcube.",
+   "lean": [
+    "theorem where_each_word_is_first_found :",
+    "    [2, 0, 5, 3, 1, 4].map (fun word => (journey.find? (fun s => s.finds.contains word)).map (·.floor))",
+    "      = [some 0, some 1, some 3, some 4, some 5, some 7] := by decide +kernel"
+   ]
+  },
+  "where_the_opera_first_finds_the_body": {
+   "says": "The body (\"what has width and weight, and has to fit, stand, cross and return\") is first found on floor 4, Point_Trace.",
+   "lean": [
+    "theorem where_the_opera_first_finds_the_body :",
+    "    (journey.find? (fun s => s.finds.contains 3)).map (·.floor) = some 4 := by decide +kernel"
+   ]
+  }
+ }
+}
