@@ -1,0 +1,21 @@
+{
+  "verified_at_utc": "2026-12-07T09:06:30.066177+00:00",
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "file": "formal/AdaQueerLogic.lean",
+  "sha256": "afde5d7dd84cff97300adde0285d4e6efbb4f44e74ce5adbf4d7b28341956300",
+  "line_count": 342,
+  "exit_code": 0,
+  "zero_sorry": true,
+  "axiom_audit": [
+    "'AdaLogic.pigeonhole' depends on axioms: [propext, Quot.sound]",
+    "'AdaLogic.thick_world_double_bind' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AdaLogic.pocket_of_the_unknown_always_exists' depends on axioms: [propext]",
+    "'AdaLogic.breaking_pocket_generates_new_other' depends on axioms: [propext]",
+    "'AdaLogic.wall_forces_crossings_while_volume_allows_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AdaLogic.lewitt_118_concrete_bounds' does not depend on any axioms",
+    "'AdaLogic.walk_substrate_shifts_entropy_and_isotropy' does not depend on any axioms",
+    "'AdaLogic.qfep_oscillation_never_exhausts_other' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'AdaLogic.same_world_different_substrates_kinship' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "stderr": ""
+}
