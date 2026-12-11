@@ -110,6 +110,13 @@ VENDORED = ("addons/",)
 # missing picture; a missing .gd is an artifact that does not run.
 FOLLOW = (".gd", ".tscn", ".gdshader", ".shader", ".tres", ".res")
 
+# What a row's OWN text may need besides FOLLOW. A shader's `#include` of a
+# .gdshaderinc no commit has is the same fault as a script's preload of one:
+# on 2026-12-11 pp_shuffle.gdshader read 'landable' while its line 3 included
+# the untracked pp_shuffle.gdshaderinc. Only needs_unlanded reads this; the
+# walk's verdict is unchanged.
+NEEDS = FOLLOW + (".gdshaderinc",)
+
 
 def head_files():
     """Every path a fresh clone of HEAD would have.
@@ -179,7 +186,7 @@ def exact_on_disk(rel, disk):
     return rel in disk
 
 
-def walk(entries, in_head, disk, read):
+def walk(entries, in_head, disk, read, users=None):
     """The verdict, as a pure function of the three inputs.
 
     entries: token -> (registry, scene path)   -- what a clone's registries say
@@ -231,6 +238,8 @@ def walk(entries, in_head, disk, read):
             if "%s" in dep or "%d" in dep or "{" in dep:
                 continue
             origin.setdefault(dep, (token, reg))
+            if users is not None:
+                users.setdefault(dep, set()).add(rel)
             queue.append(dep)
 
     return unreachable, absent, vendored, len(seen)
@@ -422,7 +431,7 @@ def needs_unlanded(rows, in_head, read):
         missing = []
         for ref in RES_REF.findall(read(r["path"]) or ""):
             dep = ref.strip().rstrip('"\'')
-            if (not dep or dep.endswith("/") or not dep.endswith(FOLLOW)
+            if (not dep or dep.endswith("/") or not dep.endswith(NEEDS)
                     or "%s" in dep or "%d" in dep or "{" in dep
                     or dep.startswith(VENDORED) or dep == r["path"]):
                 continue
@@ -430,6 +439,45 @@ def needs_unlanded(rows, in_head, read):
                 missing.append(dep)
         if missing:
             r["needs_unlanded"] = sorted(missing)
+    return rows
+
+
+def only_unlanded_loaders(rows, users, in_head, free):
+    """Mark each row that only files a clone lacks load, none of them
+    landable: only_unlanded_loaders=[paths].
+
+    The seventh shape of the landable over-promise. On 2026-12-11 gate M read
+    'landable 4', all four of them shaders: skiff_wave_surface.gdshader and
+    skiff_bubble.gdshader, loaded only by wavefunction_steering_skiff.gd and
+    skiff_bubble_caster.gd (untracked; the first is wanted by the uncommitted
+    UnitCircle.gd), and the two pp_shuffle shaders, loaded only by the
+    untracked specimen_deck.gd. The first six marks ask what a row NEEDS or
+    what sits BESIDE it; none asks who would ever load it. A leaf whose every
+    loader is itself unlanded and held gives a clone nothing when landed
+    alone -- the count drops, the artifact still does not build.
+
+    users: path -> paths that res://-reference it (walk fills it).
+    free:  paths with no mark so far. A row with a loader in HEAD is half of
+    a landed thing and stays landable; so does a row whose loader is itself
+    free (the two land together); so does a row nothing loads (a registry's
+    own scene). Run to a fixed point by the caller's loop below: marking a
+    loader can hold its leaf. Pure, so the selftest feeds it; marks, never
+    drops."""
+    free = set(free)
+    changed = True
+    while changed:
+        changed = False
+        for r in rows:
+            if r["path"] not in free:
+                continue
+            loaders = sorted(u for u in users.get(r["path"], ()) if u != r["path"])
+            if not loaders:
+                continue
+            if any(u in in_head or u in free for u in loaders):
+                continue
+            r["only_unlanded_loaders"] = loaders
+            free.discard(r["path"])
+            changed = True
     return rows
 
 
@@ -613,6 +661,43 @@ def selftest():
                   rows[0].get("wanted_by_dirty") == ["p/op.gd"]
                   and "wanted_by_dirty" not in rows[1] and len(rows) == 2))
 
+    # 14. The shader include (2026-12-11). s/fx.gdshader includes an .inc no
+    #     commit has: marked. s/ok.gdshader includes a landed one: unmarked.
+    srcs = {"s/fx.gdshader": '#include "res://s/fx.gdshaderinc"',
+            "s/ok.gdshader": '#include "res://r/ok.gdshaderinc"'}
+    rows = [{"token": "t", "registry": "r", "path": p} for p in sorted(srcs)]
+    needs_unlanded(rows, {"r/ok.gdshaderinc"}, lambda rel: srcs.get(rel, ""))
+    cases.append(("marks a shader that includes an unlanded file",
+                  rows[0].get("needs_unlanded") == ["s/fx.gdshaderinc"]
+                  and "needs_unlanded" not in rows[1] and len(rows) == 2))
+
+    # 15. The leaf of an unlanded loader (2026-12-11). m/leaf.gdshader is
+    #     loaded only by m/held.gd, untracked and not free: marked. m/half.gd
+    #     has a loader in HEAD: unmarked. m/pair.gd is loaded by m/mate.gd,
+    #     itself free: the two land together, unmarked. m/scene.tscn nothing
+    #     loads (a registry entry): unmarked. m/deep.gdshader hangs under
+    #     m/leaf.gdshader's fate only through the fixed point: its one loader
+    #     m/mid.gd is free until m/mid.gd's own loader is seen to be held.
+    rows = [{"token": "t", "registry": "r", "path": p}
+            for p in ("m/leaf.gdshader", "m/half.gd", "m/pair.gd", "m/mate.gd",
+                      "m/scene.tscn", "m/mid.gd", "m/deep.gdshader")]
+    only_unlanded_loaders(
+        rows,
+        {"m/leaf.gdshader": {"m/held.gd"}, "m/half.gd": {"r/ok.gd"},
+         "m/pair.gd": {"m/mate.gd"}, "m/mid.gd": {"m/held.gd"},
+         "m/deep.gdshader": {"m/mid.gd"}},
+        {"reg.json", "r/ok.gd"},
+        {r["path"] for r in rows})
+    by = {r["path"]: r for r in rows}
+    cases.append(("marks a row only unlanded files load",
+                  by["m/leaf.gdshader"].get("only_unlanded_loaders") == ["m/held.gd"]
+                  and by["m/mid.gd"].get("only_unlanded_loaders") == ["m/held.gd"]
+                  and by["m/deep.gdshader"].get("only_unlanded_loaders") == ["m/mid.gd"]
+                  and all("only_unlanded_loaders" not in by[p]
+                          for p in ("m/half.gd", "m/pair.gd", "m/mate.gd",
+                                    "m/scene.tscn"))
+                  and len(rows) == 7))
+
     bad =[name for name, ok in cases if not ok]
     for name, ok in cases:
         print("  %-52s %s" % (name, "ok" if ok else "FAIL"))
@@ -627,7 +712,9 @@ def main():
     in_head = head_files()
     disk = disk_paths()
     entries = declared_artifacts(in_head)
-    unreachable, absent, vendored, checked = walk(entries, in_head, disk, read_file)
+    users = {}
+    unreachable, absent, vendored, checked = walk(entries, in_head, disk, read_file,
+                                                  users)
 
     # Not this gate's verdict: a token a map places that no registry in HEAD
     # declares. That is gate G's business (check_map_tokens reads the working
@@ -669,19 +756,23 @@ def main():
     landed_beside = [r for r in unclaimed if "beside_dirty" not in r]
     born = [r for r in landed_beside if "unborn" not in r]
     whole = [r for r in born if "needs_unlanded" not in r]
-    free = [r for r in whole if "wanted_by_dirty" not in r]
+    wanted = [r for r in whole if "wanted_by_dirty" not in r]
+    only_unlanded_loaders(split["stranded"], users, in_head,
+                          {r["path"] for r in wanted})
+    free = [r for r in wanted if "only_unlanded_loaders" not in r]
     floor = ("%d gitignored on purpose (a rule decides them, not a commit), "
              "%d touched within %dh (somebody's open buffer), %d stranded "
              "(%d of them claimed in the forum, %d more beside an uncommitted "
              "tracked file, %d more in a folder no commit has touched -- a "
              "system being born, %d more loading a file no commit has, "
-             "%d more wanted by an uncommitted edit in another folder). "
+             "%d more wanted by an uncommitted edit in another folder, "
+             "%d more loaded only by files no commit has). "
              "Landable by an agent today: %d."
              % (len(split["ignored"]), len(split["live"]), int(HOLD_HOURS),
                 len(split["stranded"]), len(split["stranded"]) - len(unclaimed),
                 len(unclaimed) - len(landed_beside),
                 len(landed_beside) - len(born), len(born) - len(whole),
-                len(whole) - len(free), len(free)))
+                len(whole) - len(wanted), len(wanted) - len(free), len(free)))
 
     report = {
         "registries_in_head": sum(1 for p in in_head
@@ -699,7 +790,8 @@ def main():
         "beside_uncommitted_tracked": len(unclaimed) - len(landed_beside),
         "unborn_folder": len(landed_beside) - len(born),
         "needs_unlanded": len(born) - len(whole),
-        "wanted_by_dirty": len(whole) - len(free),
+        "wanted_by_dirty": len(whole) - len(wanted),
+        "only_unlanded_loaders": len(wanted) - len(free),
         "landable_today": len(free),
         "floor_reading": floor,
         "split": split,
