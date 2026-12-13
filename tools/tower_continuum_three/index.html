@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ada Research · Truth Continuum &amp; Modular Grammar Studio (Three.js)</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0a0b0f;
+      --panel: rgba(13, 14, 20, 0.92);
+      --border: rgba(74, 80, 98, 0.55);
+      --text: #f2f0eb;
+      --muted: #9ba0b2;
+      --dim: #5e6375;
+      --pink: #f43f88;
+      --pink-soft: rgba(244, 63, 136, 0.18);
+      --crimson: #e61e34;
+      --amber: #f5b942;
+      --cyan: #57d6e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+      font-size: 13px;
+    }
+    #app {
+      display: grid;
+      grid-template-columns: 336px 1fr;
+      width: 100vw; height: 100vh;
+    }
+
+    /* LEFT SIDEBAR */
+    #sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      overflow: hidden; z-index: 10;
+    }
+    .side-header {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      border-top: 3px solid var(--pink);
+    }
+    .side-header h1 { font-size: 13.5px; letter-spacing: 0.08em; font-weight: 700; }
+    .side-header .sub {
+      margin-top: 3px; font-size: 10px; color: var(--pink);
+      letter-spacing: 0.05em; font-weight: 600;
+    }
+    .side-header .spine-status {
+      margin-top: 3px; font-size: 10px; color: var(--muted);
+    }
+
+    /* 5-MODE TRUTH LENS TABS */
+    .mode-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 4px; padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 9, 14, 0.7);
+    }
+    .mode-tab {
+      background: #151721; color: var(--muted);
+      border: 1px solid rgba(74, 80, 98, 0.5);
+      border-radius: 4px; padding: 5px 1px;
+      font-size: 8.6px; font-weight: 700; letter-spacing: 0.02em;
+      cursor: pointer; text-align: center;
+    }
+    .mode-tab:hover { color: var(--text); border-color: var(--pink); }
+    .mode-tab.active {
+      background: var(--pink-soft); color: #fff;
+      border-color: var(--pink);
+    }
+
+    /* TERMS SEARCH BAR (MODE 2) */
+    #terms-filter-bar {
+      display: none; padding: 8px 10px; gap: 6px;
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+    }
+    #terms-filter-bar.visible { display: flex; }
+    #term-search {
+      width: 100%; background: #10121a; color: var(--text);
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 5px 8px; font-size: 11px; outline: none;
+    }
+    #term-search:focus { border-color: var(--pink); }
+    .filter-pills { display: flex; gap: 5px; }
+    .filter-pills button { flex: 1; font-size: 10px; padding: 3px 6px; }
+
+    #tree-scroll {
+      flex: 1; overflow-y: auto; padding: 8px 10px 18px;
+      scrollbar-width: thin; scrollbar-color: #363a48 transparent;
+    }
+    .act-heading {
+      margin: 12px 6px 6px; padding-bottom: 4px;
+      border-bottom: 1px solid rgba(74, 80, 98, 0.35);
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 10px; letter-spacing: 0.08em; color: var(--muted); font-weight: 700;
+    }
+    .act-heading:first-child { margin-top: 4px; }
+    .tree-node {
+      position: relative;
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 6px 8px 6px 24px; margin: 2px 0;
+      border-radius: 5px; cursor: pointer;
+      border-left: 2px solid transparent;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .tree-node:hover { background: rgba(255, 255, 255, 0.05); }
+    .tree-node.active {
+      background: var(--pink-soft);
+      border-left-color: var(--pink);
+    }
+    .tree-node.is-parent {
+      background: rgba(245, 185, 66, 0.10);
+      border-left-color: var(--amber);
+    }
+    .tree-node::before {
+      content: ''; position: absolute; left: 11px; top: -4px; bottom: -4px;
+      width: 1.5px; background: rgba(94, 99, 117, 0.42);
+    }
+    .tree-node.done::before, .tree-node.active::before { background: var(--pink); }
+    .node-dot {
+      position: absolute; left: 7px; top: 10px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #14161e; border: 1.8px solid var(--dim); z-index: 2;
+    }
+    .tree-node.done .node-dot { background: var(--pink); border-color: var(--pink); }
+    .tree-node.is-parent .node-dot { background: var(--amber); border-color: var(--amber); }
+    .tree-node.active .node-dot {
+      background: #fff; border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(244, 63, 136, 0.35);
+    }
+    .node-body { flex: 1; min-width: 0; }
+    .node-row1 { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .node-title { font-size: 11.5px; font-weight: 600; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tree-node.done .node-title, .tree-node.is-parent .node-title { color: #d6d9e4; }
+    .tree-node.active .node-title { color: #ffffff; }
+    .node-sub { font-size: 9.8px; color: var(--dim); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tree-node.active .node-sub { color: var(--pink); }
+    .tree-node.is-parent .node-sub { color: var(--amber); }
+
+    .badge {
+      font-size: 8.5px; letter-spacing: 0.05em; padding: 1px 5px;
+      border-radius: 3px; font-weight: 700; flex-shrink: 0; text-transform: uppercase;
+    }
+    .badge.form { background: rgba(244, 63, 136, 0.16); color: #ff82b4; border: 1px solid rgba(244, 63, 136, 0.45); }
+    .badge.body { background: rgba(230, 30, 52, 0.22); color: #ff7c8a; border: 1px solid rgba(230, 30, 52, 0.55); }
+    .badge.name { background: rgba(242, 240, 235, 0.14); color: #f2f0eb; border: 1px solid rgba(242, 240, 235, 0.35); }
+    .badge.design { background: rgba(245, 185, 66, 0.20); color: #ffd475; border: 1px solid rgba(245, 185, 66, 0.65); }
+    .badge.other { background: rgba(87, 214, 230, 0.14); color: #9ceaf5; border: 1px solid rgba(87, 214, 230, 0.4); }
+
+    /* MAIN 3D VIEWPORT STAGE */
+    #viewport-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    #gl-canvas { display: block; width: 100%; height: 100%; }
+
+    /* TOP EXHIBITION BANNER */
+    #top-banner {
+      position: absolute; top: 12px; left: 16px; right: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--pink);
+      padding: 11px 15px;
+      backdrop-filter: blur(8px);
+      z-index: 5;
+    }
+    .ban-row1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ban-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #ban-floor { font-size: 15.5px; font-weight: 700; letter-spacing: 0.04em; }
+    .pill {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
+      padding: 2px 7px; border-radius: 3px; text-transform: uppercase;
+    }
+    .pill.design { background: rgba(245, 185, 66, 0.22); color: #ffd475; border: 1px solid var(--amber); }
+    .pill.deriv { background: rgba(244, 63, 136, 0.22); color: #ff82b4; border: 1px solid var(--pink); }
+    .pill.given { background: rgba(242, 240, 235, 0.14); color: #f2f0eb; border: 1px solid rgba(242, 240, 235, 0.42); }
+    .pill.axis { background: rgba(87, 214, 230, 0.14); color: #9ceaf5; border: 1px solid rgba(87, 214, 230, 0.4); }
+
+    #filter-pill {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 4px;
+      background: rgba(18, 20, 28, 0.92);
+      border: 1px solid var(--pink);
+    }
+    #filter-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+    #filter-pill.open { border-color: #6ce5c2; }
+    #filter-pill.open #filter-dot { background: linear-gradient(135deg, #ff3b7f, #ffd23f, #27d7a3, #3c8eff); }
+
+    .ban-meta {
+      margin-top: 6px; display: grid;
+      grid-template-columns: auto 1fr; gap: 3px 12px;
+      font-size: 11.2px; line-height: 1.36;
+    }
+    .ban-label { color: var(--muted); font-weight: 600; font-size: 10px; letter-spacing: 0.05em; }
+    #ban-edge { color: var(--pink); font-weight: 700; }
+    #ban-tech { color: var(--text); font-family: ui-monospace, Consolas, monospace; font-size: 10.8px; }
+    #ban-desc { color: #c7cad6; }
+
+    /* CLICKABLE REAL DAG CHIPS ROW */
+    #dag-chips {
+      margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 10.5px;
+    }
+    .dag-chip {
+      background: rgba(255, 255, 255, 0.06); color: #e2e4ec;
+      border: 1px solid rgba(110, 118, 145, 0.55);
+      border-radius: 3px; padding: 2px 7px; font-size: 10px; cursor: pointer;
+    }
+    .dag-chip:hover { border-color: var(--pink); color: #fff; background: var(--pink-soft); }
+    .dag-chip.parent { border-color: rgba(245, 185, 66, 0.6); color: #ffd475; }
+    .dag-chip.jump { border-color: var(--pink); color: #ff8bc0; font-weight: 600; }
+
+    /* LIVE TELEMETRY READOUT */
+    #live-readout {
+      position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%);
+      padding: 5px 14px; border-radius: 4px;
+      background: rgba(10, 11, 16, 0.84);
+      border: 1px solid rgba(244, 63, 136, 0.45);
+      color: #f4eef2;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.2px; letter-spacing: 0.04em;
+      pointer-events: none; white-space: nowrap;
+      z-index: 4;
+    }
+
+    /* BOTTOM INTERACTIVE CONTROL DECK */
+    #controls-bar {
+      position: absolute; bottom: 12px; left: 16px; right: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex; flex-direction: column; gap: 6px;
+      backdrop-filter: blur(8px);
+      z-index: 5;
+    }
+    .scrub-row { display: flex; align-items: center; gap: 12px; }
+    #scrubber { flex: 1; accent-color: var(--pink); cursor: pointer; height: 5px; }
+    #stage-counter {
+      font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--text);
+      min-width: 158px; text-align: right;
+    }
+    .btn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .btn-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    button {
+      background: #1a1d27; color: var(--text);
+      border: 1px solid rgba(98, 106, 130, 0.55);
+      border-radius: 4px; padding: 4px 9px;
+      font-size: 11px; font-weight: 600; cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    button:hover { background: #262a38; border-color: var(--pink); }
+    button.primary { background: var(--pink); border-color: var(--pink); color: #fff; }
+    button.primary:hover { background: #ff5298; }
+    button.active-toggle { border-color: var(--pink); color: #ff82b4; }
+    .hint { font-size: 10px; color: var(--muted); }
+
+    /* TRUTH AUDIT & DAG GRAPH OVERLAYS */
+    #audit-overlay, #dag-overlay {
+      display: none; position: absolute; inset: 0;
+      background: rgba(10, 11, 16, 0.97);
+      overflow: auto; padding: 20px 24px 36px;
+      z-index: 20;
+    }
+    #audit-overlay.visible, #dag-overlay.visible { display: block; }
+    .dag-legend {
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+      margin: 12px 0; padding: 8px 12px;
+      background: #12151e; border: 1px solid var(--border); border-radius: 5px;
+      font-size: 11px; color: #cfd3e0;
+    }
+    .dag-legend i {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+      margin-right: 6px; vertical-align: middle;
+    }
+    .dag-svg-wrap {
+      overflow: auto; background: #0c0e14;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 12px; max-height: calc(100vh - 150px);
+    }
+    .dag-node:hover rect:first-child { fill: #1f2436; stroke-width: 2.3; }
+
+    /* LIVE 6D PREFABMANIFOLD6D & TILE·FOLD·BEND FLOATING CONTROL DECKS */
+    #shtuka-bar, #tfb-bar {
+      display: none; position: absolute; bottom: 128px; left: 16px; right: 16px;
+      background: rgba(14, 15, 22, 0.94);
+      border: 1px solid rgba(244, 63, 136, 0.55);
+      border-radius: 5px; padding: 8px 12px;
+      z-index: 6; backdrop-filter: blur(8px);
+      flex-direction: column; gap: 6px;
+    }
+    #shtuka-bar.visible, #tfb-bar.visible { display: flex; }
+    .btn-pink { border-color: rgba(244, 63, 136, 0.75); color: #ff8ec0; }
+    .btn-cyan { border-color: rgba(69, 200, 216, 0.75); color: #84e6f2; }
+    .btn-bone { border-color: rgba(242, 240, 235, 0.65); color: #f2f0eb; }
+    .shtuka-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 11px; }
+    .shtuka-row label { display: flex; align-items: center; gap: 6px; font-family: ui-monospace, Consolas, monospace; color: #e6e4de; }
+    .shtuka-row input[type="range"] { width: 112px; accent-color: var(--pink); }
+    .audit-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px; margin-top: 16px;
+    }
+    .audit-card {
+      background: #12141c; border: 1px solid var(--border);
+      border-top: 3px solid var(--pink); border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .audit-card.warn { border-top-color: var(--amber); }
+    .audit-card h3 { font-size: 12.5px; letter-spacing: 0.06em; margin-bottom: 8px; color: #fff; }
+    .audit-card p, .audit-card li { font-size: 11.5px; line-height: 1.5; color: #cfd3e0; }
+    .audit-card ul { padding-left: 16px; margin-top: 6px; }
+    .audit-card code {
+      background: rgba(255, 255, 255, 0.08); padding: 1px 5px; border-radius: 3px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: #ff9bc4;
+    }
+    .stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .stat-box {
+      background: #161924; border: 1px solid var(--border); border-radius: 5px;
+      padding: 8px 14px;
+    }
+    .stat-box .num { font-size: 20px; font-weight: 700; color: var(--pink); }
+    .stat-box .lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="side-header">
+        <h1>TOWER CONTINUUM</h1>
+        <div class="sub">TRUTH STUDIO · THREE.JS + LIVE REPO DATA</div>
+        <div class="spine-status" id="spine-status">Hydrating spine, terms, grammar &amp; Lean DAG...</div>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="continuum">CONTINUUM</button>
+        <button class="mode-tab" data-mode="terms">TERMS</button>
+        <button class="mode-tab" data-mode="tfb">FOLD·BEND</button>
+        <button class="mode-tab" data-mode="dag">DAG</button>
+        <button class="mode-tab" data-mode="audit">AUDIT</button>
+      </div>
+
+      <div id="terms-filter-bar">
+        <input type="text" id="term-search" placeholder="Filter 275 terms (e.g. black_point, plank, column...)" />
+        <div class="filter-pills">
+          <button id="btn-cards-only" class="active-toggle">44 Authored Cards</button>
+          <button id="btn-all-terms">All 275 Terms</button>
+        </div>
+      </div>
+
+      <div id="tree-scroll"></div>
+    </aside>
+
+    <main id="viewport-wrap">
+      <canvas id="gl-canvas"></canvas>
+
+      <header id="top-banner">
+        <div class="ban-row1">
+          <div class="ban-title-group">
+            <span id="ban-floor">F000 · POINT ZERO</span>
+            <span id="ban-tier" class="pill axis">TIER 1 / 10</span>
+            <span id="ban-kind" class="pill given">WORLD GIVEN</span>
+            <span id="ban-axis" class="pill axis">start:0</span>
+            <span id="ban-design" class="pill design" style="display:none">DESIGN</span>
+          </div>
+          <div id="filter-pill">
+            <span id="filter-dot"></span>
+            <span id="filter-text">PRE-F031 CHROMA GATE · ACTIVE</span>
+          </div>
+        </div>
+        <div class="ban-meta">
+          <span class="ban-label">ENACTED EDGE</span><span id="ban-edge"></span>
+          <span class="ban-label">AXIOM FORMULA</span><span id="ban-tech"></span>
+          <span class="ban-label">TRUTH NOTE</span><span id="ban-desc"></span>
+        </div>
+        <div id="dag-chips"></div>
+      </header>
+
+      <div id="live-readout">F000 · ORIGIN</div>
+
+      <div id="shtuka-bar">
+        <div class="shtuka-row">
+          <span style="color:#f43f88;font-weight:700;letter-spacing:0.05em;">6D PrefabManifold6D SLICE:</span>
+          <label>w <input type="range" id="sl-w" min="0" max="1" step="0.01" value="0.60" /><span id="val-w">0.60</span></label>
+          <label>v <input type="range" id="sl-v" min="0" max="0.90" step="0.01" value="0.00" /><span id="val-v">0.00</span></label>
+          <label>twist <input type="range" id="sl-tw" min="0" max="3.14" step="0.02" value="0.00" /><span id="val-tw">0.00</span></label>
+        </div>
+        <div class="shtuka-row">
+          <button class="sh-preset" data-w="0.00" data-v="0.00" data-tw="0.00">Plank (0.00)</button>
+          <button class="sh-preset" data-w="0.20" data-v="0.00" data-tw="0.00">Wedge (0.20)</button>
+          <button class="sh-preset" data-w="0.40" data-v="0.00" data-tw="0.00">Column (0.40)</button>
+          <button class="sh-preset" data-w="0.60" data-v="0.00" data-tw="0.00">Arch (0.60 · Tape Split!)</button>
+          <button class="sh-preset" data-w="0.80" data-v="0.00" data-tw="0.00">Crate (0.80)</button>
+          <button class="sh-preset" data-w="0.60" data-v="0.72" data-tw="1.40">6D Lattice Arch</button>
+          <button id="btn-sh-auto" class="active-toggle">Auto Sweep</button>
+        </div>
+      </div>
+
+      <div id="tfb-bar">
+        <div id="tfb-curv-rows">
+          <div class="shtuka-row">
+            <span style="color:#f43f88;font-weight:700;letter-spacing:0.05em;">TILE · FOLD · BEND LAW (formal/TileFoldBendLaws.lean):</span>
+            <label>k triangles <input type="range" id="sl-tfb-k" min="3" max="9" step="1" value="6" /><span id="val-tfb-k">6 (d = 0)</span></label>
+            <label>3D embed <input type="range" id="sl-tfb-fold" min="0" max="1" step="0.02" value="1" /><span id="val-tfb-fold">100%</span></label>
+            <button id="btn-tfb-breathe" class="active-toggle">Auto-Morph: ON</button>
+            <button id="btn-tfb-rings" class="active-toggle">2-Ring Complex: ON</button>
+          </div>
+          <div class="shtuka-row" style="margin-top:6px;">
+            <button class="tfb-preset btn-pink" data-preset="k3">k=3 Fold (+3)</button>
+            <button class="tfb-preset btn-pink" data-preset="k4">k=4 Fold (+2)</button>
+            <button class="tfb-preset btn-pink" data-preset="k5">k=5 Fold (+1)</button>
+            <button class="tfb-preset btn-bone" data-preset="k6">k=6 Tile (0)</button>
+            <button class="tfb-preset btn-cyan" data-preset="k7">k=7 Bend (−1)</button>
+            <button class="tfb-preset btn-cyan" data-preset="k8">k=8 Coral (−2)</button>
+            <button class="tfb-preset" data-preset="torus">5+7=0 Torus</button>
+            <span style="color:#5e6375">|</span>
+            <button id="btn-int-plus" class="btn-pink" title="Append k=5 fold quantum (+1)">+1 Fold</button>
+            <button id="btn-int-zero" class="btn-bone" title="Append k=6 flat tile (0)">0 Tile</button>
+            <button id="btn-int-minus" class="btn-cyan" title="Append k=7 hyperbolic saddle (-1)">−1 Bend</button>
+            <button id="btn-int-cancel" title="Cancel one +1 fold with one -1 bend into 0 flat tile">Cancel +1/−1→0</button>
+            <button id="btn-int-sphere" title="Build +12 (Icosahedron = 6·χ(S²))">+12 Sphere</button>
+            <button id="btn-int-reset">Reset ℤ</button>
+          </div>
+        </div>
+        <div id="tfb-pat-rows" style="display:none;">
+          <div class="shtuka-row">
+            <span style="color:#f43f88;font-weight:700;letter-spacing:0.05em;">PATTERN LOGIC &amp; MOORISH CARPETS:</span>
+            <button class="tfb-preset btn-pink" data-preset="pat_truchet">Truchet Meander</button>
+            <button class="tfb-preset btn-cyan" data-preset="pat_hex">Hex 3-Arc Braid</button>
+            <button class="tfb-preset btn-bone" data-preset="pat_girih">Girih / Penrose (φ)</button>
+            <button class="tfb-preset" data-preset="pat_repo">Repo Carpets (JSON)</button>
+          </div>
+          <div class="shtuka-row" style="margin-top:6px;">
+            <button id="btn-pat-scaffold" class="active-toggle">Tile Scaffold: ON</button>
+            <button id="btn-pat-strapwork" class="active-toggle">Continuous Strapwork: ON</button>
+            <button id="btn-pat-seed">Shuffle Seed / Next Carpet</button>
+            <button id="btn-pat-gen">Girih Gen: 3</button>
+            <span style="color:#5e6375">|</span>
+            <button class="tfb-preset" data-preset="k6">← Curvature Lab</button>
+          </div>
+        </div>
+      </div>
+
+      <footer id="controls-bar">
+        <div class="scrub-row">
+          <input type="range" id="scrubber" min="0" max="38.999" step="0.002" value="0" />
+          <span id="stage-counter">STAGE 01 / 39 · 0%</span>
+        </div>
+        <div class="btn-row">
+          <div class="btn-group">
+            <button id="btn-prev" title="Previous (Left Arrow)">← Prev</button>
+            <button id="btn-play" class="primary" title="Play / Pause (Space)">❚❚ Pause</button>
+            <button id="btn-next" title="Next (Right Arrow)">Next →</button>
+            <button id="btn-speed">Speed: 1.0×</button>
+          </div>
+          <div class="btn-group">
+            <button id="btn-scaffold" style="display:none" title="Keep scaffold:true parent parts visible">Scaffold: AUTO DISSOLVE</button>
+            <button id="btn-colliders" style="display:none" class="active-toggle" title="Show collider & grip wireframes (extension is body)">Colliders: ON</button>
+            <button id="btn-filter" class="active-toggle">Chroma Gate: AUTO (F031)</button>
+            <button id="btn-orbit" class="active-toggle">Auto-Orbit: ON</button>
+            <button id="btn-rec">● Record WebM</button>
+          </div>
+          <span class="hint">Drag to orbit · Scroll to zoom</span>
+        </div>
+      </footer>
+
+      <section id="audit-overlay"></section>
+      <section id="dag-overlay"></section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
