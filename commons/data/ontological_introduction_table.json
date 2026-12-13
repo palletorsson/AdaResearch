@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "principle": "When concept X is formally introduced in a tutorial formula at floor F_intro, using X at floor >= F_intro is normal (not an anomaly). Any use of X at floor < F_intro MUST be either stripped/relocated OR explicitly flagged in declared_waivers with an 'ok_because' justification.",
+  "waiver_categories": {
+    "PHYSICAL_NECESSITY": "Impossible to exist or be perceived in 3D space without this substrate (e.g. luminance B/G/W before Color; static placement before Translation).",
+    "DIAGNOSTIC_SIGNAL": "Single calibrated instrument/safety channel (e.g. crimson red #e52432 for laser cuts, open shafts, hit feedback before Color).",
+    "IMPLEMENTATION_SUBSTRATE": "Engine/GPU implementation detail under the hood, not taught as the floor's conceptual subject (e.g. GPU scatter before Randomness; cloth shader before Shaders).",
+    "SHARED_MATHEMATICAL_PREREQUISITE": "Earlier chapter legitimately uses a narrow special case of a later chapter (e.g. XYZ axes before Vector Algebra; energy minimization in Form Finding before Soft Bodies / ML).",
+    "DELIBERATE_OMEN": "Intentional curated anomaly foreshadowing a later layer of the tower (explicitly surfaced rather than hidden)."
+  },
+  "introduction_rules": [
+    {
+      "id": "luminance_presence",
+      "concept": "Presence & Luminance (Black / Grey / White)",
+      "introduced_floor": 0,
+      "introduced_map": "Point_Zero",
+      "chapter_index": 1,
+      "capability_tier": 1,
+      "tutorial_formula": "t > 0, L in [0, 1], S = 0 (already running; light/dark visibility)",
+      "anomaly_if_earlier": "N/A — root axiom of any rendered room"
+    },
+    {
+      "id": "point_0d",
+      "concept": "0D Point & Body in Light",
+      "introduced_floor": 1,
+      "introduced_map": "Point_One",
+      "chapter_index": 1,
+      "capability_tier": 1,
+      "tutorial_formula": "p in R^0 -> R^3 (absence vs. presence of a single locus)",
+      "anomaly_if_earlier": "N/A — opening primitive"
+    },
+    {
+      "id": "coordinates_xyz",
+      "concept": "Spatial Coordinates (x, y, z)",
+      "introduced_floor": 2,
+      "introduced_map": "Point_Coordinates",
+      "chapter_index": 1,
+      "capability_tier": 1,
+      "tutorial_formula": "p = (x, y, z) relative to origin O = (0, 0, 0)",
+      "anomaly_if_earlier": "Explicit numeric coordinate grids/axes before F002"
+    },
+    {
+      "id": "line_1d",
+      "concept": "1D Line, Segment & Length",
+      "introduced_floor": 3,
+      "introduced_map": "Point_Lines",
+      "chapter_index": 1,
+      "capability_tier": 1,
+      "tutorial_formula": "L(t) = (1 - t)p_0 + t p_1, d = ||p_1 - p_0||",
+      "anomaly_if_earlier": "Constructed multi-segment line assemblies before F003"
+    },
+    {
+      "id": "trace_memory",
+      "concept": "Trace & Path Sampling",
+      "introduced_floor": 4,
+      "introduced_map": "Point_Trace",
+      "chapter_index": 1,
+      "capability_tier": 1,
+      "tutorial_formula": "gamma = {p(t_0), p(t_1), ..., p(t_n)} sampled at delta_s",
+      "anomaly_if_earlier": "Persistent path-recording trails before F004"
+    },
+    {
+      "id": "face_2d",
+      "concept": "2D Triangle & Closed Face",
+      "introduced_floor": 5,
+      "introduced_map": "Point_Triangle_Context",
+      "chapter_index": 1,
+      "capability_tier": 2,
+      "tutorial_formula": "Delta = (p_0, p_1, p_2), n = normalize((p_2 - p_0) x (p_1 - p_0))",
+      "anomaly_if_earlier": "Authored polygonal surfaces/origami folds before F005"
+    },
+    {
+      "id": "solid_3d",
+      "concept": "3D Polyhedra, Solids & Mesh Resolution",
+      "introduced_floor": 6,
+      "introduced_map": "Primitives_Polythedra",
+      "chapter_index": 1,
+      "capability_tier": 2,
+      "tutorial_formula": "V - E + F = 2 (Euler characteristic); N-segment radial approximation",
+      "anomaly_if_earlier": "Complex volumetric solids/polyhedral studies before F006"
+    },
+    {
+      "id": "translation",
+      "concept": "Translation (Affine Shift)",
+      "introduced_floor": 15,
+      "introduced_map": "Trans_Translation",
+      "chapter_index": 2,
+      "capability_tier": 3,
+      "tutorial_formula": "p' = p + v (position changes; orientation & size invariant)",
+      "anomaly_if_earlier": "Programmed/kinetic translation machinery before F013-F015"
+    },
+    {
+      "id": "rotation",
+      "concept": "Rotation, Axes, Pivots & Spin",
+      "introduced_floor": 16,
+      "introduced_map": "Trans_Rotation",
+      "chapter_index": 2,
+      "capability_tier": 3,
+      "tutorial_formula": "p' = R_u(theta) p, arc s = r * theta (same turn, different distance)",
+      "anomaly_if_earlier": "Motorized/orbital rotation exhibits before F016"
+    },
+    {
+      "id": "scale_matrix",
+      "concept": "Scale & Non-Commutative Matrices",
+      "introduced_floor": 21,
+      "introduced_map": "Trans_Scale",
+      "chapter_index": 2,
+      "capability_tier": 3,
+      "tutorial_formula": "p' = S(s_x, s_y, s_z) p; R * T != T * R",
+      "anomaly_if_earlier": "Dynamic scale deformation / matrix composition before F021"
+    },
+    {
+      "id": "logic_condition",
+      "concept": "Discrete Logic & Threshold Events",
+      "introduced_floor": 25,
+      "introduced_map": "Logic_Event",
+      "chapter_index": 3,
+      "capability_tier": 4,
+      "tutorial_formula": "if C(state) then E; AND / OR / NOT & physical margin thresholds",
+      "anomaly_if_earlier": "Explicit Boolean gates / conditional event circuits before F025"
+    },
+    {
+      "id": "array_indexing",
+      "concept": "Indexed Arrays & 1D/2D/3D Regularity",
+      "introduced_floor": 26,
+      "introduced_map": "Array",
+      "chapter_index": 4,
+      "capability_tier": 4,
+      "tutorial_formula": "A[i], A[i, j], A[i, j, k] (an address survives an absence)",
+      "anomaly_if_earlier": "Formal indexed multi-dimensional array exhibits before F026"
+    },
+    {
+      "id": "tiling_clock",
+      "concept": "Periodic Tiling & Step Clocks",
+      "introduced_floor": 28,
+      "introduced_map": "Tutorial_Tiling_Floor",
+      "chapter_index": 4,
+      "capability_tier": 4,
+      "tutorial_formula": "T(i, j) = f(i mod p, j mod q, t mod N)",
+      "anomaly_if_earlier": "Clocked step-sequencer tilings before F028-F030"
+    },
+    {
+      "id": "color_chroma",
+      "concept": "Chroma, Hue & Spectral Light (Colour)",
+      "introduced_floor": 31,
+      "introduced_map": "Color_Context_Placed",
+      "chapter_index": 5,
+      "capability_tier": 5,
+      "tutorial_formula": "C = (R, G, B) <-> (H, S, V), chroma C_p = max - min > 0; Albers relative perception",
+      "anomaly_if_earlier": "Any hue saturation C_p > 0.11 in Chapters 01-04 (must be stripped or waived as red signal)"
+    },
+    {
+      "id": "pattern_symmetry",
+      "concept": "Patterns, Wallpaper Symmetry & Weave",
+      "introduced_floor": 39,
+      "introduced_map": "Color_Optics_Glitch",
+      "chapter_index": 6,
+      "capability_tier": 5,
+      "tutorial_formula": "17 planar crystallographic wallpaper groups G_1..G_17; optical interference",
+      "anomaly_if_earlier": "Symmetric wallpaper/cloth pattern machines before F039"
+    },
+    {
+      "id": "vectors_forces",
+      "concept": "Vectors, Fields & Newtonian Dynamics",
+      "introduced_floor": 48,
+      "introduced_map": "Vectors_Act1_WhatAVectorIs",
+      "chapter_index": 7,
+      "capability_tier": 6,
+      "tutorial_formula": "F = m * a, v_{t+1} = v_t + (F/m)dt; dot & cross products",
+      "anomaly_if_earlier": "Explicit vector-field calculus / force diagrams before F048"
+    },
+    {
+      "id": "form_finding",
+      "concept": "Form Finding & Equilibrium Constraints",
+      "introduced_floor": 59,
+      "introduced_map": "FormFinding_Descent",
+      "chapter_index": 8,
+      "capability_tier": 6,
+      "tutorial_formula": "min E(x) subject to constraints (catenary, minimal surfaces, relaxation)",
+      "anomaly_if_earlier": "Constraint-driven energy relaxation structures before F059"
+    },
+    {
+      "id": "wavefunctions",
+      "concept": "Wavefunctions, Harmonics & Superposition",
+      "introduced_floor": 65,
+      "introduced_map": "WaveFunctions_Intro",
+      "chapter_index": 9,
+      "capability_tier": 6,
+      "tutorial_formula": "y(x, t) = sum_k A_k sin(k*x - omega_k*t + phi_k)",
+      "anomaly_if_earlier": "Harmonic wave superposition / Fourier acoustics exhibits before F065"
+    },
+    {
+      "id": "randomness",
+      "concept": "Randomness, Probability & Entropy",
+      "introduced_floor": 77,
+      "introduced_map": "Random_Definition",
+      "chapter_index": 10,
+      "capability_tier": 7,
+      "tutorial_formula": "X ~ P(x); H(X) = -sum p_i log2(p_i) (Shannon entropy, random walks)",
+      "anomaly_if_earlier": "Stochastic probability / RNG experiments before F077"
+    },
+    {
+      "id": "noise_fields",
+      "concept": "Coherent Noise Fields (Perlin / Simplex / Curl)",
+      "introduced_floor": 92,
+      "introduced_map": "Random_Noise_Types",
+      "chapter_index": 11,
+      "capability_tier": 7,
+      "tutorial_formula": "f(x, y, z) = sum_o 2^{-o} * noise(2^o * p) (fBm / curl divergence-free flow)",
+      "anomaly_if_earlier": "Perlin/simplex/curl field terrain & turbulence before F092"
+    },
+    {
+      "id": "shaders",
+      "concept": "Programmable Shaders (Surface Laws)",
+      "introduced_floor": 103,
+      "introduced_map": "Shader_01_Shaping",
+      "chapter_index": 12,
+      "capability_tier": 7,
+      "tutorial_formula": "ALBEDO = f_frag(UV, NORMAL, TIME, VIEW) (what a surface answers to)",
+      "anomaly_if_earlier": "Custom surface-law shader exhibits before F103"
+    },
+    {
+      "id": "cellular_automata",
+      "concept": "Cellular Automata (Local Neighbor Rules)",
+      "introduced_floor": 109,
+      "introduced_map": "CA_Introduction",
+      "chapter_index": 13,
+      "capability_tier": 8,
+      "tutorial_formula": "s_i(t+1) = phi(s_j(t) : j in N(i)) (Conway Life, Elementary Rule 30/110)",
+      "anomaly_if_earlier": "Discrete neighbor-rule CA evolution before F109"
+    },
+    {
+      "id": "fractals",
+      "concept": "Fractals & Self-Similar Recursion",
+      "introduced_floor": 117,
+      "introduced_map": "Fractal_Recursion",
+      "chapter_index": 14,
+      "capability_tier": 8,
+      "tutorial_formula": "z_{n+1} = z_n^2 + c; Hausdorff dimension D = log(N) / log(1/r)",
+      "anomaly_if_earlier": "Recursive fractal geometry / Menger subdivision before F117"
+    },
+    {
+      "id": "l_systems",
+      "concept": "L-Systems & Rewriting Growth Grammars",
+      "introduced_floor": 124,
+      "introduced_map": "LSystems_Grammar_Lab",
+      "chapter_index": 15,
+      "capability_tier": 8,
+      "tutorial_formula": "axiom w_0, production rules A -> A[+B][-B] interpreted by 3D turtle",
+      "anomaly_if_earlier": "Branching L-system growth grammars before F124"
+    },
+    {
+      "id": "procedural_generation",
+      "concept": "Procedural World Generation & Evolution",
+      "introduced_floor": 132,
+      "introduced_map": "PG_Genetic_Evolution",
+      "chapter_index": 16,
+      "capability_tier": 8,
+      "tutorial_formula": "World = G(seed, grammar, fitness) (rules build rooms and terrains)",
+      "anomaly_if_earlier": "Full procedural dungeon/room-grammar exhibits before F132"
+    },
+    {
+      "id": "soft_bodies",
+      "concept": "Soft Bodies & Elastic Morphogenesis",
+      "introduced_floor": 139,
+      "introduced_map": "SoftBodies_Soft_Body_Deformation",
+      "chapter_index": 17,
+      "capability_tier": 9,
+      "tutorial_formula": "F_spring = -k(|x_i - x_j| - L_0) * u_ij; reaction-diffusion dU/dt = D_u nabla^2 U - UV^2 + F(1-U)",
+      "anomaly_if_earlier": "Elastic soft-body deformation / morphogenesis exhibits before F139"
+    },
+    {
+      "id": "isosurfaces_mc",
+      "concept": "Isosurfaces & Marching Cubes (Implicit Fields)",
+      "introduced_floor": 148,
+      "introduced_map": "ISO_Introduction",
+      "chapter_index": 18,
+      "capability_tier": 9,
+      "tutorial_formula": "S = {(x, y, z) : F(x, y, z) = tau} (256-case / 15-unique Marching Cubes table)",
+      "anomaly_if_earlier": "Implicit scalar-field Marching Cubes / metaballs before F148"
+    },
+    {
+      "id": "boolean_csg",
+      "concept": "Boolean Surfaces (CSG Composition)",
+      "introduced_floor": 161,
+      "introduced_map": "Boolean_Verbs",
+      "chapter_index": 19,
+      "capability_tier": 9,
+      "tutorial_formula": "A union B, A intersect B, A \\ B; SDF min(d_A, d_B), max(d_A, -d_B)",
+      "anomaly_if_earlier": "Explicit Boolean subtraction / CSG carving exhibits before F161"
+    },
+    {
+      "id": "swarm_intelligence",
+      "concept": "Swarm Intelligence & Decentralised Coordination",
+      "introduced_floor": 164,
+      "introduced_map": "SwarmIntelligence_PhysarumColony",
+      "chapter_index": 20,
+      "capability_tier": 9,
+      "tutorial_formula": "v_i <- separation + alignment + cohesion; pheromone trail tau_{t+1} = (1-rho)tau_t + delta_tau",
+      "anomaly_if_earlier": "Emergent boids / ACO / Physarum swarm simulations before F164"
+    },
+    {
+      "id": "graph_theory",
+      "concept": "Graph Theory & Network Topology",
+      "introduced_floor": 171,
+      "introduced_map": "GT_Foundations",
+      "chapter_index": 21,
+      "capability_tier": 9,
+      "tutorial_formula": "G = (V, E); shortest path, MST, Tarjan SCC, max-flow / min-cut",
+      "anomaly_if_earlier": "Explicit graph-algorithm network exhibits before F171"
+    },
+    {
+      "id": "machine_learning",
+      "concept": "Machine Learning & Adaptive Optimization",
+      "introduced_floor": 179,
+      "introduced_map": "ML_Evolution",
+      "chapter_index": 22,
+      "capability_tier": 10,
+      "tutorial_formula": "theta_{t+1} = theta_t - eta * grad L(theta_t); neural weights & attention",
+      "anomaly_if_earlier": "Adaptive gradient/neural/evolutionary predictors before F179"
+    },
+    {
+      "id": "foundations_crisis",
+      "concept": "Foundations Crisis (Non-Euclidean, Godel, Paraconsistent)",
+      "introduced_floor": 187,
+      "introduced_map": "Euclid_Parallel",
+      "chapter_index": 23,
+      "capability_tier": 10,
+      "tutorial_formula": "K != 0 (triangle sum != 180 deg); G <-> not Prov(G); both P and not-P",
+      "anomaly_if_earlier": "Non-Euclidean curvature / logical paradoxes before F187"
+    },
+    {
+      "id": "qfep_formula",
+      "concept": "QFEP (Queer Free Energy Principle & Contextual Reorientation Q)",
+      "introduced_floor": 195,
+      "introduced_map": "QFEP_Introduction",
+      "chapter_index": 24,
+      "capability_tier": 10,
+      "tutorial_formula": "QFE = F - lambda * E(S) + Phi * delta_E (free energy, exploration, reorientation Q, invariance)",
+      "anomaly_if_earlier": "Explicit QFEP formula controls before F195"
+    }
+  ],
+  "declared_waivers": [
+    {
+      "id": "W01_LUMINANCE_BEFORE_COLOR",
+      "concept_id": "color_chroma",
+      "category": "PHYSICAL_NECESSITY",
+      "scope_floors": [0, 30],
+      "artifacts": ["*"],
+      "match_kind": "global_rule",
+      "ok_because": "Black, grey, and white are technically colours, but a visible 3D world cannot exist without luminance contrast. Pre-colour floors allow luminance (C <= 0.11) while gating chromatic hue until F031."
+    },
+    {
+      "id": "W02_SINGLE_RED_SIGNAL_BEFORE_COLOR",
+      "concept_id": "color_chroma",
+      "category": "DIAGNOSTIC_SIGNAL",
+      "scope_floors": [0, 30],
+      "artifacts": [
+        "fontana_puncture",
+        "drag_point_target",
+        "void_lines_setting_out",
+        "void_lines_directions",
+        "line_association_table",
+        "void_trace_surface",
+        "void_trace_record",
+        "void_trace_release",
+        "threshold_again",
+        "threshold_almost",
+        "threshold_barely",
+        "threshold_just",
+        "threshold_still",
+        "void_rotation_floor_guides",
+        "void_gift_cube"
+      ],
+      "match_kind": "red_signal",
+      "ok_because": "One calibrated crimson red channel (#e52432 / #bb3049) is permitted strictly for surgical cuts, open-shaft warnings, active laser hits, and trigger feedback — never ambient surfaces."
+    },
+    {
+      "id": "W03_STATIC_PLACEMENT_BEFORE_TRANSLATION",
+      "concept_id": "translation",
+      "category": "PHYSICAL_NECESSITY",
+      "scope_floors": [0, 14],
+      "artifacts": ["*"],
+      "match_kind": "global_rule",
+      "ok_because": "Exhibits on Primitives floors must occupy fixed coordinates to exist in a room; only programmed/kinetic translation operations wait for F013-F015."
+    },
+    {
+      "id": "W04_GPU_SCATTER_IN_SPHERE_FIELD",
+      "concept_id": "randomness",
+      "category": "IMPLEMENTATION_SUBSTRATE",
+      "scope_floors": [0, 76],
+      "artifacts": ["floating_sphere_field"],
+      "match_kind": "global_rule",
+      "ok_because": "Uses GPU particle scatter purely for atmospheric drift ('the GPU does the scatter; the curriculum still teaches points in space'); floating_sphere_field is already Tier 1 primitives."
+    },
+    {
+      "id": "W05_COORDINATE_AXES_BEFORE_VECTORS",
+      "concept_id": "vectors_forces",
+      "category": "SHARED_MATHEMATICAL_PREREQUISITE",
+      "scope_floors": [2, 47],
+      "artifacts": ["CoordinateSystem3M", "xyz_coordinates"],
+      "match_kind": "structural",
+      "ok_because": "Teaching spatial coordinates (x, y, z) on F002 and F026 requires orthogonal reference axes, even though full vector algebra and force dynamics are introduced at F048."
+    },
+    {
+      "id": "W06_MODULOR_SCALE_GAUGE_BEFORE_WAVES",
+      "concept_id": "wavefunctions",
+      "category": "SHARED_MATHEMATICAL_PREREQUISITE",
+      "scope_floors": [3, 64],
+      "artifacts": ["modulor_man_demo"],
+      "match_kind": "structural",
+      "ok_because": "Used strictly as a 1.83 m architectural human-proportion ruler on F003/F004; harmonic ratio/wavefunction theory arrives at F065."
+    },
+    {
+      "id": "W07_AMBIENT_AUDIO_RACK_BEFORE_WAVES",
+      "concept_id": "wavefunctions",
+      "category": "IMPLEMENTATION_SUBSTRATE",
+      "scope_floors": [0, 64],
+      "artifacts": ["SoundscapeRadioRack"],
+      "match_kind": "structural",
+      "ok_because": "Soundscape furniture providing room presence rather than teaching Fourier wave synthesis."
+    },
+    {
+      "id": "W08_BOOLEAN_TUNNEL_OMEN_IN_TRANSFORMATION",
+      "concept_id": "boolean_csg",
+      "category": "DELIBERATE_OMEN",
+      "scope_floors": [18, 18],
+      "artifacts": ["void_boolean_tunnel_bridge"],
+      "match_kind": "structural",
+      "ok_because": "Intentional curated omen foreshadowing Tier 9 CSG Boolean carving inside Chapter 2 (Rotation) while respecting monochrome architectural discipline."
+    },
+    {
+      "id": "W09_PATTERN_CLOTH_SHADERS_BEFORE_SHADER_CHAPTER",
+      "concept_id": "shaders",
+      "category": "IMPLEMENTATION_SUBSTRATE",
+      "scope_floors": [39, 102],
+      "artifacts": ["wall_pattern_gallery", "fabric_shader_studio"],
+      "match_kind": "structural",
+      "ok_because": "Uses GPU shader evaluation under the hood to keep high-density wallpaper and woven cloth smooth at Quest framerates; shaders as an explicit formal topic unlock at F103."
+    },
+    {
+      "id": "W10_FORM_FINDING_RELAXATION_BEFORE_SOFT_BODIES",
+      "concept_id": "soft_bodies",
+      "category": "SHARED_MATHEMATICAL_PREREQUISITE",
+      "scope_floors": [59, 64],
+      "artifacts": [
+        "mass_spring_bench",
+        "verlet_workbench",
+        "frozen_glass_vessel",
+        "energy_landscape_bench",
+        "max_q_basin_room",
+        "self_shaping_forge",
+        "gradient_descent_optimizer"
+      ],
+      "match_kind": "structural",
+      "ok_because": "Architectural Form Finding computes equilibrium shapes by relaxing tension/energy constraints — the exact mathematical ancestor of elastic soft bodies (F139) and ML gradient descent (F179)."
+    },
+    {
+      "id": "W11_RANDOMNESS_PROCEDURAL_GENERATORS",
+      "concept_id": "procedural_generation",
+      "category": "SHARED_MATHEMATICAL_PREREQUISITE",
+      "scope_floors": [77, 102],
+      "artifacts": [
+        "ten_print_maze_3d",
+        "random_walk_collection",
+        "random_walk_terrarium",
+        "random_draw_dot",
+        "random_position_rails",
+        "pixel_cloud",
+        "random_removal_arena",
+        "random_edge_profile",
+        "RotateGridCubes",
+        "bubbles_random",
+        "seeded_room",
+        "perlin_noise_bridge",
+        "entropy_axiom",
+        "entropy_ruin",
+        "distribution_sampler",
+        "GaussianPaintSplatter"
+      ],
+      "match_kind": "structural",
+      "ok_because": "Randomness (Ch 10) and Noise (Ch 11) necessarily generate small procedural specimens (10 PRINT mazes, random walks, seeded rooms) as demonstrations of chance, before full rule-based world generation unlocks at F132."
+    },
+    {
+      "id": "W12_VOID_DESCENT_PERLIN_IN_FORM_FINDING",
+      "concept_id": "noise_fields",
+      "category": "DELIBERATE_OMEN",
+      "scope_floors": [59, 59],
+      "artifacts": ["void_descent_perlin"],
+      "match_kind": "structural",
+      "ok_because": "Uses a gentle procedural terrain landscape to frame the Form Finding descent threshold before Noise Fields are formally dissected at F092."
+    }
+  ]
+}

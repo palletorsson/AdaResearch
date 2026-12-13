@@ -2,1171 +2,5781 @@
   "_doc": "AUTHORED - the artifact timeline (tools/artifact_timeline.py, /artifact-timeline). main = the numbered track in order (number = position + 1), each with the floor the timeline puts it on; environment = the recurring works that make space, shown smaller; removed = taken off the path, with the reason. Seeded from the tower: floor, then the nearest stop of that floor's hand-made route, or on a floor without one a short walk from the arrival shaft.",
   "version": 1,
   "seeded_at": "2026-11-07T11:28:51+00:00",
-  "edited_at": "2026-11-08T07:52:22+00:00",
+  "edited_at": "2026-11-17",
   "main": [
-    {"key": "frame_counter_display", "floor": 0},
-    {"key": "void_roof_letters", "floor": 0},
-    {"key": "you_are_here", "floor": 0},
-    {"key": "folding_past", "floor": 0},
-    {"key": "transition_grid_room", "floor": 1},
-    {"key": "point_solid", "floor": 1, "form": {"kind": "base", "term": "point", "guessed": true}},
-    {"key": "point_visible", "floor": 1, "form": {"kind": "base", "term": "point", "guessed": true}},
-    {"key": "point_absent", "floor": 1, "form": {"kind": "base", "term": "point", "guessed": true}},
-    {"key": "point_pedestal", "floor": 1, "form": {"kind": "base", "term": "point", "guessed": true}},
-    {"key": "the_invisible_point", "floor": 2},
-    {"key": "drag_point_target", "floor": 2},
-    {"key": "point_held", "floor": 2, "form": {"kind": "base", "term": "black_point", "guessed": true}},
-    {"key": "coordinate_readout", "floor": 2},
-    {"key": "CoordinateSystem3M", "floor": 2},
-    {"key": "fontana_puncture", "floor": 2},
-    {"key": "film_foundation_point", "floor": 2},
-    {"key": "floating_sphere_field", "floor": 2},
-    {"key": "SoundscapeRadioRack", "floor": 2},
-    {"key": "comment_box", "floor": 2},
-    {"key": "code_evolution_screen", "floor": 2},
-    {"key": "laser_measure", "floor": 3},
-    {"key": "line_count_wall", "floor": 3, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "anamorphic_cross", "floor": 3},
-    {"key": "health_cross", "floor": 3},
-    {"key": "laser_exploding_sphere", "floor": 3},
-    {"key": "line_rod_gallery", "floor": 3, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "lightrod", "floor": 3},
-    {"key": "line", "floor": 3, "form": {"kind": "base", "term": "line", "guessed": true}},
-    {"key": "scale_lines", "floor": 3},
-    {"key": "parallel_beams", "floor": 3},
-    {"key": "timber_plank_4m", "floor": 3, "form": {"kind": "base", "term": "plank", "guessed": true}},
-    {"key": "void_lines_directions", "floor": 3},
-    {"key": "void_lines_setting_out", "floor": 3},
-    {"key": "line_sledgehammer", "floor": 3},
-    {"key": "mod_measuring_stick", "floor": 3, "form": {"kind": "child", "of": "line", "term": "measuring_stick", "of_form": "line", "guessed": true}},
-    {"key": "player_trace", "floor": 3},
-    {"key": "sketch_monitor", "floor": 3},
-    {"key": "tape_roll_masking", "floor": 3},
-    {"key": "tape_roll_station", "floor": 3},
-    {"key": "two_points_line", "floor": 3},
-    {"key": "wall_abstract", "floor": 3},
-    {"key": "wall_health_station", "floor": 3},
-    {"key": "line_collection", "floor": 3, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "line_association_table", "floor": 3},
-    {"key": "line_black_box", "floor": 3},
-    {"key": "modulor_man_demo", "floor": 3},
-    {"key": "grabbable_line", "floor": 3},
-    {"key": "void_lines_consequences", "floor": 3},
-    {"key": "perspective_lines", "floor": 3},
-    {"key": "timber_plank_1m", "floor": 3, "form": {"kind": "base", "term": "plank", "guessed": true}},
-    {"key": "tape_roll_printed", "floor": 3},
-    {"key": "bubble_brush", "floor": 4, "cards": ["trace", "hand_trace"]},
-    {"key": "head_trace_projection", "floor": 4},
-    {"key": "room_grammar", "floor": 4},
-    {"key": "void_trace_surface", "floor": 4},
-    {"key": "stipple_jigsaw", "floor": 4},
-    {"key": "line_trace_monitor", "floor": 4},
-    {"key": "void_trace_record", "floor": 4},
-    {"key": "hand_telemetry_diptych", "floor": 4},
-    {"key": "hand_canvas", "floor": 4},
-    {"key": "trace_paint_box", "floor": 4},
-    {"key": "trace_short_memory", "floor": 4},
-    {"key": "standing_grid", "floor": 4},
-    {"key": "film_foundation_trace", "floor": 4},
-    {"key": "void_trace_release", "floor": 4},
-    {"key": "grab_sphere_point_snap", "floor": 4},
-    {"key": "trace_point_ball", "floor": 4},
-    {"key": "mod_wooden_board", "floor": 5, "form": {"kind": "child", "term": "wooden_board", "of_form": "quad", "guessed": true}, "cards": ["triangle", "quad"]},
-    {"key": "mod_warning_triangle", "floor": 5, "form": {"kind": "child", "of": "void_triangle_arrival", "term": "warning_triangle", "of_form": "triangle", "guessed": true}},
-    {"key": "museum_installation", "floor": 5},
-    {"key": "void_triangle_arrival", "floor": 5},
-    {"key": "timber_panel_1x1", "floor": 5},
-    {"key": "timber_panel_2x1", "floor": 5},
-    {"key": "surface_ball_test", "floor": 5},
-    {"key": "void_triangle_drawing", "floor": 5},
-    {"key": "triangle_assembly_table", "floor": 5},
-    {"key": "void_triangle_surfaces", "floor": 5},
-    {"key": "timber_panel_2x2", "floor": 5},
-    {"key": "void_triangle_assembly", "floor": 5},
-    {"key": "mod_gem", "floor": 6, "form": {"kind": "child", "term": "gem", "of_form": "tetrahedron", "guessed": true}},
-    {"key": "mod_walk_ramp", "floor": 6, "form": {"kind": "child", "term": "walk_ramp", "of_form": "wedge", "guessed": true}},
-    {"key": "pentagonal_bipyramid_7", "floor": 6},
-    {"key": "mod_door_stop", "floor": 6, "form": {"kind": "child", "term": "door_stop", "of_form": "wedge", "guessed": true}},
-    {"key": "void_polyhedra_closure", "floor": 6, "cards": ["box"]},
-    {"key": "void_polyhedra_obstruction", "floor": 6},
-    {"key": "void_polyhedra_boundaries", "floor": 6},
-    {"key": "traffic_pyramid_5", "floor": 6},
-    {"key": "rock_scanner", "floor": 6},
-    {"key": "rock_spawner", "floor": 6},
-    {"key": "void_polyhedra_support", "floor": 6},
-    {"key": "diamonds", "floor": 6},
-    {"key": "station_crates", "floor": 7},
-    {"key": "mod_brick", "floor": 7, "form": {"kind": "base", "term": "brick", "guessed": true}},
-    {"key": "mod_cardboard_box", "floor": 7, "form": {"kind": "child", "of": "void_primitive_cube", "term": "cardboard_box", "of_form": "cube", "guessed": true}},
-    {"key": "mod_dice", "floor": 7, "form": {"kind": "child", "of": "void_primitive_cube", "term": "dice", "of_form": "cube", "guessed": true}},
-    {"key": "mod_domino_tile", "floor": 7, "form": {"kind": "child", "of": "void_primitive_cube", "term": "domino_tile", "of_form": "cube", "guessed": true}},
-    {"key": "mod_cinder_block", "floor": 7, "form": {"kind": "child", "of": "void_primitive_cube", "term": "cinder_block", "of_form": "cube", "guessed": true}},
-    {"key": "cube_sorting_line", "floor": 7, "cards": ["falling_cube", "pick_up_cube"]},
-    {"key": "film_cube_corner", "floor": 7},
-    {"key": "glove_box", "floor": 7},
-    {"key": "hangar_supply_pile", "floor": 7, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "mod_wooden_block", "floor": 7, "form": {"kind": "child", "of": "void_primitive_cube", "term": "wooden_block", "of_form": "cube", "guessed": true}},
-    {"key": "mod_wooden_box", "floor": 7, "form": {"kind": "child", "of": "void_primitive_cube", "term": "wooden_box", "of_form": "cube", "guessed": true}},
-    {"key": "void_cube_walkway", "floor": 7},
-    {"key": "void_primitive_cube", "floor": 7, "form": {"kind": "base", "term": "cube", "guessed": true}},
-    {"key": "first_phosphor", "floor": 7},
-    {"key": "pyramid", "floor": 7, "form": {"kind": "base", "term": "pyramid", "guessed": true}},
-    {"key": "cube_lines", "floor": 7},
-    {"key": "first_shadow", "floor": 7},
-    {"key": "square_assembly_table", "floor": 7},
-    {"key": "sphere_high", "floor": 8},
-    {"key": "sphere_low", "floor": 8},
-    {"key": "sphere_mid", "floor": 8},
-    {"key": "mod_beach_ball", "floor": 8, "form": {"kind": "child", "term": "beach_ball", "of_form": "point", "guessed": true}},
-    {"key": "sphere", "floor": 8},
-    {"key": "void_primitive_primitives", "floor": 8},
-    {"key": "star_primitive", "floor": 8},
-    {"key": "cylinder_radials_rings", "floor": 8},
-    {"key": "righttriangle", "floor": 8},
-    {"key": "resolution_reveal_monitor", "floor": 8},
-    {"key": "roughrock", "floor": 8},
-    {"key": "snap_octahedron_puzzle", "floor": 8},
-    {"key": "capsule_reliquary", "floor": 8},
-    {"key": "form_in_hand", "floor": 8},
-    {"key": "hole_with_cones", "floor": 8},
-    {"key": "primitive_pillar", "floor": 8},
-    {"key": "truncatedtetrahedron", "floor": 8},
-    {"key": "coin_pedestal", "floor": 9, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "form_table", "floor": 9},
-    {"key": "mod_fire_extinguisher", "floor": 9, "form": {"kind": "child", "term": "fire_extinguisher", "of_form": "cylinder", "guessed": true}},
-    {"key": "mod_oil_drum", "floor": 9, "form": {"kind": "child", "term": "oil_drum", "of_form": "cylinder", "guessed": true}},
-    {"key": "void_primitive_columns", "floor": 9},
-    {"key": "mod_tin_can", "floor": 9, "form": {"kind": "child", "term": "tin_can", "of_form": "cylinder", "guessed": true}},
-    {"key": "film_foundation_function", "floor": 9},
-    {"key": "resolution_totem", "floor": 9},
-    {"key": "mod_marble_chute", "floor": 10, "form": {"kind": "child", "term": "marble_chute", "of_form": "line", "guessed": true}},
-    {"key": "mod_tyre", "floor": 10, "form": {"kind": "child", "term": "tyre", "of_form": "cylinder", "guessed": true}},
-    {"key": "void_primitive_profiles", "floor": 10},
-    {"key": "cyrtoid_by_rule", "floor": 10},
-    {"key": "film_profile_travels", "floor": 10},
-    {"key": "mod_bowling_pin", "floor": 10, "form": {"kind": "child", "term": "bowling_pin", "of_form": "cylinder", "guessed": true}},
-    {"key": "letter_tyre", "floor": 10},
-    {"key": "capsule", "floor": 11},
-    {"key": "void_portal_span", "floor": 11},
-    {"key": "void_primitive_portals", "floor": 11},
-    {"key": "diamondtoruscollection", "floor": 12},
-    {"key": "void_primitive_melencolia", "floor": 12},
-    {"key": "pyramidlong", "floor": 12},
-    {"key": "pallet_assemblage", "floor": 12},
-    {"key": "bigframe", "floor": 12},
-    {"key": "durer_box", "floor": 12},
-    {"key": "eleven_dots", "floor": 12},
-    {"key": "prism_block", "floor": 12},
-    {"key": "snap_pyramid_puzzle", "floor": 12},
-    {"key": "melencolia_platform", "floor": 12},
-    {"key": "code_display", "floor": 12},
-    {"key": "invariant_tape", "floor": 13, "cards": ["moved_cube"]},
-    {"key": "y_translation_cube", "floor": 13, "cards": ["sine_movement"]},
-    {"key": "void_pickup_coin", "floor": 13, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "chair_factory", "floor": 13, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "void_step_health_box", "floor": 13},
-    {"key": "void_step_prefab_box", "floor": 13},
-    {"key": "assembly_line_puzzle", "floor": 14},
-    {"key": "passage_ledger", "floor": 14},
-    {"key": "unit_drone_corner", "floor": 14},
-    {"key": "vector_translation_demo", "floor": 14},
-    {"key": "void_trial_introduction_mezzanine", "floor": 14},
-    {"key": "biederman_relief", "floor": 14},
-    {"key": "transformation_workbench", "floor": 14},
-    {"key": "adjustable_landing", "floor": 14},
-    {"key": "balance_puzzle", "floor": 14},
-    {"key": "chair_assembly_puzzle", "floor": 14},
-    {"key": "homogeneous_coordinates", "floor": 14},
-    {"key": "instruction_bench", "floor": 14},
-    {"key": "invariants_demo", "floor": 14},
-    {"key": "matrix_4x4_viewer", "floor": 14},
-    {"key": "rotation_gimbal", "floor": 14},
-    {"key": "shear_matrix_demo", "floor": 14},
-    {"key": "transform_composition", "floor": 14},
-    {"key": "transform_matrix_cube", "floor": 14},
-    {"key": "z_translation_cube", "floor": 14},
-    {"key": "physics_play_pendulum", "floor": 14, "form": {"kind": "base", "term": "pendulum", "guessed": true}},
-    {"key": "physics_play_plank_ball", "floor": 14, "form": {"kind": "base", "term": "elevated_plank", "guessed": true}},
-    {"key": "barrier_scale_line", "floor": 15},
-    {"key": "toruscylinder", "floor": 15},
-    {"key": "mod_skateboard", "floor": 15, "form": {"kind": "base", "term": "skateboard", "guessed": true}, "cards": ["skateboard_3"]},
-    {"key": "mod_wheel", "floor": 15, "form": {"kind": "child", "term": "wheel", "of_form": "cylinder", "guessed": true}},
-    {"key": "movable_pivot_walkway", "floor": 15},
-    {"key": "trans_machine_crank", "floor": 15},
-    {"key": "sun_feather", "floor": 15},
-    {"key": "trans_machine_suspended", "floor": 15},
-    {"key": "x_translation_cube", "floor": 15},
-    {"key": "translation_cube_demo", "floor": 15},
-    {"key": "film_door_routes", "floor": 15},
-    {"key": "pickup_gate", "floor": 15},
-    {"key": "carousel_cake", "floor": 16},
-    {"key": "rotation_wall_crossings", "floor": 16},
-    {"key": "void_rotation_tc_lift", "floor": 16},
-    {"key": "void_rotation_wheel", "floor": 16},
-    {"key": "trans_machine_lever", "floor": 16},
-    {"key": "care_shared_crossing", "floor": 16},
-    {"key": "void_rotation_electric_bed", "floor": 16},
-    {"key": "void_rotation_gantry", "floor": 16},
-    {"key": "spin", "floor": 16},
-    {"key": "film_transformation_order", "floor": 16},
-    {"key": "axial_sweep", "floor": 16},
-    {"key": "hinge_release", "floor": 16},
-    {"key": "mod_hinge", "floor": 16, "form": {"kind": "child", "term": "hinge", "of_form": "quad", "guessed": true}},
-    {"key": "spatial_recipe", "floor": 16},
-    {"key": "transform_composition_workbench", "floor": 16},
-    {"key": "film_scale_children", "floor": 18},
-    {"key": "reference_passage", "floor": 18},
-    {"key": "trans_machine_sorter", "floor": 18},
-    {"key": "carousel_ring", "floor": 17},
-    {"key": "void_scale_chamber", "floor": 18},
-    {"key": "film_body_aperture", "floor": 19},
-    {"key": "approach_wall", "floor": 19},
-    {"key": "carve_grid", "floor": 19},
-    {"key": "approach_scale", "floor": 19},
-    {"key": "film_foundation_state", "floor": 19},
-    {"key": "pusher_block", "floor": 20},
-    {"key": "free_ball_launcher", "floor": 20},
-    {"key": "native_crossing_fan_x", "floor": 20},
-    {"key": "rc", "floor": 20},
-    {"key": "grower_block", "floor": 20},
-    {"key": "transformation_airlock", "floor": 20},
-    {"key": "native_crossing_gates", "floor": 20},
-    {"key": "sweeper_block", "floor": 20},
-    {"key": "scaffold_playground_motion", "floor": 21},
-    {"key": "scaffold_playground_connection", "floor": 21},
-    {"key": "scaffold_playground_revolving", "floor": 21},
-    {"key": "physics_play_stack", "floor": 22, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "reference_tyre_chain", "floor": 22},
-    {"key": "threshold_again", "floor": 22},
-    {"key": "physics_play_dominoes", "floor": 22, "cards": ["domino"]},
-    {"key": "threshold_almost", "floor": 22},
-    {"key": "physics_play_marble_run", "floor": 22},
-    {"key": "physics_play_tin_can_alley", "floor": 22},
-    {"key": "threshold_just", "floor": 22},
-    {"key": "physics_play_bowling", "floor": 22},
-    {"key": "physics_play_seesaw", "floor": 22},
-    {"key": "threshold_barely", "floor": 22},
-    {"key": "threshold_still", "floor": 22},
-    {"key": "logic_feedback_bench", "floor": 22, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "physics_play_tyre_boxes", "floor": 22},
-    {"key": "logic_lever_gate", "floor": 22, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "physics_play_propped_ramp", "floor": 22},
-    {"key": "physics_play_ramp_race", "floor": 22},
-    {"key": "physics_play_extinguisher_ramp", "floor": 22},
-    {"key": "matter_spring_and", "floor": 23, "form": {"kind": "base", "term": "and_gate", "guessed": true}},
-    {"key": "matter_spring_or", "floor": 24},
-    {"key": "matter_spring_not", "floor": 24},
-    {"key": "row_3_x", "floor": 26, "form": {"kind": "collection", "term": "cube_row", "op": "array", "algorithmic": true, "guessed": true}},
-    {"key": "column_3_z", "floor": 26},
-    {"key": "pulsar_visualizer", "floor": 26},
-    {"key": "xyz_coordinates", "floor": 26},
-    {"key": "array_index_bridge", "floor": 26, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "cone_stands", "floor": 26},
-    {"key": "film_array_address", "floor": 26, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "film_foundation_array", "floor": 26, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "grid_2d_4x4", "floor": 26},
-    {"key": "grid_3d_4x4x4", "floor": 26, "form": {"kind": "collection", "term": "lattice", "op": "array", "algorithmic": true, "guessed": true}},
-    {"key": "molnar_cube_study", "floor": 26},
-    {"key": "array_flight_lab", "floor": 27, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "open_structures", "floor": 27},
-    {"key": "reference_suspension", "floor": 27},
-    {"key": "tiling_principles", "floor": 28},
-    {"key": "film_tiling_rule", "floor": 28},
-    {"key": "tile_floor_study", "floor": 28, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "wall_exception", "floor": 29},
-    {"key": "film_disco_phase", "floor": 30},
-    {"key": "disco_controls", "floor": 30},
-    {"key": "step_sequencer", "floor": 30},
-    {"key": "standalone_disco", "floor": 30},
-    {"key": "chroma_stack", "floor": 31, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}, "cards": ["rainbow_row"]},
-    {"key": "void_colour_station", "floor": 31},
-    {"key": "color_dna_stack", "floor": 31, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "flashlight_demo", "floor": 32},
-    {"key": "void_colour_light_rooms", "floor": 32},
-    {"key": "void_pink_light_station", "floor": 32},
-    {"key": "void_colour_cube_wall", "floor": 32},
-    {"key": "hand_color_controller", "floor": 33},
-    {"key": "nail_color_controller", "floor": 33},
-    {"key": "colorballs", "floor": 33},
-    {"key": "brick_wall_factory", "floor": 33},
-    {"key": "nail_salon", "floor": 33},
-    {"key": "rainbow", "floor": 34},
-    {"key": "film_rainbow_partitions", "floor": 34},
-    {"key": "catalyst_pedestal", "floor": 34},
-    {"key": "grab_rainbow_stick", "floor": 35},
-    {"key": "film_colour_edge", "floor": 35},
-    {"key": "pillarcolorcollection", "floor": 35},
-    {"key": "visual_color_mixing", "floor": 35},
-    {"key": "SpectrumVisualizer", "floor": 35},
-    {"key": "color_sets_overview", "floor": 35},
-    {"key": "spectrum_forest", "floor": 36, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "gridcolorizer", "floor": 36},
-    {"key": "film_foundation_class", "floor": 36},
-    {"key": "moving_canvas", "floor": 37},
-    {"key": "graffiti_stick", "floor": 37},
-    {"key": "unit_drone_graffiti", "floor": 37},
-    {"key": "ball_painting_demo", "floor": 37},
-    {"key": "albers_wall_gallery", "floor": 37, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "rainbow_hallway", "floor": 38},
-    {"key": "subpixel_display", "floor": 38},
-    {"key": "colour_wall_studies", "floor": 38},
-    {"key": "gradient_interpolator", "floor": 38},
-    {"key": "color_constellation_office", "floor": 38},
-    {"key": "color_space_navigator", "floor": 38},
-    {"key": "film_gradient_paths", "floor": 38},
-    {"key": "colour_assembly", "floor": 38},
-    {"key": "void_pattern_floor", "floor": 39, "cards": ["reflection_tiling"]},
-    {"key": "void_pattern_sequencer", "floor": 39},
-    {"key": "pattern_mill", "floor": 40},
-    {"key": "wall_drawing_291", "floor": 40},
-    {"key": "pattern_machine_a", "floor": 40},
-    {"key": "pattern_studio_plate", "floor": 40},
-    {"key": "super_drag_mirror", "floor": 40},
-    {"key": "pattern_maker_station", "floor": 40},
-    {"key": "film_pattern_symmetry", "floor": 40},
-    {"key": "pattern_machine_c", "floor": 40},
-    {"key": "pattern_architecture", "floor": 40},
-    {"key": "pattern_tile_herringbone", "floor": 40},
-    {"key": "pattern_tile_brick", "floor": 40},
-    {"key": "pattern_tile_mirror", "floor": 40},
-    {"key": "pattern_tile_4x4", "floor": 40},
-    {"key": "pattern_tile_plate", "floor": 40},
-    {"key": "pattern_machine_d", "floor": 40},
-    {"key": "tiling_demo", "floor": 40},
-    {"key": "pulsar_compact", "floor": 41},
-    {"key": "panel_bridge_loom", "floor": 41},
-    {"key": "grid_model", "floor": 41},
-    {"key": "pattern_tile_puzzle", "floor": 41},
-    {"key": "script_runner", "floor": 41},
-    {"key": "facade_grammar_demo", "floor": 42},
-    {"key": "vr_tile_editor_mirror", "floor": 42},
-    {"key": "pattern_tunnel_machine", "floor": 42},
-    {"key": "thread_loom", "floor": 43},
-    {"key": "jacquard_studio", "floor": 43},
-    {"key": "loom_alhambra_p6m", "floor": 43},
-    {"key": "pattern_loom", "floor": 43},
-    {"key": "mill_alhambra_p6m", "floor": 43},
-    {"key": "loom_escher_mirror", "floor": 43},
-    {"key": "mill_persian_p4", "floor": 43},
-    {"key": "mill_escher_p4g", "floor": 43},
-    {"key": "pattern_artifact", "floor": 43},
-    {"key": "wall_pattern_gallery", "floor": 43, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "tile_meander_floor", "floor": 43},
-    {"key": "pattern_atlas_gallery", "floor": 43, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "kaleidoscope", "floor": 43},
-    {"key": "vr_tile_editor", "floor": 43},
-    {"key": "wallpaper_cage", "floor": 43},
-    {"key": "pattern_temple", "floor": 44},
-    {"key": "shelf_with_stickers", "floor": 45, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "sorting_algorithm_race", "floor": 45},
-    {"key": "bar_array", "floor": 45, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "grid3d", "floor": 45},
-    {"key": "bar_array_bubble_sort", "floor": 45, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "shelf", "floor": 45, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "grab_stick", "floor": 46},
-    {"key": "color_scanner", "floor": 46},
-    {"key": "prism", "floor": 46},
-    {"key": "color_mixing", "floor": 46},
-    {"key": "hue_carousel", "floor": 46},
-    {"key": "MetamerismLab", "floor": 46},
-    {"key": "SimultaneousContrast", "floor": 46},
-    {"key": "spherecolors", "floor": 46},
-    {"key": "grabcolorcollection", "floor": 46},
-    {"key": "dark_side_prism", "floor": 46},
-    {"key": "grab_stick_scanner", "floor": 46},
-    {"key": "two_roads", "floor": 46},
-    {"key": "one_bulb_room", "floor": 47},
-    {"key": "fabric_shader_studio", "floor": 47},
-    {"key": "textureglitch", "floor": 47},
-    {"key": "colortrails", "floor": 47},
-    {"key": "strobe_lasers", "floor": 47},
-    {"key": "minimalglitch", "floor": 47},
-    {"key": "drag_catwalk", "floor": 47},
-    {"key": "disco_lights", "floor": 47},
-    {"key": "garment_cutting_table", "floor": 47},
-    {"key": "neon_garden", "floor": 47, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "advancedglitch", "floor": 47},
-    {"key": "RotatingLaser", "floor": 47},
-    {"key": "coloredlines", "floor": 47},
-    {"key": "glitchcolor", "floor": 47},
-    {"key": "laser_turret", "floor": 47},
-    {"key": "force_point_direction", "floor": 48, "cards": ["arrow"]},
-    {"key": "force_point_addition", "floor": 48},
-    {"key": "force_point_projection", "floor": 48},
-    {"key": "catapult", "floor": 49},
-    {"key": "force_trial_catapult", "floor": 49},
-    {"key": "bubble_blaster", "floor": 49},
-    {"key": "euler_drift", "floor": 49},
-    {"key": "launch_arc", "floor": 49, "form": {"kind": "collection", "term": "launch_arc", "op": "array", "algorithmic": false, "guessed": true}},
-    {"key": "force_trial_pipe", "floor": 49},
-    {"key": "human_catapult", "floor": 49},
-    {"key": "force_play_torque", "floor": 49},
-    {"key": "firework_burst", "floor": 49},
-    {"key": "force_play_mass", "floor": 50},
-    {"key": "force_play_trolley", "floor": 50},
-    {"key": "force_mower", "floor": 50},
-    {"key": "force_play_puzzle", "floor": 50},
-    {"key": "wind_room", "floor": 51},
-    {"key": "force_play_vortex", "floor": 51},
-    {"key": "VectorFieldFlow", "floor": 51},
-    {"key": "force_vortex", "floor": 51},
-    {"key": "gravity_oval", "floor": 51},
-    {"key": "centrifuge_ring", "floor": 52},
-    {"key": "matter_friction_pull", "floor": 52},
-    {"key": "matter_friction_ramp", "floor": 52},
-    {"key": "viscosity_layers", "floor": 52},
-    {"key": "force_play_friction", "floor": 52},
-    {"key": "force_play_liquids", "floor": 52},
-    {"key": "matter_friction_coast", "floor": 52},
-    {"key": "matter_leaning_together", "floor": 52},
-    {"key": "pendulum_noise", "floor": 53},
-    {"key": "force_play_swings", "floor": 53},
-    {"key": "spring_tower", "floor": 53},
-    {"key": "force_play_springs", "floor": 53},
-    {"key": "SpringSuspension", "floor": 53},
-    {"key": "force_play_constraints", "floor": 53},
-    {"key": "phase_rod_array", "floor": 54, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "force_trial_conveyor", "floor": 54},
-    {"key": "force_play_mutual", "floor": 55},
-    {"key": "orbit_walk", "floor": 55},
-    {"key": "force_play_magnet", "floor": 55},
-    {"key": "force_play_gravity", "floor": 55},
-    {"key": "force_play_tower", "floor": 55},
-    {"key": "six_leg_critter", "floor": 56},
-    {"key": "four_leg_critter", "floor": 56},
-    {"key": "one_leg", "floor": 56},
-    {"key": "force_play_support", "floor": 56},
-    {"key": "sentry_turret", "floor": 57},
-    {"key": "ball_dropper", "floor": 57},
-    {"key": "queer_cylinder_target", "floor": 57},
-    {"key": "newton_cradle", "floor": 57},
-    {"key": "momentum_cradle", "floor": 57},
-    {"key": "force_play_bowling", "floor": 57},
-    {"key": "force_punching_bag", "floor": 57},
-    {"key": "force_play_recoil", "floor": 57},
-    {"key": "force_field_zone", "floor": 58},
-    {"key": "force_cube", "floor": 58},
-    {"key": "free_vector", "floor": 58},
-    {"key": "vector_machine", "floor": 58},
-    {"key": "force_field", "floor": 58},
-    {"key": "invisible_hill", "floor": 58},
-    {"key": "force_capability_lab", "floor": 58},
-    {"key": "endless_racer", "floor": 58},
-    {"key": "force_play_flight", "floor": 58},
-    {"key": "descent_landscape_lab", "floor": 59, "cards": ["catenary"]},
-    {"key": "descent_marble_toy", "floor": 59},
-    {"key": "settling_tremble", "floor": 59},
-    {"key": "gradient_descent_well", "floor": 59},
-    {"key": "void_descent_perlin", "floor": 59},
-    {"key": "catenoid", "floor": 60},
-    {"key": "laundry_line_cathedral", "floor": 60},
-    {"key": "helicoid", "floor": 60},
-    {"key": "cable_builder", "floor": 60},
-    {"key": "film_catenoid_sections", "floor": 60},
-    {"key": "film_form_relaxation", "floor": 61},
-    {"key": "frozen_glass_vessel", "floor": 61},
-    {"key": "verlet_workbench", "floor": 61},
-    {"key": "mass_spring_bench", "floor": 61},
-    {"key": "fractal_truss_tower", "floor": 62},
-    {"key": "calder_mobile", "floor": 62},
-    {"key": "tensegrity_triangle", "floor": 62},
-    {"key": "impossible_end_table", "floor": 63},
-    {"key": "simulated_annealing", "floor": 63},
-    {"key": "max_q_basin_room", "floor": 63},
-    {"key": "energy_landscape_bench", "floor": 63},
-    {"key": "threshold_descent", "floor": 63},
-    {"key": "gradient_descent_optimizer", "floor": 64},
-    {"key": "self_shaping_forge", "floor": 64},
-    {"key": "pickup_cube_rotating", "floor": 65, "cards": ["standing_wave"]},
-    {"key": "pickup_cube_static", "floor": 65},
-    {"key": "pickup_cube_transforming", "floor": 65},
-    {"key": "rotating_cube", "floor": 65},
-    {"key": "rotating_cube_demo", "floor": 65},
-    {"key": "sine_yoke", "floor": 65},
-    {"key": "transformation_cube", "floor": 65},
-    {"key": "void_wave_cloud", "floor": 65},
-    {"key": "void_wave_driven", "floor": 65},
-    {"key": "void_wave_time_record", "floor": 65},
-    {"key": "y_oscillation_cube", "floor": 65},
-    {"key": "pillar_barber_roll", "floor": 65},
-    {"key": "single_cube_turntable", "floor": 65},
-    {"key": "torus_piston", "floor": 65},
-    {"key": "belt_drive", "floor": 65},
-    {"key": "control_pendulum", "floor": 65},
-    {"key": "scale_zoetrope", "floor": 65},
-    {"key": "void_wave_monitor", "floor": 65},
-    {"key": "void_wave_orbits", "floor": 65},
-    {"key": "draw_dot_time_domain", "floor": 66},
-    {"key": "PendulumWave", "floor": 66},
-    {"key": "seismograph", "floor": 66},
-    {"key": "lab_table", "floor": 66},
-    {"key": "VRAudioMonitor", "floor": 66},
-    {"key": "BigPipeSystem", "floor": 66},
-    {"key": "foucault_pendulum", "floor": 66},
-    {"key": "WavePaintings", "floor": 66},
-    {"key": "sine_flow_tray", "floor": 67},
-    {"key": "sine_wall_explanation", "floor": 67},
-    {"key": "sine_wall_corridor", "floor": 67},
-    {"key": "mod_rubber_ball", "floor": 67, "note": "stands in the sine playground on floor 66; taken off Point One 2026-11-08 (Palle: only the black point there)"},
-    {"key": "unit_circle_advanced", "floor": 68},
-    {"key": "film_circle_projection", "floor": 68},
-    {"key": "OscillationCurve", "floor": 68},
-    {"key": "SimpleOscillatingBridge", "floor": 68},
-    {"key": "wave_propagation_3d", "floor": 69},
-    {"key": "kusama_sine", "floor": 69},
-    {"key": "coupled_oscillator_lattice", "floor": 69},
-    {"key": "film_wave_neighbours", "floor": 69},
-    {"key": "audio_catalog_tablet", "floor": 70},
-    {"key": "rack_room", "floor": 70},
-    {"key": "MelodyChaser3D", "floor": 70},
-    {"key": "wave_interference_3d", "floor": 70},
-    {"key": "harmonic_distance_table", "floor": 70},
-    {"key": "chord_tension_spring", "floor": 70},
-    {"key": "timbre_sculptor", "floor": 70},
-    {"key": "RackDX7Piano", "floor": 70},
-    {"key": "DualBallFMController", "floor": 70},
-    {"key": "RackMoogBass", "floor": 70},
-    {"key": "Rack303Acid", "floor": 70},
-    {"key": "RackSineBasic", "floor": 70},
-    {"key": "AudioContr", "floor": 70},
-    {"key": "MarioSoundController", "floor": 70},
-    {"key": "bernini_columns", "floor": 71},
-    {"key": "vowel_sound_board", "floor": 71},
-    {"key": "ElphabaDress", "floor": 71},
-    {"key": "ruth_asawa_sculpture", "floor": 72},
-    {"key": "dual_display_test", "floor": 72},
-    {"key": "john_cage_tech_noir", "floor": 72},
-    {"key": "RackAmbientDrone", "floor": 73},
-    {"key": "SystemsMusicTest", "floor": 73},
-    {"key": "resonating_metallophone", "floor": 73},
-    {"key": "air_music_display_case", "floor": 73},
-    {"key": "sine_slide", "floor": 74},
-    {"key": "sine_cylinder_staircase", "floor": 74},
-    {"key": "math_objects", "floor": 74},
-    {"key": "beat_frequency_demo", "floor": 75},
-    {"key": "sine_oscillation", "floor": 75},
-    {"key": "TrigWalkingPath", "floor": 75},
-    {"key": "wave_interference", "floor": 75},
-    {"key": "lissajous_curves", "floor": 75},
-    {"key": "spring_demo", "floor": 76},
-    {"key": "electronicscales", "floor": 76},
-    {"key": "holographicdisplay", "floor": 76},
-    {"key": "dna_specimen", "floor": 76},
-    {"key": "biomagneticresonator", "floor": 76},
-    {"key": "UnitCircleTrig", "floor": 76},
-    {"key": "ambient_patch", "floor": 76},
-    {"key": "hallway_scene", "floor": 76},
-    {"key": "oscilloscope", "floor": 76},
-    {"key": "samplevialrack", "floor": 76},
-    {"key": "record_room", "floor": 76},
-    {"key": "petri_dish_worms", "floor": 76},
-    {"key": "atmosphericmonitoring", "floor": 76},
-    {"key": "multimeter", "floor": 76},
-    {"key": "chemicalapparatus", "floor": 76},
-    {"key": "microscope", "floor": 76},
-    {"key": "additive_wave_demo", "floor": 76},
-    {"key": "chladni_plate", "floor": 76},
-    {"key": "double_helix_scene", "floor": 76},
-    {"key": "film_prng_register", "floor": 77, "cards": ["random_sizes"]},
-    {"key": "random_number_book_page_1955", "floor": 77},
-    {"key": "prng_crank_machine", "floor": 77},
-    {"key": "void_random_seed", "floor": 77},
-    {"key": "random_touch", "floor": 77},
-    {"key": "randomness_tutorial_shelf", "floor": 77, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "slot_machine", "floor": 77},
-    {"key": "void_random_frames", "floor": 77},
-    {"key": "void_random_return", "floor": 77},
-    {"key": "geiger_counter", "floor": 77},
-    {"key": "lava_entropy_wall", "floor": 77},
-    {"key": "entropy_chair_reference", "floor": 78},
-    {"key": "entropy_chairs_shannon", "floor": 78},
-    {"key": "entropy_chairs_boltzmann", "floor": 78},
-    {"key": "entropy_cooling_cup", "floor": 78},
-    {"key": "entropy_chairs_description", "floor": 78},
-    {"key": "research_info_wall", "floor": 78},
-    {"key": "entropy_frosted_chair", "floor": 78},
-    {"key": "entropy_door_dynamics", "floor": 78},
-    {"key": "entropy_ball_pit", "floor": 78},
-    {"key": "entropy_ruin", "floor": 79},
-    {"key": "hardware_entropy_decay", "floor": 79},
-    {"key": "entropy_jar", "floor": 79},
-    {"key": "shannon_entropy_meter", "floor": 79},
-    {"key": "entropy_jar_states", "floor": 79},
-    {"key": "entropy_axiom", "floor": 79},
-    {"key": "prefab_disorder", "floor": 79},
-    {"key": "entropy_compartments", "floor": 79},
-    {"key": "entropy_sorting_table", "floor": 79},
-    {"key": "signal_room", "floor": 79},
-    {"key": "random_removal_arena", "floor": 80},
-    {"key": "remove_random", "floor": 80},
-    {"key": "sampling_hoppers", "floor": 80},
-    {"key": "film_chance_passage", "floor": 81},
-    {"key": "ten_print_structure", "floor": 81},
-    {"key": "clipboard", "floor": 81},
-    {"key": "pickup_cube_placer", "floor": 81},
-    {"key": "composition_stochastique", "floor": 81},
-    {"key": "ten_print_maze_3d", "floor": 81},
-    {"key": "textile_comparison", "floor": 81},
-    {"key": "nature_system_demo", "floor": 81},
-    {"key": "random_edge_profile", "floor": 82},
-    {"key": "random_object_spawner", "floor": 82},
-    {"key": "RotateGridCubes", "floor": 83},
-    {"key": "random_decay_multimesh", "floor": 83},
-    {"key": "Random_Rotate_Random_XYZ", "floor": 83},
-    {"key": "pyramid_drop_grid", "floor": 83, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "random_walk_leash", "floor": 84},
-    {"key": "random_position_rails", "floor": 84},
-    {"key": "random_walk_terrarium", "floor": 84},
-    {"key": "random_draw_dot", "floor": 84},
-    {"key": "random_walk_collection", "floor": 84, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "constructive_walk_bench", "floor": 84},
-    {"key": "pixel_cloud", "floor": 84},
-    {"key": "random_walk_128", "floor": 84},
-    {"key": "dice_throw", "floor": 85},
-    {"key": "continuing_die", "floor": 85},
-    {"key": "paired_dice_column", "floor": 85},
-    {"key": "coin_toss", "floor": 85},
-    {"key": "distribution_comparator", "floor": 85},
-    {"key": "distribution_sampler", "floor": 85},
-    {"key": "GaussianPaintSplatter", "floor": 85},
-    {"key": "galton_board", "floor": 85},
-    {"key": "silhouette_arrivals", "floor": 86},
-    {"key": "couture_comparison", "floor": 86},
-    {"key": "mushrooms", "floor": 86},
-    {"key": "bubbles_random", "floor": 86},
-    {"key": "curl_noise_particles", "floor": 87},
-    {"key": "perlin_noise_bridge", "floor": 87},
-    {"key": "env_one", "floor": 87},
-    {"key": "random_transformations_geometric", "floor": 87},
-    {"key": "sculpt_one", "floor": 87},
-    {"key": "seeded_room", "floor": 87},
-    {"key": "random_pipe_lattice", "floor": 87},
-    {"key": "pollock_painting_in_3d", "floor": 88},
-    {"key": "monte_carlo_dartboard", "floor": 88},
-    {"key": "pipe_dream", "floor": 88},
-    {"key": "extreme_randomness", "floor": 88},
-    {"key": "pheromone_terrain", "floor": 89},
-    {"key": "worley_noise", "floor": 90},
-    {"key": "random_space", "floor": 90},
-    {"key": "noise_mixer", "floor": 90},
-    {"key": "random_walk_tubes", "floor": 90},
-    {"key": "random_doors", "floor": 91},
-    {"key": "door_timing_trials", "floor": 91},
-    {"key": "r_c", "floor": 91},
-    {"key": "cube_projectile_spawner", "floor": 91},
-    {"key": "waiting_profile", "floor": 91},
-    {"key": "randompoint", "floor": 92, "cards": ["noise_heights"]},
-    {"key": "void_noise_spacing", "floor": 92},
-    {"key": "NoiseColors3D", "floor": 92},
-    {"key": "WhiteNoiseGallery", "floor": 92},
-    {"key": "geometry_noise", "floor": 92},
-    {"key": "related_weather", "floor": 92},
-    {"key": "noise_config_wall", "floor": 92, "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"},
-    {"key": "MeltingBerniniScene", "floor": 93},
-    {"key": "noiselayers", "floor": 94},
-    {"key": "noisetorus", "floor": 94},
-    {"key": "film_noise_layers", "floor": 94},
-    {"key": "perlin_terrain_sculptor", "floor": 95},
-    {"key": "voxelnoise", "floor": 95},
-    {"key": "shader_noise_space", "floor": 96},
-    {"key": "film_noise_relief", "floor": 97},
-    {"key": "noisesphere", "floor": 97},
-    {"key": "cellular_atrium_space", "floor": 98},
-    {"key": "cellular_womb_space", "floor": 98},
-    {"key": "voronoi_strands", "floor": 98},
-    {"key": "box_atrium_space", "floor": 99},
-    {"key": "box_shell_space", "floor": 99},
-    {"key": "noise_space", "floor": 100, "form": {"kind": "base", "term": "noise_space", "guessed": true}},
-    {"key": "perlin_noise", "floor": 101},
-    {"key": "simplex_noise", "floor": 101},
-    {"key": "perlin_noise_terrain", "floor": 101},
-    {"key": "configurable_portal", "floor": 101},
-    {"key": "shader_01_shaping", "floor": 103, "cards": ["glow_cube"]},
-    {"key": "shader_shaping_wall", "floor": 103},
-    {"key": "void_shader_fuzzy_body", "floor": 104},
-    {"key": "camera_glitch_study", "floor": 104},
-    {"key": "fuzzy_doorway", "floor": 104},
-    {"key": "film_shader_repeat", "floor": 104},
-    {"key": "void_shader_disagreement", "floor": 104},
-    {"key": "reference_pattern_garden", "floor": 104, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "shader_05_patterns", "floor": 104},
-    {"key": "shader_pattern_passage", "floor": 104},
-    {"key": "shader_material_parlour", "floor": 105},
-    {"key": "shader_11_queerrubber", "floor": 105},
-    {"key": "film_shader_view", "floor": 105},
-    {"key": "basin_water", "floor": 106},
-    {"key": "shader_09_fbm", "floor": 106},
-    {"key": "shader_12_pinkextravaganza", "floor": 107},
-    {"key": "shader_composition_stage", "floor": 107},
-    {"key": "reference_plural_body", "floor": 107},
-    {"key": "shader_state_chamber", "floor": 108},
-    {"key": "shader_10_reactiondiffusion", "floor": 108},
-    {"key": "ca_rule_explorer", "floor": 109, "cards": ["lingering_cells"]},
-    {"key": "ca_showcase", "floor": 109},
-    {"key": "rule110_computer", "floor": 109},
-    {"key": "line_network_ca", "floor": 109},
-    {"key": "langton_swarm", "floor": 109},
-    {"key": "persian_rug", "floor": 109},
-    {"key": "void_ca_neighbour_slice", "floor": 110},
-    {"key": "structure_growth", "floor": 110},
-    {"key": "lab_room", "floor": 111},
-    {"key": "ca_bridge", "floor": 111},
-    {"key": "film_cellular_history", "floor": 111},
-    {"key": "mirrored_cellular_automata", "floor": 111},
-    {"key": "ca_columns", "floor": 111},
-    {"key": "mold_network", "floor": 112},
-    {"key": "game_of_life_petri", "floor": 112},
-    {"key": "hexagon_ca_vr", "floor": 112},
-    {"key": "ca_growth_network", "floor": 112},
-    {"key": "cellular_automata_3d_tree", "floor": 113},
-    {"key": "catalyst_prompter_box", "floor": 113},
-    {"key": "void_ca_health_canopy", "floor": 113},
-    {"key": "decaying_bridge", "floor": 113},
-    {"key": "ca_chair_test", "floor": 113},
-    {"key": "crossway_ca", "floor": 113},
-    {"key": "ca_sphere", "floor": 114},
-    {"key": "crack_propagation_ca", "floor": 114},
-    {"key": "rd_artifact", "floor": 114},
-    {"key": "the_clockmaker_of_rules", "floor": 114},
-    {"key": "rule_30_110_gravity", "floor": 114},
-    {"key": "lattice_gas_pump", "floor": 114},
-    {"key": "film_ca_triplet", "floor": 115},
-    {"key": "void_ca_history_wall", "floor": 115},
-    {"key": "sierpinski_pyramid", "floor": 115},
-    {"key": "crackpropagation_ca", "floor": 116},
-    {"key": "volumetric_fog_ca", "floor": 116},
-    {"key": "self_organization_ca", "floor": 116},
-    {"key": "disease_spread_ca", "floor": 116},
-    {"key": "ca_screen", "floor": 116},
-    {"key": "example_8_3_recursion_circles_vr", "floor": 117, "cards": ["sierpinski"]},
-    {"key": "fractal_recursion_2", "floor": 117},
-    {"key": "cube_subdivision", "floor": 117},
-    {"key": "recursive_chair", "floor": 117},
-    {"key": "cube_staircase", "floor": 117},
-    {"key": "fibonacci_pagoda", "floor": 117},
-    {"key": "recursive_table", "floor": 117},
-    {"key": "recursive_tree", "floor": 118},
-    {"key": "recursive_tree_2", "floor": 118},
-    {"key": "fractal_lsystem_tree", "floor": 118},
-    {"key": "living_paper", "floor": 118},
-    {"key": "cube_desk", "floor": 118},
-    {"key": "inverted_tree_cloud", "floor": 118},
-    {"key": "mobius_world", "floor": 118},
-    {"key": "small_subdivision_cube", "floor": 118},
-    {"key": "void_fractal_scene", "floor": 118},
-    {"key": "stochastic_tree_separated", "floor": 119},
-    {"key": "film_cantor_thirds", "floor": 119},
-    {"key": "cantor_set", "floor": 119, "form": {"kind": "base", "term": "cantor_set", "guessed": true}},
-    {"key": "example_8_4_cantor_pagoda_vr", "floor": 119},
-    {"key": "fractal_clouds", "floor": 119},
-    {"key": "example_8_4_cantor_set_vr", "floor": 119},
-    {"key": "cube_cabin", "floor": 120},
-    {"key": "fractal_koch_curve", "floor": 120},
-    {"key": "box_counting_dimension", "floor": 120},
-    {"key": "sierpinski_triangle", "floor": 120},
-    {"key": "koch_curve_3d", "floor": 120},
-    {"key": "cube_bookshelf", "floor": 120},
-    {"key": "recursion_observatory", "floor": 120},
-    {"key": "menger_sponge", "floor": 121},
-    {"key": "diffusion_limited_aggregation", "floor": 121},
-    {"key": "film_menger_twenty", "floor": 121},
-    {"key": "romanesco", "floor": 122},
-    {"key": "the_recursion_cabinet", "floor": 122},
-    {"key": "fibonacci_sequences", "floor": 122},
-    {"key": "fibonacci_terrain", "floor": 122},
-    {"key": "golden_rectangle", "floor": 122},
-    {"key": "fractal_recursion_1", "floor": 123},
-    {"key": "fractal_procedure_gallery", "floor": 123, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "strange_attractors", "floor": 123},
-    {"key": "koch_curve", "floor": 123, "form": {"kind": "base", "term": "koch_curve", "guessed": true}},
-    {"key": "lsystem_editor", "floor": 124, "cards": ["koch_curve"]},
-    {"key": "grammar_provenance", "floor": 124},
-    {"key": "mesh_grammar_lsystem_tree", "floor": 124},
-    {"key": "lsystem_tree", "floor": 124},
-    {"key": "fractal_lsystem_string", "floor": 124},
-    {"key": "parametric_lsystem", "floor": 125},
-    {"key": "ContextSensitiveTree", "floor": 125},
-    {"key": "AnimatedTree", "floor": 125},
-    {"key": "modulor_cypress", "floor": 125},
-    {"key": "ContextFreeGrammars", "floor": 126},
-    {"key": "lindenmayer_tube_tree", "floor": 126},
-    {"key": "space_filling_curve_gallery", "floor": 126, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "the_believing_turtle", "floor": 126},
-    {"key": "Hilbert3D", "floor": 126},
-    {"key": "film_grammar_forward", "floor": 126},
-    {"key": "tube_painting", "floor": 126},
-    {"key": "dragon_room", "floor": 127},
-    {"key": "mesh_grammar_coral_fingers", "floor": 127},
-    {"key": "CityGenerator", "floor": 127},
-    {"key": "mesh_grammar_petal_flower", "floor": 127},
-    {"key": "lsystem_dungeon", "floor": 127},
-    {"key": "grammar_seed", "floor": 127},
-    {"key": "ForestCompetition", "floor": 128},
-    {"key": "branching_coral", "floor": 128},
-    {"key": "living_paper_fern", "floor": 129},
-    {"key": "living_paper_dragon", "floor": 129},
-    {"key": "genetic_tree_sculptor", "floor": 129},
-    {"key": "living_paper_tree", "floor": 129},
-    {"key": "form_grammar_family", "floor": 130},
-    {"key": "form_grammar_canopy", "floor": 130},
-    {"key": "grid_substrate_runner", "floor": 131},
-    {"key": "ten_print_textile", "floor": 131},
-    {"key": "dragon_bench", "floor": 131},
-    {"key": "godel_statement_plaque", "floor": 131},
-    {"key": "incompleteness_scale", "floor": 131},
-    {"key": "mamma_monster_gallery", "floor": 131, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "GeneticProgramming", "floor": 132, "cards": ["percolation"]},
-    {"key": "space_colonization_algorithm", "floor": 133},
-    {"key": "film_branch_decision", "floor": 133},
-    {"key": "branching_growth_algorithm", "floor": 134},
-    {"key": "organic_space", "floor": 134},
-    {"key": "percolationnetwork_ca", "floor": 135},
-    {"key": "caverandomwalk", "floor": 136},
-    {"key": "maze_generation", "floor": 136},
-    {"key": "binary_space_partitioning", "floor": 136},
-    {"key": "dome", "floor": 137},
-    {"key": "cube_mound_scene", "floor": 137},
-    {"key": "layered_membrane", "floor": 137},
-    {"key": "mirror_cellular_texture_for_3d", "floor": 138},
-    {"key": "rhizomatic_maze_space", "floor": 138},
-    {"key": "jelly_cube", "floor": 139, "cards": ["soft_cube"]},
-    {"key": "softmill", "floor": 139},
-    {"key": "jelly_variants", "floor": 139},
-    {"key": "film_jelly_skin", "floor": 139},
-    {"key": "radiolaria", "floor": 139},
-    {"key": "cloth_straps", "floor": 140},
-    {"key": "softstopscene", "floor": 140},
-    {"key": "film_cloth_relations", "floor": 140},
-    {"key": "tension_membrane", "floor": 140},
-    {"key": "soft_mushroom", "floor": 141},
-    {"key": "grab_long_stick", "floor": 141},
-    {"key": "flex_cloth_pad", "floor": 141},
-    {"key": "revolving_joy_ride", "floor": 141},
-    {"key": "breathing_room", "floor": 142},
-    {"key": "softbody_gallery_part2", "floor": 142, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "flagdancer", "floor": 142},
-    {"key": "gridagent", "floor": 144},
-    {"key": "soft_capture_times", "floor": 144},
-    {"key": "soft_capture_gravity", "floor": 144},
-    {"key": "soft_capture_skin", "floor": 144},
-    {"key": "soft_sampled_gallery", "floor": 144, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "entropy_morphogenesis", "floor": 144},
-    {"key": "rounded_softbody_test", "floor": 144},
-    {"key": "turing_pattern_generator", "floor": 146},
-    {"key": "rd_museum_gallery", "floor": 146, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "reaction_diffusion", "floor": 146},
-    {"key": "mesh_grammar_detailed_bulge", "floor": 146},
-    {"key": "the_confessing_body", "floor": 146},
-    {"key": "void_iso_workshop_console", "floor": 148, "cards": ["metaballs"]},
-    {"key": "voxel_noise_demo", "floor": 148},
-    {"key": "void_iso_lookup_console", "floor": 149},
-    {"key": "fifteen_cases_demo", "floor": 149},
-    {"key": "metaball_world", "floor": 149, "form": {"kind": "base", "term": "metaballs", "guessed": true}},
-    {"key": "film_iso_cell", "floor": 149},
-    {"key": "the_threshold_opinion", "floor": 149},
-    {"key": "mc_cave", "floor": 149},
-    {"key": "mc_torus_sculpture", "floor": 150},
-    {"key": "mc_sculpt_vr", "floor": 150},
-    {"key": "iso_shapes_console", "floor": 150},
-    {"key": "gyroid_demo", "floor": 150},
-    {"key": "mc_shapes_gallery", "floor": 150, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "iso_gyroid_console", "floor": 151},
-    {"key": "GyroidDemo", "floor": 151},
-    {"key": "iso_sculpt_console", "floor": 152},
-    {"key": "fountain_demo", "floor": 152},
-    {"key": "mc_flat_landscape", "floor": 153},
-    {"key": "mc_overhang_landscape", "floor": 153},
-    {"key": "mc_terrain_demo", "floor": 153},
-    {"key": "rhizome_cave_system", "floor": 153},
-    {"key": "iso_terrain_console", "floor": 153},
-    {"key": "marchingcubes_portal_landscape", "floor": 154},
-    {"key": "iso_portal_console", "floor": 154},
-    {"key": "queer_marching_cave", "floor": 155},
-    {"key": "rhizome_cave_demo", "floor": 155},
-    {"key": "iso_cave_console", "floor": 155},
-    {"key": "raymarched_metaballs", "floor": 155},
-    {"key": "mc_inside_cave", "floor": 155},
-    {"key": "mc_portal_landscape", "floor": 155},
-    {"key": "marchingcave", "floor": 156},
-    {"key": "iso_specimen_stage", "floor": 156},
-    {"key": "marchingcubes_cave", "floor": 156},
-    {"key": "animated_noise_explorer", "floor": 157},
-    {"key": "mc_base", "floor": 157},
-    {"key": "metaballs", "floor": 158, "form": {"kind": "base", "term": "metaballs", "guessed": true}},
-    {"key": "iso_metaball_console", "floor": 158},
-    {"key": "film_metaball_sum", "floor": 158},
-    {"key": "nakama_metaballs", "floor": 158},
-    {"key": "implicit_surface_modeling", "floor": 159},
-    {"key": "rhizome_inside", "floor": 160},
-    {"key": "csg_union_demo", "floor": 161, "cards": ["bool_union"]},
-    {"key": "csg_intersection_demo", "floor": 161},
-    {"key": "csg_difference_demo", "floor": 161},
-    {"key": "the_argument_of_solids", "floor": 161},
-    {"key": "subtraction_suite", "floor": 162},
-    {"key": "coincident_face", "floor": 162},
-    {"key": "removal_room", "floor": 162},
-    {"key": "film_boolean_overlap", "floor": 162},
-    {"key": "booleanvariations", "floor": 163},
-    {"key": "boolean_burrow", "floor": 163},
-    {"key": "sdf_cavern_room", "floor": 163},
-    {"key": "conical_sightline", "floor": 163},
-    {"key": "boolean_eggs", "floor": 163},
-    {"key": "kapoor_void_studies", "floor": 163},
-    {"key": "film_boolean_room", "floor": 163},
-    {"key": "csg_architecture_cavity", "floor": 163},
-    {"key": "recursive_boolean_cube", "floor": 163},
-    {"key": "csg_compose_workbench", "floor": 163},
-    {"key": "sphere_splitting_showcase", "floor": 163},
-    {"key": "physarum_trace_gallery", "floor": 164, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}, "cards": ["boids"]},
-    {"key": "ant_agent", "floor": 164},
-    {"key": "void_swarm_legacy_pso", "floor": 164},
-    {"key": "flow_ecosystem_stand", "floor": 165},
-    {"key": "flow_direction_table", "floor": 165},
-    {"key": "ant_colony_table", "floor": 165},
-    {"key": "flow_crowd", "floor": 165},
-    {"key": "boids_neighbour_lens", "floor": 166},
-    {"key": "film_boid_neighbour", "floor": 166},
-    {"key": "drone_comparison", "floor": 166},
-    {"key": "boids_2d_in_3d", "floor": 166},
-    {"key": "fish_school", "floor": 166},
-    {"key": "boids_aquarium", "floor": 166},
-    {"key": "boid_manager", "floor": 166},
-    {"key": "listening_horde", "floor": 167},
-    {"key": "navigator_noise", "floor": 167},
-    {"key": "ant_colony_optimization", "floor": 167},
-    {"key": "catalyst_foe", "floor": 167},
-    {"key": "abm_state_table", "floor": 167},
-    {"key": "ant_colony_walk", "floor": 168},
-    {"key": "ant_scale_atlas", "floor": 168},
-    {"key": "fitness_landscape_politics", "floor": 169},
-    {"key": "tick_flock", "floor": 169},
-    {"key": "particle_swarm_walk", "floor": 169},
-    {"key": "self_organizing_patterns", "floor": 169},
-    {"key": "population_account_walk", "floor": 170},
-    {"key": "two_travelers", "floor": 171, "cards": ["graph"]},
-    {"key": "void_gt_bridge", "floor": 171},
-    {"key": "force_directed_layout", "floor": 172},
-    {"key": "impatient_river", "floor": 173},
-    {"key": "pathfinding3d", "floor": 173},
-    {"key": "evidence_network", "floor": 174},
-    {"key": "tarjan_algorithm", "floor": 175},
-    {"key": "film_spanning_choice", "floor": 176},
-    {"key": "mst_visualization", "floor": 176},
-    {"key": "graph_worlds", "floor": 177},
-    {"key": "push_relabel_algorithm", "floor": 177},
-    {"key": "matching_workshop", "floor": 178},
-    {"key": "edmonds_algorithm", "floor": 178},
-    {"key": "ada_relations", "floor": 178},
-    {"key": "void_ml_evolved_creatures", "floor": 179, "cards": ["neural_net"]},
-    {"key": "non_teleological_evolution", "floor": 179},
-    {"key": "gradient_descent_visualization", "floor": 179},
-    {"key": "evolvingflowers", "floor": 179},
-    {"key": "loss_function_comparator", "floor": 180},
-    {"key": "film_learning_step", "floor": 180},
-    {"key": "void_ml_pca", "floor": 180},
-    {"key": "enhanced_kmeans", "floor": 181},
-    {"key": "random_forest_visualization", "floor": 181, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "svm_visualization", "floor": 181},
-    {"key": "neural_network_visualization", "floor": 182},
-    {"key": "neural_networks_vr", "floor": 182},
-    {"key": "fine_tuning_vr", "floor": 182},
-    {"key": "convolutional_neural_networks_cnns_vr", "floor": 183},
-    {"key": "computer_vision_vr", "floor": 183},
-    {"key": "vogue_timeline", "floor": 183},
-    {"key": "lstms_vr", "floor": 184},
-    {"key": "transformers_vr", "floor": 184},
-    {"key": "generative_adversarial_networks_gans_vr", "floor": 185},
-    {"key": "anomaly_detection", "floor": 186},
-    {"key": "joint_learn_walk", "floor": 186},
-    {"key": "explainable_ai_xai_vr", "floor": 186},
-    {"key": "angle_sum_triangle", "floor": 187, "cards": ["euclid_vs_sphere"]},
-    {"key": "euclid_postulates_plaque", "floor": 187},
-    {"key": "parallel_lines", "floor": 187, "form": {"kind": "child", "term": "parallel_lines", "of_form": "tape", "guessed": true}},
-    {"key": "noneuclidean_wing", "floor": 188},
-    {"key": "triangle_curvature_workbench", "floor": 188},
-    {"key": "film_curvature_triangle", "floor": 188},
-    {"key": "curvature_slider", "floor": 188},
-    {"key": "elliptic_surface", "floor": 188},
-    {"key": "poincare_disk", "floor": 188},
-    {"key": "riemann_sphere", "floor": 188},
-    {"key": "hyperbolic_surface", "floor": 188},
-    {"key": "russell_set_box", "floor": 189},
-    {"key": "self_membership_set", "floor": 189},
-    {"key": "hilbert_hotel", "floor": 189},
-    {"key": "russell_paradox_workbench", "floor": 189},
-    {"key": "liar_loop", "floor": 189},
-    {"key": "barber_paradox", "floor": 189},
-    {"key": "negative_control_fixture", "floor": 190},
-    {"key": "print_gallery_recursion", "floor": 190, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "incompleteness_tower", "floor": 190},
-    {"key": "fluency_seam", "floor": 190},
-    {"key": "provability_sorter", "floor": 190},
-    {"key": "critic_regress_stack", "floor": 190, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "godel_sentence_machine", "floor": 190},
-    {"key": "rice_verifier_booth", "floor": 190},
-    {"key": "magritte_pipe", "floor": 191},
-    {"key": "planar_lift", "floor": 191},
-    {"key": "escher_staircase", "floor": 191},
-    {"key": "penrose_triangle", "floor": 191},
-    {"key": "impossible_trident", "floor": 191},
-    {"key": "brouwer_choice_sequence", "floor": 192},
-    {"key": "intractable_evidence", "floor": 192},
-    {"key": "constructive_proof", "floor": 192},
-    {"key": "cantor_diagonal_workbench", "floor": 192},
-    {"key": "constructive_staircase", "floor": 192},
-    {"key": "excluded_middle_demo", "floor": 192},
-    {"key": "both_true_gate", "floor": 193},
-    {"key": "florensky_sphere", "floor": 193},
-    {"key": "superposition_display", "floor": 193},
-    {"key": "schrodinger_box", "floor": 193},
-    {"key": "phi_slider", "floor": 194},
-    {"key": "sentence_authority", "floor": 194},
-    {"key": "goedel_atrium", "floor": 194},
-    {"key": "bifurcation_diagram", "floor": 194},
-    {"key": "grab_sphere_lambda", "floor": 195, "cards": ["lambda_route"]},
-    {"key": "grab_sphere_E", "floor": 195},
-    {"key": "grab_sphere_F", "floor": 195},
-    {"key": "qfep_balance_workbench", "floor": 195},
-    {"key": "orange_and_apples", "floor": 195},
-    {"key": "crystal_cluster", "floor": 196, "form": {"kind": "collection", "op": "set", "algorithmic": true, "guessed": true}},
-    {"key": "film_shannon_threshold", "floor": 196},
-    {"key": "shannon_workbench", "floor": 196},
-    {"key": "snap_tetrahedron_puzzle", "floor": 196},
-    {"key": "microstate_counter", "floor": 197},
-    {"key": "entropy_fan", "floor": 197, "form": {"kind": "base", "term": "entropy_fan", "guessed": true}},
-    {"key": "possibility_space_cloud", "floor": 197},
-    {"key": "particle_chaos", "floor": 197},
-    {"key": "random_cubes", "floor": 197, "form": {"kind": "base", "term": "random_cubes", "guessed": true}},
-    {"key": "lambda_hall", "floor": 198},
-    {"key": "phase_cube", "floor": 198},
-    {"key": "complexity_pattern", "floor": 198},
-    {"key": "bifurcation_walkway", "floor": 198},
-    {"key": "dissolving_form", "floor": 198},
-    {"key": "chaos_particles", "floor": 198},
-    {"key": "ordered_grid", "floor": 198},
-    {"key": "edge_particles", "floor": 198},
-    {"key": "crystal_formation", "floor": 198},
-    {"key": "qfep_chalkboard", "floor": 198},
-    {"key": "transforming_pattern", "floor": 199},
-    {"key": "rigid_sculpture", "floor": 199},
-    {"key": "fluid_form", "floor": 199},
-    {"key": "lambda_promenade", "floor": 199},
-    {"key": "preserved_pattern", "floor": 199},
-    {"key": "emergence_zone", "floor": 200},
-    {"key": "turing_pattern", "floor": 200},
-    {"key": "edge_core", "floor": 200},
-    {"key": "edge_of_chaos_unlocked", "floor": 200},
-    {"key": "droplet_cusp", "floor": 200},
-    {"key": "reactive_particles", "floor": 201},
-    {"key": "qfep_reactor", "floor": 201},
-    {"key": "entropy_meter", "floor": 202},
-    {"key": "grasp_cabinet", "floor": 202},
-    {"key": "grab_sphere_phi", "floor": 202},
-    {"key": "queer_morphology_specimen", "floor": 202},
-    {"key": "entropy_ceiling", "floor": 202},
-    {"key": "bias_visualizer", "floor": 203},
-    {"key": "situated_readout", "floor": 203},
-    {"key": "filled_pocket", "floor": 203},
-    {"key": "bias_from_inside", "floor": 203},
-    {"key": "room_shape_demonstrator", "floor": 204},
-    {"key": "excluded_class_visualizer", "floor": 204},
-    {"key": "merge_conflict_visualizer", "floor": 205},
-    {"key": "cap_theorem_walk", "floor": 205},
-    {"key": "rhizome_vault", "floor": 205},
-    {"key": "head_crab", "floor": 206},
-    {"key": "forbidden_bands", "floor": 206},
-    {"key": "museum_witnesses", "floor": 206},
-    {"key": "wiki_fragment", "floor": 207},
-    {"key": "peer_production_tool", "floor": 207},
-    {"key": "the_commons_table", "floor": 207},
-    {"key": "the_fourth_limit", "floor": 207},
-    {"key": "rhizome_grower", "floor": 208, "cards": ["rhizome"]},
-    {"key": "film_rhizome_routes", "floor": 208},
-    {"key": "MolecularDesigner", "floor": 209},
-    {"key": "flex_connector", "floor": 209},
-    {"key": "boolean_neck", "floor": 209},
-    {"key": "bridge_cut", "floor": 209},
-    {"key": "markov_blanket_room", "floor": 209},
-    {"key": "accountability_ledger", "floor": 210},
-    {"key": "assembly_return", "floor": 210},
-    {"key": "edge_ground_synthesis", "floor": 210},
-    {"key": "principal_places", "floor": 211}
+    {
+      "key": "frame_counter_display",
+      "floor": 0
+    },
+    {
+      "key": "void_roof_letters",
+      "floor": 0
+    },
+    {
+      "key": "you_are_here",
+      "floor": 0
+    },
+    {
+      "key": "folding_past",
+      "floor": 0
+    },
+    {
+      "key": "transition_grid_room",
+      "floor": 1
+    },
+    {
+      "key": "point_absent",
+      "floor": 1,
+      "form": {
+        "kind": "base",
+        "term": "point",
+        "guessed": true
+      }
+    },
+    {
+      "key": "point_visible",
+      "floor": 1,
+      "form": {
+        "kind": "base",
+        "term": "point",
+        "guessed": true
+      }
+    },
+    {
+      "key": "point_solid",
+      "floor": 1,
+      "form": {
+        "kind": "base",
+        "term": "point",
+        "guessed": true
+      }
+    },
+    {
+      "key": "point_pedestal",
+      "floor": 1,
+      "form": {
+        "kind": "base",
+        "term": "point",
+        "guessed": true
+      }
+    },
+    {
+      "key": "point_held",
+      "floor": 2,
+      "form": {
+        "kind": "base",
+        "term": "black_point",
+        "guessed": true
+      }
+    },
+    {
+      "key": "CoordinateSystem3M",
+      "floor": 2
+    },
+    {
+      "key": "coordinate_readout",
+      "floor": 2
+    },
+    {
+      "key": "drag_point_target",
+      "floor": 2
+    },
+    {
+      "key": "fontana_puncture",
+      "floor": 2
+    },
+    {
+      "key": "film_foundation_point",
+      "floor": 2
+    },
+    {
+      "key": "floating_sphere_field",
+      "floor": 2
+    },
+    {
+      "key": "SoundscapeRadioRack",
+      "floor": 2
+    },
+    {
+      "key": "code_evolution_screen",
+      "floor": 2
+    },
+    {
+      "key": "laser_measure",
+      "floor": 3
+    },
+    {
+      "key": "line_count_wall",
+      "floor": 3,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "void_lines_setting_out",
+      "floor": 3
+    },
+    {
+      "key": "line_black_box",
+      "floor": 3
+    },
+    {
+      "key": "laser_exploding_sphere",
+      "floor": 3
+    },
+    {
+      "key": "line_rod_gallery",
+      "floor": 3,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "lightrod",
+      "floor": 3
+    },
+    {
+      "key": "line",
+      "floor": 3,
+      "form": {
+        "kind": "base",
+        "term": "line",
+        "guessed": true
+      }
+    },
+    {
+      "key": "scale_lines",
+      "floor": 3
+    },
+    {
+      "key": "parallel_beams",
+      "floor": 3
+    },
+    {
+      "key": "void_lines_directions",
+      "floor": 3
+    },
+    {
+      "key": "anamorphic_cross",
+      "floor": 3
+    },
+    {
+      "key": "health_cross",
+      "floor": 3
+    },
+    {
+      "key": "line_sledgehammer",
+      "floor": 3
+    },
+    {
+      "key": "mod_measuring_stick",
+      "floor": 3,
+      "form": {
+        "kind": "child",
+        "of": "line",
+        "term": "measuring_stick",
+        "of_form": "line",
+        "guessed": true
+      }
+    },
+    {
+      "key": "timber_plank_4m",
+      "floor": 3,
+      "form": {
+        "kind": "base",
+        "term": "plank",
+        "guessed": true
+      }
+    },
+    {
+      "key": "sketch_monitor",
+      "floor": 3
+    },
+    {
+      "key": "tape_roll_masking",
+      "floor": 3
+    },
+    {
+      "key": "tape_roll_station",
+      "floor": 3
+    },
+    {
+      "key": "two_points_line",
+      "floor": 3
+    },
+    {
+      "key": "wall_abstract",
+      "floor": 3
+    },
+    {
+      "key": "wall_health_station",
+      "floor": 3
+    },
+    {
+      "key": "line_collection",
+      "floor": 3,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "line_association_table",
+      "floor": 3
+    },
+    {
+      "key": "modulor_man_demo",
+      "floor": 3
+    },
+    {
+      "key": "player_trace",
+      "floor": 3
+    },
+    {
+      "key": "grabbable_line",
+      "floor": 3
+    },
+    {
+      "key": "void_lines_consequences",
+      "floor": 3
+    },
+    {
+      "key": "perspective_lines",
+      "floor": 3
+    },
+    {
+      "key": "timber_plank_1m",
+      "floor": 3,
+      "form": {
+        "kind": "base",
+        "term": "plank",
+        "guessed": true
+      }
+    },
+    {
+      "key": "tape_roll_printed",
+      "floor": 3
+    },
+    {
+      "key": "head_trace_projection",
+      "floor": 4
+    },
+    {
+      "key": "room_grammar",
+      "floor": 4
+    },
+    {
+      "key": "void_trace_surface",
+      "floor": 4
+    },
+    {
+      "key": "stipple_jigsaw",
+      "floor": 4
+    },
+    {
+      "key": "line_trace_monitor",
+      "floor": 4
+    },
+    {
+      "key": "void_trace_record",
+      "floor": 4
+    },
+    {
+      "key": "bubble_brush",
+      "floor": 4,
+      "cards": [
+        "trace",
+        "hand_trace"
+      ]
+    },
+    {
+      "key": "hand_telemetry_diptych",
+      "floor": 4
+    },
+    {
+      "key": "hand_canvas",
+      "floor": 4
+    },
+    {
+      "key": "trace_paint_box",
+      "floor": 4
+    },
+    {
+      "key": "trace_short_memory",
+      "floor": 4
+    },
+    {
+      "key": "standing_grid",
+      "floor": 4
+    },
+    {
+      "key": "film_foundation_trace",
+      "floor": 4
+    },
+    {
+      "key": "void_trace_release",
+      "floor": 4
+    },
+    {
+      "key": "grab_sphere_point_snap",
+      "floor": 4
+    },
+    {
+      "key": "trace_point_ball",
+      "floor": 4
+    },
+    {
+      "key": "mod_wooden_board",
+      "floor": 5,
+      "form": {
+        "kind": "child",
+        "term": "wooden_board",
+        "of_form": "quad",
+        "guessed": true
+      },
+      "cards": [
+        "triangle",
+        "quad"
+      ]
+    },
+    {
+      "key": "mod_warning_triangle",
+      "floor": 5,
+      "form": {
+        "kind": "child",
+        "of": "void_triangle_arrival",
+        "term": "warning_triangle",
+        "of_form": "triangle",
+        "guessed": true
+      }
+    },
+    {
+      "key": "museum_installation",
+      "floor": 5
+    },
+    {
+      "key": "void_triangle_arrival",
+      "floor": 5
+    },
+    {
+      "key": "timber_panel_1x1",
+      "floor": 5
+    },
+    {
+      "key": "timber_panel_2x1",
+      "floor": 5
+    },
+    {
+      "key": "surface_ball_test",
+      "floor": 5
+    },
+    {
+      "key": "void_triangle_drawing",
+      "floor": 5
+    },
+    {
+      "key": "triangle_assembly_table",
+      "floor": 5
+    },
+    {
+      "key": "void_triangle_surfaces",
+      "floor": 5
+    },
+    {
+      "key": "timber_panel_2x2",
+      "floor": 5
+    },
+    {
+      "key": "void_triangle_assembly",
+      "floor": 5
+    },
+    {
+      "key": "mod_gem",
+      "floor": 6,
+      "form": {
+        "kind": "child",
+        "term": "gem",
+        "of_form": "tetrahedron",
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_walk_ramp",
+      "floor": 6,
+      "form": {
+        "kind": "child",
+        "term": "walk_ramp",
+        "of_form": "wedge",
+        "guessed": true
+      }
+    },
+    {
+      "key": "pentagonal_bipyramid_7",
+      "floor": 6
+    },
+    {
+      "key": "mod_door_stop",
+      "floor": 6,
+      "form": {
+        "kind": "child",
+        "term": "door_stop",
+        "of_form": "wedge",
+        "guessed": true
+      }
+    },
+    {
+      "key": "void_polyhedra_closure",
+      "floor": 6,
+      "cards": [
+        "box"
+      ]
+    },
+    {
+      "key": "void_polyhedra_obstruction",
+      "floor": 6
+    },
+    {
+      "key": "void_polyhedra_boundaries",
+      "floor": 6
+    },
+    {
+      "key": "traffic_pyramid_5",
+      "floor": 6
+    },
+    {
+      "key": "rock_scanner",
+      "floor": 6
+    },
+    {
+      "key": "rock_spawner",
+      "floor": 6
+    },
+    {
+      "key": "void_polyhedra_support",
+      "floor": 6
+    },
+    {
+      "key": "diamonds",
+      "floor": 6
+    },
+    {
+      "key": "station_crates",
+      "floor": 7
+    },
+    {
+      "key": "mod_brick",
+      "floor": 7,
+      "form": {
+        "kind": "base",
+        "term": "brick",
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_cardboard_box",
+      "floor": 7,
+      "form": {
+        "kind": "child",
+        "of": "void_primitive_cube",
+        "term": "cardboard_box",
+        "of_form": "cube",
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_dice",
+      "floor": 7,
+      "form": {
+        "kind": "child",
+        "of": "void_primitive_cube",
+        "term": "dice",
+        "of_form": "cube",
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_domino_tile",
+      "floor": 7,
+      "form": {
+        "kind": "child",
+        "of": "void_primitive_cube",
+        "term": "domino_tile",
+        "of_form": "cube",
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_cinder_block",
+      "floor": 7,
+      "form": {
+        "kind": "child",
+        "of": "void_primitive_cube",
+        "term": "cinder_block",
+        "of_form": "cube",
+        "guessed": true
+      }
+    },
+    {
+      "key": "cube_sorting_line",
+      "floor": 7,
+      "cards": [
+        "falling_cube",
+        "pick_up_cube"
+      ]
+    },
+    {
+      "key": "film_cube_corner",
+      "floor": 7
+    },
+    {
+      "key": "glove_box",
+      "floor": 7
+    },
+    {
+      "key": "hangar_supply_pile",
+      "floor": 7,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_wooden_block",
+      "floor": 7,
+      "form": {
+        "kind": "child",
+        "of": "void_primitive_cube",
+        "term": "wooden_block",
+        "of_form": "cube",
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_wooden_box",
+      "floor": 7,
+      "form": {
+        "kind": "child",
+        "of": "void_primitive_cube",
+        "term": "wooden_box",
+        "of_form": "cube",
+        "guessed": true
+      }
+    },
+    {
+      "key": "void_cube_walkway",
+      "floor": 7
+    },
+    {
+      "key": "void_primitive_cube",
+      "floor": 7,
+      "form": {
+        "kind": "base",
+        "term": "cube",
+        "guessed": true
+      }
+    },
+    {
+      "key": "first_phosphor",
+      "floor": 7
+    },
+    {
+      "key": "pyramid",
+      "floor": 7,
+      "form": {
+        "kind": "base",
+        "term": "pyramid",
+        "guessed": true
+      }
+    },
+    {
+      "key": "cube_lines",
+      "floor": 7
+    },
+    {
+      "key": "first_shadow",
+      "floor": 7
+    },
+    {
+      "key": "square_assembly_table",
+      "floor": 7
+    },
+    {
+      "key": "sphere_high",
+      "floor": 8
+    },
+    {
+      "key": "sphere_low",
+      "floor": 8
+    },
+    {
+      "key": "sphere_mid",
+      "floor": 8
+    },
+    {
+      "key": "mod_beach_ball",
+      "floor": 8,
+      "form": {
+        "kind": "child",
+        "term": "beach_ball",
+        "of_form": "point",
+        "guessed": true
+      }
+    },
+    {
+      "key": "sphere",
+      "floor": 8
+    },
+    {
+      "key": "void_primitive_primitives",
+      "floor": 8
+    },
+    {
+      "key": "star_primitive",
+      "floor": 8
+    },
+    {
+      "key": "cylinder_radials_rings",
+      "floor": 8
+    },
+    {
+      "key": "righttriangle",
+      "floor": 8
+    },
+    {
+      "key": "resolution_reveal_monitor",
+      "floor": 8
+    },
+    {
+      "key": "roughrock",
+      "floor": 8
+    },
+    {
+      "key": "snap_octahedron_puzzle",
+      "floor": 8
+    },
+    {
+      "key": "capsule_reliquary",
+      "floor": 8
+    },
+    {
+      "key": "form_in_hand",
+      "floor": 8
+    },
+    {
+      "key": "hole_with_cones",
+      "floor": 8
+    },
+    {
+      "key": "primitive_pillar",
+      "floor": 8
+    },
+    {
+      "key": "truncatedtetrahedron",
+      "floor": 8
+    },
+    {
+      "key": "coin_pedestal",
+      "floor": 9,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "form_table",
+      "floor": 9
+    },
+    {
+      "key": "mod_fire_extinguisher",
+      "floor": 9,
+      "form": {
+        "kind": "child",
+        "term": "fire_extinguisher",
+        "of_form": "cylinder",
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_oil_drum",
+      "floor": 9,
+      "form": {
+        "kind": "child",
+        "term": "oil_drum",
+        "of_form": "cylinder",
+        "guessed": true
+      }
+    },
+    {
+      "key": "void_primitive_columns",
+      "floor": 9
+    },
+    {
+      "key": "mod_tin_can",
+      "floor": 9,
+      "form": {
+        "kind": "child",
+        "term": "tin_can",
+        "of_form": "cylinder",
+        "guessed": true
+      }
+    },
+    {
+      "key": "film_foundation_function",
+      "floor": 9
+    },
+    {
+      "key": "resolution_totem",
+      "floor": 9
+    },
+    {
+      "key": "mod_marble_chute",
+      "floor": 10,
+      "form": {
+        "kind": "child",
+        "term": "marble_chute",
+        "of_form": "line",
+        "guessed": true
+      }
+    },
+    {
+      "key": "mod_tyre",
+      "floor": 10,
+      "form": {
+        "kind": "child",
+        "term": "tyre",
+        "of_form": "cylinder",
+        "guessed": true
+      }
+    },
+    {
+      "key": "void_primitive_profiles",
+      "floor": 10
+    },
+    {
+      "key": "cyrtoid_by_rule",
+      "floor": 10
+    },
+    {
+      "key": "film_profile_travels",
+      "floor": 10
+    },
+    {
+      "key": "mod_bowling_pin",
+      "floor": 10,
+      "form": {
+        "kind": "child",
+        "term": "bowling_pin",
+        "of_form": "cylinder",
+        "guessed": true
+      }
+    },
+    {
+      "key": "letter_tyre",
+      "floor": 10
+    },
+    {
+      "key": "capsule",
+      "floor": 11
+    },
+    {
+      "key": "void_portal_span",
+      "floor": 11
+    },
+    {
+      "key": "void_primitive_portals",
+      "floor": 11
+    },
+    {
+      "key": "diamondtoruscollection",
+      "floor": 12
+    },
+    {
+      "key": "void_primitive_melencolia",
+      "floor": 12
+    },
+    {
+      "key": "pyramidlong",
+      "floor": 12
+    },
+    {
+      "key": "pallet_assemblage",
+      "floor": 12
+    },
+    {
+      "key": "bigframe",
+      "floor": 12
+    },
+    {
+      "key": "durer_box",
+      "floor": 12
+    },
+    {
+      "key": "eleven_dots",
+      "floor": 12
+    },
+    {
+      "key": "prism_block",
+      "floor": 12
+    },
+    {
+      "key": "snap_pyramid_puzzle",
+      "floor": 12
+    },
+    {
+      "key": "melencolia_platform",
+      "floor": 12
+    },
+    {
+      "key": "code_display",
+      "floor": 12
+    },
+    {
+      "key": "invariant_tape",
+      "floor": 13,
+      "cards": [
+        "moved_cube"
+      ]
+    },
+    {
+      "key": "y_translation_cube",
+      "floor": 13,
+      "cards": [
+        "sine_movement"
+      ]
+    },
+    {
+      "key": "void_pickup_coin",
+      "floor": 13,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "chair_factory",
+      "floor": 13,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "void_step_health_box",
+      "floor": 13
+    },
+    {
+      "key": "void_step_prefab_box",
+      "floor": 13
+    },
+    {
+      "key": "assembly_line_puzzle",
+      "floor": 14
+    },
+    {
+      "key": "passage_ledger",
+      "floor": 14
+    },
+    {
+      "key": "unit_drone_corner",
+      "floor": 14
+    },
+    {
+      "key": "vector_translation_demo",
+      "floor": 14
+    },
+    {
+      "key": "void_trial_introduction_mezzanine",
+      "floor": 14
+    },
+    {
+      "key": "biederman_relief",
+      "floor": 14
+    },
+    {
+      "key": "transformation_workbench",
+      "floor": 14
+    },
+    {
+      "key": "adjustable_landing",
+      "floor": 14
+    },
+    {
+      "key": "balance_puzzle",
+      "floor": 14
+    },
+    {
+      "key": "chair_assembly_puzzle",
+      "floor": 14
+    },
+    {
+      "key": "homogeneous_coordinates",
+      "floor": 14
+    },
+    {
+      "key": "instruction_bench",
+      "floor": 14
+    },
+    {
+      "key": "invariants_demo",
+      "floor": 14
+    },
+    {
+      "key": "matrix_4x4_viewer",
+      "floor": 14
+    },
+    {
+      "key": "rotation_gimbal",
+      "floor": 14
+    },
+    {
+      "key": "shear_matrix_demo",
+      "floor": 14
+    },
+    {
+      "key": "transform_composition",
+      "floor": 14
+    },
+    {
+      "key": "transform_matrix_cube",
+      "floor": 14
+    },
+    {
+      "key": "z_translation_cube",
+      "floor": 14
+    },
+    {
+      "key": "physics_play_pendulum",
+      "floor": 14,
+      "form": {
+        "kind": "base",
+        "term": "pendulum",
+        "guessed": true
+      }
+    },
+    {
+      "key": "physics_play_plank_ball",
+      "floor": 14,
+      "form": {
+        "kind": "base",
+        "term": "elevated_plank",
+        "guessed": true
+      }
+    },
+    {
+      "key": "barrier_scale_line",
+      "floor": 15
+    },
+    {
+      "key": "toruscylinder",
+      "floor": 15
+    },
+    {
+      "key": "mod_skateboard",
+      "floor": 15,
+      "form": {
+        "kind": "base",
+        "term": "skateboard",
+        "guessed": true
+      },
+      "cards": [
+        "skateboard_3"
+      ]
+    },
+    {
+      "key": "mod_wheel",
+      "floor": 15,
+      "form": {
+        "kind": "child",
+        "term": "wheel",
+        "of_form": "cylinder",
+        "guessed": true
+      }
+    },
+    {
+      "key": "movable_pivot_walkway",
+      "floor": 15
+    },
+    {
+      "key": "trans_machine_crank",
+      "floor": 15
+    },
+    {
+      "key": "sun_feather",
+      "floor": 15
+    },
+    {
+      "key": "trans_machine_suspended",
+      "floor": 15
+    },
+    {
+      "key": "x_translation_cube",
+      "floor": 15
+    },
+    {
+      "key": "translation_cube_demo",
+      "floor": 15
+    },
+    {
+      "key": "film_door_routes",
+      "floor": 15
+    },
+    {
+      "key": "pickup_gate",
+      "floor": 15
+    },
+    {
+      "key": "carousel_cake",
+      "floor": 16
+    },
+    {
+      "key": "rotation_wall_crossings",
+      "floor": 16
+    },
+    {
+      "key": "void_rotation_wheel",
+      "floor": 16
+    },
+    {
+      "key": "trans_machine_lever",
+      "floor": 16
+    },
+    {
+      "key": "spin",
+      "floor": 16
+    },
+    {
+      "key": "film_transformation_order",
+      "floor": 16
+    },
+    {
+      "key": "axial_sweep",
+      "floor": 16
+    },
+    {
+      "key": "hinge_release",
+      "floor": 16
+    },
+    {
+      "key": "mod_hinge",
+      "floor": 16,
+      "form": {
+        "kind": "child",
+        "term": "hinge",
+        "of_form": "quad",
+        "guessed": true
+      }
+    },
+    {
+      "key": "spatial_recipe",
+      "floor": 16
+    },
+    {
+      "key": "transform_composition_workbench",
+      "floor": 16
+    },
+    {
+      "key": "film_scale_children",
+      "floor": 21
+    },
+    {
+      "key": "order_matters_floor_study",
+      "floor": 21,
+      "note": "Turn then stretch, or stretch then turn. The figure and measurements stay fixed."
+    },
+    {
+      "key": "reference_passage",
+      "floor": 21
+    },
+    {
+      "key": "trans_machine_sorter",
+      "floor": 21
+    },
+    {
+      "key": "carousel_ring",
+      "floor": 17
+    },
+    {
+      "key": "void_scale_chamber",
+      "floor": 21
+    },
+    {
+      "key": "film_body_aperture",
+      "floor": 22
+    },
+    {
+      "key": "approach_wall",
+      "floor": 22
+    },
+    {
+      "key": "carve_grid",
+      "floor": 22
+    },
+    {
+      "key": "approach_scale",
+      "floor": 22
+    },
+    {
+      "key": "film_foundation_state",
+      "floor": 22
+    },
+    {
+      "key": "pusher_block",
+      "floor": 23
+    },
+    {
+      "key": "free_ball_launcher",
+      "floor": 23
+    },
+    {
+      "key": "native_crossing_fan_x",
+      "floor": 23
+    },
+    {
+      "key": "rc",
+      "floor": 23
+    },
+    {
+      "key": "grower_block",
+      "floor": 23
+    },
+    {
+      "key": "transformation_airlock",
+      "floor": 23
+    },
+    {
+      "key": "native_crossing_gates",
+      "floor": 23
+    },
+    {
+      "key": "sweeper_block",
+      "floor": 23
+    },
+    {
+      "key": "scaffold_playground_motion",
+      "floor": 24
+    },
+    {
+      "key": "scaffold_playground_connection",
+      "floor": 24
+    },
+    {
+      "key": "scaffold_playground_revolving",
+      "floor": 24
+    },
+    {
+      "key": "physics_play_stack",
+      "floor": 25,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "reference_tyre_chain",
+      "floor": 25
+    },
+    {
+      "key": "threshold_again",
+      "floor": 25
+    },
+    {
+      "key": "physics_play_dominoes",
+      "floor": 25,
+      "cards": [
+        "domino"
+      ]
+    },
+    {
+      "key": "threshold_almost",
+      "floor": 25
+    },
+    {
+      "key": "physics_play_marble_run",
+      "floor": 25
+    },
+    {
+      "key": "physics_play_tin_can_alley",
+      "floor": 25
+    },
+    {
+      "key": "threshold_just",
+      "floor": 25
+    },
+    {
+      "key": "physics_play_bowling",
+      "floor": 25
+    },
+    {
+      "key": "physics_play_seesaw",
+      "floor": 25
+    },
+    {
+      "key": "threshold_barely",
+      "floor": 25
+    },
+    {
+      "key": "threshold_still",
+      "floor": 25
+    },
+    {
+      "key": "logic_feedback_bench",
+      "floor": 25,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "physics_play_tyre_boxes",
+      "floor": 25
+    },
+    {
+      "key": "logic_lever_gate",
+      "floor": 25,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "physics_play_propped_ramp",
+      "floor": 25
+    },
+    {
+      "key": "physics_play_ramp_race",
+      "floor": 25
+    },
+    {
+      "key": "physics_play_extinguisher_ramp",
+      "floor": 25
+    },
+    {
+      "key": "matter_spring_and",
+      "floor": 25,
+      "form": {
+        "kind": "base",
+        "term": "and_gate",
+        "guessed": true
+      }
+    },
+    {
+      "key": "matter_spring_or",
+      "floor": 25
+    },
+    {
+      "key": "matter_spring_not",
+      "floor": 25
+    },
+    {
+      "key": "row_3_x",
+      "floor": 26,
+      "form": {
+        "kind": "collection",
+        "term": "cube_row",
+        "op": "array",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "column_3_z",
+      "floor": 26
+    },
+    {
+      "key": "pulsar_visualizer",
+      "floor": 26
+    },
+    {
+      "key": "xyz_coordinates",
+      "floor": 26
+    },
+    {
+      "key": "array_index_bridge",
+      "floor": 26,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "cone_stands",
+      "floor": 26
+    },
+    {
+      "key": "film_array_address",
+      "floor": 26,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "film_foundation_array",
+      "floor": 26,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "grid_2d_4x4",
+      "floor": 26
+    },
+    {
+      "key": "grid_3d_4x4x4",
+      "floor": 26,
+      "form": {
+        "kind": "collection",
+        "term": "lattice",
+        "op": "array",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "molnar_cube_study",
+      "floor": 26
+    },
+    {
+      "key": "array_flight_lab",
+      "floor": 27,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "open_structures",
+      "floor": 27
+    },
+    {
+      "key": "reference_suspension",
+      "floor": 27
+    },
+    {
+      "key": "tiling_principles",
+      "floor": 28
+    },
+    {
+      "key": "film_tiling_rule",
+      "floor": 28
+    },
+    {
+      "key": "tile_floor_study",
+      "floor": 28,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "wall_exception",
+      "floor": 29
+    },
+    {
+      "key": "film_disco_phase",
+      "floor": 30
+    },
+    {
+      "key": "disco_controls",
+      "floor": 30
+    },
+    {
+      "key": "step_sequencer",
+      "floor": 30
+    },
+    {
+      "key": "prime_addresses",
+      "floor": 30,
+      "note": "Scan the addresses in rows of ten and inspect the prime numbers and their neighbours."
+    },
+    {
+      "key": "standalone_disco",
+      "floor": 30
+    },
+    {
+      "key": "chroma_stack",
+      "floor": 31,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      },
+      "cards": [
+        "rainbow_row"
+      ]
+    },
+    {
+      "key": "void_colour_station",
+      "floor": 31
+    },
+    {
+      "key": "color_dna_stack",
+      "floor": 31,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "flashlight_demo",
+      "floor": 32
+    },
+    {
+      "key": "void_colour_light_rooms",
+      "floor": 32
+    },
+    {
+      "key": "void_pink_light_station",
+      "floor": 32
+    },
+    {
+      "key": "void_colour_cube_wall",
+      "floor": 32
+    },
+    {
+      "key": "hand_color_controller",
+      "floor": 33
+    },
+    {
+      "key": "nail_color_controller",
+      "floor": 33
+    },
+    {
+      "key": "colorballs",
+      "floor": 33
+    },
+    {
+      "key": "brick_wall_factory",
+      "floor": 33
+    },
+    {
+      "key": "nail_salon",
+      "floor": 33
+    },
+    {
+      "key": "rainbow",
+      "floor": 34
+    },
+    {
+      "key": "film_rainbow_partitions",
+      "floor": 34
+    },
+    {
+      "key": "catalyst_pedestal",
+      "floor": 34
+    },
+    {
+      "key": "grab_rainbow_stick",
+      "floor": 35
+    },
+    {
+      "key": "film_colour_edge",
+      "floor": 35
+    },
+    {
+      "key": "pillarcolorcollection",
+      "floor": 35
+    },
+    {
+      "key": "visual_color_mixing",
+      "floor": 35
+    },
+    {
+      "key": "SpectrumVisualizer",
+      "floor": 35
+    },
+    {
+      "key": "color_sets_overview",
+      "floor": 35
+    },
+    {
+      "key": "spectrum_forest",
+      "floor": 36,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "gridcolorizer",
+      "floor": 36
+    },
+    {
+      "key": "film_foundation_class",
+      "floor": 36
+    },
+    {
+      "key": "moving_canvas",
+      "floor": 37
+    },
+    {
+      "key": "graffiti_stick",
+      "floor": 37
+    },
+    {
+      "key": "unit_drone_graffiti",
+      "floor": 37
+    },
+    {
+      "key": "ball_painting_demo",
+      "floor": 37
+    },
+    {
+      "key": "albers_wall_gallery",
+      "floor": 37,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "rainbow_hallway",
+      "floor": 38
+    },
+    {
+      "key": "subpixel_display",
+      "floor": 38
+    },
+    {
+      "key": "colour_wall_studies",
+      "floor": 38
+    },
+    {
+      "key": "gradient_interpolator",
+      "floor": 38
+    },
+    {
+      "key": "color_constellation_office",
+      "floor": 38
+    },
+    {
+      "key": "color_space_navigator",
+      "floor": 38
+    },
+    {
+      "key": "film_gradient_paths",
+      "floor": 38
+    },
+    {
+      "key": "colour_assembly",
+      "floor": 38
+    },
+    {
+      "key": "void_pattern_floor",
+      "floor": 39
+    },
+    {
+      "key": "void_pattern_sequencer",
+      "floor": 39
+    },
+    {
+      "key": "pattern_mill",
+      "floor": 40
+    },
+    {
+      "key": "wall_drawing_291",
+      "floor": 40
+    },
+    {
+      "key": "pattern_machine_a",
+      "floor": 40
+    },
+    {
+      "key": "pattern_studio_plate",
+      "floor": 40
+    },
+    {
+      "key": "super_drag_mirror",
+      "floor": 40
+    },
+    {
+      "key": "pattern_maker_station",
+      "floor": 40,
+      "note": "On floor 41, paint one cell on the east-bay panel and see it repeated across the ruled carpet. Group changes the symmetry while the six-by-six repeat boundaries stay fixed."
+    },
+    {
+      "key": "film_pattern_symmetry",
+      "floor": 40
+    },
+    {
+      "key": "pattern_machine_c",
+      "floor": 40
+    },
+    {
+      "key": "pattern_architecture",
+      "floor": 40
+    },
+    {
+      "key": "pattern_tile_herringbone",
+      "floor": 40
+    },
+    {
+      "key": "pattern_tile_brick",
+      "floor": 40
+    },
+    {
+      "key": "pattern_tile_mirror",
+      "floor": 40
+    },
+    {
+      "key": "pattern_tile_4x4",
+      "floor": 40
+    },
+    {
+      "key": "pattern_tile_plate",
+      "floor": 40
+    },
+    {
+      "key": "pattern_machine_d",
+      "floor": 40
+    },
+    {
+      "key": "tiling_demo",
+      "floor": 40
+    },
+    {
+      "key": "pulsar_compact",
+      "floor": 41
+    },
+    {
+      "key": "panel_bridge_loom",
+      "floor": 41
+    },
+    {
+      "key": "grid_model",
+      "floor": 41
+    },
+    {
+      "key": "pattern_tile_puzzle",
+      "floor": 41
+    },
+    {
+      "key": "script_runner",
+      "floor": 41
+    },
+    {
+      "key": "facade_grammar_demo",
+      "floor": 42
+    },
+    {
+      "key": "vr_tile_editor_mirror",
+      "floor": 42,
+      "cards": [
+        "reflection_tiling"
+      ]
+    },
+    {
+      "key": "pattern_tunnel_machine",
+      "floor": 42
+    },
+    {
+      "key": "thread_loom",
+      "floor": 43
+    },
+    {
+      "key": "jacquard_studio",
+      "floor": 43
+    },
+    {
+      "key": "trans_pride_tartan_sett",
+      "floor": 43,
+      "note": "Keep the 2/2 twill lifts and change the colour bands in warp and weft independently."
+    },
+    {
+      "key": "loom_alhambra_p6m",
+      "floor": 43
+    },
+    {
+      "key": "pattern_loom",
+      "floor": 43
+    },
+    {
+      "key": "mill_alhambra_p6m",
+      "floor": 43
+    },
+    {
+      "key": "loom_escher_mirror",
+      "floor": 43
+    },
+    {
+      "key": "mill_persian_p4",
+      "floor": 43
+    },
+    {
+      "key": "mill_escher_p4g",
+      "floor": 43
+    },
+    {
+      "key": "pattern_artifact",
+      "floor": 43
+    },
+    {
+      "key": "wall_pattern_gallery",
+      "floor": 43,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "tile_meander_floor",
+      "floor": 43
+    },
+    {
+      "key": "pattern_atlas_gallery",
+      "floor": 43,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "kaleidoscope",
+      "floor": 43
+    },
+    {
+      "key": "vr_tile_editor",
+      "floor": 43
+    },
+    {
+      "key": "wallpaper_cage",
+      "floor": 43
+    },
+    {
+      "key": "pattern_temple",
+      "floor": 44
+    },
+    {
+      "key": "shelf_with_stickers",
+      "floor": 45,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "sorting_algorithm_race",
+      "floor": 45
+    },
+    {
+      "key": "bar_array",
+      "floor": 45,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "grid3d",
+      "floor": 45
+    },
+    {
+      "key": "bar_array_bubble_sort",
+      "floor": 45,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "shelf",
+      "floor": 45,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "grab_stick",
+      "floor": 46
+    },
+    {
+      "key": "color_scanner",
+      "floor": 46
+    },
+    {
+      "key": "prism",
+      "floor": 46
+    },
+    {
+      "key": "color_mixing",
+      "floor": 46
+    },
+    {
+      "key": "hue_carousel",
+      "floor": 46
+    },
+    {
+      "key": "MetamerismLab",
+      "floor": 46
+    },
+    {
+      "key": "SimultaneousContrast",
+      "floor": 46
+    },
+    {
+      "key": "spherecolors",
+      "floor": 46
+    },
+    {
+      "key": "grabcolorcollection",
+      "floor": 46
+    },
+    {
+      "key": "dark_side_prism",
+      "floor": 46
+    },
+    {
+      "key": "grab_stick_scanner",
+      "floor": 46
+    },
+    {
+      "key": "two_roads",
+      "floor": 46
+    },
+    {
+      "key": "one_bulb_room",
+      "floor": 47
+    },
+    {
+      "key": "fabric_shader_studio",
+      "floor": 47
+    },
+    {
+      "key": "textureglitch",
+      "floor": 47
+    },
+    {
+      "key": "colortrails",
+      "floor": 47
+    },
+    {
+      "key": "strobe_lasers",
+      "floor": 47
+    },
+    {
+      "key": "minimalglitch",
+      "floor": 47
+    },
+    {
+      "key": "drag_catwalk",
+      "floor": 47
+    },
+    {
+      "key": "disco_lights",
+      "floor": 47
+    },
+    {
+      "key": "garment_cutting_table",
+      "floor": 47
+    },
+    {
+      "key": "neon_garden",
+      "floor": 47,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "advancedglitch",
+      "floor": 47
+    },
+    {
+      "key": "RotatingLaser",
+      "floor": 47
+    },
+    {
+      "key": "coloredlines",
+      "floor": 47
+    },
+    {
+      "key": "glitchcolor",
+      "floor": 47
+    },
+    {
+      "key": "laser_turret",
+      "floor": 47
+    },
+    {
+      "key": "force_point_direction",
+      "floor": 48,
+      "cards": [
+        "arrow"
+      ]
+    },
+    {
+      "key": "force_point_addition",
+      "floor": 48
+    },
+    {
+      "key": "force_point_projection",
+      "floor": 48
+    },
+    {
+      "key": "catapult",
+      "floor": 49
+    },
+    {
+      "key": "force_trial_catapult",
+      "floor": 49
+    },
+    {
+      "key": "bubble_blaster",
+      "floor": 49
+    },
+    {
+      "key": "euler_drift",
+      "floor": 49
+    },
+    {
+      "key": "launch_arc",
+      "floor": 49,
+      "form": {
+        "kind": "collection",
+        "term": "launch_arc",
+        "op": "array",
+        "algorithmic": false,
+        "guessed": true
+      }
+    },
+    {
+      "key": "paused_fountain",
+      "floor": 49,
+      "note": "Compare four and eleven equally spaced snapshots in time. Launch a live object to follow the same path and watch it land."
+    },
+    {
+      "key": "force_trial_pipe",
+      "floor": 49
+    },
+    {
+      "key": "human_catapult",
+      "floor": 49
+    },
+    {
+      "key": "force_play_torque",
+      "floor": 49
+    },
+    {
+      "key": "firework_burst",
+      "floor": 49
+    },
+    {
+      "key": "force_play_mass",
+      "floor": 50
+    },
+    {
+      "key": "force_play_trolley",
+      "floor": 50
+    },
+    {
+      "key": "force_mower",
+      "floor": 50
+    },
+    {
+      "key": "force_play_puzzle",
+      "floor": 50
+    },
+    {
+      "key": "wind_room",
+      "floor": 51
+    },
+    {
+      "key": "force_play_vortex",
+      "floor": 51
+    },
+    {
+      "key": "VectorFieldFlow",
+      "floor": 51
+    },
+    {
+      "key": "force_vortex",
+      "floor": 51
+    },
+    {
+      "key": "gravity_oval",
+      "floor": 51
+    },
+    {
+      "key": "centrifuge_ring",
+      "floor": 52
+    },
+    {
+      "key": "matter_friction_pull",
+      "floor": 52
+    },
+    {
+      "key": "matter_friction_ramp",
+      "floor": 52
+    },
+    {
+      "key": "viscosity_layers",
+      "floor": 52
+    },
+    {
+      "key": "force_play_friction",
+      "floor": 52
+    },
+    {
+      "key": "force_play_liquids",
+      "floor": 52
+    },
+    {
+      "key": "matter_friction_coast",
+      "floor": 52
+    },
+    {
+      "key": "matter_leaning_together",
+      "floor": 52
+    },
+    {
+      "key": "pendulum_noise",
+      "floor": 53
+    },
+    {
+      "key": "force_play_swings",
+      "floor": 53
+    },
+    {
+      "key": "spring_tower",
+      "floor": 53
+    },
+    {
+      "key": "force_play_springs",
+      "floor": 53
+    },
+    {
+      "key": "SpringSuspension",
+      "floor": 53
+    },
+    {
+      "key": "force_play_constraints",
+      "floor": 53
+    },
+    {
+      "key": "phase_rod_array",
+      "floor": 54,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "frame_partition_study",
+      "floor": 54,
+      "note": "Change the number of slices and compare each estimate against the same curve."
+    },
+    {
+      "key": "force_trial_conveyor",
+      "floor": 54
+    },
+    {
+      "key": "force_play_mutual",
+      "floor": 55
+    },
+    {
+      "key": "orbit_walk",
+      "floor": 55
+    },
+    {
+      "key": "force_play_magnet",
+      "floor": 55
+    },
+    {
+      "key": "force_play_gravity",
+      "floor": 55
+    },
+    {
+      "key": "force_play_tower",
+      "floor": 55
+    },
+    {
+      "key": "six_leg_critter",
+      "floor": 56
+    },
+    {
+      "key": "four_leg_critter",
+      "floor": 56
+    },
+    {
+      "key": "one_leg",
+      "floor": 56
+    },
+    {
+      "key": "force_play_support",
+      "floor": 56
+    },
+    {
+      "key": "sentry_turret",
+      "floor": 57
+    },
+    {
+      "key": "ball_dropper",
+      "floor": 57
+    },
+    {
+      "key": "queer_cylinder_target",
+      "floor": 57
+    },
+    {
+      "key": "newton_cradle",
+      "floor": 57
+    },
+    {
+      "key": "momentum_cradle",
+      "floor": 57,
+      "note": "Compare one-in/one-out with two-in/two-out in the arena. Drag LIFT to change the angle of the equal-bob pose."
+    },
+    {
+      "key": "force_play_bowling",
+      "floor": 57
+    },
+    {
+      "key": "force_punching_bag",
+      "floor": 57
+    },
+    {
+      "key": "force_play_recoil",
+      "floor": 57
+    },
+    {
+      "key": "force_field_zone",
+      "floor": 58
+    },
+    {
+      "key": "force_cube",
+      "floor": 58
+    },
+    {
+      "key": "free_vector",
+      "floor": 58
+    },
+    {
+      "key": "vector_machine",
+      "floor": 58
+    },
+    {
+      "key": "force_field",
+      "floor": 58
+    },
+    {
+      "key": "invisible_hill",
+      "floor": 58
+    },
+    {
+      "key": "force_capability_lab",
+      "floor": 58
+    },
+    {
+      "key": "endless_racer",
+      "floor": 58
+    },
+    {
+      "key": "force_play_flight",
+      "floor": 58
+    },
+    {
+      "key": "descent_landscape_lab",
+      "floor": 59,
+      "cards": [
+        "catenary"
+      ]
+    },
+    {
+      "key": "descent_marble_toy",
+      "floor": 59
+    },
+    {
+      "key": "settling_tremble",
+      "floor": 59
+    },
+    {
+      "key": "gradient_descent_well",
+      "floor": 59
+    },
+    {
+      "key": "void_descent_perlin",
+      "floor": 59
+    },
+    {
+      "key": "catenoid",
+      "floor": 60
+    },
+    {
+      "key": "laundry_line_cathedral",
+      "floor": 60
+    },
+    {
+      "key": "helicoid",
+      "floor": 60
+    },
+    {
+      "key": "cable_builder",
+      "floor": 60
+    },
+    {
+      "key": "film_catenoid_sections",
+      "floor": 60
+    },
+    {
+      "key": "film_form_relaxation",
+      "floor": 61
+    },
+    {
+      "key": "frozen_glass_vessel",
+      "floor": 61
+    },
+    {
+      "key": "verlet_workbench",
+      "floor": 61
+    },
+    {
+      "key": "mass_spring_bench",
+      "floor": 61
+    },
+    {
+      "key": "fractal_truss_tower",
+      "floor": 62
+    },
+    {
+      "key": "calder_mobile",
+      "floor": 62
+    },
+    {
+      "key": "tensegrity_triangle",
+      "floor": 62
+    },
+    {
+      "key": "impossible_end_table",
+      "floor": 63
+    },
+    {
+      "key": "simulated_annealing",
+      "floor": 63
+    },
+    {
+      "key": "max_q_basin_room",
+      "floor": 63
+    },
+    {
+      "key": "energy_landscape_bench",
+      "floor": 63
+    },
+    {
+      "key": "threshold_descent",
+      "floor": 63
+    },
+    {
+      "key": "gradient_descent_optimizer",
+      "floor": 64
+    },
+    {
+      "key": "self_shaping_forge",
+      "floor": 64
+    },
+    {
+      "key": "body_morphogenesis",
+      "floor": 64,
+      "note": "Choose any pair from fourteen figures, aliens, quadrupeds, and timber forms. Scrub the direct transition and follow the same indexed vertices in the base cage, even split, or Loop smooth."
+    },
+    {
+      "key": "furniture_transformer",
+      "floor": 64,
+      "note": "The bench, stool and side table across the aisle from the hinged versions each use a shared mesh that changes shape when touched."
+    },
+    {
+      "key": "folding_transformer",
+      "floor": 64,
+      "note": "The bench, stool, side table, and cabinet by shaft B unfold through moving hinges. The cabinet's bifold doors become arms and its tucked legs lift the whole body."
+    },
+    {
+      "key": "morphology_study",
+      "floor": 64,
+      "note": "Morphology DNA gallery. Generate forms from seed boxes and add their face rules one at a time. Split-Foot Slug shows its generated sole pads as you change the division count."
+    },
+    {
+      "key": "pickup_cube_rotating",
+      "floor": 65,
+      "cards": [
+        "standing_wave"
+      ]
+    },
+    {
+      "key": "pickup_cube_static",
+      "floor": 65
+    },
+    {
+      "key": "pickup_cube_transforming",
+      "floor": 65
+    },
+    {
+      "key": "rotating_cube",
+      "floor": 65
+    },
+    {
+      "key": "rotating_cube_demo",
+      "floor": 65
+    },
+    {
+      "key": "sine_yoke",
+      "floor": 65
+    },
+    {
+      "key": "transformation_cube",
+      "floor": 65
+    },
+    {
+      "key": "void_wave_cloud",
+      "floor": 65
+    },
+    {
+      "key": "void_wave_driven",
+      "floor": 65
+    },
+    {
+      "key": "void_wave_time_record",
+      "floor": 65
+    },
+    {
+      "key": "y_oscillation_cube",
+      "floor": 65
+    },
+    {
+      "key": "pillar_barber_roll",
+      "floor": 65
+    },
+    {
+      "key": "single_cube_turntable",
+      "floor": 65
+    },
+    {
+      "key": "torus_piston",
+      "floor": 65
+    },
+    {
+      "key": "belt_drive",
+      "floor": 65
+    },
+    {
+      "key": "phase_shutters",
+      "floor": 65,
+      "note": "Compare two timber shutters driven by one clock. Shift the second shutter from in step to half a cycle apart."
+    },
+    {
+      "key": "reactive_wave_wall",
+      "floor": 65,
+      "note": "Walk along the timber screen to launch separate ripples. Earlier waves keep travelling and each panel lingers open before its damped hinge closes."
+    },
+    {
+      "key": "control_pendulum",
+      "floor": 65
+    },
+    {
+      "key": "scale_zoetrope",
+      "floor": 65
+    },
+    {
+      "key": "void_wave_monitor",
+      "floor": 65
+    },
+    {
+      "key": "void_wave_orbits",
+      "floor": 65
+    },
+    {
+      "key": "draw_dot_time_domain",
+      "floor": 66
+    },
+    {
+      "key": "PendulumWave",
+      "floor": 66
+    },
+    {
+      "key": "seismograph",
+      "floor": 66
+    },
+    {
+      "key": "lab_table",
+      "floor": 66
+    },
+    {
+      "key": "VRAudioMonitor",
+      "floor": 66
+    },
+    {
+      "key": "BigPipeSystem",
+      "floor": 66
+    },
+    {
+      "key": "foucault_pendulum",
+      "floor": 66
+    },
+    {
+      "key": "WavePaintings",
+      "floor": 66
+    },
+    {
+      "key": "sine_flow_tray",
+      "floor": 67
+    },
+    {
+      "key": "sine_wall_explanation",
+      "floor": 67
+    },
+    {
+      "key": "sine_wall_corridor",
+      "floor": 67
+    },
+    {
+      "key": "mod_rubber_ball",
+      "floor": 67,
+      "note": "stands in the sine playground on floor 66; taken off Point One 2026-11-08 (Palle: only the black point there)"
+    },
+    {
+      "key": "unit_circle_advanced",
+      "floor": 68
+    },
+    {
+      "key": "film_circle_projection",
+      "floor": 68
+    },
+    {
+      "key": "OscillationCurve",
+      "floor": 68
+    },
+    {
+      "key": "SimpleOscillatingBridge",
+      "floor": 68
+    },
+    {
+      "key": "wave_propagation_3d",
+      "floor": 69
+    },
+    {
+      "key": "kusama_sine",
+      "floor": 69
+    },
+    {
+      "key": "coupled_oscillator_lattice",
+      "floor": 69,
+      "note": "Compare the plain nodes with the linked lattice. Toggle coupling and switch between sine and pulse to see which neighbours move."
+    },
+    {
+      "key": "film_wave_neighbours",
+      "floor": 69
+    },
+    {
+      "key": "audio_catalog_tablet",
+      "floor": 70
+    },
+    {
+      "key": "rack_room",
+      "floor": 70
+    },
+    {
+      "key": "MelodyChaser3D",
+      "floor": 70
+    },
+    {
+      "key": "wave_interference_3d",
+      "floor": 70,
+      "note": "Compare both source waves beside their summed relief, and freeze them together."
+    },
+    {
+      "key": "harmonic_distance_table",
+      "floor": 70
+    },
+    {
+      "key": "chord_tension_spring",
+      "floor": 70
+    },
+    {
+      "key": "timbre_sculptor",
+      "floor": 70
+    },
+    {
+      "key": "RackDX7Piano",
+      "floor": 70
+    },
+    {
+      "key": "DualBallFMController",
+      "floor": 70
+    },
+    {
+      "key": "RackMoogBass",
+      "floor": 70
+    },
+    {
+      "key": "Rack303Acid",
+      "floor": 70
+    },
+    {
+      "key": "RackSineBasic",
+      "floor": 70
+    },
+    {
+      "key": "AudioContr",
+      "floor": 70
+    },
+    {
+      "key": "MarioSoundController",
+      "floor": 70
+    },
+    {
+      "key": "bernini_columns",
+      "floor": 71
+    },
+    {
+      "key": "vowel_sound_board",
+      "floor": 71
+    },
+    {
+      "key": "ElphabaDress",
+      "floor": 71
+    },
+    {
+      "key": "ruth_asawa_sculpture",
+      "floor": 72
+    },
+    {
+      "key": "dual_display_test",
+      "floor": 72
+    },
+    {
+      "key": "john_cage_tech_noir",
+      "floor": 72
+    },
+    {
+      "key": "RackAmbientDrone",
+      "floor": 73
+    },
+    {
+      "key": "SystemsMusicTest",
+      "floor": 73
+    },
+    {
+      "key": "resonating_metallophone",
+      "floor": 73
+    },
+    {
+      "key": "air_music_display_case",
+      "floor": 73
+    },
+    {
+      "key": "sine_slide",
+      "floor": 74
+    },
+    {
+      "key": "sine_cylinder_staircase",
+      "floor": 74
+    },
+    {
+      "key": "math_objects",
+      "floor": 74
+    },
+    {
+      "key": "beat_frequency_demo",
+      "floor": 75
+    },
+    {
+      "key": "sine_oscillation",
+      "floor": 75
+    },
+    {
+      "key": "TrigWalkingPath",
+      "floor": 75
+    },
+    {
+      "key": "wave_interference",
+      "floor": 75
+    },
+    {
+      "key": "lissajous_curves",
+      "floor": 75
+    },
+    {
+      "key": "spring_demo",
+      "floor": 76
+    },
+    {
+      "key": "electronicscales",
+      "floor": 76
+    },
+    {
+      "key": "holographicdisplay",
+      "floor": 76
+    },
+    {
+      "key": "dna_specimen",
+      "floor": 76
+    },
+    {
+      "key": "biomagneticresonator",
+      "floor": 76
+    },
+    {
+      "key": "UnitCircleTrig",
+      "floor": 76
+    },
+    {
+      "key": "ambient_patch",
+      "floor": 76
+    },
+    {
+      "key": "hallway_scene",
+      "floor": 76
+    },
+    {
+      "key": "oscilloscope",
+      "floor": 76
+    },
+    {
+      "key": "samplevialrack",
+      "floor": 76
+    },
+    {
+      "key": "record_room",
+      "floor": 76
+    },
+    {
+      "key": "petri_dish_worms",
+      "floor": 76
+    },
+    {
+      "key": "atmosphericmonitoring",
+      "floor": 76
+    },
+    {
+      "key": "multimeter",
+      "floor": 76
+    },
+    {
+      "key": "chemicalapparatus",
+      "floor": 76
+    },
+    {
+      "key": "microscope",
+      "floor": 76
+    },
+    {
+      "key": "additive_wave_demo",
+      "floor": 76
+    },
+    {
+      "key": "chladni_plate",
+      "floor": 76
+    },
+    {
+      "key": "double_helix_scene",
+      "floor": 76
+    },
+    {
+      "key": "film_prng_register",
+      "floor": 77,
+      "cards": [
+        "random_sizes"
+      ]
+    },
+    {
+      "key": "random_number_book_page_1955",
+      "floor": 77
+    },
+    {
+      "key": "prng_crank_machine",
+      "floor": 77,
+      "note": "Compare the original crank and the version with a 32-bit register. Reset both to the shared seed, then press Crank to reproduce the same numbers and see which bits change."
+    },
+    {
+      "key": "void_random_seed",
+      "floor": 77
+    },
+    {
+      "key": "random_touch",
+      "floor": 77
+    },
+    {
+      "key": "randomness_tutorial_shelf",
+      "floor": 77,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "slot_machine",
+      "floor": 77
+    },
+    {
+      "key": "void_random_frames",
+      "floor": 77
+    },
+    {
+      "key": "void_random_return",
+      "floor": 77
+    },
+    {
+      "key": "geiger_counter",
+      "floor": 77
+    },
+    {
+      "key": "lava_entropy_wall",
+      "floor": 77
+    },
+    {
+      "key": "entropy_chair_reference",
+      "floor": 78
+    },
+    {
+      "key": "entropy_chairs_shannon",
+      "floor": 78
+    },
+    {
+      "key": "entropy_chairs_boltzmann",
+      "floor": 78
+    },
+    {
+      "key": "entropy_cooling_cup",
+      "floor": 78
+    },
+    {
+      "key": "entropy_chairs_description",
+      "floor": 78
+    },
+    {
+      "key": "research_info_wall",
+      "floor": 78
+    },
+    {
+      "key": "entropy_frosted_chair",
+      "floor": 78
+    },
+    {
+      "key": "entropy_door_dynamics",
+      "floor": 78
+    },
+    {
+      "key": "entropy_ball_pit",
+      "floor": 78
+    },
+    {
+      "key": "entropy_ruin",
+      "floor": 79
+    },
+    {
+      "key": "hardware_entropy_decay",
+      "floor": 79
+    },
+    {
+      "key": "entropy_jar",
+      "floor": 79
+    },
+    {
+      "key": "shannon_entropy_meter",
+      "floor": 79
+    },
+    {
+      "key": "entropy_jar_states",
+      "floor": 79
+    },
+    {
+      "key": "entropy_axiom",
+      "floor": 79
+    },
+    {
+      "key": "prefab_disorder",
+      "floor": 79
+    },
+    {
+      "key": "entropy_compartments",
+      "floor": 79
+    },
+    {
+      "key": "entropy_sorting_table",
+      "floor": 79
+    },
+    {
+      "key": "signal_room",
+      "floor": 79
+    },
+    {
+      "key": "random_removal_arena",
+      "floor": 80
+    },
+    {
+      "key": "remove_random",
+      "floor": 80
+    },
+    {
+      "key": "sampling_hoppers",
+      "floor": 80
+    },
+    {
+      "key": "film_chance_passage",
+      "floor": 81
+    },
+    {
+      "key": "ten_print_structure",
+      "floor": 81
+    },
+    {
+      "key": "clipboard",
+      "floor": 81
+    },
+    {
+      "key": "pickup_cube_placer",
+      "floor": 81
+    },
+    {
+      "key": "composition_stochastique",
+      "floor": 81
+    },
+    {
+      "key": "ten_print_maze_3d",
+      "floor": 81,
+      "note": "Compare a tiled surface and raised diagonal bars made from the same saved 10 PRINT pattern."
+    },
+    {
+      "key": "textile_comparison",
+      "floor": 81
+    },
+    {
+      "key": "nature_system_demo",
+      "floor": 81
+    },
+    {
+      "key": "random_edge_profile",
+      "floor": 82
+    },
+    {
+      "key": "random_object_spawner",
+      "floor": 82
+    },
+    {
+      "key": "RotateGridCubes",
+      "floor": 83
+    },
+    {
+      "key": "random_decay_multimesh",
+      "floor": 83
+    },
+    {
+      "key": "Random_Rotate_Random_XYZ",
+      "floor": 83
+    },
+    {
+      "key": "pyramid_drop_grid",
+      "floor": 83,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "random_walk_leash",
+      "floor": 84,
+      "note": "Compare the original live walk with a second leash that shows five alternate paths and the tether boundary."
+    },
+    {
+      "key": "random_position_rails",
+      "floor": 84
+    },
+    {
+      "key": "random_walk_terrarium",
+      "floor": 84
+    },
+    {
+      "key": "random_draw_dot",
+      "floor": 84
+    },
+    {
+      "key": "random_walk_collection",
+      "floor": 84,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "constructive_walk_bench",
+      "floor": 84
+    },
+    {
+      "key": "pixel_cloud",
+      "floor": 84
+    },
+    {
+      "key": "random_walk_128",
+      "floor": 84
+    },
+    {
+      "key": "dice_throw",
+      "floor": 85,
+      "note": "Unfolded faces on the second dice table show which numbers are opposite. Use the tally table to compare recorded throws."
+    },
+    {
+      "key": "continuing_die",
+      "floor": 85
+    },
+    {
+      "key": "paired_dice_column",
+      "floor": 85
+    },
+    {
+      "key": "coin_toss",
+      "floor": 85
+    },
+    {
+      "key": "distribution_comparator",
+      "floor": 85
+    },
+    {
+      "key": "distribution_sampler",
+      "floor": 85
+    },
+    {
+      "key": "GaussianPaintSplatter",
+      "floor": 85
+    },
+    {
+      "key": "galton_board",
+      "floor": 85
+    },
+    {
+      "key": "galton_comparison",
+      "floor": 85,
+      "note": "Release the same number of balls into four and eight rows, with five and nine bins on the same count scale."
+    },
+    {
+      "key": "silhouette_arrivals",
+      "floor": 86
+    },
+    {
+      "key": "couture_comparison",
+      "floor": 86
+    },
+    {
+      "key": "mushrooms",
+      "floor": 86
+    },
+    {
+      "key": "bubbles_random",
+      "floor": 86
+    },
+    {
+      "key": "curl_noise_particles",
+      "floor": 87
+    },
+    {
+      "key": "perlin_noise_bridge",
+      "floor": 87
+    },
+    {
+      "key": "env_one",
+      "floor": 87
+    },
+    {
+      "key": "random_transformations_geometric",
+      "floor": 87
+    },
+    {
+      "key": "sculpt_one",
+      "floor": 87
+    },
+    {
+      "key": "seeded_room",
+      "floor": 87
+    },
+    {
+      "key": "random_pipe_lattice",
+      "floor": 87
+    },
+    {
+      "key": "pollock_painting_in_3d",
+      "floor": 88
+    },
+    {
+      "key": "monte_carlo_dartboard",
+      "floor": 88
+    },
+    {
+      "key": "pipe_dream",
+      "floor": 88
+    },
+    {
+      "key": "extreme_randomness",
+      "floor": 88
+    },
+    {
+      "key": "pheromone_terrain",
+      "floor": 89
+    },
+    {
+      "key": "worley_noise",
+      "floor": 90
+    },
+    {
+      "key": "random_space",
+      "floor": 90
+    },
+    {
+      "key": "noise_mixer",
+      "floor": 90
+    },
+    {
+      "key": "random_walk_tubes",
+      "floor": 90
+    },
+    {
+      "key": "random_doors",
+      "floor": 91
+    },
+    {
+      "key": "door_timing_trials",
+      "floor": 91
+    },
+    {
+      "key": "r_c",
+      "floor": 91
+    },
+    {
+      "key": "cube_projectile_spawner",
+      "floor": 91
+    },
+    {
+      "key": "waiting_profile",
+      "floor": 91
+    },
+    {
+      "key": "randompoint",
+      "floor": 92,
+      "cards": [
+        "noise_heights"
+      ]
+    },
+    {
+      "key": "void_noise_spacing",
+      "floor": 92
+    },
+    {
+      "key": "NoiseColors3D",
+      "floor": 92
+    },
+    {
+      "key": "WhiteNoiseGallery",
+      "floor": 92
+    },
+    {
+      "key": "geometry_noise",
+      "floor": 92
+    },
+    {
+      "key": "related_weather",
+      "floor": 92
+    },
+    {
+      "key": "noise_config_wall",
+      "floor": 92,
+      "note": "filed 2026-11-09 for review: new in the tower, placed by its floor's route order"
+    },
+    {
+      "key": "MeltingBerniniScene",
+      "floor": 93
+    },
+    {
+      "key": "noiselayers",
+      "floor": 94
+    },
+    {
+      "key": "noisetorus",
+      "floor": 94
+    },
+    {
+      "key": "film_noise_layers",
+      "floor": 94
+    },
+    {
+      "key": "perlin_terrain_sculptor",
+      "floor": 95
+    },
+    {
+      "key": "voxelnoise",
+      "floor": 95
+    },
+    {
+      "key": "shader_noise_space",
+      "floor": 96
+    },
+    {
+      "key": "film_noise_relief",
+      "floor": 97
+    },
+    {
+      "key": "noisesphere",
+      "floor": 97
+    },
+    {
+      "key": "cellular_atrium_space",
+      "floor": 98
+    },
+    {
+      "key": "cellular_womb_space",
+      "floor": 98
+    },
+    {
+      "key": "voronoi_strands",
+      "floor": 98
+    },
+    {
+      "key": "box_atrium_space",
+      "floor": 99
+    },
+    {
+      "key": "box_shell_space",
+      "floor": 99
+    },
+    {
+      "key": "noise_space",
+      "floor": 100,
+      "form": {
+        "kind": "base",
+        "term": "noise_space",
+        "guessed": true
+      }
+    },
+    {
+      "key": "perlin_noise",
+      "floor": 101
+    },
+    {
+      "key": "simplex_noise",
+      "floor": 101
+    },
+    {
+      "key": "perlin_noise_terrain",
+      "floor": 101
+    },
+    {
+      "key": "configurable_portal",
+      "floor": 101
+    },
+    {
+      "key": "shader_01_shaping",
+      "floor": 103,
+      "cards": [
+        "glow_cube"
+      ]
+    },
+    {
+      "key": "shader_shaping_wall",
+      "floor": 103
+    },
+    {
+      "key": "void_shader_fuzzy_body",
+      "floor": 104
+    },
+    {
+      "key": "camera_glitch_study",
+      "floor": 104
+    },
+    {
+      "key": "fuzzy_doorway",
+      "floor": 104
+    },
+    {
+      "key": "film_shader_repeat",
+      "floor": 104
+    },
+    {
+      "key": "void_shader_disagreement",
+      "floor": 104
+    },
+    {
+      "key": "reference_pattern_garden",
+      "floor": 104,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "shader_05_patterns",
+      "floor": 104
+    },
+    {
+      "key": "great_wave_study",
+      "floor": 104,
+      "note": "Keep the logarithmic curl fixed and change how deeply the foam branches."
+    },
+    {
+      "key": "shader_pattern_passage",
+      "floor": 104
+    },
+    {
+      "key": "shader_material_parlour",
+      "floor": 105
+    },
+    {
+      "key": "shader_11_queerrubber",
+      "floor": 105
+    },
+    {
+      "key": "film_shader_view",
+      "floor": 105
+    },
+    {
+      "key": "basin_water",
+      "floor": 106
+    },
+    {
+      "key": "shader_09_fbm",
+      "floor": 106
+    },
+    {
+      "key": "shader_12_pinkextravaganza",
+      "floor": 107
+    },
+    {
+      "key": "shader_composition_stage",
+      "floor": 107
+    },
+    {
+      "key": "reference_plural_body",
+      "floor": 107
+    },
+    {
+      "key": "shader_state_chamber",
+      "floor": 108
+    },
+    {
+      "key": "shader_10_reactiondiffusion",
+      "floor": 108
+    },
+    {
+      "key": "ca_rule_explorer",
+      "floor": 109,
+      "cards": [
+        "lingering_cells"
+      ]
+    },
+    {
+      "key": "ca_showcase",
+      "floor": 109
+    },
+    {
+      "key": "rule110_computer",
+      "floor": 109
+    },
+    {
+      "key": "line_network_ca",
+      "floor": 109
+    },
+    {
+      "key": "langton_swarm",
+      "floor": 109
+    },
+    {
+      "key": "persian_rug",
+      "floor": 109
+    },
+    {
+      "key": "void_ca_neighbour_slice",
+      "floor": 110
+    },
+    {
+      "key": "structure_growth",
+      "floor": 110
+    },
+    {
+      "key": "lab_room",
+      "floor": 111
+    },
+    {
+      "key": "ca_bridge",
+      "floor": 111
+    },
+    {
+      "key": "film_cellular_history",
+      "floor": 111
+    },
+    {
+      "key": "mirrored_cellular_automata",
+      "floor": 111
+    },
+    {
+      "key": "ca_columns",
+      "floor": 111
+    },
+    {
+      "key": "mold_network",
+      "floor": 112
+    },
+    {
+      "key": "game_of_life_petri",
+      "floor": 112
+    },
+    {
+      "key": "hexagon_ca_vr",
+      "floor": 112
+    },
+    {
+      "key": "ca_growth_network",
+      "floor": 112
+    },
+    {
+      "key": "cellular_automata_3d_tree",
+      "floor": 113
+    },
+    {
+      "key": "catalyst_prompter_box",
+      "floor": 113
+    },
+    {
+      "key": "void_ca_health_canopy",
+      "floor": 113
+    },
+    {
+      "key": "decaying_bridge",
+      "floor": 113
+    },
+    {
+      "key": "ca_chair_test",
+      "floor": 113
+    },
+    {
+      "key": "crossway_ca",
+      "floor": 113
+    },
+    {
+      "key": "ca_sphere",
+      "floor": 114
+    },
+    {
+      "key": "crack_propagation_ca",
+      "floor": 114
+    },
+    {
+      "key": "rd_artifact",
+      "floor": 114
+    },
+    {
+      "key": "the_clockmaker_of_rules",
+      "floor": 114
+    },
+    {
+      "key": "rule_30_110_gravity",
+      "floor": 114
+    },
+    {
+      "key": "lattice_gas_pump",
+      "floor": 114
+    },
+    {
+      "key": "film_ca_triplet",
+      "floor": 115
+    },
+    {
+      "key": "void_ca_history_wall",
+      "floor": 115
+    },
+    {
+      "key": "sierpinski_pyramid",
+      "floor": 115
+    },
+    {
+      "key": "crackpropagation_ca",
+      "floor": 116
+    },
+    {
+      "key": "volumetric_fog_ca",
+      "floor": 116
+    },
+    {
+      "key": "self_organization_ca",
+      "floor": 116
+    },
+    {
+      "key": "disease_spread_ca",
+      "floor": 116
+    },
+    {
+      "key": "ca_screen",
+      "floor": 116
+    },
+    {
+      "key": "example_8_3_recursion_circles_vr",
+      "floor": 117,
+      "cards": [
+        "sierpinski"
+      ]
+    },
+    {
+      "key": "fractal_recursion_2",
+      "floor": 117
+    },
+    {
+      "key": "cube_subdivision",
+      "floor": 117
+    },
+    {
+      "key": "recursive_chair",
+      "floor": 117
+    },
+    {
+      "key": "cube_staircase",
+      "floor": 117
+    },
+    {
+      "key": "fibonacci_pagoda",
+      "floor": 117
+    },
+    {
+      "key": "recursive_table",
+      "floor": 117
+    },
+    {
+      "key": "recursive_tree",
+      "floor": 118
+    },
+    {
+      "key": "recursive_tree_2",
+      "floor": 118
+    },
+    {
+      "key": "fractal_lsystem_tree",
+      "floor": 118
+    },
+    {
+      "key": "living_paper",
+      "floor": 118
+    },
+    {
+      "key": "cube_desk",
+      "floor": 118
+    },
+    {
+      "key": "inverted_tree_cloud",
+      "floor": 118
+    },
+    {
+      "key": "mobius_world",
+      "floor": 118
+    },
+    {
+      "key": "small_subdivision_cube",
+      "floor": 118
+    },
+    {
+      "key": "void_fractal_scene",
+      "floor": 118
+    },
+    {
+      "key": "stochastic_tree_separated",
+      "floor": 119
+    },
+    {
+      "key": "film_cantor_thirds",
+      "floor": 119
+    },
+    {
+      "key": "cantor_set",
+      "floor": 119,
+      "form": {
+        "kind": "base",
+        "term": "cantor_set",
+        "guessed": true
+      }
+    },
+    {
+      "key": "example_8_4_cantor_pagoda_vr",
+      "floor": 119
+    },
+    {
+      "key": "fractal_clouds",
+      "floor": 119
+    },
+    {
+      "key": "example_8_4_cantor_set_vr",
+      "floor": 119
+    },
+    {
+      "key": "cube_cabin",
+      "floor": 120
+    },
+    {
+      "key": "fractal_koch_curve",
+      "floor": 120
+    },
+    {
+      "key": "box_counting_dimension",
+      "floor": 120
+    },
+    {
+      "key": "sierpinski_triangle",
+      "floor": 120
+    },
+    {
+      "key": "koch_curve_3d",
+      "floor": 120
+    },
+    {
+      "key": "cube_bookshelf",
+      "floor": 120
+    },
+    {
+      "key": "recursion_observatory",
+      "floor": 120
+    },
+    {
+      "key": "menger_sponge",
+      "floor": 121
+    },
+    {
+      "key": "diffusion_limited_aggregation",
+      "floor": 121
+    },
+    {
+      "key": "film_menger_twenty",
+      "floor": 121
+    },
+    {
+      "key": "romanesco",
+      "floor": 122
+    },
+    {
+      "key": "the_recursion_cabinet",
+      "floor": 122
+    },
+    {
+      "key": "fibonacci_sequences",
+      "floor": 122
+    },
+    {
+      "key": "fibonacci_terrain",
+      "floor": 122
+    },
+    {
+      "key": "golden_rectangle",
+      "floor": 122
+    },
+    {
+      "key": "fractal_recursion_1",
+      "floor": 123
+    },
+    {
+      "key": "where_the_machine_stops_comparison",
+      "floor": 123,
+      "note": "Request one more tetrahedron generation and see the difference between the requested and rendered counts."
+    },
+    {
+      "key": "fractal_procedure_gallery",
+      "floor": 123,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "strange_attractors",
+      "floor": 123
+    },
+    {
+      "key": "koch_curve",
+      "floor": 123,
+      "form": {
+        "kind": "base",
+        "term": "sierpinski",
+        "guessed": false
+      }
+    },
+    {
+      "key": "lsystem_editor",
+      "floor": 124,
+      "cards": [
+        "koch_curve"
+      ]
+    },
+    {
+      "key": "grammar_provenance",
+      "floor": 124
+    },
+    {
+      "key": "mesh_grammar_lsystem_tree",
+      "floor": 124
+    },
+    {
+      "key": "lsystem_tree",
+      "floor": 124
+    },
+    {
+      "key": "fractal_lsystem_string",
+      "floor": 124
+    },
+    {
+      "key": "parametric_lsystem",
+      "floor": 125
+    },
+    {
+      "key": "ContextSensitiveTree",
+      "floor": 125
+    },
+    {
+      "key": "AnimatedTree",
+      "floor": 125
+    },
+    {
+      "key": "modulor_cypress",
+      "floor": 125
+    },
+    {
+      "key": "ContextFreeGrammars",
+      "floor": 126
+    },
+    {
+      "key": "lindenmayer_tube_tree",
+      "floor": 126
+    },
+    {
+      "key": "space_filling_curve_gallery",
+      "floor": 126,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "the_believing_turtle",
+      "floor": 126
+    },
+    {
+      "key": "Hilbert3D",
+      "floor": 126
+    },
+    {
+      "key": "film_grammar_forward",
+      "floor": 126
+    },
+    {
+      "key": "tube_painting",
+      "floor": 126
+    },
+    {
+      "key": "dragon_room",
+      "floor": 127
+    },
+    {
+      "key": "mesh_grammar_coral_fingers",
+      "floor": 127
+    },
+    {
+      "key": "CityGenerator",
+      "floor": 127
+    },
+    {
+      "key": "mesh_grammar_petal_flower",
+      "floor": 127
+    },
+    {
+      "key": "lsystem_dungeon",
+      "floor": 127
+    },
+    {
+      "key": "grammar_seed",
+      "floor": 127
+    },
+    {
+      "key": "ForestCompetition",
+      "floor": 128
+    },
+    {
+      "key": "branching_coral",
+      "floor": 128
+    },
+    {
+      "key": "living_paper_fern",
+      "floor": 129
+    },
+    {
+      "key": "living_paper_dragon",
+      "floor": 129
+    },
+    {
+      "key": "genetic_tree_sculptor",
+      "floor": 129
+    },
+    {
+      "key": "living_paper_tree",
+      "floor": 129
+    },
+    {
+      "key": "form_grammar_family",
+      "floor": 130
+    },
+    {
+      "key": "form_grammar_canopy",
+      "floor": 130
+    },
+    {
+      "key": "grid_substrate_runner",
+      "floor": 131
+    },
+    {
+      "key": "ten_print_textile",
+      "floor": 131
+    },
+    {
+      "key": "dragon_bench",
+      "floor": 131
+    },
+    {
+      "key": "godel_statement_plaque",
+      "floor": 131
+    },
+    {
+      "key": "incompleteness_scale",
+      "floor": 131
+    },
+    {
+      "key": "mamma_monster_gallery",
+      "floor": 131,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "GeneticProgramming",
+      "floor": 132,
+      "cards": [
+        "percolation"
+      ]
+    },
+    {
+      "key": "space_colonization_algorithm",
+      "floor": 133
+    },
+    {
+      "key": "film_branch_decision",
+      "floor": 133
+    },
+    {
+      "key": "branching_growth_algorithm",
+      "floor": 134
+    },
+    {
+      "key": "organic_space",
+      "floor": 134
+    },
+    {
+      "key": "percolationnetwork_ca",
+      "floor": 135
+    },
+    {
+      "key": "caverandomwalk",
+      "floor": 136
+    },
+    {
+      "key": "maze_generation",
+      "floor": 136,
+      "note": "Walk the east-bay labyrinth from its green entrance to the red exit. Its single route winds through every cell; the central maze gives you branches to choose from."
+    },
+    {
+      "key": "binary_space_partitioning",
+      "floor": 136
+    },
+    {
+      "key": "dome",
+      "floor": 137
+    },
+    {
+      "key": "cube_mound_scene",
+      "floor": 137,
+      "note": "Drop 36 matching cubes from a flat sheet and a narrow chute at the same time. Compare the settled heaps, then reset to the same starting layouts."
+    },
+    {
+      "key": "layered_membrane",
+      "floor": 137
+    },
+    {
+      "key": "mirror_cellular_texture_for_3d",
+      "floor": 138,
+      "note": "Two tables start with the same five-cell seed. Step the quadrant and octant stencils together to see what the same growth rule does with four-way and eight-way reflection."
+    },
+    {
+      "key": "rhizomatic_maze_space",
+      "floor": 138
+    },
+    {
+      "key": "jelly_cube",
+      "floor": 139,
+      "cards": [
+        "soft_cube"
+      ]
+    },
+    {
+      "key": "softmill",
+      "floor": 139
+    },
+    {
+      "key": "jelly_variants",
+      "floor": 139
+    },
+    {
+      "key": "pendulum_slap",
+      "floor": 139,
+      "note": "Load matching double pendulums against a rigid slab and a yielding cushion. Watch the grid on the cushion bend with the membrane, then reset both."
+    },
+    {
+      "key": "film_jelly_skin",
+      "floor": 139
+    },
+    {
+      "key": "radiolaria",
+      "floor": 139
+    },
+    {
+      "key": "cloth_straps",
+      "floor": 140
+    },
+    {
+      "key": "softstopscene",
+      "floor": 140
+    },
+    {
+      "key": "cloth_simulation",
+      "floor": 140,
+      "note": "Release taut and slack cloths from matching four-corner pins. The same gravity and solver act on both. Compare the depth of the folds, then reset both."
+    },
+    {
+      "key": "film_cloth_relations",
+      "floor": 140
+    },
+    {
+      "key": "tension_membrane",
+      "floor": 140
+    },
+    {
+      "key": "soft_mushroom",
+      "floor": 141
+    },
+    {
+      "key": "grab_long_stick",
+      "floor": 141
+    },
+    {
+      "key": "flex_cloth_pad",
+      "floor": 141
+    },
+    {
+      "key": "revolving_joy_ride",
+      "floor": 141
+    },
+    {
+      "key": "breathing_room",
+      "floor": 142
+    },
+    {
+      "key": "softbody_gallery_part2",
+      "floor": 142,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "flagdancer",
+      "floor": 142
+    },
+    {
+      "key": "gridagent",
+      "floor": 144
+    },
+    {
+      "key": "soft_capture_times",
+      "floor": 144
+    },
+    {
+      "key": "soft_capture_gravity",
+      "floor": 144
+    },
+    {
+      "key": "soft_capture_skin",
+      "floor": 144
+    },
+    {
+      "key": "soft_sampled_gallery",
+      "floor": 144,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "entropy_morphogenesis",
+      "floor": 144
+    },
+    {
+      "key": "rounded_softbody_test",
+      "floor": 144
+    },
+    {
+      "key": "turing_pattern_generator",
+      "floor": 146
+    },
+    {
+      "key": "elasticity_press_comparison",
+      "floor": 145,
+      "note": "Give two matching jelly samples the same compression travel and compare how platen shape changes the deformation."
+    },
+    {
+      "key": "rd_museum_gallery",
+      "floor": 146,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "reaction_diffusion_pair",
+      "floor": 146,
+      "note": "Start one field from a lattice and one from scattered dust. Step both through the same reaction and diffusion."
+    },
+    {
+      "key": "reaction_diffusion",
+      "floor": 146
+    },
+    {
+      "key": "mesh_grammar_detailed_bulge",
+      "floor": 146
+    },
+    {
+      "key": "the_confessing_body",
+      "floor": 146
+    },
+    {
+      "key": "void_iso_workshop_console",
+      "floor": 148,
+      "cards": [
+        "metaballs"
+      ]
+    },
+    {
+      "key": "voxel_noise_demo",
+      "floor": 148
+    },
+    {
+      "key": "void_iso_lookup_console",
+      "floor": 149
+    },
+    {
+      "key": "fifteen_cases_demo",
+      "floor": 149
+    },
+    {
+      "key": "metaball_world",
+      "floor": 149,
+      "form": {
+        "kind": "base",
+        "term": "metaballs",
+        "guessed": true
+      }
+    },
+    {
+      "key": "film_iso_cell",
+      "floor": 149
+    },
+    {
+      "key": "the_threshold_opinion",
+      "floor": 149
+    },
+    {
+      "key": "mc_cave",
+      "floor": 149
+    },
+    {
+      "key": "mc_torus_sculpture",
+      "floor": 150
+    },
+    {
+      "key": "mc_sculpt_vr",
+      "floor": 150
+    },
+    {
+      "key": "iso_shapes_console",
+      "floor": 150
+    },
+    {
+      "key": "gyroid_demo",
+      "floor": 150
+    },
+    {
+      "key": "mc_shapes_gallery",
+      "floor": 150,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "iso_gyroid_console",
+      "floor": 151
+    },
+    {
+      "key": "GyroidDemo",
+      "floor": 151
+    },
+    {
+      "key": "iso_sculpt_console",
+      "floor": 152
+    },
+    {
+      "key": "fountain_demo",
+      "floor": 152
+    },
+    {
+      "key": "mc_flat_landscape",
+      "floor": 153
+    },
+    {
+      "key": "mc_overhang_landscape",
+      "floor": 153
+    },
+    {
+      "key": "mc_terrain_demo",
+      "floor": 153
+    },
+    {
+      "key": "rhizome_cave_system",
+      "floor": 153
+    },
+    {
+      "key": "iso_terrain_console",
+      "floor": 153
+    },
+    {
+      "key": "marchingcubes_portal_landscape",
+      "floor": 154
+    },
+    {
+      "key": "iso_portal_console",
+      "floor": 154
+    },
+    {
+      "key": "queer_marching_cave",
+      "floor": 155
+    },
+    {
+      "key": "rhizome_cave_demo",
+      "floor": 155
+    },
+    {
+      "key": "iso_cave_console",
+      "floor": 155
+    },
+    {
+      "key": "raymarched_metaballs",
+      "floor": 155
+    },
+    {
+      "key": "mc_inside_cave",
+      "floor": 155
+    },
+    {
+      "key": "mc_portal_landscape",
+      "floor": 155
+    },
+    {
+      "key": "marchingcave",
+      "floor": 156
+    },
+    {
+      "key": "iso_specimen_stage",
+      "floor": 156
+    },
+    {
+      "key": "marchingcubes_cave",
+      "floor": 156
+    },
+    {
+      "key": "animated_noise_explorer",
+      "floor": 157
+    },
+    {
+      "key": "mc_base",
+      "floor": 157
+    },
+    {
+      "key": "metaballs",
+      "floor": 158,
+      "form": {
+        "kind": "base",
+        "term": "metaballs",
+        "guessed": true
+      }
+    },
+    {
+      "key": "iso_metaball_console",
+      "floor": 158
+    },
+    {
+      "key": "film_metaball_sum",
+      "floor": 158
+    },
+    {
+      "key": "nakama_metaballs",
+      "floor": 158
+    },
+    {
+      "key": "implicit_surface_modeling",
+      "floor": 159
+    },
+    {
+      "key": "rhizome_inside",
+      "floor": 160
+    },
+    {
+      "key": "csg_union_demo",
+      "floor": 161,
+      "cards": [
+        "bool_union"
+      ]
+    },
+    {
+      "key": "csg_intersection_demo",
+      "floor": 161
+    },
+    {
+      "key": "csg_difference_demo",
+      "floor": 161,
+      "note": "Compare the centred and grazing cuts on floor 162. Both show the removed material in orange."
+    },
+    {
+      "key": "the_argument_of_solids",
+      "floor": 161
+    },
+    {
+      "key": "subtraction_suite",
+      "floor": 162
+    },
+    {
+      "key": "coincident_face",
+      "floor": 162
+    },
+    {
+      "key": "removal_room",
+      "floor": 162
+    },
+    {
+      "key": "film_boolean_overlap",
+      "floor": 162
+    },
+    {
+      "key": "booleanvariations",
+      "floor": 163
+    },
+    {
+      "key": "boolean_burrow",
+      "floor": 163
+    },
+    {
+      "key": "sdf_cavern_room",
+      "floor": 163
+    },
+    {
+      "key": "conical_sightline",
+      "floor": 163
+    },
+    {
+      "key": "boolean_eggs",
+      "floor": 163
+    },
+    {
+      "key": "kapoor_void_studies",
+      "floor": 163
+    },
+    {
+      "key": "film_boolean_room",
+      "floor": 163
+    },
+    {
+      "key": "csg_architecture_cavity",
+      "floor": 163
+    },
+    {
+      "key": "recursive_boolean_cube",
+      "floor": 163
+    },
+    {
+      "key": "csg_compose_workbench",
+      "floor": 163
+    },
+    {
+      "key": "sphere_splitting_showcase",
+      "floor": 163
+    },
+    {
+      "key": "physarum_trace_gallery",
+      "floor": 164,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      },
+      "cards": [
+        "boids"
+      ]
+    },
+    {
+      "key": "ant_agent",
+      "floor": 164
+    },
+    {
+      "key": "void_swarm_legacy_pso",
+      "floor": 164
+    },
+    {
+      "key": "flow_ecosystem_stand",
+      "floor": 165
+    },
+    {
+      "key": "flow_direction_table",
+      "floor": 165
+    },
+    {
+      "key": "ant_colony_table",
+      "floor": 165
+    },
+    {
+      "key": "flow_crowd",
+      "floor": 165
+    },
+    {
+      "key": "boids_neighbour_lens",
+      "floor": 166
+    },
+    {
+      "key": "film_boid_neighbour",
+      "floor": 166
+    },
+    {
+      "key": "drone_comparison",
+      "floor": 166
+    },
+    {
+      "key": "boids_2d_in_3d",
+      "floor": 166
+    },
+    {
+      "key": "fish_school",
+      "floor": 166
+    },
+    {
+      "key": "boids_aquarium",
+      "floor": 166,
+      "note": "Lane and Orb sit together with 30 boids each. Change separation, alignment or cohesion on either tank and reset to restart that flock with the tuned rules."
+    },
+    {
+      "key": "boid_manager",
+      "floor": 166
+    },
+    {
+      "key": "listening_horde",
+      "floor": 167
+    },
+    {
+      "key": "navigator_noise",
+      "floor": 167
+    },
+    {
+      "key": "ant_colony_optimization",
+      "floor": 167
+    },
+    {
+      "key": "catalyst_foe",
+      "floor": 167
+    },
+    {
+      "key": "abm_state_table",
+      "floor": 167
+    },
+    {
+      "key": "ant_colony_walk",
+      "floor": 168
+    },
+    {
+      "key": "ant_scale_atlas",
+      "floor": 168
+    },
+    {
+      "key": "fitness_landscape_politics",
+      "floor": 169
+    },
+    {
+      "key": "tick_flock",
+      "floor": 169
+    },
+    {
+      "key": "particle_swarm_walk",
+      "floor": 169
+    },
+    {
+      "key": "self_organizing_patterns",
+      "floor": 169
+    },
+    {
+      "key": "population_account_walk",
+      "floor": 170
+    },
+    {
+      "key": "two_travelers",
+      "floor": 171,
+      "cards": [
+        "graph"
+      ]
+    },
+    {
+      "key": "void_gt_bridge",
+      "floor": 171
+    },
+    {
+      "key": "force_directed_layout",
+      "floor": 172
+    },
+    {
+      "key": "impatient_river",
+      "floor": 173
+    },
+    {
+      "key": "pathfinding3d",
+      "floor": 173
+    },
+    {
+      "key": "evidence_network",
+      "floor": 174
+    },
+    {
+      "key": "tarjan_algorithm",
+      "floor": 175
+    },
+    {
+      "key": "film_spanning_choice",
+      "floor": 176
+    },
+    {
+      "key": "mst_visualization",
+      "floor": 176
+    },
+    {
+      "key": "graph_worlds",
+      "floor": 177
+    },
+    {
+      "key": "push_relabel_algorithm",
+      "floor": 177
+    },
+    {
+      "key": "matching_workshop",
+      "floor": 178
+    },
+    {
+      "key": "edmonds_algorithm",
+      "floor": 178
+    },
+    {
+      "key": "ada_relations",
+      "floor": 178
+    },
+    {
+      "key": "void_ml_evolved_creatures",
+      "floor": 179,
+      "cards": [
+        "neural_net"
+      ]
+    },
+    {
+      "key": "non_teleological_evolution",
+      "floor": 179
+    },
+    {
+      "key": "gradient_descent_visualization",
+      "floor": 179,
+      "note": "On floor 180, the west console starts on a plateau. Drag Learn Rate and watch how each optimizer moves across the nearly flat region. The original bowl console is on the east side."
+    },
+    {
+      "key": "evolvingflowers",
+      "floor": 179
+    },
+    {
+      "key": "loss_function_comparator",
+      "floor": 180
+    },
+    {
+      "key": "film_learning_step",
+      "floor": 180
+    },
+    {
+      "key": "void_ml_pca",
+      "floor": 180
+    },
+    {
+      "key": "enhanced_kmeans",
+      "floor": 181
+    },
+    {
+      "key": "random_forest_visualization",
+      "floor": 181,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "svm_visualization",
+      "floor": 181
+    },
+    {
+      "key": "svm_kernel_comparison",
+      "floor": 181,
+      "note": "Fit linear and radial-basis models to the same labelled rings and compare what each can separate."
+    },
+    {
+      "key": "neural_network_visualization",
+      "floor": 182
+    },
+    {
+      "key": "neural_networks_vr",
+      "floor": 182
+    },
+    {
+      "key": "fine_tuning_vr",
+      "floor": 182
+    },
+    {
+      "key": "convolutional_neural_networks_cnns_vr",
+      "floor": 183
+    },
+    {
+      "key": "computer_vision_vr",
+      "floor": 183
+    },
+    {
+      "key": "vogue_timeline",
+      "floor": 183
+    },
+    {
+      "key": "lstms_vr",
+      "floor": 184
+    },
+    {
+      "key": "transformers_vr",
+      "floor": 184
+    },
+    {
+      "key": "generative_adversarial_networks_gans_vr",
+      "floor": 185
+    },
+    {
+      "key": "anomaly_detection",
+      "floor": 186
+    },
+    {
+      "key": "joint_learn_walk",
+      "floor": 186
+    },
+    {
+      "key": "explainable_ai_xai_vr",
+      "floor": 186
+    },
+    {
+      "key": "angle_sum_triangle",
+      "floor": 187,
+      "cards": [
+        "euclid_vs_sphere"
+      ]
+    },
+    {
+      "key": "euclid_postulates_plaque",
+      "floor": 187
+    },
+    {
+      "key": "parallel_lines",
+      "floor": 187,
+      "form": {
+        "kind": "child",
+        "term": "parallel_lines",
+        "of_form": "tape",
+        "guessed": true
+      }
+    },
+    {
+      "key": "noneuclidean_wing",
+      "floor": 188
+    },
+    {
+      "key": "triangle_curvature_workbench",
+      "floor": 188
+    },
+    {
+      "key": "film_curvature_triangle",
+      "floor": 188
+    },
+    {
+      "key": "curvature_slider",
+      "floor": 188
+    },
+    {
+      "key": "elliptic_surface",
+      "floor": 188
+    },
+    {
+      "key": "poincare_disk",
+      "floor": 188
+    },
+    {
+      "key": "riemann_sphere",
+      "floor": 188
+    },
+    {
+      "key": "hyperbolic_surface",
+      "floor": 188
+    },
+    {
+      "key": "russell_set_box",
+      "floor": 189
+    },
+    {
+      "key": "self_membership_set",
+      "floor": 189
+    },
+    {
+      "key": "hilbert_hotel",
+      "floor": 189
+    },
+    {
+      "key": "russell_paradox_workbench",
+      "floor": 189
+    },
+    {
+      "key": "liar_loop",
+      "floor": 189
+    },
+    {
+      "key": "barber_paradox",
+      "floor": 189
+    },
+    {
+      "key": "negative_control_fixture",
+      "floor": 190
+    },
+    {
+      "key": "print_gallery_recursion",
+      "floor": 190,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "incompleteness_tower",
+      "floor": 190
+    },
+    {
+      "key": "fluency_seam",
+      "floor": 190
+    },
+    {
+      "key": "provability_sorter",
+      "floor": 190
+    },
+    {
+      "key": "critic_regress_stack",
+      "floor": 190,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "godel_sentence_machine",
+      "floor": 190
+    },
+    {
+      "key": "rice_verifier_booth",
+      "floor": 190
+    },
+    {
+      "key": "magritte_pipe",
+      "floor": 191
+    },
+    {
+      "key": "planar_lift",
+      "floor": 191
+    },
+    {
+      "key": "escher_staircase",
+      "floor": 191
+    },
+    {
+      "key": "penrose_triangle",
+      "floor": 191
+    },
+    {
+      "key": "impossible_trident",
+      "floor": 191
+    },
+    {
+      "key": "brouwer_choice_sequence",
+      "floor": 192
+    },
+    {
+      "key": "intractable_evidence",
+      "floor": 192
+    },
+    {
+      "key": "constructive_proof",
+      "floor": 192
+    },
+    {
+      "key": "cantor_diagonal_workbench",
+      "floor": 192
+    },
+    {
+      "key": "constructive_staircase",
+      "floor": 192
+    },
+    {
+      "key": "excluded_middle_demo",
+      "floor": 192
+    },
+    {
+      "key": "both_true_gate",
+      "floor": 193
+    },
+    {
+      "key": "florensky_sphere",
+      "floor": 193
+    },
+    {
+      "key": "superposition_display",
+      "floor": 193
+    },
+    {
+      "key": "schrodinger_box",
+      "floor": 193
+    },
+    {
+      "key": "phi_slider",
+      "floor": 194
+    },
+    {
+      "key": "sentence_authority",
+      "floor": 194
+    },
+    {
+      "key": "goedel_atrium",
+      "floor": 194
+    },
+    {
+      "key": "bifurcation_diagram",
+      "floor": 194
+    },
+    {
+      "key": "grab_sphere_lambda",
+      "floor": 195,
+      "cards": [
+        "lambda_route"
+      ]
+    },
+    {
+      "key": "grab_sphere_E",
+      "floor": 195
+    },
+    {
+      "key": "grab_sphere_F",
+      "floor": 195
+    },
+    {
+      "key": "qfep_balance_workbench",
+      "floor": 195
+    },
+    {
+      "key": "orange_and_apples",
+      "floor": 195
+    },
+    {
+      "key": "crystal_cluster",
+      "floor": 196,
+      "form": {
+        "kind": "collection",
+        "op": "set",
+        "algorithmic": true,
+        "guessed": true
+      }
+    },
+    {
+      "key": "film_shannon_threshold",
+      "floor": 196
+    },
+    {
+      "key": "shannon_workbench",
+      "floor": 196
+    },
+    {
+      "key": "snap_tetrahedron_puzzle",
+      "floor": 196
+    },
+    {
+      "key": "microstate_counter",
+      "floor": 197
+    },
+    {
+      "key": "entropy_fan",
+      "floor": 197,
+      "form": {
+        "kind": "base",
+        "term": "entropy_fan",
+        "guessed": true
+      }
+    },
+    {
+      "key": "possibility_space_cloud",
+      "floor": 197
+    },
+    {
+      "key": "particle_chaos",
+      "floor": 197
+    },
+    {
+      "key": "random_cubes",
+      "floor": 197,
+      "form": {
+        "kind": "base",
+        "term": "random_cubes",
+        "guessed": true
+      }
+    },
+    {
+      "key": "lambda_hall",
+      "floor": 198
+    },
+    {
+      "key": "phase_cube",
+      "floor": 198
+    },
+    {
+      "key": "complexity_pattern",
+      "floor": 198
+    },
+    {
+      "key": "bifurcation_walkway",
+      "floor": 198
+    },
+    {
+      "key": "dissolving_form",
+      "floor": 198
+    },
+    {
+      "key": "chaos_particles",
+      "floor": 198
+    },
+    {
+      "key": "ordered_grid",
+      "floor": 198
+    },
+    {
+      "key": "edge_particles",
+      "floor": 198
+    },
+    {
+      "key": "crystal_formation",
+      "floor": 198
+    },
+    {
+      "key": "qfep_chalkboard",
+      "floor": 198
+    },
+    {
+      "key": "transforming_pattern",
+      "floor": 199
+    },
+    {
+      "key": "rigid_sculpture",
+      "floor": 199
+    },
+    {
+      "key": "fluid_form",
+      "floor": 199
+    },
+    {
+      "key": "lambda_promenade",
+      "floor": 199
+    },
+    {
+      "key": "preserved_pattern",
+      "floor": 199
+    },
+    {
+      "key": "emergence_zone",
+      "floor": 200
+    },
+    {
+      "key": "turing_pattern",
+      "floor": 200
+    },
+    {
+      "key": "edge_core",
+      "floor": 200
+    },
+    {
+      "key": "edge_of_chaos_unlocked",
+      "floor": 200
+    },
+    {
+      "key": "droplet_cusp",
+      "floor": 200
+    },
+    {
+      "key": "reactive_particles",
+      "floor": 201
+    },
+    {
+      "key": "qfep_reactor",
+      "floor": 201
+    },
+    {
+      "key": "entropy_meter",
+      "floor": 202
+    },
+    {
+      "key": "grasp_cabinet",
+      "floor": 202
+    },
+    {
+      "key": "grab_sphere_phi",
+      "floor": 202
+    },
+    {
+      "key": "queer_morphology_specimen",
+      "floor": 202
+    },
+    {
+      "key": "entropy_ceiling",
+      "floor": 202
+    },
+    {
+      "key": "bias_visualizer",
+      "floor": 203
+    },
+    {
+      "key": "situated_readout",
+      "floor": 203
+    },
+    {
+      "key": "filled_pocket",
+      "floor": 203
+    },
+    {
+      "key": "bias_from_inside",
+      "floor": 203
+    },
+    {
+      "key": "room_shape_demonstrator",
+      "floor": 204
+    },
+    {
+      "key": "excluded_class_visualizer",
+      "floor": 204
+    },
+    {
+      "key": "merge_conflict_visualizer",
+      "floor": 205
+    },
+    {
+      "key": "cap_theorem_walk",
+      "floor": 205
+    },
+    {
+      "key": "rhizome_vault",
+      "floor": 205
+    },
+    {
+      "key": "head_crab",
+      "floor": 206
+    },
+    {
+      "key": "forbidden_bands",
+      "floor": 206
+    },
+    {
+      "key": "museum_witnesses",
+      "floor": 206
+    },
+    {
+      "key": "wiki_fragment",
+      "floor": 207
+    },
+    {
+      "key": "peer_production_tool",
+      "floor": 207
+    },
+    {
+      "key": "ledger_comparison",
+      "floor": 207,
+      "note": "Use a shared history slider to see which of the 24 edits remain individually readable after compaction."
+    },
+    {
+      "key": "the_commons_table",
+      "floor": 207
+    },
+    {
+      "key": "the_fourth_limit",
+      "floor": 207
+    },
+    {
+      "key": "rhizome_grower",
+      "floor": 208,
+      "cards": [
+        "rhizome"
+      ]
+    },
+    {
+      "key": "film_rhizome_routes",
+      "floor": 208
+    },
+    {
+      "key": "MolecularDesigner",
+      "floor": 209
+    },
+    {
+      "key": "flex_connector",
+      "floor": 209
+    },
+    {
+      "key": "boolean_neck",
+      "floor": 209
+    },
+    {
+      "key": "bridge_cut",
+      "floor": 209
+    },
+    {
+      "key": "markov_blanket_room",
+      "floor": 209
+    },
+    {
+      "key": "accountability_ledger",
+      "floor": 210
+    },
+    {
+      "key": "assembly_return",
+      "floor": 210
+    },
+    {
+      "key": "edge_ground_synthesis",
+      "floor": 210
+    },
+    {
+      "key": "principal_places",
+      "floor": 211
+    }
   ],
   "environment": [
-    {"key": "prop:arrival_crate", "why": "a prop of the building"},
-    {"key": "prop:live_junction", "why": "a prop of the building"},
-    {"key": "prop:work_light", "why": "a prop of the building"},
-    {"key": "association_plinth", "why": "recurs on 10 floors"},
-    {"key": "association_tape", "why": "recurs on 10 floors"},
-    {"key": "point_corridor_door", "why": "registry category architecture"},
-    {"key": "prop:chainlink_panel", "why": "a prop of the building"},
-    {"key": "prop:container", "why": "a prop of the building"},
-    {"key": "prop:point_light_switch", "why": "a prop of the building"},
-    {"key": "prop:scaffold_tarp", "why": "a prop of the building"},
-    {"key": "prop:smoke_supply", "why": "a prop of the building"},
-    {"key": "prop:unfinished_wall", "why": "a prop of the building"},
-    {"key": "scaffold_workstation_display", "why": "recurs on 7 floors"},
-    {"key": "vending_machine", "why": "recurs on 6 floors"},
-    {"key": "science_screen", "why": "recurs on 28 floors"},
-    {"key": "do_not_cross_barrier", "why": "names furniture (barrier)"},
-    {"key": "prop:barrier", "why": "a prop of the building"},
-    {"key": "prop:fence", "why": "a prop of the building"},
-    {"key": "tape_roll_barrier", "why": "names furniture (barrier)"},
-    {"key": "prop:pallet", "why": "a prop of the building"},
-    {"key": "street_talker", "why": "registry category signage"},
-    {"key": "prop:ceiling_laser", "why": "a prop of the building"},
-    {"key": "prop:wall_charger", "why": "a prop of the building"},
-    {"key": "crystal_sconce", "why": "names furniture (sconce)"},
-    {"key": "wedge_blocker", "why": "names furniture (blocker)"},
-    {"key": "tetrahedron_blocker", "why": "names furniture (blocker)"},
-    {"key": "concrete_barrier", "why": "names furniture (barrier)"},
-    {"key": "street_sign", "why": "names furniture (sign)"},
-    {"key": "mod_plastic_cone", "why": "names furniture (cone)", "form": {"kind": "child", "term": "plastic_cone", "of_form": "tetrahedron", "guessed": true}},
-    {"key": "crate", "why": "names furniture (crate)"},
-    {"key": "mod_eu_pallet", "why": "names furniture (pallet)", "form": {"kind": "base", "term": "eu_pallet", "guessed": true}},
-    {"key": "prop:blue_barricade", "why": "a prop of the building"},
-    {"key": "wooden_pallet", "why": "names furniture (pallet)"},
-    {"key": "dark_sphere", "why": "recurs on 58 floors"},
-    {"key": "cube_scene", "why": "recurs on 5 floors"},
-    {"key": "traffic_cone", "why": "names furniture (cone)"},
-    {"key": "pick_up_cube", "why": "recurs on 7 floors", "form": {"kind": "base", "term": "pick_up_cube", "guessed": true}},
-    {"key": "playground_spec_hall", "why": "recurs on 11 floors"},
-    {"key": "playground_wing", "why": "recurs on 8 floors"},
-    {"key": "pyramid_blocker", "why": "names furniture (blocker)"},
-    {"key": "prop:workbench", "why": "a prop of the building"},
-    {"key": "the_unit", "why": "recurs on 5 floors"},
-    {"key": "prop:platform_block", "why": "a prop of the building"},
-    {"key": "prop:crate", "why": "a prop of the building"},
-    {"key": "prop:timber_plank_2m", "why": "a prop of the building"},
-    {"key": "prop:steel_barrier", "why": "a prop of the building"},
-    {"key": "GlassRack", "why": "names furniture (glassrack)"},
-    {"key": "synthesis_stand", "why": "recurs on 10 floors"},
-    {"key": "catalyst_vent", "why": "names furniture (vent)"},
-    {"key": "city_bench", "why": "names furniture (bench)"},
-    {"key": "pg_workshop_console", "why": "recurs on 5 floors"},
-    {"key": "soft_workshop_console", "why": "recurs on 9 floors"},
-    {"key": "lambda_slider", "why": "recurs on 6 floors"},
-    {"key": "qfep_formula_3d", "why": "recurs on 5 floors"},
-    {"key": "tt", "why": "recurs on 10 floors"},
-    {"key": "point_zero_return", "why": "filed 2026-11-09 for review: the way back to the origin, recurring on several floors"},
-    {"key": "void_slab_extension", "why": "filed 2026-11-09 for review: a slab extension, it makes floor space"},
-    {"key": "exhibit_furniture", "why": "filed 2026-11-09 for review: a plinth (the rose mushroom's)"},
-    {"key": "edible_mushroom", "why": "filed 2026-11-09 for review: a pickup, part of the floor's ecology"}
+    {
+      "key": "prop:arrival_crate",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:live_junction",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:work_light",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "association_plinth",
+      "why": "recurs on 10 floors"
+    },
+    {
+      "key": "association_tape",
+      "why": "recurs on 10 floors"
+    },
+    {
+      "key": "point_corridor_door",
+      "why": "registry category architecture"
+    },
+    {
+      "key": "prop:chainlink_panel",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:container",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:point_light_switch",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:scaffold_tarp",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:smoke_supply",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:unfinished_wall",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "scaffold_workstation_display",
+      "why": "recurs on 7 floors"
+    },
+    {
+      "key": "vending_machine",
+      "why": "recurs on 6 floors"
+    },
+    {
+      "key": "science_screen",
+      "why": "recurs on 28 floors"
+    },
+    {
+      "key": "do_not_cross_barrier",
+      "why": "names furniture (barrier)"
+    },
+    {
+      "key": "prop:barrier",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:fence",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "tape_roll_barrier",
+      "why": "names furniture (barrier)"
+    },
+    {
+      "key": "prop:pallet",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "street_talker",
+      "why": "registry category signage"
+    },
+    {
+      "key": "prop:ceiling_laser",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:wall_charger",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "crystal_sconce",
+      "why": "names furniture (sconce)"
+    },
+    {
+      "key": "wedge_blocker",
+      "why": "names furniture (blocker)"
+    },
+    {
+      "key": "tetrahedron_blocker",
+      "why": "names furniture (blocker)"
+    },
+    {
+      "key": "concrete_barrier",
+      "why": "names furniture (barrier)"
+    },
+    {
+      "key": "street_sign",
+      "why": "names furniture (sign)"
+    },
+    {
+      "key": "mod_plastic_cone",
+      "why": "names furniture (cone)",
+      "form": {
+        "kind": "child",
+        "term": "plastic_cone",
+        "of_form": "tetrahedron",
+        "guessed": true
+      }
+    },
+    {
+      "key": "crate",
+      "why": "names furniture (crate)"
+    },
+    {
+      "key": "mod_eu_pallet",
+      "why": "names furniture (pallet)",
+      "form": {
+        "kind": "base",
+        "term": "eu_pallet",
+        "guessed": true
+      }
+    },
+    {
+      "key": "prop:blue_barricade",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "wooden_pallet",
+      "why": "names furniture (pallet)"
+    },
+    {
+      "key": "dark_sphere",
+      "why": "recurs on 58 floors"
+    },
+    {
+      "key": "cube_scene",
+      "why": "recurs on 5 floors"
+    },
+    {
+      "key": "traffic_cone",
+      "why": "names furniture (cone)"
+    },
+    {
+      "key": "pick_up_cube",
+      "why": "recurs on 7 floors",
+      "form": {
+        "kind": "base",
+        "term": "pick_up_cube",
+        "guessed": true
+      }
+    },
+    {
+      "key": "playground_spec_hall",
+      "why": "recurs on 11 floors"
+    },
+    {
+      "key": "playground_wing",
+      "why": "recurs on 8 floors"
+    },
+    {
+      "key": "pyramid_blocker",
+      "why": "names furniture (blocker)"
+    },
+    {
+      "key": "prop:workbench",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "the_unit",
+      "why": "recurs on 5 floors"
+    },
+    {
+      "key": "prop:platform_block",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:crate",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:timber_plank_2m",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "prop:steel_barrier",
+      "why": "a prop of the building"
+    },
+    {
+      "key": "GlassRack",
+      "why": "names furniture (glassrack)"
+    },
+    {
+      "key": "synthesis_stand",
+      "why": "recurs on 10 floors"
+    },
+    {
+      "key": "catalyst_vent",
+      "why": "names furniture (vent)"
+    },
+    {
+      "key": "city_bench",
+      "why": "names furniture (bench)"
+    },
+    {
+      "key": "pg_workshop_console",
+      "why": "recurs on 5 floors"
+    },
+    {
+      "key": "soft_workshop_console",
+      "why": "recurs on 9 floors"
+    },
+    {
+      "key": "lambda_slider",
+      "why": "recurs on 6 floors"
+    },
+    {
+      "key": "qfep_formula_3d",
+      "why": "recurs on 5 floors"
+    },
+    {
+      "key": "tt",
+      "why": "recurs on 10 floors"
+    },
+    {
+      "key": "point_zero_return",
+      "why": "filed 2026-11-09 for review: the way back to the origin, recurring on several floors"
+    },
+    {
+      "key": "void_slab_extension",
+      "why": "filed 2026-11-09 for review: a slab extension, it makes floor space"
+    },
+    {
+      "key": "exhibit_furniture",
+      "why": "filed 2026-11-09 for review: a plinth (the rose mushroom's)"
+    },
+    {
+      "key": "edible_mushroom",
+      "why": "filed 2026-11-09 for review: a pickup, part of the floor's ecology"
+    }
   ],
   "removed": [
-    {"key": "mod_marble", "reason": "Palle 2026-11-08: on Point One the point's only extension is the smaller black point - extension(point) = black dot, the one desired in the hand; the red and blue spheres are not that discipline (its tape and plinth went too)", "at": "2026-11-08", "placements": [{"floor": 1, "list": "artifacts", "index": 8, "row": {"id": "association-marble", "artifact": "mod_marble", "station": "SE", "position": [1.5, 3], "height": 1, "scale": 1, "facing": 0, "config": {"term": "marble", "editor_label": "Association / marble = association(config(point)) - where the form is first met", "support": false}}}]},
-    {"key": "force_hall_04", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 49, "list": "artifacts", "index": 0, "row": {"id": "f1_force_hall_04_0_0", "artifact": "force_hall_04", "position": [-4, 14], "station": "SW", "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_05", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 50, "list": "artifacts", "index": 0, "row": {"id": "f2_force_hall_05_0_0", "artifact": "force_hall_05", "position": [-4, 14], "station": "SW", "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_06", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 51, "list": "artifacts", "index": 0, "row": {"id": "f3_force_hall_06_0_0", "artifact": "force_hall_06", "station": "SE", "position": [-4, 14], "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_07", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 52, "list": "artifacts", "index": 0, "row": {"id": "f4_force_hall_07_0_0", "artifact": "force_hall_07", "station": "SE", "position": [-4, 14], "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_08", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 53, "list": "artifacts", "index": 0, "row": {"id": "f1_force_hall_08_0_0", "artifact": "force_hall_08", "position": [-4, 14], "station": "SW", "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_09", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 54, "list": "artifacts", "index": 0, "row": {"id": "f2_force_hall_09_0_0", "artifact": "force_hall_09", "position": [-4, 14], "station": "SW", "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_10", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 55, "list": "artifacts", "index": 0, "row": {"id": "f3_force_hall_10_0_0", "artifact": "force_hall_10", "position": [-4, 14], "station": "SW", "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_11", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 56, "list": "artifacts", "index": 0, "row": {"id": "f4_force_hall_11_0_0", "artifact": "force_hall_11", "station": "SE", "position": [-4, 14], "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_12", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 57, "list": "artifacts", "index": 0, "row": {"id": "f5_force_hall_12_0_0", "artifact": "force_hall_12", "station": "SE", "position": [-4, 14], "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "force_hall_13", "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between", "at": "2026-11-09", "placements": [{"floor": 58, "list": "artifacts", "index": 0, "row": {"id": "f1_force_hall_13_0_0", "artifact": "force_hall_13", "position": [-4, 14], "station": "SW", "facing": 180, "height": 0, "scale": 1, "config": {"pin": "1", "plinth": "0"}}}]},
-    {"key": "rotation_oscillation_cube", "reason": "Palle 2026-11-09: no place in the tower - numbered on the timeline but standing on no floor", "at": "2026-11-09"},
-    {"key": "uniform_scale_marker", "reason": "Palle 2026-11-09: no place in the tower - numbered on the timeline but standing on no floor", "at": "2026-11-09"},
-    {"key": "rotation_array_compare", "reason": "Palle 2026-11-09: no place in the tower - numbered on the timeline but standing on no floor", "at": "2026-11-09"}
+    {
+      "key": "mod_marble",
+      "reason": "Palle 2026-11-08: on Point One the point's only extension is the smaller black point - extension(point) = black dot, the one desired in the hand; the red and blue spheres are not that discipline (its tape and plinth went too)",
+      "at": "2026-11-08",
+      "placements": [
+        {
+          "floor": 1,
+          "list": "artifacts",
+          "index": 8,
+          "row": {
+            "id": "association-marble",
+            "artifact": "mod_marble",
+            "station": "SE",
+            "position": [
+              1.5,
+              3
+            ],
+            "height": 1,
+            "scale": 1,
+            "facing": 0,
+            "config": {
+              "term": "marble",
+              "editor_label": "Association / marble = association(config(point)) - where the form is first met",
+              "support": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "void_rotation_gantry",
+      "reason": "Palle 2026-11-09: on Trans_Rotation the cube rotation walk goes; the Trans_Rotation scaffold banks stand in its strip, with the same cubes turning in their pits",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 16,
+          "list": "artifacts",
+          "index": 14,
+          "row": {
+            "id": "rotation-gantry",
+            "artifact": "void_rotation_gantry",
+            "station": "SE",
+            "position": [
+              0,
+              0
+            ],
+            "height": 0,
+            "facing": 0,
+            "scale": 1,
+            "config": {
+              "deck_height": 3.5,
+              "care_crossing": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "void_rotation_electric_bed",
+      "reason": "Palle 2026-11-09: on Trans_Rotation the cube rotation walk goes; the Trans_Rotation scaffold banks stand in its strip, with the same cubes turning in their pits",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 16,
+          "list": "artifacts",
+          "index": 15,
+          "row": {
+            "id": "rotation-electric",
+            "artifact": "void_rotation_electric_bed",
+            "station": "SE",
+            "position": [
+              0,
+              0
+            ],
+            "height": 2,
+            "facing": 0,
+            "scale": 1,
+            "config": {
+              "width": 6.2,
+              "depth": 14.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "void_rotation_tc_lift",
+      "reason": "Palle 2026-11-09: on Trans_Rotation the cube rotation walk goes; the Trans_Rotation scaffold banks stand in its strip, with the same cubes turning in their pits",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 16,
+          "list": "artifacts",
+          "index": 16,
+          "row": {
+            "id": "gantry-tc",
+            "artifact": "void_rotation_tc_lift",
+            "station": "SE",
+            "position": [
+              -8,
+              4.5
+            ],
+            "height": 0,
+            "facing": 0,
+            "scale": 1,
+            "config": {
+              "rise": 3.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "care_shared_crossing",
+      "reason": "Palle 2026-11-09: on Trans_Rotation the cube rotation walk goes; the Trans_Rotation scaffold banks stand in its strip, with the same cubes turning in their pits",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 16,
+          "list": "artifacts",
+          "index": 21,
+          "row": {
+            "id": "care-crossing",
+            "artifact": "care_shared_crossing",
+            "station": "SW",
+            "position": [
+              0,
+              -8
+            ],
+            "height": 2.78,
+            "facing": 0,
+            "scale": 1,
+            "config": {
+              "pivot_x": 0,
+              "angle_degrees": 0,
+              "only_parts": [
+                "PivotWalkway",
+                "EntryLanding",
+                "NearLanding",
+                "FarLanding",
+                "Instruction",
+                "NorthDestination",
+                "SouthDestination",
+                "BearingSupport"
+              ],
+              "editor_label": "Care / shared crossing"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_04",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 46,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f1_force_hall_04_0_0",
+            "artifact": "force_hall_04",
+            "position": [
+              -4,
+              14
+            ],
+            "station": "SW",
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_05",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 47,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f2_force_hall_05_0_0",
+            "artifact": "force_hall_05",
+            "position": [
+              -4,
+              14
+            ],
+            "station": "SW",
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_06",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 48,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f3_force_hall_06_0_0",
+            "artifact": "force_hall_06",
+            "station": "SE",
+            "position": [
+              -4,
+              14
+            ],
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_07",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 49,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f4_force_hall_07_0_0",
+            "artifact": "force_hall_07",
+            "station": "SE",
+            "position": [
+              -4,
+              14
+            ],
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_08",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 50,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f1_force_hall_08_0_0",
+            "artifact": "force_hall_08",
+            "position": [
+              -4,
+              14
+            ],
+            "station": "SW",
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_09",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 51,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f2_force_hall_09_0_0",
+            "artifact": "force_hall_09",
+            "position": [
+              -4,
+              14
+            ],
+            "station": "SW",
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_10",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 52,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f3_force_hall_10_0_0",
+            "artifact": "force_hall_10",
+            "position": [
+              -4,
+              14
+            ],
+            "station": "SW",
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_11",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 53,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f4_force_hall_11_0_0",
+            "artifact": "force_hall_11",
+            "station": "SE",
+            "position": [
+              -4,
+              14
+            ],
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_12",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 54,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f5_force_hall_12_0_0",
+            "artifact": "force_hall_12",
+            "station": "SE",
+            "position": [
+              -4,
+              14
+            ],
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "force_hall_13",
+      "reason": "Palle 2026-11-09 (fitting works to the tower): museum wayfinding - a lectern teleporting to the museum's previous / next hall; the tower has no halls to teleport between",
+      "at": "2026-11-09",
+      "placements": [
+        {
+          "floor": 55,
+          "list": "artifacts",
+          "index": 0,
+          "row": {
+            "id": "f1_force_hall_13_0_0",
+            "artifact": "force_hall_13",
+            "position": [
+              -4,
+              14
+            ],
+            "station": "SW",
+            "facing": 180,
+            "height": 0,
+            "scale": 1,
+            "config": {
+              "pin": "1",
+              "plinth": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "rotation_oscillation_cube",
+      "reason": "Palle 2026-11-09: no place in the tower - numbered on the timeline but standing on no floor",
+      "at": "2026-11-09"
+    },
+    {
+      "key": "uniform_scale_marker",
+      "reason": "Palle 2026-11-09: no place in the tower - numbered on the timeline but standing on no floor",
+      "at": "2026-11-09"
+    },
+    {
+      "key": "rotation_array_compare",
+      "reason": "Palle 2026-11-09: no place in the tower - numbered on the timeline but standing on no floor",
+      "at": "2026-11-09"
+    },
+    {
+      "key": "the_invisible_point",
+      "reason": "Removed from timeline",
+      "at": "2026-11-12",
+      "placements": [
+        {
+          "floor": 2,
+          "list": "artifacts",
+          "index": 12,
+          "row": {
+            "id": "museum-point_coordinates-12-17",
+            "artifact": "the_invisible_point",
+            "station": "SE",
+            "position": [
+              15.0334,
+              -0.1193
+            ],
+            "height": 0.035,
+            "scale": 1,
+            "facing": 0,
+            "config": {
+              "museum_yaw": 0,
+              "editor_label": "the invisible point / original museum",
+              "museum_origin": "Point_Coordinates:17,12"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "comment_box",
+      "reason": "Removed from timeline",
+      "at": "2026-11-12",
+      "placements": [
+        {
+          "floor": 2,
+          "list": "artifacts",
+          "index": 11,
+          "row": {
+            "id": "museum-point_coordinates-10-17",
+            "artifact": "comment_box",
+            "station": "SW",
+            "position": [
+              -15,
+              0
+            ],
+            "height": 0.035,
+            "scale": 1,
+            "facing": 0,
+            "config": {
+              "museum_yaw": 90,
+              "editor_label": "comment box / original museum",
+              "museum_origin": "Point_Coordinates:17,10"
+            }
+          }
+        }
+      ]
+    }
   ]
 }

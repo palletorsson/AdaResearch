@@ -39,7 +39,8 @@
     "rule": ["each state from its neighbours", "a rule applied to its own result", "a sentence that rewrites itself", "a rule about the rules"],
     "relation": ["which joins which", "connections grown without a centre"],
     "react": ["an event: a threshold tips", "a decision: inputs become an output", "a decision whose rule its results change"],
-    "measure": ["a reading: parts in a row by a measure"]
+    "measure": ["a reading: parts in a row by a measure"],
+    "curvature": ["fold: angle deficit lifts flat parts into +1D (K > 0)", "tile: zero defect fills its own dimension (K = 0)", "bend: extrinsic sweep or intrinsic excess curves the metric (K != 0)"]
   },
   "operations": {
     "genesis":     {"kind": "form",     "sig": "() -> point",                    "adds": "a position and nothing else",                 "aliases": []},
@@ -49,6 +50,8 @@
     "config":      {"kind": "name",     "sig": "(form, values) -> one of its kind", "adds": "chosen values: size, proportion, colour",  "aliases": ["config", "palette"]},
     "trail":       {"kind": "time",     "sig": "(moving point, time) -> path",   "adds": "the path a moving point leaves",              "aliases": ["trail", "hand_movement"]},
     "closure":     {"kind": "form",     "sig": "(edges or faces) -> inside",     "adds": "an inside: a face, a solid",                  "aliases": ["face", "polygon", "mesh", "closure"]},
+    "fold":        {"kind": "form",     "sig": "(faces, hinge, angle) -> lifted form", "adds": "angle deficit along a hinge: flat parts lift into +1 dimension (K > 0)", "aliases": ["fold", "crease", "hinge"]},
+    "sweep":       {"kind": "form",     "sig": "(profile, path) -> swept shell", "adds": "extrinsic bending along a line, circle, or rail (K = 0; genus 0 -> 1 with hollow profile)", "aliases": ["sweep", "lathe", "revolve"]},
     "times":       {"kind": "number",   "sig": "(form, n, placement) -> copies", "adds": "copies placed by a turn, a mirror, a shift",  "aliases": ["×", "*", "times"]},
     "step":        {"kind": "body",     "sig": "(body, physics) -> moving body", "adds": "mass and time: it falls, swings, rests",      "aliases": ["step", "physics_engine", "physics"]},
     "hand":        {"kind": "body",     "sig": "body -> held body",              "adds": "it fits a hand: it can be taken",             "aliases": ["grabbable", "hand"]},
