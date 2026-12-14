@@ -5,6 +5,7 @@ by a file lock left the file unparseable for a minute, with weeks of rows in it 
 Palle gave the file's ownership to this session that day; this is what the owner asks of every writer:
 
     python tools/rooms_door.py check             parse it, count the floors, find rows that share an id
+                                                 or that the tower will not build (no station, height, scale, facing)
     python tools/rooms_door.py snapshot [note]   keep the file as it stands, recoverable, without a commit
     python tools/rooms_door.py list              the snapshots kept
 
@@ -40,6 +41,7 @@ def findings(text):
     except json.JSONDecodeError as error:
         return ['does not parse: %s' % error]
     found = []
+    stations = station_names()
     floors = doc.get('floors')
     if not isinstance(floors, list) or not floors:
         return ['no floors']
@@ -52,7 +54,35 @@ def findings(text):
             if row.get('id') in seen:
                 found.append('%s: two rows share the id %s' % (floor['map'], row.get('id')))
             seen.add(row.get('id'))
+            lacks = row_lacks(row, stations)
+            if lacks:
+                found.append('%s: the tower will not build row %s: %s' % (floor['map'], row.get('id'), ', '.join(lacks)))
     return found
+
+
+def station_names():
+    try:
+        return set(json.loads((ROOT / 'commons/void/catalog.json').read_bytes().decode('utf-8'))['stations'])
+    except Exception:
+        return {'NW', 'NE', 'SW', 'SE'}
+
+
+def row_lacks(row, stations=None):
+    """What commons/void/floor_content.gd reads from a row without a default. A row that lacks one of these
+    stops the build at that row (it is never mounted) and the floor editor refuses every save on every floor.
+    A station was missing on 32 rows on 2026-12-08 and on one on 2026-12-09, and check said 0 findings both days.
+    Said by check, not refused by edit(): the lines start with the map name, which edit() lets through."""
+    lacks = []
+    stations = stations or station_names()
+    if 'station' not in row:
+        lacks.append('no station')
+    elif row['station'] not in stations:
+        lacks.append('station %r is not one of %s' % (row['station'], ' '.join(sorted(stations))))
+    for key in ('height', 'scale', 'facing'):
+        value = row.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            lacks.append('no %s' % key if key not in row else '%s is not a number' % key)
+    return lacks
 
 
 def maps(text):
