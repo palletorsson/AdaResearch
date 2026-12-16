@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://commons/void/architectural_kit/full_floor_force_field_system.gd" id="1_force"]
+
+[node name="FullFloorForceFieldSystem" type="Node3D"]
+script = ExtResource("1_force")

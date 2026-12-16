@@ -3,6 +3,8 @@ extends "res://addons/godot-xr-tools/staging/scene_base.gd"
 const Health := preload("health.gd")
 const CamcorderHUD := preload("camcorder_hud.gd")
 const SightEffect := preload("sight_effect.gd")
+const ChromaGateEffect := preload("chroma_gate_effect.gd")
+const ObservationLedger := preload("res://commons/void/observation_ledger.gd")
 var charge: Node
 var health: Node # Existing artifacts address this alias of the same charge resource.
 var charge_display: Control
@@ -12,6 +14,7 @@ var _airborne_peak := 0.0
 var _movement_settle := 0.0
 var _landing_cost_armed := false
 var sight: Node
+var chroma_gate: Node
 var hurt_time := 0.0
 const IMPACT_FLASH_SECONDS := 0.50
 const IMPACT_SHAKE_SECONDS := 0.65
@@ -47,6 +50,8 @@ static var menu_play_requested := false
 var _remember_floor := false
 static var requested_drone_dock := false
 var _start_at_drone_dock := false
+static var requested_lines_entry := ""
+var _lines_entry := ""
 static var keeps_route_requested := false
 var keeps_route: CanvasLayer
 var soundscape: Node3D
@@ -94,6 +99,8 @@ var checkpoint := 0:
 		checkpoint = value
 		if changed and _remember_floor:
 			_store_tower_checkpoint()
+		if changed and trial_id.is_empty():
+			_record_ledger_floor(value)
 		if is_instance_valid(studio_wardrobe) and trial_id.is_empty():
 			studio_wardrobe.outfits_available = first_pattern_floor >= 0 and value >= first_pattern_floor
 			_update_badge_tee()
@@ -137,6 +144,7 @@ var previous_desktop_source: WeakRef
 var prefab_inventory: Node
 var inventory_board: Node3D
 var discovery_pause: CanvasLayer
+var pattern_studio_hud: CanvasLayer
 
 ## Milliseconds per startup phase, read by tools/probes/void_startup_profile.gd.
 var startup_timings: Dictionary = {}
@@ -149,10 +157,14 @@ func _ready() -> void:
 	add_to_group("void_game")
 	discovery_pause=preload("res://commons/void/discovery_pause.gd").new()
 	discovery_pause.name="DiscoveryPause";add_child(discovery_pause)
+	pattern_studio_hud = preload("res://commons/void/architectural_kit/tower_pattern_studio_hud.gd").new()
+	pattern_studio_hud.name = "TowerPatternStudioHud"
+	add_child(pattern_studio_hud)
 	prefab_inventory = preload("prefab_inventory.gd").new()
 	prefab_inventory.name = "PrefabInventory"
 	add_child(prefab_inventory)
 	prefab_inventory.earned.connect(func(id):
+		if trial_id.is_empty(): ObservationLedger.record_tool(str(id))
 		_notice("PREFAB UNLOCKED / " + str(prefab_inventory.definitions[id].title) + "\nI / left stick click: inventory. Available in the live editor."))
 	charge = Health.new()
 	health = charge
@@ -185,6 +197,9 @@ func _ready() -> void:
 	building = Architecture.new()
 	trial_id = Architecture.Content.Source.selected(trial_id)
 	_start_at_drone_dock = _start_at_drone_dock and trial_id.is_empty()
+	if OS.is_debug_build() and requested_floor == 3 and trial_id.is_empty() and requested_lines_entry in ["tape_wall", "scaffold_desk"]:
+		_lines_entry = requested_lines_entry
+	requested_lines_entry = ""
 	if not trial_id.is_empty():
 		trial_session = preload("trials/session.gd").new()
 		add_child(trial_session)
@@ -257,12 +272,15 @@ func _ready() -> void:
 			else: start_floor = 0
 	checkpoint=start_floor
 	place_player_at_spawn(start_floor)
+	sync_chroma_gate(start_floor)
+	sync_wrist_clock(start_floor)
 	# Direct launches, filming, drafts and special routes leave the player's save alone.
 	_remember_floor = menu_play_requested and trial_id.is_empty() and not wants_keeps_route
 	menu_play_requested = false
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--void-draft="): _remember_floor = false
 	if _remember_floor: _store_tower_checkpoint()
+	if trial_id.is_empty(): _record_ledger_floor(checkpoint)
 	startup_timings["first_floor"] = (Time.get_ticks_usec()-startup_at)/1000.0
 	startup_at = Time.get_ticks_usec()
 	ready_for_play = true
@@ -280,13 +298,13 @@ func _ready() -> void:
 		meter.name = "MotionMeter"
 		add_child(meter)
 		meter.configure(self, "tower")
-	_notice("THE VOID\nFind a landing below.\n" + ("X: jump  A: menu  B: last object   Grip: grab" if vr else "Space: jump   R: retry"))
+	_notice("THE VOID\nFind a landing below.\n" + ("A: jump   X: menu   Hold X: tools   Grip: grab" if vr else "Space: jump   R: retry"))
 	if trial_session != null:
 		# A trial names its own notice in playable.json; the first trial keeps its text.
 		var trial := Architecture.Content.Source.definition(trial_id)
 		if trial.has("notice"): _notice(str(trial.get("label", trial_id)).to_upper() + "\n" + str(trial.notice))
-		else: _notice("TRANSFORMATION TRIAL\nStill / rise / turn / scale. Then collect.\nX: jump  A: menu  B: last object. R (desktop): reset the encounter. M (desktop): menu.")
-	print("[void] Museum rig. Left stick: move/strafe; right stick: forward/back and turn; left X: jump  A: menu  B: last object; grip: grab; trigger: point at switches / held tool; smoke: opposite-hand pin, release to throw; trigger: green marker places / pink arc throws / red is blocked; right A or left Y: the menu board.")
+		else: _notice("TRANSFORMATION TRIAL\nStill / rise / turn / scale. Then collect.\nA: jump   X: menu   Hold X: tools. R (desktop): reset the encounter. M (desktop): menu.")
+	print("[void] A jump / tap X menu / hold X quick select / B last tool / Y machine")
 
 func _build_player() -> void:
 	var origin := get_node("XROrigin3D") as XROrigin3D
@@ -305,7 +323,7 @@ func _build_player() -> void:
 		for hand in [left_hand,right_hand]:
 			hand.get_node("FunctionPickup").set_script(preload("force_pickup.gd"))
 		jump = right_hand.get_node("MovementJump")
-		jump.set_script(Jump) # One A/B press per jump; no repeat on landing.
+		jump.set_script(Jump) # One A press per jump.
 		body = origin.get_node("PlayerBody")
 		# Keep the capsule aligned with the head. Hand-direction blending in
 		# this XRTools version has a zero-axis rotation when hands line up.
@@ -445,7 +463,7 @@ func _build_signs() -> void:
 		label.pixel_size = 0.003
 		label.outline_size = 0
 		label.modulate = Color("f0e9dd")
-		var directions := "Last structural floor.\nX: jump  A: menu  B: last object"
+		var directions := "Last structural floor.\nA: jump   X: menu   Hold X: tools"
 		if index+1 < building.spec.levels.size():
 			var fall_rule := "Landing uses no charge."
 			if trial_id.is_empty():
@@ -454,16 +472,16 @@ func _build_signs() -> void:
 				var corner := "south" if (index+1)%2==1 else "north"
 				corner += "-west" if float(building.spec.descent.get("pad_x_sides",{}).get(str(index+1),1))<0 else "-east"
 				var shaft: String = building.spec.descent.get("pad_shafts",{}).get(str(index+1),building.spec.descent.get("pad_shaft","B"))
-				directions="Shaft %s / %s corner below\nMarked planks: soft landing.\n%s\nX: jump  A: menu  B: last object" % [shaft,corner,fall_rule]
+				directions="Shaft %s / %s corner below\nMarked planks: soft landing.\n%s\nA: jump   X: menu   Hold X: tools" % [shaft,corner,fall_rule]
 				if float(index + 1) in building.spec.descent.get("pad_disabled_floors", []):
-					directions = "Shaft %s / next floor below\n%s\nX: jump  A: menu  B: last object" % [shaft,fall_rule]
+					directions = "Shaft %s / next floor below\n%s\nA: jump   X: menu   Hold X: tools" % [shaft,fall_rule]
 			elif float(index+1) in building.spec.descent.get("shaft_corner_floors",[]):
 				var next_title := str(building.content.data.floors[index+1].title).get_slice(" / ",1)
 				directions="Next: %s / shaft B, east edge\nTwo timber landings, three metres apart.\nLand on the first, then jump south to the second." % next_title
 			elif index < building.spec.descent.get("balcony_sides",[]).size():
-				directions="Next balcony: %s edge\nLand on the pink cushion.\nX: jump  A: menu  B: last object" % building.spec.descent.balcony_sides[index]
+				directions="Next balcony: %s edge\nLand on the pink cushion.\nA: jump   X: menu   Hold X: tools" % building.spec.descent.balcony_sides[index]
 			else:
-				directions="Open structure below / route not built yet.\n%s\nX: jump  A: menu  B: last object" % fall_rule
+				directions="Open structure below / route not built yet.\n%s\nA: jump   X: menu   Hold X: tools" % fall_rule
 		label.text = str(building.content.data.floors[index].title) + "\n" + directions
 		building.detail_root(index).add_child(label)
 		# A pale pink arrival strip sits on real concrete, outside both holes.
@@ -474,6 +492,10 @@ func _build_feedback() -> void:
 	charge_display.mount(camera, vr)
 	charge_display.set_charge(charge.get_charge())
 	_update_floor_display()
+	chroma_gate = ChromaGateEffect.new()
+	chroma_gate.name = "PreChromaFilter"
+	add_child(chroma_gate)
+	chroma_gate.configure(camera)
 	sight=SightEffect.new()
 	sight.name="BiteSight"
 	add_child(sight)
@@ -549,7 +571,7 @@ func _build_desktop_controls() -> void:
 		"F1  Close controls\n\n"
 		+ "WASD  Move     Mouse  Look     Space  Jump\n"
 		+ "Right click  Grab / release     Left click  Use / drag\n"
-		+ "I  Board (prefabs)     B  Book & Tutorial     V  Badges     Tab  Choose prefab     F  Place / hold to move\n"
+		+ "I  Hand inventory     B  Book & Tutorial     V  Badges     Tab  Cycle wristband     F  Place / hold to move\n"
 		+ "Q / E  Turn     X  Take back     Y  Enter / exit machine\n"
 		+ "Smoke  Left click to pull pin, then throw     C + click  Catalyst\n"
 		+ ("R / T  Reset the encounter" if trial_session != null else "R  Last floor     T  Roof")
@@ -717,6 +739,11 @@ func inside_authored_drop(feet: Vector3) -> bool:
 
 ## What a missed floor costs, and the word for it. The charge's own signal flashes the hurt and may start a recovery.
 func _fall_costs(index: int) -> void:
+	if trial_id.is_empty():
+		var map_id := ""
+		if building != null and building.content != null and index >= 0 and index < building.content.data.floors.size():
+			map_id = str(building.content.data.floors[index].map)
+		ObservationLedger.record_fall(map_id)
 	charge.discharge(MISSED_FLOOR_DAMAGE, "fell past a floor")
 	_notice("FELL PAST A FLOOR\nBack on %s / charge %d%%" % [floor_name(index), ceili(charge.get_charge())])
 
@@ -760,8 +787,10 @@ func _main_floor_contact() -> int:
 func _floor_for(collider: Node3D) -> int:
 	if collider == null: return -1
 	var authored := int(collider.get_meta("void_floor_index",-1))
-	if authored>=0 and authored<building.spec.levels.size() and absf(body.global_position.y-float(building.spec.levels[authored]))<0.16:
-		return authored
+	if authored >= 0 and authored < building.spec.levels.size():
+		var rise := body.global_position.y - float(building.spec.levels[authored])
+		if rise > -0.16 and rise < 0.16 + float(collider.get_meta("slab_relief", 0.0)):
+			return authored
 	for index in range(building.floors.size()):
 		if collider.get_parent() == building.floors[index] and (str(collider.name).begins_with("Slab") or collider in building.landing_pads) and absf(body.global_position.y - float(building.spec.levels[index])) < 0.16:
 			return index
@@ -838,16 +867,31 @@ func _store_tower_checkpoint() -> void:
 	if checkpoint >= 0 and checkpoint < floors.size():
 		preload("res://commons/void/tower_checkpoint.gd").save_floor(str(floors[checkpoint].map))
 
+func _record_ledger_floor(index: int) -> void:
+	if building == null or building.content == null: return
+	var floors: Array = building.content.data.floors
+	if index >= 0 and index < floors.size():
+		ObservationLedger.record_floor(str(floors[index].map))
+
 func place_player_at_spawn(index: int) -> void:
 	if keeps_route != null and keeps_route.floor_index == index and keeps_route.place_at_stop(): return
-	if _start_at_drone_dock and index in [0, 3]:
+	if (_start_at_drone_dock and index in [0, 3]) or (not _lines_entry.is_empty() and index == 3):
 		var dock_id := "roof-weather-drone" if index == 0 else "point-lines-drone-pilot"
+		var offset := Vector3(0, 0.06, 1.05)
+		if _lines_entry == "scaffold_desk":
+			dock_id = "scaffold-workstation"
+			offset = Vector3(-.2,.06,1.14)
+		elif _lines_entry == "tape_wall":
+			dock_id = "tape-supply"
+			offset = Vector3(-1.10, 0.06, 1.28) # Centre on the rolls, left of the writing wall.
 		for row in building.content.data.floors[index].artifacts:
 			if row.id != dock_id:
 				continue
 			var angle := deg_to_rad(float(row.facing))
 			var dock := Vector3(float(row.position[0]), float(building.spec.levels[index]), float(row.position[1]))
-			place_player(dock + Vector3(0, 0.06, 1.05).rotated(Vector3.UP, angle), angle)
+			place_player(dock + offset.rotated(Vector3.UP, angle), angle)
+			if not _lines_entry.is_empty():
+				print("[void-launch] Point Lines ", _lines_entry, " at ", body.global_position, " vr=", vr)
 			return
 	var trial := Architecture.Content.Source.definition(trial_id)
 	var facing := float(trial.get("spawn_facing", {}).get(str(index), 0.0))
@@ -891,6 +935,8 @@ func rebase_player_motion() -> void:
 
 func die(reason: String) -> void:
 	if recovering or returning: return
+	if machine_entry_hud != null and machine_entry_hud.has_method("force_exit_if_inside"):
+		machine_entry_hud.call("force_exit_if_inside")
 	if floor_stream != null: floor_stream.descent.cancel()
 	if floor_editor != null and floor_editor.active: floor_editor.end()
 	deaths += 1
@@ -920,6 +966,8 @@ func die(reason: String) -> void:
 	recovery_placed = false
 	_set_enabled(false)
 	var notice_reason := "CHARGE DEPLETED — EXTERNAL WAKE REQUIRED" if reason == "Charge depleted" else reason
+	if trial_id.is_empty() and reason == "Charge depleted":
+		ObservationLedger.record_charge_recovery()
 	_notice("%s\nReturning to %s" % [notice_reason, floor_name(checkpoint)])
 	died.emit(reason)
 
@@ -978,11 +1026,12 @@ func _right_button(button: String) -> void:
 	if floor_editor != null and floor_editor.active:
 		floor_editor.press(button)
 		return
+	if machine_entry_hud != null and machine_entry_hud.has_method("is_inside_machine") and bool(machine_entry_hud.call("is_inside_machine")):
+		if machine_entry_hud.has_method("try_handle_vr_button"):
+			machine_entry_hud.call("try_handle_vr_button", button)
+		return
 	if button == "ax_button":
-		# SELECT BOARD (2026-11-17, Palle: "the menu should appear on button A in VR"): the right A opens / closes the big
-		# board (InventoryPrism.toggle -> select_board_host); the last object moved to the right B
-		var prism := get_tree().get_root().find_child("InventoryPrism", true, false)
-		if prism != null and prism.has_method("toggle"): prism.toggle()
+		if jump != null: jump.queued = true
 	elif button == "by_button":
 		for hand in get_tree().get_nodes_in_group("inventory_hands"):
 			var id: String = hand.activate_last()
@@ -1001,12 +1050,14 @@ func fire_catalyst() -> void:
 
 func _left_button(button: String) -> void:
 	if has_meta("void_drone_pilot"): return
-	if returning: return
+	if returning or recovering: return
 	if floor_editor != null and floor_editor.active and button == "by_button":
 		floor_editor.end()
 		get_tree().get_first_node_in_group("select_boards").open("pause")
 		return
 	if button == "primary_click":
+		if machine_entry_hud != null and machine_entry_hud.has_method("is_inside_machine") and bool(machine_entry_hud.call("is_inside_machine")):
+			return
 		# Palle 2026-11-04: "one thumbstick down - we can choose between the different prefabs". The left stick click
 		# steps the hand through the empty hand and the collected prefabs (InventoryPrism.cycle); the AND prefab board
 		# stays on the desktop's I.
@@ -1023,13 +1074,11 @@ func _left_button(button: String) -> void:
 Trigger: place / hold on it: move / Grip: take back"))
 		else: inventory_board.toggle()
 	elif button == "ax_button":
-		if not recovering and jump != null:jump.queued = true
+		var prism := get_node_or_null("XROrigin3D/InventoryPrism")
+		if prism != null: prism.begin_menu()
 	elif button == "by_button":
-		if machine_entry_hud != null and machine_entry_hud.has_method("try_handle_y_press") and bool(machine_entry_hud.call("try_handle_y_press")):
-			return
-		# Y opens the existing inventory menu. X is exclusively jump.
-		var prism := get_tree().get_root().find_child("InventoryPrism", true, false)
-		if prism != null and prism.has_method("toggle"): prism.toggle()
+		if machine_entry_hud != null and machine_entry_hud.has_method("try_handle_y_press"):
+			machine_entry_hud.call("try_handle_y_press")
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo: return
@@ -1043,9 +1092,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		desktop_controls.visible = not desktop_controls.visible
 		get_viewport().set_input_as_handled()
 	elif event.keycode == KEY_M: discovery_pause.toggle()
-	elif event.keycode == KEY_I and get_tree().get_first_node_in_group("select_boards") != null: get_tree().get_first_node_in_group("select_boards").toggle("prefabs")   # SELECT BOARD (2026-11-17): I opens the big board on PREFABS (commons/player/select_board_host.gd); without one, the prefab board below
+	elif event.keycode == KEY_P and not vr and not get_tree().paused and is_instance_valid(pattern_studio_hud):
+		pattern_studio_hud.toggle()
+		get_viewport().set_input_as_handled()
+	elif event.keycode == KEY_I and get_tree().get_first_node_in_group("select_boards") != null: get_tree().get_first_node_in_group("select_boards").toggle("hand")
 	elif event.keycode == KEY_I: inventory_board.toggle()
 	elif event.keycode == KEY_R:
+		if machine_entry_hud != null and machine_entry_hud.has_method("is_inside_machine") and bool(machine_entry_hud.call("is_inside_machine")):
+			return
 		var serpent: Node3D = building.content.exhibits.get("%d/floor21-fork" % checkpoint) if building.content != null else null
 		if trial_id == Architecture.Content.Source.GRID_DRAFT_TRIAL:
 			get_node("TransformationGridPlayground").recover(self,"Retry")
@@ -1054,6 +1108,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		else:
 			die("Retry")
 	elif event.keycode == KEY_T and not recovering:
+		if machine_entry_hud != null and machine_entry_hud.has_method("is_inside_machine") and bool(machine_entry_hud.call("is_inside_machine")):
+			return
 		checkpoint = 0
 		die("Restart from roof")
 
@@ -1079,8 +1135,15 @@ func toggle_photo_drone() -> Node3D:
 		add_child(director)
 	return director if director.begin() else null
 
+func can_build_recipe_here() -> bool:
+	if not trial_id.is_empty():return true
+	var floors: Array = building.content.data.floors
+	return checkpoint >= 0 and checkpoint < floors.size() and str(floors[checkpoint].map) in InventoryItems.PREFAB_PLAYGROUNDS
+
 func place_inventory_prefab(id: String) -> void:
 	if not prefab_inventory.unlocked(id): return
+	if not can_build_recipe_here():
+		_notice("Build this recipe in a prefab playground: F024, F212 or F213."); return
 	inventory_board.hide()
 	var definition: Dictionary = prefab_inventory.definitions[id]
 	var from: Vector3 = inventory_board.placement_from
@@ -1094,6 +1157,8 @@ func place_inventory_prefab(id: String) -> void:
 	for i in building.spec.levels.size():
 		if absf(float(building.spec.levels[i])-hit.position.y)<.06: index=i; break
 	if index<0: _notice("Place on a floor slab."); return
+	if trial_id.is_empty() and index != checkpoint:
+		_notice("Aim at a clear slab on this playground floor."); return
 	var at: Vector3 = hit.position
 	var centre: Array = definition.placement.get("bounds_center",[0,2.8,0])
 	at -= Vector3(float(centre[0]),0,float(centre[2]))
@@ -1122,6 +1187,7 @@ func place_inventory_prefab(id: String) -> void:
 func scene_loaded(_user_data = null) -> void:
 	if ready_for_play:
 		place_player_at_spawn(checkpoint)
+		_lines_entry = ""
 		if _start_at_drone_dock:
 			print("[void-launch] ", "Roof" if checkpoint == 0 else "Point Lines", " drone entry at ", body.global_position, " vr=", vr)
 			_start_at_drone_dock = false
@@ -1282,35 +1348,7 @@ func _play_impact_boom(origin := Vector3.INF) -> void:
 	_impact_audio.play()
 
 static func _build_impact_boom_wav() -> AudioStreamWAV:
-	const SAMPLE_RATE := 22050
-	const DURATION := 0.72
-	var total := int(SAMPLE_RATE * DURATION)
-	var pcm := PackedByteArray()
-	pcm.resize(total * 2)
-	var phase := 0.0
-	var noise_lp := 0.0
-	var seed_val := 0x5EED1337
-	for i in total:
-		var t := float(i) / float(SAMPLE_RATE)
-		var freq := 34.0 + 108.0 * exp(-t * 16.5)
-		phase += TAU * freq / float(SAMPLE_RATE)
-		var sub := sin(phase) * exp(-t * 4.4)
-		var punch := sin(phase * 1.95) * exp(-t * 14.0) * 0.45
-		seed_val = (seed_val * 1664525 + 1013904223) & 0x7FFFFFFF
-		var white := (float(seed_val) / float(0x3FFFFFFF)) - 1.0
-		noise_lp = lerpf(noise_lp, white, 0.24 if t < 0.06 else 0.09)
-		var blast := noise_lp * exp(-t * 5.8) * 0.85
-		var crack := white * exp(-t * 55.0) * 0.65
-		var sample := tanh((sub * 0.95 + punch + blast + crack) * 1.55)
-		var s16 := clampi(int(round(sample * 31500.0)), -32767, 32767)
-		pcm[i * 2] = s16 & 0xFF
-		pcm[i * 2 + 1] = (s16 >> 8) & 0xFF
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = SAMPLE_RATE
-	wav.stereo = false
-	wav.data = pcm
-	return wav
+	return preload("res://commons/audio/tower_voice.gd").render("Body impact")
 
 func _on_health_changed(value: float, difference: float) -> void:
 	if is_instance_valid(charge_display):
@@ -1334,3 +1372,15 @@ func _filter_structural_materials() -> void:
 	for child in building.get_children():
 		if child != building.content: render_quality.filter_branch(child)
 	for index in building.content.roots: _filter_floor_materials(index)
+
+func sync_chroma_gate(floor_index: int) -> void:
+	if chroma_gate == null or building == null: return
+	var finish := preload("res://commons/modular/construction_materials.gd")
+	var target: Node = building.content.roots.get(floor_index, null)
+	if target == null and floor_index >= 0 and floor_index < building.floors.size():
+		target = building.floors[floor_index]
+	var is_mono: bool = target != null and finish.phase_for(target) == "monochrome"
+	chroma_gate.set_monochrome(is_mono)
+
+func sync_wrist_clock(floor_index: int) -> void:
+	get_tree().call_group("void_wrist_clocks", "set_floor", floor_index)

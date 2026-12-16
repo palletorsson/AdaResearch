@@ -1,0 +1,30 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://b8yo3arfrj0t8"
+path.bptc="res://.godot/imported/void_floor_baked_shell.exr-80462fd5e0786049b0c9323e036f3089.bptc.ctexarray"
+path.astc="res://.godot/imported/void_floor_baked_shell.exr-80462fd5e0786049b0c9323e036f3089.astc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://commons/void/lightmap_study/void_floor_baked_shell.exr"
+dest_files=["res://.godot/imported/void_floor_baked_shell.exr-80462fd5e0786049b0c9323e036f3089.bptc.ctexarray", "res://.godot/imported/void_floor_baked_shell.exr-80462fd5e0786049b0c9323e036f3089.astc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=1
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=36

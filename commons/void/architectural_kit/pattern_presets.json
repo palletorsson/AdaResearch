@@ -1,0 +1,191 @@
+{
+  "schema": "ada.tower-pattern-presets/2",
+  "description": "Human-editable 3D architectural envelope presets (floor stone palettes, luminous accents, ceiling light frames, 1-click full-room moods, and per-floor curated defaults) shared across F042-F213.",
+  "default_scope": "PER_FLOOR",
+  "floor_defaults": {
+    "48":  "CLOISTER_MOSS_VAULT",
+    "66":  "ALHAMBRA_EMERALD",
+    "80":  "RED_LODGE_CHEVRON",
+    "105": "CLOISTER_MOSS_VAULT",
+    "163": "PANTHEON_MATTE_STONE",
+    "170": "SERGELS_ADA_PINK",
+    "213": "ALHAMBRA_EMERALD"
+  },
+  "scales_m": [1.0, 2.0, 4.0],
+  "nested_depths": [0.0, 0.65, 1.0],
+  "glow_intensities": [0.0, 1.0, 1.6],
+  "ceiling_styles": [
+    "MONDRIAN_SKYLIGHT_FRAMES",
+    "PANTHEON_STEPPED_COFFERS",
+    "SERGELS_TRIANGLE_LOUVERS",
+    "OFF"
+  ],
+  "palettes": {
+    "SERGELS_CHROMATIC": {
+      "label": "Sergels Chromatic",
+      "grout":    [0.09, 0.095, 0.11],
+      "base":     [0.14, 0.15, 0.175],
+      "wing_a":   [0.18, 0.34, 0.48],
+      "wing_b":   [0.56, 0.24, 0.28],
+      "pointer":  [0.90, 0.88, 0.84],
+      "chevron2": [0.62, 0.60, 0.57]
+    },
+    "SERGELS_TORG": {
+      "label": "Sergels Torg B&W",
+      "grout":    [0.08, 0.085, 0.095],
+      "base":     [0.14, 0.145, 0.16],
+      "wing_a":   [0.17, 0.175, 0.19],
+      "wing_b":   [0.25, 0.255, 0.27],
+      "pointer":  [0.92, 0.915, 0.89],
+      "chevron2": [0.62, 0.615, 0.60]
+    },
+    "PANTHEON_CHROMATIC": {
+      "label": "Pantheon Porphyry",
+      "grout":    [0.11, 0.09, 0.085],
+      "base":     [0.18, 0.15, 0.14],
+      "wing_a":   [0.46, 0.16, 0.18],
+      "wing_b":   [0.62, 0.44, 0.20],
+      "pointer":  [0.91, 0.86, 0.76],
+      "chevron2": [0.68, 0.58, 0.46]
+    },
+    "PANTHEON_ROME": {
+      "label": "Pantheon Travertine",
+      "grout":    [0.16, 0.15, 0.14],
+      "base":     [0.32, 0.30, 0.28],
+      "wing_a":   [0.48, 0.45, 0.41],
+      "wing_b":   [0.40, 0.38, 0.35],
+      "pointer":  [0.88, 0.85, 0.79],
+      "chevron2": [0.68, 0.64, 0.58]
+    },
+    "CHECKER_1X1": {
+      "label": "Brutalist Obsidian",
+      "grout":    [0.06, 0.065, 0.075],
+      "base":     [0.10, 0.105, 0.115],
+      "wing_a":   [0.14, 0.145, 0.16],
+      "wing_b":   [0.16, 0.165, 0.18],
+      "pointer":  [0.90, 0.89, 0.86],
+      "chevron2": [0.55, 0.54, 0.52]
+    },
+    "MORESQUE_EMERALD": {
+      "label": "Alhambra Emerald",
+      "grout":    [0.08, 0.10, 0.10],
+      "base":     [0.12, 0.18, 0.17],
+      "wing_a":   [0.12, 0.42, 0.34],
+      "wing_b":   [0.16, 0.28, 0.50],
+      "pointer":  [0.93, 0.89, 0.78],
+      "chevron2": [0.74, 0.58, 0.32]
+    },
+    "CLOISTER_MOSS_CRIMSON": {
+      "label": "Cloister Moss & Velvet",
+      "grout":    [0.07, 0.09, 0.065],
+      "base":     [0.15, 0.20, 0.135],
+      "wing_a":   [0.24, 0.30, 0.195],
+      "wing_b":   [0.36, 0.11, 0.11],
+      "pointer":  [0.74, 0.77, 0.65],
+      "chevron2": [0.46, 0.26, 0.18]
+    },
+    "CHEVRON_LODGE_AMBER": {
+      "label": "Red Lodge Chevron",
+      "grout":    [0.05, 0.045, 0.04],
+      "base":     [0.09, 0.085, 0.075],
+      "wing_a":   [0.76, 0.44, 0.17],
+      "wing_b":   [0.44, 0.12, 0.10],
+      "pointer":  [0.92, 0.68, 0.36],
+      "chevron2": [0.22, 0.18, 0.14]
+    }
+  },
+  "accent_schemes": {
+    "ADA_PINK_CYAN": {
+      "label": "Ada Pink + Cyan",
+      "glow_a": [0.96, 0.24, 0.56],
+      "glow_b": [0.24, 0.88, 0.96],
+      "glow_c": [1.00, 0.78, 0.28]
+    },
+    "GOLD_CRIMSON": {
+      "label": "Gold + Vermilion",
+      "glow_a": [0.98, 0.68, 0.22],
+      "glow_b": [0.95, 0.26, 0.18],
+      "glow_c": [1.00, 0.92, 0.72]
+    },
+    "MONOCHROME_STONE": {
+      "label": "Architectural White",
+      "glow_a": [0.94, 0.92, 0.88],
+      "glow_b": [0.68, 0.78, 0.86],
+      "glow_c": [0.88, 0.82, 0.70]
+    },
+    "EMERALD_AMBER": {
+      "label": "Emerald + Amber",
+      "glow_a": [0.22, 0.90, 0.62],
+      "glow_b": [0.98, 0.72, 0.22],
+      "glow_c": [0.28, 0.82, 0.92]
+    },
+    "CLOISTER_VERMILION": {
+      "label": "Cloister Skylight + Red",
+      "glow_a": [0.95, 0.26, 0.16],
+      "glow_b": [0.86, 0.98, 0.92],
+      "glow_c": [0.76, 0.82, 0.54]
+    }
+  },
+  "scene_presets": {
+    "CLOISTER_MOSS_VAULT": {
+      "label": "Cloister Moss & Skylight",
+      "synthesis_mode": "UNIFIED_SHTUKA",
+      "full_floor_pattern": "CLOISTER_MOSS_CRIMSON",
+      "pattern_accent_scheme": "CLOISTER_VERMILION",
+      "ceiling_frame_style": "MONDRIAN_SKYLIGHT_FRAMES",
+      "arch_portals_enabled": true,
+      "curtains_enabled": true,
+      "pattern_scale_m": 2.0,
+      "pattern_nested_depth": 0.65,
+      "pattern_glow_intensity": 1.0
+    },
+    "RED_LODGE_CHEVRON": {
+      "label": "Red Lodge Chevron",
+      "synthesis_mode": "SERGELS_FLOW",
+      "full_floor_pattern": "CHEVRON_LODGE_AMBER",
+      "pattern_accent_scheme": "GOLD_CRIMSON",
+      "ceiling_frame_style": "MONDRIAN_SKYLIGHT_FRAMES",
+      "arch_portals_enabled": true,
+      "curtains_enabled": true,
+      "pattern_scale_m": 1.0,
+      "pattern_nested_depth": 0.65,
+      "pattern_glow_intensity": 1.0
+    },
+    "ALHAMBRA_EMERALD": {
+      "label": "Alhambra Girih Emerald",
+      "synthesis_mode": "MORESQUE_STAR",
+      "full_floor_pattern": "MORESQUE_EMERALD",
+      "pattern_accent_scheme": "EMERALD_AMBER",
+      "ceiling_frame_style": "PANTHEON_STEPPED_COFFERS",
+      "arch_portals_enabled": true,
+      "curtains_enabled": true,
+      "pattern_scale_m": 2.0,
+      "pattern_nested_depth": 1.0,
+      "pattern_glow_intensity": 1.0
+    },
+    "SERGELS_ADA_PINK": {
+      "label": "Sergels Ada Pink",
+      "synthesis_mode": "UNIFIED_SHTUKA",
+      "full_floor_pattern": "SERGELS_CHROMATIC",
+      "pattern_accent_scheme": "ADA_PINK_CYAN",
+      "ceiling_frame_style": "SERGELS_TRIANGLE_LOUVERS",
+      "arch_portals_enabled": true,
+      "curtains_enabled": true,
+      "pattern_scale_m": 2.0,
+      "pattern_nested_depth": 0.65,
+      "pattern_glow_intensity": 1.0
+    },
+    "PANTHEON_MATTE_STONE": {
+      "label": "Pantheon Pure Stone",
+      "synthesis_mode": "VORONOI_WAVE",
+      "full_floor_pattern": "PANTHEON_ROME",
+      "pattern_accent_scheme": "MONOCHROME_STONE",
+      "ceiling_frame_style": "PANTHEON_STEPPED_COFFERS",
+      "arch_portals_enabled": true,
+      "curtains_enabled": false,
+      "pattern_scale_m": 2.0,
+      "pattern_nested_depth": 1.0,
+      "pattern_glow_intensity": 0.0
+    }
+  }
+}

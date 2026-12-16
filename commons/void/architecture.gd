@@ -3,12 +3,25 @@ extends Node3D
 const CONFIG := "res://commons/void/layout.json"
 const Basin := preload("basin.gd")
 const CliffLandings := preload("cliff_landings.gd")
+const PillarGuards := preload("pillar_guards.gd")
+const PillarArticulation := preload("pillar_articulation.gd")
+const BakedFloorShell := preload("baked_floor_shell.gd")
+const PoolFinish := preload("pool_finish.gd")
+const TimberFinish := preload("res://commons/artifacts/primitive_encounters/timber_finish.gd")
+const VoxelOvergrowth := preload("res://commons/void/voxel_overgrowth.gd")
+const FacadeStrider := preload("res://commons/void/facade_strider.gd")
+const ArchKitLedger := preload("res://commons/void/architectural_kit/architecture_kit_ledger.gd")
+const MetabolicUmbilical := preload("res://commons/void/architectural_kit/metabolic_shaft_umbilical.gd")
 var floor_records: Array = []
+var supply_stations: Dictionary = {}
 const Content := preload("res://commons/void/floor_content.gd")
 var content: Node3D
+var voxel_overgrowth: Node3D
+var facade_strider: Node3D
 var stream_content := false
 var trial_id := ""
 var floor_details: Dictionary = {}
+var tile_finishes: Dictionary = {}
 var spec: Dictionary
 var floors: Array[Node3D] = []
 var temporary: Node3D
@@ -24,19 +37,35 @@ var timber: StandardMaterial3D
 func abstract_floor(index: int) -> bool:
 	return spec.get("floor_styles", {}).get(str(index), "") == "abstract"
 
+## Milliseconds per startup phase, read by tools/probes/void_startup_profile.gd.
+var startup_timings: Dictionary = {}
+
 func _ready() -> void:
+	var startup_at := Time.get_ticks_usec()
 	trial_id = Content.Source.selected(trial_id)
 	spec = Content.Source.read_layout(trial_id)
 	floor_records = Content.Source.read_rooms(trial_id).floors
-	concrete = material(Color("c3bdb1"), 0.9)
+	# The station layout is shared by every storey. Read once per building so
+	# live-editor rebuilds still pick up catalogue changes without reparsing the
+	# entire artifact catalogue for each floor.
+	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://commons/void/catalog.json"))
+	supply_stations = catalog.stations
+	# Exact GCD-locked 2.0m x 2.0m floor/ceiling slabs (21x9 exact slabs across 42x18m, flush on ALL odd-integer shaft edges x=+-7,+-13 & z=+-3) & 2.0m x 1.5m vertical courses!
+	concrete = ArchKitLedger.brutalist_concrete_material(Color("e6e3dc"), Vector3(0.25, 1.0 / 3.0, 0.25), 0.24, true)
+	concrete.cull_mode = BaseMaterial3D.CULL_BACK
 	steel = material(Color("313b43"), 0.36, 0.65)
 	pink = material(Color("d77894"), 0.45, 0.3)
 	pipe_material = material(Color("718d98"), 0.4, 0.5)
 	timber = material(Color("b78e59"), 0.85)
 	for level in spec.levels.size():
 		_build_floor(level)
+	startup_timings["floors"] = (Time.get_ticks_usec()-startup_at)/1000.0
+	startup_at = Time.get_ticks_usec()
 	_build_columns()
 	_build_services()
+	PoolFinish.apply(self)
+	startup_timings["columns_services"] = (Time.get_ticks_usec()-startup_at)/1000.0
+	startup_at = Time.get_ticks_usec()
 	temporary = Node3D.new()
 	temporary.name = "TemporaryLandings"
 	add_child(temporary)
@@ -54,24 +83,48 @@ func _ready() -> void:
 	if CliffLandings.enabled(spec):
 		for level in range(1, spec.levels.size()):
 			CliffLandings.build(self, level)
+	startup_timings["landings"] = (Time.get_ticks_usec()-startup_at)/1000.0
+	startup_at = Time.get_ticks_usec()
 	partitions = Node3D.new()
 	partitions.name = "OptionalPartitions"
 	add_child(partitions)
 	box(partitions, "SamplePartition", Vector3(0, -4.5, -5.4), Vector3(7, 3, 0.16), concrete)
 	partitions.hide()
 	set_partition_collision(false)
-	_build_roof_details()
+	if trial_id != Content.Source.GRID_DRAFT_TRIAL:
+		_build_roof_details()
+		voxel_overgrowth = VoxelOvergrowth.new()
+		voxel_overgrowth.configure(self, spec)
+		add_child(voxel_overgrowth)
+		var initial_window: Array[int] = [0, 1, 2, 3, 4]
+		voxel_overgrowth.sync_window(initial_window)
+		facade_strider = FacadeStrider.new()
+		facade_strider.configure(self, spec)
+		add_child(facade_strider)
+		facade_strider.sync_window(initial_window)
+	startup_timings["roof"] = (Time.get_ticks_usec()-startup_at)/1000.0
+	startup_at = Time.get_ticks_usec()
+	var finishes=preload("res://commons/modular/construction_materials.gd")
+	for floor in floors:
+		if finishes.phase_for(floor)=="monochrome":finishes.neutral_frame(floor)
+	for detail in floor_details.values():
+		if finishes.phase_for(detail)=="monochrome":finishes.neutral_frame(detail)
+	BakedFloorShell.mount_if_enabled(self)
+	startup_timings["finishes"] = (Time.get_ticks_usec()-startup_at)/1000.0
+	startup_at = Time.get_ticks_usec()
 	content = Content.new()
 	content.name = "FloorContent"
 	content.lazy = stream_content
 	content.trial_id = trial_id
 	add_child(content)
+	startup_timings["content"] = (Time.get_ticks_usec()-startup_at)/1000.0
 
 ## Detail follows its floor's visibility; slab collision is never removed.
 func detail_root(index: int) -> Node3D:
 	if floor_details.has(index): return floor_details[index]
 	var detail := Node3D.new()
 	detail.name = "StoreyDetails%d" % index
+	detail.set_meta("map",floor_records[index].map)
 	add_child(detail)
 	floor_details[index] = detail
 	return detail
@@ -80,6 +133,10 @@ func show_floor_window(indices: Array[int]) -> void:
 	for i in range(floors.size()):
 		floors[i].visible = i in indices
 		if floor_details.has(i): floor_details[i].visible = i in indices
+	if is_instance_valid(voxel_overgrowth) and voxel_overgrowth.has_method("sync_window"):
+		voxel_overgrowth.call("sync_window", indices)
+	if is_instance_valid(facade_strider) and facade_strider.has_method("sync_window"):
+		facade_strider.call("sync_window", indices)
 
 func material(colour: Color, roughness: float, metallic := 0.0) -> StandardMaterial3D:
 	var result := StandardMaterial3D.new()
@@ -137,6 +194,7 @@ func _build_floor(index: int) -> void:
 	floor_root.name = "Floor%d" % index
 	floor_root.position.y = float(spec.levels[index])
 	floor_root.set_meta("void_floor_index", index)
+	floor_root.set_meta("map",floor_records[index].map)
 	floor_root.set_meta("basin", floor_records[index].get("basin", {}))
 	add_child(floor_root)
 	floors.append(floor_root)
@@ -146,21 +204,38 @@ func _build_floor(index: int) -> void:
 	var half_w: float = spec.width / 2.0
 	var half_d: float = spec.depth / 2.0
 	var half_hole: float = spec.shaft_depth / 2.0
-	var edge_z: float = (half_d + half_hole) / 2.0
-	var depth_strip: float = half_d - half_hole
-	for side in [-1, 1]:
-		Basin.slab(self, floor_root, "SlabOuter%d" % side, Vector3(0, -spec.slab_thickness / 2.0, side * edge_z), Vector3(spec.width, spec.slab_thickness, depth_strip))
-	var cursor := -half_w
-	for shaft in spec.shafts:
-		var left: float = shaft.x - spec.shaft_width / 2.0
-		_add_slab_strip(floor_root, cursor, left)
-		cursor = shaft.x + spec.shaft_width / 2.0
-	_add_slab_strip(floor_root, cursor, half_w)
+	var shafts := slab_shafts(index)
+	var grid_shaft := _transition_shaft(index+1)
+	if floor_records[index].get("solid_slab", false):
+		Basin.slab(self, floor_root, "SlabSolid", Vector3(0, -spec.slab_thickness / 2.0, 0), Vector3(spec.width, spec.slab_thickness, spec.depth))
+	elif not grid_shaft.is_empty() or shafts.any(func(shaft): return shaft.has("width") or shaft.has("depth")):
+		_build_grid_clearance_slab(floor_root,grid_shaft,shafts)
+	else:
+		var edge_z: float = (half_d + half_hole) / 2.0
+		var depth_strip: float = half_d - half_hole
+		for side in [-1, 1]:
+			Basin.slab(self, floor_root, "SlabOuter%d" % side, Vector3(0, -spec.slab_thickness / 2.0, side * edge_z), Vector3(spec.width, spec.slab_thickness, depth_strip))
+		var cursor := -half_w
+		for shaft in shafts:
+			var left: float = shaft.x - spec.shaft_width / 2.0
+			_add_slab_strip(floor_root, cursor, left)
+			cursor = shaft.x + spec.shaft_width / 2.0
+		_add_slab_strip(floor_root, cursor, half_w)
+	var surface: Dictionary = spec.get("floor_surfaces", {}).get(str(index), {})
+	if surface.get("kind") == "sine_cosine":
+		preload("wave_slab.gd").build(floor_root, surface)
+	_build_plank_descent(index, floor_root)
 	Basin.build(self, floor_root)
 	# A landing edge can be seen from above; these narrow strips do not bridge a hole.
-	for shaft in spec.shafts:
+	for shaft in shafts:
+		var shaft_half_depth: float = float(shaft.get("depth", spec.shaft_depth)) * .5
+		var shaft_width: float = float(shaft.get("width", spec.shaft_width))
 		for side in [-1, 1]:
-			box(floor_root, "ShaftLip", Vector3(shaft.x, 0.012, side * (half_hole + 0.065)), Vector3(spec.shaft_width, 0.024, 0.13), pink, false)
+			if shaft.name == grid_shaft or shaft.name in floor_records[index].get("enclosed_shafts", []): continue
+			box(floor_root, "ShaftLip", Vector3(shaft.x, 0.012, side * (shaft_half_depth + 0.065)), Vector3(shaft_width, 0.024, 0.13), pink, false)
+		# The marker hangs below this slab, inside the following floor's space.
+		if bool(shaft.get("connector", false)): continue
+		if index + 1 < floor_records.size() and shaft.name in floor_records[index + 1].get("enclosed_shafts", []): continue
 		var label := Label3D.new()
 		label.name = "ShaftMarker"
 		label.text = "%s  /  %02d" % [shaft.name, index]
@@ -168,17 +243,75 @@ func _build_floor(index: int) -> void:
 		label.pixel_size = 0.006
 		label.modulate = Color("dce0d9")
 		label.outline_size = 0
-		label.position = Vector3(shaft.x, -0.85, -3.05)
+		label.position = Vector3(shaft.x, -0.85, -shaft_half_depth - 0.05)
 		floor_root.add_child(label)
-	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://commons/void/catalog.json"))
-	for station in catalog.stations:
-		var pair: Array = catalog.stations[station]
+	for station in supply_stations:
+		var pair: Array = supply_stations[station]
 		var marker := Marker3D.new()
 		marker.name = "ArtifactMount_" + station
 		marker.position = Vector3(float(pair[0]), 0.0, float(pair[1]))
 		marker.set_meta("role", "floor supply station")
 		floor_root.add_child(marker)
 		mounts.append(marker)
+
+func _build_plank_descent(index: int, parent: Node3D) -> void:
+	if index + 1 >= spec.levels.size():
+		return
+	var route: Dictionary = floor_records[index].get("plank_descent", {})
+	if route.is_empty():
+		return
+	for shaft in spec.shafts:
+		if shaft.name != route.shaft:
+			continue
+		var half_span: float = float(spec.shaft_width) / 2.0
+		var start := Vector3(float(shaft.x) - half_span - 0.08, 0.0, float(route.z))
+		var end := Vector3(float(shaft.x) + half_span + 0.65, float(spec.levels[index + 1]) - float(spec.levels[index]), start.z)
+		var slope := end - start
+		var pitch := atan2(slope.y, slope.x)
+		var normal := Vector3(-sin(pitch), cos(pitch), 0)
+		var plank_size := Vector3(slope.length(), 0.14, 0.45)
+		for lane in range(-1, 2):
+			var center := (start + end) * 0.5 - normal * 0.07 + Vector3(0, 0, lane * 0.46)
+			var plank := box(parent, "ShaftDescentPlank%d" % (lane + 2), center, plank_size, TimberFinish.material())
+			plank.rotation.z = pitch
+			(plank.get_child(0) as MeshInstance3D).mesh = TimberFinish.mesh(plank_size)
+		break
+
+func _transition_shaft(index:int) -> String:
+	if index<0 or index>=floor_records.size():return ""
+	for item in floor_records[index].get("artifacts",[]):
+		var cfg:Dictionary=item.get("config",{})
+		if cfg.get("shaft_fit", false): continue
+		if str(cfg.get("grid_map",cfg.get("transition_grid_map",""))).begins_with("TransitionGrid_"):
+			return "B"
+	return ""
+
+func slab_shafts(index: int) -> Array:
+	var extra: Array = spec.get("floor_shafts", {}).get(str(index), [])
+	if extra.is_empty():
+		return spec.shafts
+	var shafts: Array = spec.shafts + extra
+	shafts.sort_custom(func(a, b): return float(a.x) < float(b.x))
+	return shafts
+
+func _build_grid_clearance_slab(parent:Node3D, enlarged:String, shafts:Array)->void:
+	# Cut only the occupied shaft to 8.4 m. The other shaft stays six metres.
+	var holes:Array[Rect2]=[]
+	var xs:Array[float]=[-float(spec.width)/2,float(spec.width)/2]
+	var zs:Array[float]=[-float(spec.depth)/2,float(spec.depth)/2]
+	for shaft in shafts:
+		var w:float=8.4 if shaft.name==enlarged else float(shaft.get("width", spec.shaft_width))
+		var d:float=8.4 if shaft.name==enlarged else float(shaft.get("depth", spec.shaft_depth))
+		var rect:=Rect2(float(shaft.x)-w/2,-d/2,w,d)
+		holes.append(rect);xs.append(rect.position.x);xs.append(rect.end.x);zs.append(rect.position.y);zs.append(rect.end.y)
+	xs.sort();zs.sort()
+	for i in range(xs.size()-1):
+		for j in range(zs.size()-1):
+			var w:=xs[i+1]-xs[i];var d:=zs[j+1]-zs[j]
+			if w<.001 or d<.001:continue
+			var c:=Vector2((xs[i]+xs[i+1])/2,(zs[j]+zs[j+1])/2)
+			if holes.any(func(h:Rect2):return h.has_point(c)):continue
+			Basin.slab(self,parent,"GridClearanceSlab",Vector3(c.x,-spec.slab_thickness/2,c.y),Vector3(w,spec.slab_thickness,d))
 
 func _add_slab_strip(parent: Node3D, left: float, right: float) -> void:
 	if right <= left: return
@@ -190,21 +323,39 @@ func _build_columns() -> void:
 		var y := float(spec.levels[index])
 		var high := y+2.0 if index==0 else float(spec.levels[index-1])-0.55
 		var low := y-3.0 if index==spec.levels.size()-1 else y-0.55
-		for x in spec.column_x:
-			for z in spec.column_z:
-				box(frame,"Column",Vector3(x,(high+low)/2,z),Vector3(spec.column_width,high-low,spec.column_width),concrete)
+		# Opt-in open halls keep perimeter supports without columns through exhibits.
+		var columns:Dictionary=spec.get("floor_columns",{}).get(str(index),{})
+		var column_finish: Material = concrete
+		var surface_finish := PoolFinish.treatment(floor_records, index)
+		if not surface_finish.is_empty():
+			column_finish = PoolFinish.tile_material_for(self, index)
+		var column_feet := PackedVector3Array()
+		for x in columns.get("x",spec.column_x):
+			for z in columns.get("z",spec.column_z):
+				box(frame,"Column",Vector3(x,(high+low)/2,z),Vector3(spec.column_width,high-low,spec.column_width),column_finish)
+				if trial_id.is_empty():
+					column_feet.append(Vector3(x,y,z))
 				if index==0:
 					for dx in [-0.23,0.23]:
 						for dz in [-0.23,0.23]: pipe(frame,"Rebar",Vector3(x+dx,high,z+dz),Vector3(x+dx,high+0.75,z+dz),0.022,steel)
+		PillarGuards.add_to_storey(frame, column_feet, float(spec.column_width), surface_finish == "grayscale_tiles")
+		if index > 0:
+			var storey_h := float(spec.levels[index - 1]) - y
+			PillarArticulation.add_to_storey(frame, column_feet, float(spec.column_width), storey_h, index)
+		var beam_finish: Material = concrete
+		if not PoolFinish.treatment(floor_records, index + 1).is_empty():
+			beam_finish = PoolFinish.tile_material_for(self, index + 1)
 		for z in spec.column_z:
-			box(frame, "DownstandBeam", Vector3(0, y - 0.55, z), Vector3(spec.width, 0.45, 0.65), concrete)
+			box(frame, "DownstandBeam", Vector3(0, y - 0.55, z), Vector3(spec.width, 0.45, 0.65), beam_finish)
 
 func _build_services() -> void:
 	for level in range(spec.levels.size()):
-		if abstract_floor(level): continue
 		var services := detail_root(level)
 		var high := 1.0 if level==0 else float(spec.levels[level-1])
 		var low := float(spec.levels[level]) - (2.0 if level==spec.levels.size()-1 else 0.0)
+		if level >= 40:
+			MetabolicUmbilical.build_storey(services, level, low, high)
+		if abstract_floor(level): continue
 		for x in spec.service_x:
 			pipe(services,"WaterRiser",Vector3(x,low,spec.service_z),Vector3(x,high,spec.service_z),0.14,pipe_material)
 			# Point Zero keeps the main pipe/support structure without the
@@ -213,10 +364,11 @@ func _build_services() -> void:
 				pipe(services,"ElectricalRiser",Vector3(x+0.42,low,spec.service_z),Vector3(x+0.42,high,spec.service_z),0.07,pink)
 			if level==0: continue
 			var ceiling: float = float(spec.levels[level - 1]) - 0.95
-			pipe(services, "FloorBranch", Vector3(x, ceiling, spec.service_z), Vector3(x, ceiling, 7.0), 0.1, pipe_material)
-			box(services, "CableTray", Vector3(x + 0.42, ceiling + 0.18, 1.5), Vector3(0.34, 0.08, 11.0), steel, false)
+			var branch_x:float=5.4 if x>0 and not _transition_shaft(level).is_empty() else float(x)
+			pipe(services, "FloorBranch", Vector3(branch_x, ceiling, spec.service_z), Vector3(branch_x, ceiling, 7.0), 0.1, pipe_material)
+			box(services, "CableTray", Vector3(branch_x + 0.42, ceiling + 0.18, 1.5), Vector3(0.34, 0.08, 11.0), steel, false)
 			for z in [-3, 0, 3, 6]:
-				pipe(services, "TrayHanger", Vector3(x + 0.42, ceiling + 0.18, z), Vector3(x + 0.42, ceiling + 0.6, z), 0.018, steel)
+				pipe(services, "TrayHanger", Vector3(branch_x + 0.42, ceiling + 0.18, z), Vector3(branch_x + 0.42, ceiling + 0.6, z), 0.018, steel)
 
 func _build_corner_pad(index: int) -> void:
 	if float(index) in spec.get("descent",{}).get("pad_disabled_floors",[]):
@@ -225,6 +377,8 @@ func _build_corner_pad(index: int) -> void:
 	# a trial can route arrival and departure through different named shafts.
 	var side := 1.0 if index % 2 == 1 else -1.0
 	var shaft_name: String = spec.get("descent",{}).get("pad_shafts",{}).get(str(index),spec.get("descent",{}).get("pad_shaft","B"))
+	if floor_records[index].get("plank_descent", {}).get("shaft", "") == shaft_name: return
+	if shaft_name == _transition_shaft(index+1) or shaft_name in floor_records[index].get("enclosed_shafts", []): return # Grid rooms supply their own floor and entrance platforms.
 	var shaft_x: float = float(spec.shafts[1].x)
 	for shaft in spec.shafts:
 		if shaft.name == shaft_name: shaft_x=float(shaft.x)

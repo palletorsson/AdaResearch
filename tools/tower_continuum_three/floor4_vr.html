@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ada Research · Floor 04 / Point Trace (WebXR Grid Contract)</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --ink: #121418;
+      --paper: #efede7;
+      --panel: rgba(18, 20, 24, 0.86);
+      --border: rgba(239, 237, 231, 0.24);
+      --muted: #b2b6bf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #c5c9ce; color: var(--paper);
+      font-family: 'Segoe UI', Inter, -apple-system, sans-serif;
+      font-size: 12px;
+      user-select: none;
+    }
+    #canvas-host {
+      position: fixed; inset: 0;
+    }
+
+    /* Top Minimal Brutalist Bar (Desktop only — hidden automatically during WebXR presentation) */
+    #topbar {
+      position: fixed; top: 12px; left: 12px; right: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      pointer-events: none; z-index: 20;
+    }
+    .pill {
+      pointer-events: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding: 8px 12px;
+      display: flex; align-items: center; gap: 12px;
+      letter-spacing: 0.04em;
+    }
+    .brand { font-weight: 700; font-size: 12.5px; }
+    .sep { width: 1px; height: 14px; background: var(--border); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: var(--muted); }
+    .role-badge { color: var(--paper); font-weight: 600; }
+
+    /* Bottom Station Jump & Contract Controls */
+    #bottombar {
+      position: fixed; bottom: 14px; left: 12px; right: 12px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+      pointer-events: none; z-index: 20;
+    }
+    .btn-row {
+      pointer-events: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding: 6px;
+      display: flex; flex-wrap: wrap; gap: 4px;
+    }
+    button.ctrl {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+    button.ctrl:hover { background: rgba(255, 255, 255, 0.16); }
+    button.ctrl.active {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    /* VR Button slot (overrides Three.js VRButton default bottom centering cleanly) */
+    #vr-slot {
+      pointer-events: auto;
+      display: flex; align-items: center;
+    }
+    #vr-enter-btn {
+      position: static !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: auto !important;
+      min-width: 150px;
+      padding: 11px 18px !important;
+      border: 2px solid var(--paper) !important;
+      border-radius: 0 !important;
+      background: var(--ink) !important;
+      color: var(--paper) !important;
+      font: 700 12.5px 'Segoe UI', Inter, sans-serif !important;
+      letter-spacing: 0.1em !important;
+      opacity: 1 !important;
+      cursor: pointer !important;
+    }
+    #vr-enter-btn:hover {
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+    }
+
+    /* Notice toast */
+    #hud-notice {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+      background: var(--panel); border: 1px solid var(--border);
+      padding: 7px 14px; font-weight: 600; letter-spacing: 0.06em;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 25;
+    }
+    #hud-notice.show { opacity: 1; }
+
+    /* Center crosshair when PointerLock active on desktop */
+    #crosshair {
+      position: fixed; left: 50%; top: 50%; width: 10px; height: 10px;
+      margin-left: -5px; margin-top: -5px;
+      border: 1.5px solid rgba(18, 20, 24, 0.78);
+      border-radius: 50%;
+      pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 15;
+    }
+    #crosshair.active { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="canvas-host"></div>
+  <div id="crosshair"></div>
+  <div id="hud-notice"></div>
+
+  <div id="topbar">
+    <div class="pill">
+      <span class="brand">FLOOR 04 / POINT TRACE</span>
+      <span class="sep"></span>
+      <span id="hud-cell" class="mono">CELL (15, 7)</span>
+      <span id="hud-role" class="role-badge">Arrival Vestibule</span>
+      <span class="sep"></span>
+      <span class="mono">TOOL: <strong id="hud-tool" style="color:#efede7">40 mm Medium Bead</strong></span>
+    </div>
+    <div class="pill">
+      <span id="hud-perf" class="mono">-- FPS · -- DRAW CALLS</span>
+    </div>
+  </div>
+
+  <div id="bottombar">
+    <div class="btn-row">
+      <button class="ctrl" data-jump="arrival">0 · ARRIVAL</button>
+      <button class="ctrl" data-jump="0">1 · GLASS</button>
+      <button class="ctrl" data-jump="1">2 · BEADS</button>
+      <button class="ctrl" data-jump="2">3 · SHAFT GRID</button>
+      <button class="ctrl" data-jump="3">4 · RAMP</button>
+      <button class="ctrl" data-jump="4">5 · MONITOR</button>
+      <button class="ctrl" data-jump="5">6 · BUBBLE</button>
+      <button class="ctrl" data-jump="descent">7 · DESCENT</button>
+      <span class="sep" style="height:22px;margin:0 4px"></span>
+      <button class="ctrl" id="btn-grid-zones" title="Shortcut: G">G · GRID ZONES</button>
+      <button class="ctrl active" id="btn-route-line" title="Shortcut: R">R · ROUTE</button>
+      <button class="ctrl" id="btn-cam-mode" title="Shortcut: Tab">TAB · PLAN VIEW</button>
+      <button class="ctrl" id="btn-reset-traces">RESET</button>
+    </div>
+    <div id="vr-slot"></div>
+  </div>
+
+  <script type="module" src="./floor4_vr.js?v=5"></script>
+</body>
+</html>

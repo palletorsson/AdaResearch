@@ -206,6 +206,13 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _on_left_button(button_name: String) -> void:
+	# The Void's Select Board owns Y; Menu still opens the prefab library.
+	if button_name == "by_button" and get_tree().get_first_node_in_group("select_boards") != null:
+		return
+	if button_name == "by_button":
+		var mhud := get_tree().get_first_node_in_group("machine_entry_hud")
+		if mhud != null and ((mhud.has_method("is_inside_machine") and bool(mhud.call("is_inside_machine"))) or str(mhud.get("_state")) != "hidden"):
+			return
 	if button_name in TOGGLE_BUTTONS:
 		if not _pending_prefab.is_empty():
 			_cancel_placement()
@@ -411,6 +418,8 @@ func _on_remove_last() -> void:
 
 
 func _on_spawn_result(r: Dictionary) -> void:
+	if String(r.get("tag", "")).begins_with("floor-edit/"):
+		return
 	if bool(r.get("ok", false)):
 		if bool(r.get("removed", false)):
 			_status("removed %s (saved as %s)" % [String(r.get("id", "")), String(r.get("revision_id", "")).right(13)])
