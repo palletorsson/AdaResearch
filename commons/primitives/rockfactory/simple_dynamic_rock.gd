@@ -1,12 +1,16 @@
 # SimpleDynamicRock.gd - Irregular rock from deformed low-poly sphere
 extends RigidBody3D
 
+const PlatonicStudy := preload("res://commons/void/platonic_study.gd")
+const EdgeOutline := preload("res://commons/void/edge_outline.gd")
+
 @export var rock_seed: int = 0
 @export var wiggle_amount: float = 0.15
 @export var rock_radius: float = 0.25
 @export var rings: int = 3
 @export var radial_segments: int = 4
 @export var rock_color: Color = Color(0.6, 0.6, 0.65)
+@export var use_platonic_finish: bool = false
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -77,19 +81,23 @@ func generate_rock():
 
 	# Create mesh instance
 	var mesh_inst = MeshInstance3D.new()
+	mesh_inst.name = "RockMesh"
 	mesh_inst.mesh = wiggled_mesh
-
-	# Apply material
-	var material = StandardMaterial3D.new()
-	material.albedo_color = rock_color
-	material.roughness = 0.9
-	material.metallic = 0.0
-	mesh_inst.material_override = material
+	if use_platonic_finish:
+		mesh_inst.material_override = PlatonicStudy.finish()
+		EdgeOutline.refresh(mesh_inst, 18.0)
+	else:
+		var material = StandardMaterial3D.new()
+		material.albedo_color = rock_color
+		material.roughness = 0.9
+		material.metallic = 0.0
+		mesh_inst.material_override = material
 
 	add_child(mesh_inst)
 
 	# Create collision shape that matches the actual mesh
 	var collision = CollisionShape3D.new()
+	collision.name = "CollisionShape3D"
 
 	# Use convex hull of the wiggled vertices
 	var convex_shape = ConvexPolygonShape3D.new()

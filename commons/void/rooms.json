@@ -5047,19 +5047,22 @@
           "artifact": "rock_spawner",
           "station": "SW",
           "position": [
-            -9.25,
-            0.75
+            -10,
+            -1.65
           ],
           "height": 0,
           "scale": 1,
           "facing": 0,
           "config": {
-            "rock_count": "30",
-            "spawn_height": "3.5",
-            "spawn_area_x": "2.6",
-            "spawn_area_y": "1",
-            "spawn_area_z": "2.6",
-            "museum_yaw": 0,
+            "glass_crate": true,
+            "rock_count": 30,
+            "generation_seed": 6087,
+            "hopper_w": 2.6,
+            "hopper_h": 2.6,
+            "hopper_d": 2.2,
+            "bridge_span": 6.36,
+            "use_platonic_finish": true,
+            "tower_services": false,
             "editor_label": "rock spawner / original museum",
             "museum_origin": "Primitives_Polythedra:22,31"
           }
@@ -5069,14 +5072,23 @@
           "artifact": "rock_scanner",
           "station": "NW",
           "position": [
-            -9.75,
-            0.5
+            -10,
+            -1.65
           ],
-          "height": 0.925,
+          "height": 0,
           "scale": 1,
           "facing": 0,
           "config": {
-            "museum_yaw": 180,
+            "hopper_mode": true,
+            "hopper_w": 2.6,
+            "hopper_h": 2.6,
+            "hopper_d": 2.2,
+            "scan_min": 0.22,
+            "scan_max": 2.62,
+            "scan_height": 0.72,
+            "scan_speed": 0.35,
+            "auto_scan": true,
+            "tower_services": false,
             "editor_label": "rock scanner / original museum",
             "museum_origin": "Primitives_Polythedra:22,35"
           }
@@ -8566,23 +8578,22 @@
           "artifact": "capsule_reliquary",
           "station": "SE",
           "position": [
-            18.75,
+            18,
             -2.25
           ],
           "height": 0,
           "scale": 1,
-          "facing": 0,
+          "facing": 270,
           "config": {
             "fit": {
               "set": {
                 "enclosure": false,
-                "work_only": true
+                "work_only": true,
+                "shrine_mode": true
               }
             },
-            "display_pickup": "capsule",
-            "platonic": "finish",
-            "museum_yaw": 0,
-            "editor_label": "Five, on four through eleven / central work only",
+            "tower_services": false,
+            "editor_label": "Five, on four through eleven / pentagonal shrine",
             "museum_origin": "Primitives_Ignorance:9,22"
           }
         },
@@ -8727,13 +8738,14 @@
             -13.5,
             5.5
           ],
-          "height": 0.5105,
+          "height": 0,
           "scale": 1,
-          "facing": 0,
+          "facing": 180,
           "config": {
-            "display_pickup": "whole",
-            "platonic": "finish",
-            "museum_yaw": 90,
+            "show_controls": true,
+            "star_radius": 0.2,
+            "star_finish": "platonic_outline",
+            "tower_services": false,
             "editor_label": "star primitive / original museum",
             "museum_origin": "Primitives_Ignorance:21,33"
           }
@@ -8884,13 +8896,16 @@
             -18.8,
             -4.8
           ],
-          "height": 0.3568,
+          "height": 0,
           "scale": 1,
           "facing": 0,
           "config": {
-            "display_pickup": "whole",
-            "platonic": "finish",
-            "museum_yaw": 0,
+            "glass_crate": true,
+            "crate_count": 3,
+            "crate_scale": 0.78,
+            "rock_finish": "platonic_outline",
+            "display_pickup": "specimens",
+            "tower_services": false,
             "editor_label": "roughrock / original museum",
             "museum_origin": "Primitives_Ignorance:23,39"
           }
