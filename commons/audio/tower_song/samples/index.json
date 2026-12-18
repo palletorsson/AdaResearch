@@ -1,0 +1,713 @@
+{
+	"lead": 0.06,
+	"step": 0.15625,
+	"voices": {
+		"arp_a_68": {
+			"frames": 7040,
+			"gain": 0.30266,
+			"length": 0.13,
+			"midi": 68,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_a_72": {
+			"frames": 7040,
+			"gain": 0.31115,
+			"length": 0.13,
+			"midi": 72,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_a_76": {
+			"frames": 7040,
+			"gain": 0.30949,
+			"length": 0.13,
+			"midi": 76,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_a_80": {
+			"frames": 7040,
+			"gain": 0.30046,
+			"length": 0.13,
+			"midi": 80,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_a_84": {
+			"frames": 7040,
+			"gain": 0.28696,
+			"length": 0.13,
+			"midi": 84,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_a_88": {
+			"frames": 7040,
+			"gain": 0.278,
+			"length": 0.13,
+			"midi": 88,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_a_92": {
+			"frames": 7040,
+			"gain": 0.26685,
+			"length": 0.13,
+			"midi": 92,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_b_68": {
+			"frames": 7040,
+			"gain": 0.30591,
+			"length": 0.13,
+			"midi": 68,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_b_72": {
+			"frames": 7040,
+			"gain": 0.31153,
+			"length": 0.13,
+			"midi": 72,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_b_76": {
+			"frames": 7040,
+			"gain": 0.30672,
+			"length": 0.13,
+			"midi": 76,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_b_80": {
+			"frames": 7040,
+			"gain": 0.31053,
+			"length": 0.13,
+			"midi": 80,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_b_84": {
+			"frames": 7040,
+			"gain": 0.30285,
+			"length": 0.13,
+			"midi": 84,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_b_88": {
+			"frames": 7040,
+			"gain": 0.29171,
+			"length": 0.13,
+			"midi": 88,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"arp_b_92": {
+			"frames": 7040,
+			"gain": 0.27394,
+			"length": 0.13,
+			"midi": 92,
+			"rate": 32000.0,
+			"ref": 0.2
+		},
+		"bass_a_32": {
+			"frames": 36390,
+			"gain": 0.34649,
+			"length": 1.40625,
+			"midi": 32,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_a_35": {
+			"frames": 36390,
+			"gain": 0.34235,
+			"length": 1.40625,
+			"midi": 35,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_a_38": {
+			"frames": 36390,
+			"gain": 0.33795,
+			"length": 1.40625,
+			"midi": 38,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_a_41": {
+			"frames": 36390,
+			"gain": 0.33168,
+			"length": 1.40625,
+			"midi": 41,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_a_44": {
+			"frames": 36390,
+			"gain": 0.32408,
+			"length": 1.40625,
+			"midi": 44,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_a_47": {
+			"frames": 36390,
+			"gain": 0.31497,
+			"length": 1.40625,
+			"midi": 47,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_a_50": {
+			"frames": 36390,
+			"gain": 0.30373,
+			"length": 1.40625,
+			"midi": 50,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_a_53": {
+			"frames": 36390,
+			"gain": 0.28727,
+			"length": 1.40625,
+			"midi": 53,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_b_32": {
+			"frames": 36390,
+			"gain": 0.35554,
+			"length": 1.40625,
+			"midi": 32,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_b_35": {
+			"frames": 36390,
+			"gain": 0.35362,
+			"length": 1.40625,
+			"midi": 35,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_b_38": {
+			"frames": 36390,
+			"gain": 0.35127,
+			"length": 1.40625,
+			"midi": 38,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_b_41": {
+			"frames": 36390,
+			"gain": 0.34873,
+			"length": 1.40625,
+			"midi": 41,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_b_44": {
+			"frames": 36390,
+			"gain": 0.34517,
+			"length": 1.40625,
+			"midi": 44,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_b_47": {
+			"frames": 36390,
+			"gain": 0.33958,
+			"length": 1.40625,
+			"midi": 47,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_b_50": {
+			"frames": 36390,
+			"gain": 0.33561,
+			"length": 1.40625,
+			"midi": 50,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bass_b_53": {
+			"frames": 36390,
+			"gain": 0.32659,
+			"length": 1.40625,
+			"midi": 53,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"bell_59": {
+			"fall": -42.6377567825595,
+			"frames": 43840,
+			"gain": 0.51398,
+			"length": 1.27,
+			"midi": 59,
+			"rate": 32000.0,
+			"ref": 0.4
+		},
+		"bell_64": {
+			"fall": -42.6377567825595,
+			"frames": 43840,
+			"gain": 0.51688,
+			"length": 1.27,
+			"midi": 64,
+			"rate": 32000.0,
+			"ref": 0.4
+		},
+		"bell_69": {
+			"fall": -42.6377567825595,
+			"frames": 43840,
+			"gain": 0.52379,
+			"length": 1.27,
+			"midi": 69,
+			"rate": 32000.0,
+			"ref": 0.4
+		},
+		"bell_74": {
+			"fall": -42.6377567825595,
+			"frames": 43840,
+			"gain": 0.51295,
+			"length": 1.27,
+			"midi": 74,
+			"rate": 32000.0,
+			"ref": 0.4
+		},
+		"bell_79": {
+			"fall": -42.6377567825595,
+			"frames": 43840,
+			"gain": 0.52234,
+			"length": 1.27,
+			"midi": 79,
+			"rate": 32000.0,
+			"ref": 0.4
+		},
+		"bell_84": {
+			"fall": -42.6377567825595,
+			"frames": 43840,
+			"gain": 0.52043,
+			"length": 1.27,
+			"midi": 84,
+			"rate": 32000.0,
+			"ref": 0.4
+		},
+		"bell_89": {
+			"fall": -42.6377567825595,
+			"frames": 43840,
+			"gain": 0.52357,
+			"length": 1.27,
+			"midi": 89,
+			"rate": 32000.0,
+			"ref": 0.4
+		},
+		"clap": {
+			"frames": 9600,
+			"gain": 0.29489,
+			"rate": 32000.0,
+			"ref": 1.0
+		},
+		"crash": {
+			"frames": 36480,
+			"gain": 0.25202,
+			"rate": 32000.0,
+			"ref": 0.15
+		},
+		"dust": {
+			"frames": 128000,
+			"gain": 3.6187,
+			"loop": true,
+			"rate": 32000.0,
+			"ref": 1.0
+		},
+		"hat": {
+			"frames": 3840,
+			"gain": 0.14433,
+			"rate": 32000.0,
+			"ref": 0.16
+		},
+		"hat_open": {
+			"frames": 8320,
+			"gain": 0.25255,
+			"rate": 32000.0,
+			"ref": 0.22
+		},
+		"keys_57": {
+			"fall": -22.0522270532541,
+			"frames": 55440,
+			"gain": 0.21633,
+			"length": 2.2,
+			"midi": 57,
+			"rate": 24000.0,
+			"ref": 0.21
+		},
+		"keys_62": {
+			"fall": -22.0522270532541,
+			"frames": 55440,
+			"gain": 0.22122,
+			"length": 2.2,
+			"midi": 62,
+			"rate": 24000.0,
+			"ref": 0.21
+		},
+		"keys_67": {
+			"fall": -22.0522270532541,
+			"frames": 55440,
+			"gain": 0.22418,
+			"length": 2.2,
+			"midi": 67,
+			"rate": 24000.0,
+			"ref": 0.21
+		},
+		"keys_72": {
+			"fall": -22.0522270532541,
+			"frames": 55440,
+			"gain": 0.23208,
+			"length": 2.2,
+			"midi": 72,
+			"rate": 24000.0,
+			"ref": 0.21
+		},
+		"keys_77": {
+			"fall": -22.0522270532541,
+			"frames": 55440,
+			"gain": 0.23707,
+			"length": 2.2,
+			"midi": 77,
+			"rate": 24000.0,
+			"ref": 0.21
+		},
+		"kick_hard": {
+			"frames": 10240,
+			"gain": 1.02618,
+			"rate": 32000.0,
+			"ref": 1.0
+		},
+		"kick_soft": {
+			"frames": 13120,
+			"gain": 0.83359,
+			"rate": 32000.0,
+			"ref": 1.0
+		},
+		"lead_deep_58": {
+			"frames": 27620,
+			"gain": 0.71796,
+			"length": 0.703125,
+			"midi": 58,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_61": {
+			"frames": 27620,
+			"gain": 0.74913,
+			"length": 0.703125,
+			"midi": 61,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_64": {
+			"frames": 27620,
+			"gain": 0.73352,
+			"length": 0.703125,
+			"midi": 64,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_67": {
+			"frames": 27620,
+			"gain": 0.68546,
+			"length": 0.703125,
+			"midi": 67,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_70": {
+			"frames": 27620,
+			"gain": 0.87703,
+			"length": 0.703125,
+			"midi": 70,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_73": {
+			"frames": 27620,
+			"gain": 0.86629,
+			"length": 0.703125,
+			"midi": 73,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_76": {
+			"frames": 27620,
+			"gain": 0.89168,
+			"length": 0.703125,
+			"midi": 76,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_79": {
+			"frames": 27620,
+			"gain": 0.89038,
+			"length": 0.703125,
+			"midi": 79,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_82": {
+			"frames": 27620,
+			"gain": 0.89395,
+			"length": 0.703125,
+			"midi": 82,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_85": {
+			"frames": 27620,
+			"gain": 0.875,
+			"length": 0.703125,
+			"midi": 85,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_88": {
+			"frames": 27620,
+			"gain": 0.85174,
+			"length": 0.703125,
+			"midi": 88,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_deep_91": {
+			"frames": 27620,
+			"gain": 0.82181,
+			"length": 0.703125,
+			"midi": 91,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_58": {
+			"frames": 27620,
+			"gain": 0.71883,
+			"length": 0.703125,
+			"midi": 58,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_61": {
+			"frames": 27620,
+			"gain": 0.7577,
+			"length": 0.703125,
+			"midi": 61,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_64": {
+			"frames": 27620,
+			"gain": 0.72147,
+			"length": 0.703125,
+			"midi": 64,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_67": {
+			"frames": 27620,
+			"gain": 0.73404,
+			"length": 0.703125,
+			"midi": 67,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_70": {
+			"frames": 27620,
+			"gain": 0.74842,
+			"length": 0.703125,
+			"midi": 70,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_73": {
+			"frames": 27620,
+			"gain": 0.75627,
+			"length": 0.703125,
+			"midi": 73,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_76": {
+			"frames": 27620,
+			"gain": 0.7577,
+			"length": 0.703125,
+			"midi": 76,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_79": {
+			"frames": 27620,
+			"gain": 0.74949,
+			"length": 0.703125,
+			"midi": 79,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_82": {
+			"frames": 27620,
+			"gain": 0.7299,
+			"length": 0.703125,
+			"midi": 82,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_85": {
+			"frames": 27620,
+			"gain": 0.69361,
+			"length": 0.703125,
+			"midi": 85,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_88": {
+			"frames": 27620,
+			"gain": 0.66494,
+			"length": 0.703125,
+			"midi": 88,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"lead_mid_91": {
+			"frames": 27620,
+			"gain": 0.64448,
+			"length": 0.703125,
+			"midi": 91,
+			"rate": 32000.0,
+			"ref": 0.24
+		},
+		"pad_57": {
+			"frames": 6000,
+			"gain": 1.09074,
+			"hertz": 220.0,
+			"loop": true,
+			"rate": 24000.0,
+			"ref": 1.0
+		},
+		"pad_61": {
+			"frames": 6000,
+			"gain": 1.08556,
+			"hertz": 276.0,
+			"loop": true,
+			"rate": 24000.0,
+			"ref": 1.0
+		},
+		"pad_65": {
+			"frames": 6000,
+			"gain": 1.07889,
+			"hertz": 348.0,
+			"loop": true,
+			"rate": 24000.0,
+			"ref": 1.0
+		},
+		"pad_69": {
+			"frames": 6000,
+			"gain": 1.07037,
+			"hertz": 440.0,
+			"loop": true,
+			"rate": 24000.0,
+			"ref": 1.0
+		},
+		"pad_73": {
+			"frames": 6000,
+			"gain": 1.06022,
+			"hertz": 556.0,
+			"loop": true,
+			"rate": 24000.0,
+			"ref": 1.0
+		},
+		"pad_77": {
+			"frames": 6000,
+			"gain": 1.0463,
+			"hertz": 700.0,
+			"loop": true,
+			"rate": 24000.0,
+			"ref": 1.0
+		},
+		"rim": {
+			"frames": 4480,
+			"gain": 0.27426,
+			"rate": 32000.0,
+			"ref": 1.0
+		},
+		"rise": {
+			"frames": 43840,
+			"gain": 0.09939,
+			"rate": 32000.0,
+			"ref": 0.14
+		},
+		"slide_a_44": {
+			"frames": 7140,
+			"gain": 0.3345,
+			"length": 0.1875,
+			"midi": 44,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"slide_a_47": {
+			"frames": 7140,
+			"gain": 0.33191,
+			"length": 0.1875,
+			"midi": 47,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"slide_a_50": {
+			"frames": 7140,
+			"gain": 0.32781,
+			"length": 0.1875,
+			"midi": 50,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"slide_a_53": {
+			"frames": 7140,
+			"gain": 0.32237,
+			"length": 0.1875,
+			"midi": 53,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"slide_b_44": {
+			"frames": 7140,
+			"gain": 0.345,
+			"length": 0.1875,
+			"midi": 44,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"slide_b_47": {
+			"frames": 7140,
+			"gain": 0.34455,
+			"length": 0.1875,
+			"midi": 47,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"slide_b_50": {
+			"frames": 7140,
+			"gain": 0.34275,
+			"length": 0.1875,
+			"midi": 50,
+			"rate": 24000.0,
+			"ref": 0.2
+		},
+		"slide_b_53": {
+			"frames": 7140,
+			"gain": 0.34049,
+			"length": 0.1875,
+			"midi": 53,
+			"rate": 24000.0,
+			"ref": 0.2
+		}
+	}
+}

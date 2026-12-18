@@ -221,6 +221,8 @@ func _ready() -> void:
 	soundscape.name = "VoidSoundscape"
 	add_child(soundscape)
 	soundscape.configure(self)
+	# The tower's song (commons/audio/tower_song): one song, a new key and theme on each floor. Off with --no-tower-song.
+	preload("res://commons/audio/tower_song/tower_song_player.gd").attach(self)
 	body.add_to_group("player_body")
 	if trial_id != Architecture.Content.Source.GRID_DRAFT_TRIAL:
 		_build_signs()
